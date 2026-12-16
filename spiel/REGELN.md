@@ -40,19 +40,21 @@ Abgeleitet:
 5. Bei mehreren Gegnern greifst du einen an (anklicken), danach schlagen alle zurück, die noch stehen.
 6. Statt anzugreifen, kannst du einen Lebenstrank trinken (2W6+6 LP, ein Trank pro Kampf).
 7. **Verbündete** springen einmal pro Kampf ein, sobald deine LP unter ihre Schwelle fallen, auch wenn du eigentlich schon gefallen wärst (dann mit 1 LP). Der alte Seebär heilt 20 LP, Marcel richtet 15 Schaden an und gibt dir 10 LP zurück.
+8. **Verstärkung:** In manchen Kämpfen kommen nach einigen Runden weitere Gegner dazu und schlagen sofort zu. Wie lange es noch dauert, steht in der Mitte des Kampffelds.
+9. **Anführer** (♛): Fällt er, fliehen die übrigen Gegner. Steht er am Ende allein da, ergibt er sich.
 
 Ein Kampf dauert so etwa 3–5 Runden.
 
 ## Was aus dem alten System bleibt
 
 - **Gesinnung** (gut/böse) mit Folgen in der Geschichte
-- **Eigenschaften** (eine Stärke, eine Schwäche) für Textvarianten
+- **Eigenschaften** (eine Stärke, eine Schwäche) für Textvarianten, manchmal mit Folgen (z. B. Optimistisch: +1 Stärke in der Ogermine)
 - Die **Zauber** der alten Karten (Feuerpeitsche, Frostsperre, Giftnadeln, Arkanbolzen) als Spezialfähigkeiten des Magiers
 - **Erzählmodus** (früher: „Charaktererstellung überspringen“)
 
 ## Ausrüstung, Beutel, Rasten
 
-- **Getragen** werden Waffe, Rüstung und Schild. Waffen geben Schadensbonus (Messer +2; Magier: Ring +2), Rüstungen erhöhen die Abwehr (Lederwams +2, Lederschild +1). Ist der Platz frei, legt der Held Gefundenes selbst an.
+- **Getragen** werden Waffe, Rüstung und Schild. Waffen geben Schadensbonus (Messer +2, Einhandaxt +3; Magier: Ring +2), Rüstungen erhöhen die Abwehr (Lederwams +2, Lederschild +1). Ist der Platz frei, legt der Held Gefundenes selbst an.
 - **Beutel:** 8 Plätze, gleiche Tränke und Mahlzeiten stapeln sich.
 - **Rasten:** heilt einen Anteil der Lebenspunkte (Strohlager 50 %, gutes Bett 100 %). Wer hungrig ist, isst dabei von selbst eine Mahlzeit aus dem Beutel. Ohne Essen kostet der Hunger 1W6 LP. Wer vorher gegessen hat, ist satt.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
@@ -71,6 +73,8 @@ Ein Kampf dauert so etwa 3–5 Runden.
 | Baumtroll | 28 | 10 | +3 | W6+2 |
 | Pirat | 12 | 11 | +2 | W6 |
 | Piratenkapitän | 30 | 13 | +4 | W6+2 |
+| Minen-Oger | 22 | 11 | +3 | W6+1 |
+| Anführer der Oger | 30 | 13 | +4 | W8+2 |
 
 ## Minispiele
 

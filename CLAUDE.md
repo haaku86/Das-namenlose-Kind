@@ -4,9 +4,9 @@ Projekt: „Das namenlose Kind“, ein Spielbuch in Twine 2 / SugarCube 2.37. Mi
 
 ## Maßgebliche Datei
 
-`prototyp/Das namenlose Kind.html` ist die einzige Quelle der Wahrheit. Der Nutzer bearbeitet sie in Twine und veröffentlicht sie per „Publish to File“ zurück ins Repo. Ablauf für den Nutzer: `ZUSAMMENARBEIT.md`.
+`spiel/Das namenlose Kind.html` ist die einzige Quelle der Wahrheit. Der Nutzer bearbeitet sie in Twine und veröffentlicht sie per „Publish to File“ zurück ins Repo. Ablauf für den Nutzer: `ZUSAMMENARBEIT.md`.
 
-Die Datei wird abwechselnd bearbeitet („Staffelstab“). Vor jeder Arbeit den neuesten Stand pullen. Nie Änderungen des Nutzers überschreiben.
+Es gibt nur den Branch `master`; direkt dort arbeiten und pushen. Die Datei wird abwechselnd bearbeitet („Staffelstab“). Vor jeder Arbeit den neuesten Stand pullen. Nie Änderungen des Nutzers überschreiben.
 
 ## Bearbeiten
 
@@ -24,4 +24,4 @@ werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan a
 
 - Alle Grafiken (SVG) und Töne (Web Audio) werden im Story-JavaScript per Code erzeugt. Keine fremden Assets einbauen, das Spiel soll veröffentlicht werden.
 - Die alten Ordner (`images/`, `music/`, `Charakterbögen/`, `Gegenstandskarten/`, `Zauber/`) und `DasNamenloseKind.html` enthalten fremdes Material aus dem Original von 2018–2020. Nur als inhaltliche Vorlage nutzen.
-- Regeln: `prototyp/REGELN.md`. Makros: `prototyp/README.md`.
+- Regeln: `spiel/REGELN.md`. Makros: `spiel/README.md`.

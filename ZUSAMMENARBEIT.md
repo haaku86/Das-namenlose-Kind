@@ -2,7 +2,7 @@
 
 Die Geschichte steckt in **einer** Datei:
 
-> **`prototyp/Das namenlose Kind.html`**
+> **`spiel/Das namenlose Kind.html`**
 
 Das ist die maßgebliche Fassung. Du bearbeitest sie in Twine, Claude bearbeitet sie über GitHub. Die Datei wandert zwischen uns hin und her wie ein **Staffelstab**: Es arbeitet immer nur einer daran.
 
@@ -11,8 +11,7 @@ Das ist die maßgebliche Fassung. Du bearbeitest sie in Twine, Claude bearbeitet
 ## Einmalig einrichten
 
 1. **GitHub Desktop:** *File → Clone Repository* und `Das-namenlose-Kind` wählen. Merk dir den Ordner, z. B. `Dokumente/GitHub/Das-namenlose-Kind`.
-2. Wähl oben in GitHub Desktop den Branch **`claude/clever-planck-3g45k4`**, bis wir ihn in `main` übernehmen.
-3. **Twine:** *Bibliothek → Importieren* und `prototyp/Das namenlose Kind.html` aus diesem Ordner wählen.
+2. **Twine:** *Bibliothek → Importieren* und `spiel/Das namenlose Kind.html` aus diesem Ordner wählen.
 
 ---
 
@@ -21,7 +20,7 @@ Das ist die maßgebliche Fassung. Du bearbeitest sie in Twine, Claude bearbeitet
 1. **Pull:** In GitHub Desktop auf *Fetch origin* und dann *Pull* klicken. So hast du sicher Claudes letzten Stand.
 2. **Importieren:** Falls Claude zuletzt etwas geändert hat, in Twine *Bibliothek → Importieren* und die Datei wählen. Die Frage nach dem Ersetzen mit **Ersetzen** beantworten.
 3. **Schreiben** in Twine.
-4. **Veröffentlichen:** In Twine *Build → Als Datei veröffentlichen* („Publish to File“) wählen. Speichern in den Ordner `prototyp/` und die alte Datei **überschreiben**. Der Name `Das namenlose Kind.html` wird schon vorgeschlagen.
+4. **Veröffentlichen:** In Twine *Build → Als Datei veröffentlichen* („Publish to File“) wählen. Speichern in den Ordner `spiel/` und die alte Datei **überschreiben**. Der Name `Das namenlose Kind.html` wird schon vorgeschlagen.
 5. **Hochladen:** In GitHub Desktop unten links eine kurze Notiz eintragen, z. B. „Dorf und Taverne geschrieben“, dann *Commit* und *Push origin*.
 6. Claude Bescheid geben: **„Du bist dran.“**
 
@@ -47,6 +46,6 @@ Das ist die maßgebliche Fassung. Du bearbeitest sie in Twine, Claude bearbeitet
 | Geschichte | die Passagen auf der Story-Karte |
 | Regeln, Kampf, Grafik, Ton | *Story → Details → JavaScript* |
 | Aussehen | *Story → Details → Stylesheet* |
-| Makros für neue Passagen | siehe [prototyp/README.md](prototyp/README.md) |
+| Makros für neue Passagen | siehe [spiel/README.md](spiel/README.md) |
 
 Am JavaScript und am Stylesheet arbeitet am besten nur Claude. Die Passagen gehören dir.

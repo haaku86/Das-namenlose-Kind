@@ -1,0 +1,27 @@
+# Hinweise für Claude
+
+Projekt: „Das namenlose Kind“, ein Spielbuch in Twine 2 / SugarCube 2.37. Mit dem Nutzer auf Deutsch sprechen.
+
+## Maßgebliche Datei
+
+`prototyp/Das namenlose Kind.html` ist die einzige Quelle der Wahrheit. Der Nutzer bearbeitet sie in Twine und veröffentlicht sie per „Publish to File“ zurück ins Repo. Ablauf für den Nutzer: `ZUSAMMENARBEIT.md`.
+
+Die Datei wird abwechselnd bearbeitet („Staffelstab“). Vor jeder Arbeit den neuesten Stand pullen. Nie Änderungen des Nutzers überschreiben.
+
+## Bearbeiten
+
+```bash
+werkzeuge/auspacken.sh   # HTML -> .werkzeuge/story.twee (lädt Tweego + SugarCube 2.37.3 bei Bedarf)
+# .werkzeuge/story.twee bearbeiten (Passagen, [script] = Story JavaScript, [stylesheet] = Stylesheet)
+werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan an
+```
+
+- IFID und Story-Format im StoryData-Block nie ändern, sonst erkennt Twine die Story beim Import nicht als dieselbe.
+- Beim Einpacken überschreibt `anordnen.py` die Positionen auf der Story-Karte. Hat der Nutzer seine Karte selbst angeordnet, vorher fragen.
+- Nach Änderungen im Browser testen (Playwright): Titel → Charaktererstellung → Kampf, auf Konsolenfehler achten.
+
+## Inhalt
+
+- Alle Grafiken (SVG) und Töne (Web Audio) werden im Story-JavaScript per Code erzeugt. Keine fremden Assets einbauen, das Spiel soll veröffentlicht werden.
+- Die alten Ordner (`images/`, `music/`, `Charakterbögen/`, `Gegenstandskarten/`, `Zauber/`) und `DasNamenloseKind.html` enthalten fremdes Material aus dem Original von 2018–2020. Nur als inhaltliche Vorlage nutzen.
+- Regeln: `prototyp/REGELN.md`. Makros: `prototyp/README.md`.

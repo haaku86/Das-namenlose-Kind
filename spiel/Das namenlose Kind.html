@@ -361,6 +361,47 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 .kampf .aktionen { justify-content: center; }
 .kampf .knopf.leise { color: #c9bc9c; border-color: #5a4a3c; }
 
+/* ---------- Mehrere Gegner ---------- */
+
+.gegner-seite { display: flex; justify-content: center; gap: 0.6em; flex-wrap: wrap; }
+.gegner-karte { text-align: center; flex: 1 1 0; min-width: 0; border-radius: 6px; padding: 0.2em; transition: background 0.3s, box-shadow 0.3s; }
+.mehrere .gegner-karte { cursor: pointer; }
+.mehrere .kaempfer-bild { height: 96px; }
+.mehrere .kaempfer-bild .portrait { width: 96px; height: 96px; }
+.mehrere .gegner-karte .kaempfer-werte { font-size: 0.7em; }
+.gegner-karte.ziel { background: rgba(179, 64, 44, 0.18); box-shadow: inset 0 0 0 1px #b3402c; }
+.gegner-karte.besiegt .kaempfer-bild { filter: grayscale(1) brightness(0.6); transform: rotate(8deg); transition: all 1s; }
+.gegner-karte.besiegt { opacity: 0.7; cursor: default; }
+
+/* ---------- Gegenstände, Beutel, Aufstieg ---------- */
+
+.karte { display: flex; gap: 0.9em; align-items: center; margin: 1em 0; padding: 0.8em 1em; border-radius: 6px;
+	background: rgba(255, 250, 235, 0.55); border: 1px solid rgba(90, 60, 30, 0.35); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); }
+.karte .icon.gross { flex: none; width: 3.4em; height: 3.4em; }
+.karte small { color: var(--tinte-hell); }
+.ausruestung { margin-top: 0.7em; display: grid; gap: 0.2em; }
+.getragen { box-sizing: border-box; display: block; width: 100%; text-align: left; font: inherit; font-size: 0.95em; color: #e5d8bb; background: rgba(255, 255, 255, 0.04);
+	border: 1px solid #3a2e25; border-radius: 4px; padding: 0.15em 0.4em; cursor: pointer; }
+.getragen.leer { color: #7d7262; cursor: default; }
+.getragen:hover:not(.leer) { background: rgba(255, 255, 255, 0.1); }
+.beutel-titel { margin-top: 0.7em; color: #c9bc9c; }
+.beutel-titel small { color: #8d8672; }
+.beutel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25em; margin-top: 0.3em; }
+.beutel-feld { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 0;
+	background: rgba(0, 0, 0, 0.3); border: 1px solid #3a2e25; border-radius: 4px; cursor: pointer; }
+.beutel-feld.leer { cursor: default; }
+.beutel-feld .icon { width: 70%; height: 70%; }
+.beutel-feld:hover:not(.leer) { border-color: var(--gold); }
+.beutel-feld .menge { position: absolute; right: 2px; bottom: 0; font-size: 0.75em; color: #f3ecd2; text-shadow: 0 1px 2px #000; }
+.punkte-knopf { display: block; width: 100%; margin: 0.3em 0 0.6em; font: inherit; font-size: 0.95em; color: #1c1612; background: var(--gold);
+	border: none; border-radius: 4px; padding: 0.3em; cursor: pointer; animation: pulsieren 2s infinite; }
+@keyframes pulsieren { 50% { filter: brightness(1.25); } }
+.gegenstand-gross { display: flex; gap: 1em; align-items: center; }
+.gegenstand-gross .icon.gross { flex: none; }
+.aufstieg { margin: 1em 0; padding: 0.8em 1em; border-radius: 6px; background: rgba(176, 138, 62, 0.15); border: 1px solid rgba(176, 138, 62, 0.5); }
+.aufstieg .aktionen { margin-top: 0.5em; }
+.gluecksspiel .spieler { display: flex; flex-direction: column; align-items: center; gap: 0.2em; }
+
 /* ---------- Seitenleiste ---------- */
 
 #ui-bar { background: linear-gradient(#241c17, #15110e); border-right: 1px solid #3a2e25; color: #e5d8bb; font-family: var(--schrift); }
@@ -421,6 +462,10 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	.held-seite .kaempfer-bild .icon.gross { width: 64px; height: 64px; }
 	.wuerfel { width: 58px; height: 58px; }
 	.kaempfer-werte { display: none; }
+	.mehrere .kampf-buehne { grid-template-columns: 1fr auto; }
+	.mehrere .gegner-seite { grid-column: 1 / -1; }
+	.mehrere .kaempfer-bild, .mehrere .kaempfer-bild .portrait { height: 76px; width: 76px; margin: 0 auto; }
+	.gegner-karte .kaempfer-name { font-size: 0.9em; }
 	.titel-text h1 { font-size: 1.6em; }
 	.titel-text { padding: 0.5em 1em 2em; }
 }
@@ -429,7 +474,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "10-grafik.js" */
 /* ==========================================================================
-   Grafik – alle Bilder des Prototyps werden hier als SVG erzeugt.
+   Grafik – alle Bilder des Spiels werden hier als SVG erzeugt.
    Keine fremden Dateien, keine Lizenzfragen: alles ist eigener Code.
    ========================================================================== */
 (function () {
@@ -615,6 +660,58 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	}
 
 	/* --------------------------------------------------------------------------
+	   Goblin – grünhäutig, große Ohren, krumme Nase. wuetend = Narbe, rote Augen, Keule.
+	   -------------------------------------------------------------------------- */
+	function goblin(wuetend) {
+		const haut = wuetend ? '#6d8436' : '#7f9c45';
+		const hautDunkel = wuetend ? '#4b5e22' : '#5a7230';
+		const hautHell = wuetend ? '#88a04a' : '#9ab85a';
+		const augeFarbe = wuetend ? '#e2402b' : '#f2c544';
+		let svg = `<svg class="portrait goblin" viewBox="0 0 200 200" role="img" aria-label="${wuetend ? 'Wütender Goblin' : 'Goblin'}">`;
+		if (wuetend) {
+			/* Keule hinter dem Kopf */
+			svg += '<polygon points="150,190 162,186 196,40 178,34" fill="#5b3a22"/>';
+			svg += '<polygon points="176,20 200,28 198,62 172,54" fill="#6d4a2b"/>';
+			svg += '<circle cx="180" cy="36" r="2.5" fill="#bfc4ca"/><circle cx="190" cy="50" r="2.5" fill="#bfc4ca"/>';
+		}
+		/* Ohren */
+		svg += poly([[62, 92], [6, 58], [24, 104], [60, 122]], hautDunkel);
+		svg += poly([[58, 98], [20, 70], [32, 104], [58, 114]], '#b56a5a');
+		svg += poly([[138, 92], [194, 58], [176, 104], [140, 122]], hautDunkel);
+		svg += poly([[142, 98], [180, 70], [168, 104], [142, 114]], '#a35e50');
+		if (wuetend) svg += '<polygon points="186,62 194,58 190,70" fill="#1c1612"/>';
+		/* Kopf */
+		svg += poly([[100, 38], [136, 50], [152, 92], [142, 138], [120, 164], [100, 170], [80, 164], [58, 138], [48, 92], [64, 50]], haut);
+		svg += poly([[100, 38], [136, 50], [152, 92], [142, 138], [120, 164], [100, 170]], hautDunkel);
+		svg += poly([[70, 56], [100, 44], [96, 70], [66, 80]], hautHell);
+		/* Haarbüschel */
+		svg += '<g stroke="#2b2118" stroke-width="2.5" stroke-linecap="round" fill="none">' +
+			'<path d="M92,42 Q86,24 74,20"/><path d="M100,40 Q102,20 112,12"/><path d="M106,42 Q116,30 128,30"/></g>';
+		/* Brauen */
+		svg += poly([[62, 82], [94, 90], [92, 96], [64, 88]], '#3a4a1a');
+		svg += poly([[138, 82], [106, 90], [108, 96], [136, 88]], '#2e3c14');
+		/* Augen */
+		const auge = (pts, px) => `<polygon points="${pts}" fill="${augeFarbe}"/><circle cx="${px}" cy="99" r="3" fill="#1b1208"/>`;
+		svg += '<g class="augen">' + auge('66,96 92,98 88,106 70,104', 80) + auge('134,96 108,98 112,106 130,104', 120) + '</g>';
+		/* Nase */
+		svg += poly([[98, 98], [108, 104], [118, 132], [104, 134], [96, 128]], hautDunkel);
+		svg += poly([[98, 98], [104, 104], [104, 134], [96, 128]], hautHell);
+		/* Maul mit schiefen Zähnen */
+		svg += poly([[70, 142], [130, 140], [120, 154], [82, 156]], '#2a1410');
+		svg += '<polygon points="78,143 83,153 87,143" fill="#e9e2c6"/><polygon points="97,142 100,150 104,142" fill="#e9e2c6"/>';
+		svg += '<polygon points="114,141 118,149 122,141" fill="#d9d0ae"/><polygon points="88,156 92,148 95,156" fill="#d9d0ae"/>';
+		if (wuetend) {
+			/* Narbe, Beule und Blut */
+			svg += '<path d="M112,80 L132,112" stroke="#7a2a20" stroke-width="3" stroke-linecap="round"/>';
+			svg += '<path d="M116,90 l6,-3 M120,98 l6,-3 M124,106 l6,-3" stroke="#7a2a20" stroke-width="2"/>';
+			svg += '<circle cx="76" cy="60" r="9" fill="#8a7a3a" opacity="0.8"/>';
+			svg += '<path d="M66,140 Q64,150 68,158" stroke="#9b1f14" stroke-width="3" fill="none" stroke-linecap="round"/>';
+		}
+		svg += '</svg>';
+		return svg;
+	}
+
+	/* --------------------------------------------------------------------------
 	   Kleine Symbole
 	   -------------------------------------------------------------------------- */
 	const ICONS = {
@@ -647,6 +744,40 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		schild: `<path d="M32,4 L56,12 C56,36 48,50 32,60 C16,50 8,36 8,12 Z" fill="#6f7782" stroke="#3d434b" stroke-width="3"/>`,
 		taler: `<circle cx="32" cy="32" r="24" fill="#d6a93c" stroke="#8a6a1f" stroke-width="4"/><circle cx="32" cy="32" r="15" fill="none" stroke="#f3d27a" stroke-width="2"/>`,
 		sonne: `<circle cx="32" cy="32" r="12" fill="#e7b73c"/><g stroke="#e7b73c" stroke-width="4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="12"/><line x1="32" y1="52" x2="32" y2="60"/><line x1="4" y1="32" x2="12" y2="32"/><line x1="52" y1="32" x2="60" y2="32"/><line x1="12" y1="12" x2="18" y2="18"/><line x1="46" y1="46" x2="52" y2="52"/><line x1="12" y1="52" x2="18" y2="46"/><line x1="46" y1="18" x2="52" y2="12"/></g>`,
+		messer: `<g transform="rotate(-40 32 32)">
+			<path d="M29,6 L35,10 L35,40 L29,40 Z" fill="#b9bcc0" stroke="#5b5f66" stroke-width="1"/>
+			<path d="M31,12 L34,13 L34,24 L31,22 Z" fill="#8a6a4a" opacity="0.6"/>
+			<rect x="25" y="40" width="14" height="3" rx="1" fill="#6d6f73"/>
+			<rect x="29" y="43" width="6" height="15" rx="2" fill="#6b4a2b"/></g>`,
+		ring: `<ellipse cx="32" cy="38" rx="18" ry="14" fill="none" stroke="#c9a54a" stroke-width="5"/>
+			<path d="M16,36 Q24,28 32,36 Q40,44 48,36" fill="none" stroke="#7d5f1c" stroke-width="2"/>
+			<circle cx="32" cy="22" r="6" fill="#4fb38a" stroke="#c9a54a" stroke-width="2"/>`,
+		wams: `<path d="M20,8 L28,12 Q32,16 36,12 L44,8 L56,20 L50,28 L46,24 L46,58 L18,58 L18,24 L14,28 L8,20 Z" fill="#7a5233" stroke="#3f2a19" stroke-width="2"/>
+			<path d="M32,16 L32,58" stroke="#3f2a19" stroke-width="1.5"/>
+			<circle cx="28" cy="30" r="1.6" fill="#c9a54a"/><circle cx="28" cy="40" r="1.6" fill="#c9a54a"/><circle cx="28" cy="50" r="1.6" fill="#c9a54a"/>
+			<circle cx="40" cy="38" r="2.5" fill="#2b2118"/><circle cx="24" cy="22" r="2" fill="#2b2118"/>`,
+		lederschild: `<circle cx="32" cy="32" r="26" fill="#8a5a34" stroke="#4a2e1a" stroke-width="3"/>
+			<circle cx="32" cy="32" r="18" fill="none" stroke="#5e3b22" stroke-width="2" stroke-dasharray="3 3"/>
+			<circle cx="32" cy="32" r="6" fill="#b9bcc0" stroke="#5b5f66" stroke-width="1.5"/>`,
+		trank: `<rect x="27" y="4" width="10" height="8" rx="2" fill="#9a7a52"/>
+			<path d="M28,12 L36,12 L36,22 C48,26 52,34 52,42 C52,53 43,60 32,60 C21,60 12,53 12,42 C12,34 16,26 28,22 Z" fill="#e9e2d0" opacity="0.5" stroke="#6b5a48" stroke-width="2"/>
+			<path d="M14,40 C24,36 40,44 50,40 C51,52 43,58 32,58 C21,58 13,52 14,40 Z" fill="#c22a2a"/>
+			<circle cx="24" cy="46" r="2.5" fill="#ffb0a0" opacity="0.7"/>`,
+		brot: `<path d="M8,40 C8,24 20,16 32,16 C44,16 56,24 56,40 L56,48 L8,48 Z" fill="#c98b45" stroke="#7a4f1f" stroke-width="2"/>
+			<path d="M14,44 L50,44 L50,52 L14,52 Z" fill="#f3e2b4" stroke="#7a4f1f" stroke-width="2"/>
+			<path d="M20,26 l6,6 M30,22 l6,6 M40,24 l6,6" stroke="#7a4f1f" stroke-width="2" stroke-linecap="round"/>`,
+		fleisch: `<path d="M12,36 C8,22 22,10 36,14 C50,18 56,32 48,44 C40,56 18,54 12,36 Z" fill="#8a3324" stroke="#4e1a12" stroke-width="2"/>
+			<path d="M20,32 C24,26 34,24 40,30" stroke="#e8b9a0" stroke-width="3" fill="none"/>
+			<rect x="44" y="44" width="14" height="6" rx="3" transform="rotate(40 51 47)" fill="#efe6d2"/>`,
+		teddy: `<circle cx="18" cy="14" r="7" fill="#8a5a34"/><circle cx="46" cy="14" r="7" fill="#8a5a34"/>
+			<circle cx="32" cy="24" r="14" fill="#a36f42"/><ellipse cx="32" cy="48" rx="16" ry="14" fill="#a36f42"/>
+			<ellipse cx="32" cy="29" rx="6" ry="4" fill="#e2c49a"/><circle cx="32" cy="27" r="2" fill="#2b2118"/>
+			<circle cx="26" cy="20" r="1.8" fill="#2b2118"/><circle cx="38" cy="20" r="1.8" fill="#2b2118"/>
+			<ellipse cx="32" cy="50" rx="8" ry="7" fill="#e2c49a"/>`,
+		beutel: `<path d="M22,14 L42,14 L38,22 C52,28 56,40 52,50 C48,58 16,58 12,50 C8,40 12,28 26,22 Z" fill="#8a6a44" stroke="#4a3520" stroke-width="2"/>
+			<path d="M24,22 L40,22" stroke="#c9a54a" stroke-width="3" stroke-linecap="round"/>`,
+		keule: `<g transform="rotate(35 32 32)"><rect x="29" y="28" width="6" height="32" rx="2" fill="#5b3a22"/>
+			<path d="M24,6 L40,6 L42,30 L22,30 Z" fill="#6d4a2b"/><circle cx="26" cy="14" r="2" fill="#bfc4ca"/><circle cx="38" cy="22" r="2" fill="#bfc4ca"/></g>`,
 		mond: `<path d="M40,6 C26,10 18,22 20,36 C22,50 34,58 48,56 C40,62 26,62 16,52 C4,40 6,18 22,10 C28,7 34,6 40,6 Z" fill="#8c8aa8"/>`
 	};
 
@@ -682,7 +813,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			<circle cx="178" cy="12" r="2" fill="currentColor"/><circle cx="222" cy="12" r="2" fill="currentColor"/></svg>`;
 	}
 
-	setup.grafik = { wald, wolf, icon, wuerfel, zierlinie, prng };
+	setup.grafik = { wald, wolf, goblin, icon, wuerfel, zierlinie, prng };
 })();
 /* twine-user-script #2: "20-audio.js" */
 /* ==========================================================================
@@ -1201,20 +1332,66 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		positiv: ['Optimistisch', 'Frohnatur', 'Mutig', 'Hilfsbereit', 'Freundlich']
 	};
 
+	/* Gegner: lp, abwehr, angriff (+ auf den W20), wuerfel/bonus = Schaden WX+bonus */
 	const GEGNER = {
 		wolf: {
-			name: 'Grauer Wolf', lp: 18, abwehr: 11, angriff: 3, wuerfel: 6, bonus: 0,
+			name: 'Grauer Wolf', lp: 18, abwehr: 11, angriff: 3, wuerfel: 6, bonus: 0, angriffName: 'Biss',
 			bild: () => setup.grafik.wolf(), geraeusch: 'knurren',
 			verbAngriff: ['schnappt nach dir', 'springt dich an', 'reißt an deinem Arm'],
 			verbVerfehlt: ['schnappt ins Leere', 'springt an dir vorbei', 'verfehlt dich knapp']
+		},
+		goblin: {
+			name: 'Goblin', lp: 14, abwehr: 12, angriff: 2, wuerfel: 6, bonus: 0, angriffName: 'Dolch',
+			bild: () => setup.grafik.goblin(false), geraeusch: 'knurren',
+			verbAngriff: ['sticht hinterhältig zu', 'kratzt dich', 'rammt dir den Ellbogen in die Seite'],
+			verbVerfehlt: ['sticht daneben', 'stolpert über die eigenen Füße', 'kreischt und verfehlt dich']
+		},
+		goblinWuetend: {
+			name: 'Wütender Goblin', lp: 12, abwehr: 11, angriff: 3, wuerfel: 6, bonus: 1, angriffName: 'Keule',
+			bild: () => setup.grafik.goblin(true), geraeusch: 'knurren',
+			verbAngriff: ['drischt mit der Keule auf dich ein', 'trifft dich mit voller Wucht', 'schlägt zornig zu'],
+			verbVerfehlt: ['schlägt mit der Keule in den Dreck', 'verfehlt dich um Haaresbreite', 'brüllt und schlägt ins Leere']
 		}
 	};
+
+	/* Gegenstände. art: waffe | ruestung | trank | essen | andenken
+	   Waffen und Rüstungen werden getragen (slot), alles andere liegt im Beutel. */
+	const GEGENSTAENDE = {
+		messer: { name: 'Altes Messer', art: 'waffe', slot: 'waffe', schaden: 2, klassen: ['Krieger', 'Dieb'], icon: 'messer',
+			text: 'Verrostet und stumpf, aber besser als die blanke Faust. +2 Schaden.' },
+		ring: { name: 'Geschlängelter Ring', art: 'waffe', slot: 'waffe', schaden: 2, klassen: ['Magier'], icon: 'ring',
+			text: 'Deine Magie reagiert sofort auf ihn. +2 Schaden für deine Zauber.' },
+		lederwams: { name: 'Alter Lederwams', art: 'ruestung', slot: 'koerper', ruestung: 2, icon: 'wams',
+			text: 'Ein bisschen löchrig, doch Schutz bietet er allemal. +2 Abwehr.' },
+		lederschild: { name: 'Lederschild', art: 'ruestung', slot: 'schild', ruestung: 1, icon: 'lederschild',
+			text: 'Ein einfaches Schild aus gehärtetem Leder. +1 Abwehr.' },
+		lebenstrank: { name: 'Lebenstrank', art: 'trank', stapel: true, heilung: [2, 6, 6], icon: 'trank',
+			text: 'Heilt 2W6+6 Lebenspunkte. Im Kampf kostet er deinen Zug, und nur ein Trank pro Kampf.' },
+		butterbrot: { name: 'Butterbrot', art: 'essen', stapel: true, icon: 'brot',
+			text: 'Eine Mahlzeit. Wenn du rastest und hungrig bist, isst du sie von selbst.' },
+		fleisch: { name: 'Getrocknetes Fleisch', art: 'essen', stapel: true, icon: 'fleisch',
+			text: 'Eine Mahlzeit. Wenn du rastest und hungrig bist, isst du sie von selbst.' },
+		teddy: { name: 'Teddybär', art: 'andenken', icon: 'teddy',
+			text: 'Ein Geschenk eines kleinen Mädchens aus Willos. Er wärmt dir das Herz.' }
+	};
+	const SLOTS = { waffe: 'Waffe', koerper: 'Rüstung', schild: 'Schild' };
+	const BEUTEL_PLAETZE = 8;
+	const WERT_MAX = 6;
 
 	/* ---------- Held ---------- */
 
 	function held() { return State.variables.held; }
 	function lpMax(h) { return 24 + 4 * h.st; }
-	function abwehr(h) { return 10 + h.ge + (h.ruestung || 0); }
+	function ausruestung(h) { if (!h.ausruestung) h.ausruestung = {}; return h.ausruestung; }
+	function beutel(h) { if (!h.inventar) h.inventar = []; return h.inventar; }
+	function ruestungWert(h) {
+		return Object.values(ausruestung(h)).reduce((s, id) => s + ((id && GEGENSTAENDE[id].ruestung) || 0), 0);
+	}
+	function waffenBonus(h) {
+		const w = ausruestung(h).waffe;
+		return w ? (GEGENSTAENDE[w].schaden || 0) : 0;
+	}
+	function abwehr(h) { return 10 + h.ge + ruestungWert(h); }
 	function kampfwert(h) { return h[KLASSEN[h.klasse].kampfwert]; }
 
 	function heldErstellen(d) {
@@ -1222,7 +1399,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			name: d.name, geschlecht: d.geschlecht, klasse: d.klasse, element: d.element || null,
 			st: d.werte.st, ge: d.werte.ge, in: d.werte.in, ch: d.werte.ch,
 			positiv: d.positiv, negativ: d.negativ,
-			ruestung: 0, gesinnung: 0, taler: 5, inventar: [], erzaehlmodus: !!d.erzaehlmodus
+			gesinnung: 0, taler: 5, inventar: [], ausruestung: {}, satt: false, punkte: 0,
+			erzaehlmodus: !!d.erzaehlmodus
 		};
 		h.lp = lpMax(h);
 		return h;
@@ -1236,6 +1414,175 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 
 	function aktualisieren() {
 		$(document).trigger(':heldaktualisiert');
+	}
+
+	/* ---------- Gegenstände ---------- */
+
+	function anzahl(id) {
+		const h = held();
+		if (!h) return 0;
+		const imBeutel = beutel(h).filter(e => e.id === id).reduce((s, e) => s + e.n, 0);
+		const getragen = Object.values(ausruestung(h)).filter(x => x === id).length;
+		return imBeutel + getragen;
+	}
+	function hat(id) { return anzahl(id) > 0; }
+	function darfTragen(h, g) { return !g.klassen || g.klassen.includes(h.klasse); }
+
+	function inDenBeutel(h, id, n) {
+		const g = GEGENSTAENDE[id];
+		const b = beutel(h);
+		const stapel = g.stapel && b.find(e => e.id === id);
+		if (stapel) { stapel.n += n; return true; }
+		if (b.length >= BEUTEL_PLAETZE) return false;
+		if (g.stapel) b.push({ id, n });
+		else for (let i = 0; i < n; i++) { if (b.length >= BEUTEL_PLAETZE) return false; b.push({ id, n: 1 }); }
+		return true;
+	}
+
+	function aus_dem_Beutel(h, id, n) {
+		const b = beutel(h);
+		let rest = n || 1;
+		for (let i = b.length - 1; i >= 0 && rest > 0; i--) {
+			if (b[i].id !== id) continue;
+			const weg = Math.min(rest, b[i].n);
+			b[i].n -= weg; rest -= weg;
+			if (b[i].n <= 0) b.splice(i, 1);
+		}
+		return rest === 0;
+	}
+
+	/* Gibt dem Helden einen Gegenstand. Waffen/Rüstungen werden angelegt, wenn der Platz frei ist.
+	   Ergebnis: 'angelegt' | 'beutel' | 'voll' | 'unpassend' */
+	function gib(id, n) {
+		const h = held();
+		const g = GEGENSTAENDE[id];
+		if (!g) throw new Error('Unbekannter Gegenstand: ' + id);
+		n = n || 1;
+		let ergebnis;
+		if (g.slot && !ausruestung(h)[g.slot] && darfTragen(h, g)) {
+			ausruestung(h)[g.slot] = id;
+			if (n > 1) inDenBeutel(h, id, n - 1);
+			ergebnis = 'angelegt';
+		} else {
+			ergebnis = inDenBeutel(h, id, n) ? 'beutel' : 'voll';
+		}
+		if (ergebnis === 'voll') toast(`Dein Beutel ist voll: ${g.name} bleibt zurück.`, 'schlecht');
+		else { toast(`${setup.grafik.icon(g.icon)} ${g.name}${n > 1 ? ' ×' + n : ''}`, 'gut'); setup.audio.sfx('erfolg'); }
+		aktualisieren();
+		return ergebnis;
+	}
+
+	function nimm(id, n) {
+		const h = held();
+		const ok = aus_dem_Beutel(h, id, n || 1);
+		if (!ok) {
+			for (const s of Object.keys(ausruestung(h))) if (ausruestung(h)[s] === id) { ausruestung(h)[s] = null; break; }
+		}
+		aktualisieren();
+	}
+
+	function anlegen(id) {
+		const h = held();
+		const g = GEGENSTAENDE[id];
+		if (!g.slot || !darfTragen(h, g)) return false;
+		const alt = ausruestung(h)[g.slot];
+		aus_dem_Beutel(h, id, 1);
+		ausruestung(h)[g.slot] = id;
+		if (alt) inDenBeutel(h, alt, 1);
+		aktualisieren();
+		return true;
+	}
+
+	function ablegen(slot) {
+		const h = held();
+		const id = ausruestung(h)[slot];
+		if (!id) return false;
+		if (!inDenBeutel(h, id, 1)) { toast('Kein Platz mehr im Beutel.', 'schlecht'); return false; }
+		ausruestung(h)[slot] = null;
+		aktualisieren();
+		return true;
+	}
+
+	/* Trank trinken oder essen. Gibt die geheilten LP zurück. */
+	function benutzen(id) {
+		const h = held();
+		const g = GEGENSTAENDE[id];
+		if (!hat(id)) return 0;
+		if (g.art === 'trank') {
+			const [a, s, plus] = g.heilung;
+			let wurf = plus;
+			for (let i = 0; i < a; i++) wurf += W(s);
+			const vorher = h.lp;
+			aus_dem_Beutel(h, id, 1);
+			lpAendern(wurf);
+			setup.audio.sfx('gut');
+			return h.lp - vorher;
+		}
+		if (g.art === 'essen') {
+			aus_dem_Beutel(h, id, 1);
+			h.satt = true;
+			aktualisieren();
+			toast(`Du isst: ${g.name}. Du bist satt.`, 'gut');
+			return 0;
+		}
+		return 0;
+	}
+
+	/* Rasten/Schlafen: heilt prozent % der maximalen LP. Wer hungrig ist, isst von selbst
+	   eine Mahlzeit aus dem Beutel. Ohne Essen zehrt der Hunger 1W6 LP. */
+	function rast(prozent) {
+		const h = held();
+		const vorher = h.lp;
+		let text;
+		if (h.satt) {
+			text = 'Mit vollem Magen schläft es sich gut.';
+		} else {
+			const essen = beutel(h).find(e => GEGENSTAENDE[e.id].art === 'essen');
+			if (essen) {
+				const name = GEGENSTAENDE[essen.id].name;
+				aus_dem_Beutel(h, essen.id, 1);
+				text = `Bevor du einschläfst, isst du: <b>${name}</b>.`;
+			} else {
+				text = null;
+			}
+		}
+		h.lp = Math.min(lpMax(h), h.lp + Math.round(lpMax(h) * prozent / 100));
+		let hunger = 0;
+		if (text === null) {
+			hunger = W(6);
+			h.lp = Math.max(1, h.lp - hunger);
+			text = `Du schläfst mit leerem Magen ein. Der Hunger zehrt an dir: <b>−${hunger}</b> LP.`;
+		}
+		h.satt = false;
+		aktualisieren();
+		return { text, geheilt: h.lp - vorher, hunger };
+	}
+
+	/* ---------- Aufstieg ---------- */
+
+	function aufstiegAuswahl(ziel, fertig) {
+		const h = held();
+		ziel.innerHTML = '';
+		if (!h.punkte) return;
+		const box = el('div', 'aufstieg');
+		box.appendChild(el('div', 'aufstieg-titel', `Du hast <b>${h.punkte}</b> Attributpunkt${h.punkte > 1 ? 'e' : ''} zu verteilen:`));
+		const reihe = el('div', 'aktionen');
+		Object.keys(WERTE).forEach(k => {
+			const b = knopf(`${WERTE[k]} ${h[k]} → ${h[k] + 1}`, '', () => {
+				h[k] += 1;
+				h.punkte -= 1;
+				if (k === 'st') h.lp += 4;
+				setup.audio.sfx('erfolg');
+				toast(`${WERTE[k]} steigt auf ${h[k]}!`, 'gut');
+				aktualisieren();
+				aufstiegAuswahl(ziel, fertig);
+				if (!h.punkte && fertig) fertig();
+			});
+			if (h[k] >= WERT_MAX) b.disabled = true;
+			reihe.appendChild(b);
+		});
+		box.appendChild(reihe);
+		ziel.appendChild(box);
 	}
 
 	/* ---------- Kleine Helfer ---------- */
@@ -1333,68 +1680,108 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		ziel.appendChild(box);
 	}
 
-	/* ---------- Kampf ---------- */
+	/* ---------- Kampf ----------
+	   Ein oder mehrere Gegner. Du greifst einen Gegner an (anklicken zum Wählen),
+	   danach greifen alle lebenden Gegner an.
+	   Optionen: flucht (Passage), gegnerzuerst, ueberraschung (erster Treffer sicher und doppelt). */
 
 	class Kampf {
-		constructor(ziel, gegnerId, wege, optionen) {
-			const vorlage = GEGNER[gegnerId];
-			if (!vorlage) throw new Error('Unbekannter Gegner: ' + gegnerId);
-			this.g = Object.assign({}, vorlage, { lpMax: vorlage.lp, brand: 0, gift: 0, eingefroren: 0 });
+		constructor(ziel, gegnerIds, wege, optionen) {
+			const zaehler = {};
+			gegnerIds.forEach(id => { zaehler[id] = (zaehler[id] || 0) + 1; });
+			const laufend = {};
+			this.gegner = gegnerIds.map((id, i) => {
+				const vorlage = GEGNER[id];
+				if (!vorlage) throw new Error('Unbekannter Gegner: ' + id);
+				laufend[id] = (laufend[id] || 0) + 1;
+				const name = zaehler[id] > 1 ? `${vorlage.name} ${laufend[id]}` : vorlage.name;
+				return Object.assign({}, vorlage, { name, nr: i, lpMax: vorlage.lp, brand: 0, gift: 0, eingefroren: 0 });
+			});
 			this.wege = wege;
-			this.opt = Object.assign({ flucht: false }, optionen);
+			this.opt = Object.assign({ flucht: false, gegnerzuerst: false, ueberraschung: false }, optionen);
 			this.abklingen = 0;
 			this.runde = 1;
+			this.zielNr = 0;
+			this.trankGenutzt = false;
+			this.ersterAngriff = true;
 			this.ziel = ziel;
 			this.aufbauen();
-			setTimeout(() => setup.audio.sfx(this.g.geraeusch), 300);
+			setTimeout(() => setup.audio.sfx(this.gegner[0].geraeusch), 300);
 		}
+
+		lebende() { return this.gegner.filter(g => g.lp > 0); }
 
 		aufbauen() {
 			const h = held();
 			const k = KLASSEN[h.klasse];
-			const box = el('div', 'kampf');
+			const box = el('div', 'kampf' + (this.gegner.length > 1 ? ' mehrere' : ''));
+			const karten = this.gegner.map(g => `
+				<div class="gegner-karte" data-nr="${g.nr}" title="Anklicken, um diesen Gegner anzugreifen">
+					<div class="kaempfer-bild">${g.bild()}</div>
+					<div class="kaempfer-name">${g.name}</div>
+					<div class="balken gegner"><div class="balken-fuellung"></div><span class="balken-text"></span></div>
+					<div class="kaempfer-werte">${setup.grafik.icon('schild')} Abwehr ${g.abwehr} · ${g.angriffName} W${g.wuerfel}${g.bonus ? '+' + g.bonus : ''}</div>
+					<div class="zustaende"></div>
+				</div>`).join('');
+			const wb = waffenBonus(h);
 			box.innerHTML = `
 				<div class="kampf-buehne">
 					<div class="kaempfer held-seite">
 						<div class="kaempfer-bild">${setup.grafik.icon(h.klasse, 'gross')}</div>
 						<div class="kaempfer-name">${h.name}</div>
 						<div class="balken"><div class="balken-fuellung"></div><span class="balken-text"></span></div>
-						<div class="kaempfer-werte">${setup.grafik.icon('schild')} Abwehr ${abwehr(h)} · ${k.angriff.name} W${k.angriff.wuerfel}+${kampfwert(h)}</div>
+						<div class="kaempfer-werte">${setup.grafik.icon('schild')} Abwehr ${abwehr(h)} · ${k.angriff.name} W${k.angriff.wuerfel}+${kampfwert(h) + wb}</div>
 					</div>
 					<div class="kampf-mitte"><div class="runde">Runde 1</div></div>
-					<div class="kaempfer gegner-seite">
-						<div class="kaempfer-bild">${this.g.bild()}</div>
-						<div class="kaempfer-name">${this.g.name}</div>
-						<div class="balken gegner"><div class="balken-fuellung"></div><span class="balken-text"></span></div>
-						<div class="kaempfer-werte">${setup.grafik.icon('schild')} Abwehr ${this.g.abwehr} · Biss W${this.g.wuerfel}+${this.g.angriff}</div>
-						<div class="zustaende"></div>
-					</div>
+					<div class="kaempfer gegner-seite">${karten}</div>
 				</div>
 				<div class="kampf-log" aria-live="polite"></div>
 				<div class="aktionen"></div>`;
 			this.box = box;
 			this.wEl = wuerfelElement(20);
 			box.querySelector('.kampf-mitte').appendChild(this.wEl);
+			box.querySelectorAll('.gegner-karte').forEach(karte => karte.addEventListener('click', () => {
+				const g = this.gegner[Number(karte.dataset.nr)];
+				if (g.lp > 0) { this.zielNr = g.nr; setup.audio.sfx('klick'); this.anzeigen(); }
+			}));
 			this.ziel.appendChild(box);
 			this.anzeigen();
-			this.log(`Der Kampf beginnt! Du hast den ersten Schlag.`);
-			this.knoepfe();
+			if (this.gegner.length > 1) this.log('Du kämpfst gegen mehrere Gegner. Klicke auf einen Gegner, um ihn anzugreifen. Alle, die noch stehen, schlagen zurück.');
+			if (this.opt.gegnerzuerst) {
+				this.log('<b>Deine Gegner haben den ersten Schlag!</b>', 'schlecht');
+				this.sperren();
+				setTimeout(async () => {
+					await this.gegnerPhase(false);
+					if (held().lp <= 0) return this.ende(false);
+					this.knoepfe();
+				}, 700);
+			} else {
+				this.log(this.opt.ueberraschung
+					? 'Überraschungsangriff! Dein erster Angriff trifft sicher und richtet doppelten Schaden an.'
+					: 'Der Kampf beginnt! Du hast den ersten Schlag.');
+				this.knoepfe();
+			}
 		}
 
 		anzeigen() {
 			const h = held();
-			const setze = (sel, lp, max) => {
-				const b = this.box.querySelector(sel);
+			const setze = (b, lp, max) => {
 				b.querySelector('.balken-fuellung').style.width = Math.max(0, lp / max * 100) + '%';
 				b.querySelector('.balken-text').textContent = `${Math.max(0, lp)} / ${max} LP`;
 			};
-			setze('.held-seite .balken', h.lp, lpMax(h));
-			setze('.gegner-seite .balken', this.g.lp, this.g.lpMax);
-			const z = [];
-			if (this.g.brand) z.push(`<span class="zustand feuer">${setup.grafik.icon('Feuer')} Brennt (${this.g.brand})</span>`);
-			if (this.g.gift) z.push(`<span class="zustand gift">${setup.grafik.icon('Gift')} Vergiftet (${this.g.gift})</span>`);
-			if (this.g.eingefroren) z.push(`<span class="zustand frost">${setup.grafik.icon('Frost')} Eingefroren</span>`);
-			this.box.querySelector('.zustaende').innerHTML = z.join('');
+			setze(this.box.querySelector('.held-seite .balken'), h.lp, lpMax(h));
+			if (this.gegner[this.zielNr].lp <= 0 && this.lebende().length) this.zielNr = this.lebende()[0].nr;
+			this.gegner.forEach(g => {
+				const karte = this.box.querySelector(`.gegner-karte[data-nr="${g.nr}"]`);
+				setze(karte.querySelector('.balken'), g.lp, g.lpMax);
+				const z = [];
+				if (g.brand) z.push(`<span class="zustand feuer">${setup.grafik.icon('Feuer')} Brennt (${g.brand})</span>`);
+				if (g.gift) z.push(`<span class="zustand gift">${setup.grafik.icon('Gift')} Vergiftet (${g.gift})</span>`);
+				if (g.eingefroren) z.push(`<span class="zustand frost">${setup.grafik.icon('Frost')} Eingefroren</span>`);
+				karte.querySelector('.zustaende').innerHTML = z.join('');
+				karte.classList.toggle('besiegt', g.lp <= 0);
+				karte.classList.toggle('ziel', this.gegner.length > 1 && g.nr === this.zielNr && g.lp > 0);
+			});
 			this.box.querySelector('.runde').textContent = 'Runde ' + this.runde;
 			aktualisieren();
 		}
@@ -1403,7 +1790,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			const l = this.box.querySelector('.kampf-log');
 			const z = el('p', art || '', text);
 			l.appendChild(z);
-			while (l.children.length > 7) l.removeChild(l.firstChild);
+			while (l.children.length > 9) l.removeChild(l.firstChild);
 			l.scrollTop = l.scrollHeight;
 		}
 
@@ -1424,25 +1811,73 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			s.disabled = !bereit;
 			s.title = bereit ? spezText : `Bereit in ${this.abklingen} Runde(n). ${spezText}`;
 			a.appendChild(s);
-			const f = knopf('Fliehen', 'leise', () => this.fliehen());
-			if (!this.opt.flucht) { f.disabled = true; f.title = 'Hier kannst du nicht fliehen.'; }
-			a.appendChild(f);
+			if (hat('lebenstrank')) {
+				const t = knopf(`${setup.grafik.icon('trank')} Lebenstrank (${anzahl('lebenstrank')})`, '', () => this.zug('trank'));
+				t.title = GEGENSTAENDE.lebenstrank.text;
+				if (this.trankGenutzt) { t.disabled = true; t.title = 'Nur ein Trank pro Kampf.'; }
+				a.appendChild(t);
+			}
+			if (this.opt.flucht) a.appendChild(knopf('Fliehen', 'leise', () => this.fliehen()));
 			if (h.erzaehlmodus) a.appendChild(knopf('Kampf überspringen', 'leise', () => this.ende(true, true)));
 		}
 
 		sperren() { this.box.querySelectorAll('.aktionen button').forEach(b => { b.disabled = true; }); }
 
-		wackeln(sel) {
-			const e = this.box.querySelector(sel);
+		wackeln(e) {
+			if (typeof e === 'string') e = this.box.querySelector(e);
 			e.classList.remove('wackelt');
 			void e.offsetWidth;
 			e.classList.add('wackelt');
 		}
 
+		bildVon(g) { return this.box.querySelector(`.gegner-karte[data-nr="${g.nr}"] .kaempfer-bild`); }
+
 		async zug(art) {
 			this.sperren();
 			const h = held();
+			let ausweichen = false;
+
+			if (art === 'trank') {
+				this.trankGenutzt = true;
+				const geheilt = benutzen('lebenstrank');
+				this.log(`Du trinkst einen Lebenstrank: <b>+${geheilt}</b> LP.`, 'gut');
+				this.anzeigen();
+				await schlafen(500);
+			} else {
+				ausweichen = await this.heldAngriff(art);
+				if (!this.lebende().length) return this.ende(true);
+				await schlafen(600);
+			}
+
+			/* Zustände der Gegner */
+			for (const g of this.lebende()) {
+				if (g.brand) {
+					g.brand -= 1; g.lp -= 3;
+					this.log(`Die Flammen fressen sich in ${g.name}: <b>3</b> Schaden.`, 'gut');
+					setup.audio.sfx('feuer');
+				}
+				if (g.gift) {
+					g.gift -= 1; g.lp -= 3;
+					this.log(`Das Gift brennt in ${g.name}: <b>3</b> Schaden.`, 'gut');
+				}
+				if (g.lp <= 0) this.log(`<b>${g.name} ist besiegt!</b>`, 'gut');
+			}
+			this.anzeigen();
+			if (!this.lebende().length) return this.ende(true);
+
+			await this.gegnerPhase(ausweichen);
+			if (h.lp <= 0) return this.ende(false);
+			if (this.abklingen > 0) this.abklingen -= 1;
+			this.runde += 1;
+			this.anzeigen();
+			this.knoepfe();
+		}
+
+		/* Dein Angriff auf das gewählte Ziel. Gibt zurück, ob du in dieser Runde ausweichst. */
+		async heldAngriff(art) {
+			const h = held();
 			const k = KLASSEN[h.klasse];
+			const g = this.gegner[this.zielNr];
 			const wert = kampfwert(h);
 			let mod = 0, mult = 1, sicher = false, ausweichen = false, halb = false, zusatz = 0;
 			let effekt = null;
@@ -1450,7 +1885,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			if (art === 'spezial') {
 				this.abklingen = k.spezial.abklingen + 1;
 				if (h.klasse === 'Krieger') { mod = -2; mult = 2; this.log('Du holst zum <b>Wuchtschlag</b> aus!'); }
-				if (h.klasse === 'Dieb') { sicher = true; ausweichen = true; this.log('Du tauchst unter dem Angriff weg und <b>konterst</b>!'); }
+				if (h.klasse === 'Dieb') { sicher = true; ausweichen = true; this.log('Du tauchst unter den Angriffen weg und <b>konterst</b>!'); }
 				if (h.klasse === 'Magier') {
 					const el2 = h.element || 'Arkan';
 					setup.audio.sfx(ELEMENTE[el2].sfx);
@@ -1462,78 +1897,74 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			} else if (h.klasse === 'Magier') {
 				setup.audio.sfx('zauber');
 			}
+			if (this.ersterAngriff && this.opt.ueberraschung) { sicher = true; mult *= 2; }
+			this.ersterAngriff = false;
 
-			/* --- Dein Angriff --- */
 			const n = await rollen(this.wEl, 20);
 			const summe = n + wert + mod;
 			const krit = n === 20;
-			const trifft = sicher || (n !== 1 && (krit || summe >= this.g.abwehr));
-			const rechnung = `${n} + ${wert}${mod ? ' − ' + (-mod) : ''} = ${summe} gegen Abwehr ${this.g.abwehr}`;
+			const trifft = sicher || (n !== 1 && (krit || summe >= g.abwehr));
+			const rechnung = `${n} + ${wert}${mod ? ' − ' + (-mod) : ''} = ${summe} gegen Abwehr ${g.abwehr}`;
 			if (trifft) {
-				let schaden = W(k.angriff.wuerfel) + wert + zusatz;
+				let schaden = W(k.angriff.wuerfel) + wert + waffenBonus(h) + zusatz;
 				schaden *= mult;
 				if (krit) schaden *= 2;
 				if (halb) schaden = Math.ceil(schaden / 2);
-				this.g.lp -= schaden;
+				g.lp -= schaden;
 				setup.audio.sfx(krit ? 'kritisch' : 'treffer');
-				this.wackeln('.gegner-seite .kaempfer-bild');
-				this.log(`${sicher && !krit ? 'Sicherer Treffer' : rechnung} → ${krit ? '<b>KRITISCH!</b> ' : 'Treffer! '}<b>${schaden}</b> Schaden.`, 'gut');
-				if (effekt === 'Feuer') { this.g.brand = 3; this.log(`${this.g.name} fängt Feuer!`); }
-				if (effekt === 'Gift') { this.g.gift = 4; this.log(`Das Gift wirkt.`); }
-				if (effekt === 'Frost') { this.g.eingefroren = 1; this.log(`${this.g.name} erstarrt im Eis!`); }
+				this.wackeln(this.bildVon(g));
+				const ziel = this.gegner.length > 1 ? ` ${g.name}:` : '';
+				this.log(`${sicher && !krit ? 'Sicherer Treffer' : rechnung} →${ziel} ${krit ? '<b>KRITISCH!</b> ' : 'Treffer! '}<b>${schaden}</b> Schaden.`, 'gut');
+				if (g.lp > 0) {
+					if (effekt === 'Feuer') { g.brand = 3; this.log(`${g.name} fängt Feuer!`); }
+					if (effekt === 'Gift') { g.gift = 4; this.log('Das Gift wirkt.'); }
+					if (effekt === 'Frost') { g.eingefroren = 1; this.log(`${g.name} erstarrt im Eis!`); }
+				} else {
+					this.log(`<b>${g.name} ist besiegt!</b>`, 'gut');
+				}
 			} else {
 				setup.audio.sfx('verfehlt');
 				this.log(`${rechnung} → ${n === 1 ? 'Patzer! ' : ''}Daneben.`, 'schlecht');
 			}
 			this.anzeigen();
-			if (this.g.lp <= 0) return this.ende(true);
-			await schlafen(650);
+			return ausweichen;
+		}
 
-			/* --- Zustände des Gegners --- */
-			if (this.g.brand) {
-				this.g.brand -= 1; this.g.lp -= 3;
-				this.log(`Die Flammen fressen sich in das Fell: <b>3</b> Schaden.`, 'gut');
-				setup.audio.sfx('feuer');
-			}
-			if (this.g.gift) {
-				this.g.gift -= 1; this.g.lp -= 3;
-				this.log(`Das Gift brennt: <b>3</b> Schaden.`, 'gut');
-			}
-			this.anzeigen();
-			if (this.g.lp <= 0) return this.ende(true);
-
-			/* --- Angriff des Gegners --- */
-			if (this.g.eingefroren) {
-				this.g.eingefroren = 0;
-				this.log(`${this.g.name} ist eingefroren und setzt aus.`);
-			} else if (ausweichen) {
-				setup.audio.sfx('verfehlt');
-				this.log(`${this.g.name} ${this.g.verbVerfehlt[0]} – du bist längst weg.`);
-			} else {
+		async gegnerPhase(ausweichen) {
+			const h = held();
+			for (const g of this.lebende()) {
+				if (g.eingefroren) {
+					g.eingefroren = 0;
+					this.log(`${g.name} ist eingefroren und setzt aus.`);
+					continue;
+				}
+				if (ausweichen) {
+					setup.audio.sfx('verfehlt');
+					this.log(`${g.name} ${g.verbVerfehlt[0]} – du bist längst weg.`);
+					await schlafen(350);
+					continue;
+				}
 				const m = await rollen(this.wEl, 20);
 				const ab = abwehr(h);
-				const s2 = m + this.g.angriff;
+				const s2 = m + g.angriff;
 				if (m !== 1 && (m === 20 || s2 >= ab)) {
-					let schaden = W(this.g.wuerfel) + this.g.bonus;
+					let schaden = W(g.wuerfel) + g.bonus;
 					if (m === 20) schaden *= 2;
 					h.lp -= schaden;
 					setup.audio.sfx('verletzt');
 					this.wackeln('.held-seite .kaempfer-bild');
 					document.body.classList.remove('rot'); void document.body.offsetWidth; document.body.classList.add('rot');
-					const verb = this.g.verbAngriff[W(this.g.verbAngriff.length) - 1];
-					this.log(`${this.g.name} ${verb}: ${m} + ${this.g.angriff} = ${s2} gegen deine Abwehr ${ab} → ${m === 20 ? '<b>KRITISCH!</b> ' : ''}<b>${schaden}</b> Schaden.`, 'schlecht');
+					const verb = g.verbAngriff[W(g.verbAngriff.length) - 1];
+					this.log(`${g.name} ${verb}: ${m} + ${g.angriff} = ${s2} gegen deine Abwehr ${ab} → ${m === 20 ? '<b>KRITISCH!</b> ' : ''}<b>${schaden}</b> Schaden.`, 'schlecht');
 				} else {
 					setup.audio.sfx('verfehlt');
-					const verb = this.g.verbVerfehlt[W(this.g.verbVerfehlt.length) - 1];
-					this.log(`${this.g.name} ${verb}: ${m} + ${this.g.angriff} = ${s2} gegen deine Abwehr ${ab}.`);
+					const verb = g.verbVerfehlt[W(g.verbVerfehlt.length) - 1];
+					this.log(`${g.name} ${verb}: ${m} + ${g.angriff} = ${s2} gegen deine Abwehr ${ab}.`);
 				}
+				this.anzeigen();
+				if (h.lp <= 0) return;
+				await schlafen(450);
 			}
-			this.anzeigen();
-			if (h.lp <= 0) return this.ende(false);
-			if (this.abklingen > 0) this.abklingen -= 1;
-			this.runde += 1;
-			this.anzeigen();
-			this.knoepfe();
 		}
 
 		fliehen() {
@@ -1546,11 +1977,11 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			const a = this.box.querySelector('.aktionen');
 			a.innerHTML = '';
 			if (sieg) {
-				if (uebersprungen) this.g.lp = 0;
+				if (uebersprungen) this.gegner.forEach(g => { g.lp = 0; });
 				this.anzeigen();
 				this.box.classList.add('gewonnen');
 				setup.audio.sfx('sieg');
-				this.log(uebersprungen ? 'Kampf übersprungen.' : `<b>${this.g.name} ist besiegt!</b>`, 'gut');
+				this.log(uebersprungen ? 'Kampf übersprungen.' : '<b>Du hast den Kampf gewonnen!</b>', 'gut');
 				a.appendChild(knopf('Weiter', 'primaer', () => Engine.play(this.wege.sieg)));
 			} else {
 				h.lp = 0;
@@ -1670,6 +2101,21 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const max = lpMax(h);
 		const prozent = Math.max(0, h.lp / max * 100);
 		const ges = Math.max(-10, Math.min(10, h.gesinnung));
+		const aus = ausruestung(h);
+		const getragen = Object.keys(SLOTS).map(s => {
+			const id = aus[s];
+			if (!id) return `<div class="getragen leer" title="${SLOTS[s]}: nichts">${SLOTS[s]}: –</div>`;
+			const g = GEGENSTAENDE[id];
+			return `<button type="button" class="getragen" data-slot="${s}" title="${g.text}">${setup.grafik.icon(g.icon)} ${g.name}</button>`;
+		}).join('');
+		const b = beutel(h);
+		let felder = '';
+		for (let i = 0; i < BEUTEL_PLAETZE; i++) {
+			const e = b[i];
+			if (!e) { felder += '<div class="beutel-feld leer"></div>'; continue; }
+			const g = GEGENSTAENDE[e.id];
+			felder += `<button type="button" class="beutel-feld" data-item="${e.id}" title="${g.name}">${setup.grafik.icon(g.icon)}${e.n > 1 ? `<span class="menge">${e.n}</span>` : ''}</button>`;
+		}
 		return `<div class="bogen">
 			<div class="bogen-kopf">${setup.grafik.icon(h.element || h.klasse, 'mittel')}<div><b>${h.name}</b><br><small>${h.klasse === 'Magier' ? h.element + '-' : ''}${h.klasse}${h.geschlecht === 'Abenteurerin' ? 'in' : ''}</small></div></div>
 			<div class="balken klein"><div class="balken-fuellung" style="width:${prozent}%"></div><span class="balken-text">${h.lp} / ${max} LP</span></div>
@@ -1678,17 +2124,105 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				<span title="Abwehr">Abw <b>${abwehr(h)}</b></span>
 				<span title="Taler">${setup.grafik.icon('taler')} <b>${h.taler}</b></span>
 			</div>
+			${h.punkte ? `<button type="button" class="punkte-knopf">+ ${h.punkte} Attributpunkt${h.punkte > 1 ? 'e' : ''} verteilen</button>` : ''}
 			<div class="gesinnung" title="Gesinnung: ${ges > 0 ? 'gut' : ges < 0 ? 'böse' : 'neutral'}">
 				${setup.grafik.icon('mond')}<div class="leiste"><div class="marke" style="left:${(ges + 10) * 5}%"></div></div>${setup.grafik.icon('sonne')}
 			</div>
+			<div class="ausruestung">${getragen}</div>
+			<div class="beutel-titel">${setup.grafik.icon('beutel')} Beutel <small>${b.length}/${BEUTEL_PLAETZE}${h.satt ? ' · satt' : ''}</small></div>
+			<div class="beutel">${felder}</div>
 		</div>`;
 	}
 
+	/* Dialog zu einem Gegenstand (aus Beutel oder getragen) */
+	function gegenstandDialog(id, slot) {
+		const h = held();
+		const g = GEGENSTAENDE[id];
+		if (Dialog.create) Dialog.create(g.name, 'gegenstand-dialog'); else Dialog.setup(g.name, 'gegenstand-dialog');
+		const body = Dialog.body();
+		$(body).empty();
+		body.appendChild(el('div', 'gegenstand-gross', `${setup.grafik.icon(g.icon, 'gross')}<p>${g.text}</p>`));
+		const a = el('div', 'aktionen');
+		const fertig = () => { Dialog.close(); };
+		if (slot) {
+			a.appendChild(knopf('Ablegen', '', () => { if (ablegen(slot)) fertig(); }));
+		} else {
+			if (g.slot && darfTragen(h, g)) a.appendChild(knopf(ausruestung(h)[g.slot] ? 'Austauschen' : 'Anlegen', 'primaer', () => { anlegen(id); fertig(); }));
+			if (g.slot && !darfTragen(h, g)) a.appendChild(el('p', 'klein', `Nur für: ${g.klassen.join(', ')}.`));
+			if (g.art === 'trank') a.appendChild(knopf('Trinken', 'primaer', () => {
+				const n = benutzen(id); toast(`+${n} Lebenspunkte`, 'gut'); fertig();
+			}));
+			if (g.art === 'essen') a.appendChild(knopf('Jetzt essen', '', () => { benutzen(id); fertig(); }));
+			a.appendChild(knopf('Wegwerfen', 'leise', () => { nimm(id, 1); fertig(); }));
+		}
+		body.appendChild(a);
+		Dialog.open();
+	}
+
+	$(document).on('click', '#story-caption .beutel-feld[data-item]', ev => {
+		setup.audio.sfx('klick');
+		gegenstandDialog(ev.currentTarget.dataset.item);
+	});
+	$(document).on('click', '#story-caption .getragen[data-slot]', ev => {
+		setup.audio.sfx('klick');
+		const slot = ev.currentTarget.dataset.slot;
+		gegenstandDialog(ausruestung(held())[slot], slot);
+	});
+	$(document).on('click', '#story-caption .punkte-knopf', () => {
+		setup.audio.sfx('klick');
+		if (Dialog.create) Dialog.create('Aufstieg', 'aufstieg-dialog'); else Dialog.setup('Aufstieg', 'aufstieg-dialog');
+		const ziel = el('div');
+		$(Dialog.body()).empty().append(ziel);
+		aufstiegAuswahl(ziel, () => Dialog.close());
+		Dialog.open();
+	});
+
+	/* ---------- Glücksspiel: W6 gegen W6 um 1 Taler ---------- */
+
+	function gluecksspiel(ziel) {
+		const box = el('div', 'probe gluecksspiel');
+		box.appendChild(el('div', 'probe-titel', 'Glücksspiel: Einsatz <b>1 Taler</b>. Der höhere Wurf gewinnt.'));
+		const reihe = el('div', 'probe-reihe');
+		const du = wuerfelElement(6), er = wuerfelElement(6);
+		const spalte = (w, t) => { const s = el('div', 'spieler'); s.appendChild(w); s.appendChild(el('small', '', t)); return s; };
+		reihe.appendChild(spalte(du, 'Du'));
+		reihe.appendChild(spalte(er, 'Der Spieler'));
+		const info = el('div', 'probe-info', '');
+		reihe.appendChild(info);
+		box.appendChild(reihe);
+		const aktionen = el('div', 'aktionen');
+		box.appendChild(aktionen);
+		const knoepfe = () => {
+			aktionen.innerHTML = '';
+			const b = knopf('Würfeln (1 Taler)', 'primaer', runde);
+			if (held().taler < 1) { b.disabled = true; info.innerHTML += '<div class="ergebnis schlecht">Du hast keinen Taler mehr.</div>'; }
+			aktionen.appendChild(b);
+		};
+		async function runde() {
+			aktionen.innerHTML = '';
+			const a = await rollen(du, 6);
+			await schlafen(250);
+			const b = await rollen(er, 6);
+			const h = held();
+			if (a > b) { h.taler += 1; setup.audio.sfx('muenze'); info.innerHTML = `<div class="ergebnis gut">${a} gegen ${b}: Gewonnen! +1 Taler</div>`; }
+			else if (a < b) { h.taler -= 1; setup.audio.sfx('fehlschlag'); info.innerHTML = `<div class="ergebnis schlecht">${a} gegen ${b}: Verloren. −1 Taler</div>`; }
+			else { info.innerHTML = `<div class="ergebnis">${a} gegen ${b}: Unentschieden. Du behältst deinen Taler.</div>`; }
+			aktualisieren();
+			knoepfe();
+		}
+		knoepfe();
+		ziel.appendChild(box);
+	}
+
 	setup.regeln = {
-		W, WERTE, KLASSEN, ELEMENTE, EIGENSCHAFTEN, GEGNER,
-		held, lpMax, abwehr, lpAendern, aktualisieren, toast,
-		probe, Kampf, charaktererstellung, heldenbogen, wuerfelElement, rollen
+		W, WERTE, KLASSEN, ELEMENTE, EIGENSCHAFTEN, GEGNER, GEGENSTAENDE, SLOTS,
+		held, lpMax, abwehr, lpAendern, aktualisieren, toast, el, knopf,
+		probe, Kampf, charaktererstellung, heldenbogen, wuerfelElement, rollen,
+		anzahl, hat, gib, nimm, anlegen, ablegen, benutzen, rast, aufstiegAuswahl, gluecksspiel
 	};
+	setup.hat = hat;
+	setup.anzahl = anzahl;
+
 })();
 /* twine-user-script #4: "40-makros.js" */
 /* ==========================================================================
@@ -1725,15 +2259,94 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		}
 	});
 
+	/* <<kampf "goblin+goblin" "Sieg" "Niederlage" ["Flucht"] ["gegnerzuerst"] ["ueberraschung"]>> */
 	Macro.add('kampf', {
 		handler() {
 			if (this.args.length < 3) return this.error('<<kampf>> braucht: Gegner, Sieg-Passage, Niederlage-Passage');
 			if (!State.variables.held) return this.error('Es gibt noch keinen Helden. Erst <<charaktererstellung>>!');
 			const ziel = document.createElement('div');
 			this.output.appendChild(ziel);
-			const [gegner, sieg, niederlage, flucht] = this.args;
-			/* Erst nach dem Einfügen ins Dokument aufbauen */
-			setTimeout(() => new (R().Kampf)(ziel, gegner, { sieg, niederlage, flucht }, { flucht: !!flucht }), 0);
+			const [gegner, sieg, niederlage, ...rest] = this.args;
+			const opt = { flucht: false, gegnerzuerst: false, ueberraschung: false };
+			let flucht;
+			for (const a of rest) {
+				if (a === 'gegnerzuerst' || a === 'ueberraschung') opt[a] = true;
+				else flucht = a;
+			}
+			opt.flucht = !!flucht;
+			const ids = String(gegner).split('+').map(s => s.trim());
+			setTimeout(() => new (R().Kampf)(ziel, ids, { sieg, niederlage, flucht }, opt), 0);
+		}
+	});
+
+	/* <<gegenstand "messer">> gibt den Gegenstand und zeigt ihn als Karte */
+	Macro.add('gegenstand', {
+		handler() {
+			const id = this.args[0];
+			const n = Number(this.args[1]) || 1;
+			const g = R().GEGENSTAENDE[id];
+			if (!g) return this.error('Unbekannter Gegenstand: ' + id);
+			const erg = R().gib(id, n);
+			const hinweis = {
+				angelegt: g.art === 'waffe' ? 'Du trägst ihn jetzt als Waffe.' : 'Du trägst ihn jetzt.',
+				beutel: 'Er liegt jetzt in deinem Beutel (links in der Leiste).',
+				voll: 'Dein Beutel ist voll. Du musst ihn zurücklassen.'
+			}[erg];
+			ausgabe(this, `<div class="karte">${setup.grafik.icon(g.icon, 'gross')}<div><b>${g.name}${n > 1 ? ' ×' + n : ''}</b><br>${g.text}<br><small>${hinweis}</small></div></div>`);
+		}
+	});
+
+	Macro.add('nimm', {
+		handler() { R().nimm(this.args[0], Number(this.args[1]) || 1); }
+	});
+
+	/* <<rast 50>> heilt 50 % der LP, Hunger wird verrechnet */
+	Macro.add('rast', {
+		handler() {
+			const e = R().rast(Number(this.args[0]) || 100);
+			ausgabe(this, `<div class="spielleiter">${e.text} Du erholst dich: <b>${e.geheilt >= 0 ? '+' : ''}${e.geheilt}</b> LP. ${setup.grafik.icon('herz')} ${R().held().lp} / ${R().lpMax(R().held())}</div>`);
+		}
+	});
+
+	Macro.add('satt', {
+		handler() { R().held().satt = true; R().aktualisieren(); }
+	});
+
+	/* <<aufstieg>> gibt einen Attributpunkt und zeigt die Auswahl */
+	Macro.add('aufstieg', {
+		handler() {
+			const h = R().held();
+			h.punkte = (h.punkte || 0) + 1;
+			R().aktualisieren();
+			setup.audio.sfx('sieg');
+			const ziel = document.createElement('div');
+			this.output.appendChild(ziel);
+			R().aufstiegAuswahl(ziel, () => { ziel.innerHTML = '<div class="spielleiter">Gut gewählt. Du bist stärker als gestern.</div>'; });
+		}
+	});
+
+	Macro.add('gluecksspiel', {
+		handler() {
+			const ziel = document.createElement('div');
+			this.output.appendChild(ziel);
+			R().gluecksspiel(ziel);
+		}
+	});
+
+	Macro.add('goblinbild', {
+		handler() { ausgabe(this, `<div class="portrait-rahmen">${setup.grafik.goblin(this.args[0] === 'wuetend')}</div>`); }
+	});
+
+	/* <<niederlage>> Spielende mit Knöpfen zum Wiederholen */
+	Macro.add('niederlage', {
+		handler() {
+			ausgabe(this, `<div class="ende-box"><h3>Dein Abenteuer endet hier</h3>
+				<p>Aber das muss es nicht. Du kannst den Kampf noch einmal versuchen oder einen Spielstand laden.</p>
+				<div class="aktionen"></div></div>`);
+			const a = this.output.querySelector('.ende-box:last-of-type .aktionen');
+			a.appendChild(R().knopf('Noch einmal versuchen', 'primaer', () => Engine.backward()));
+			a.appendChild(R().knopf('Spielstand laden', '', () => setup.zeigeSpielstaende()));
+			a.appendChild(R().knopf('Neu beginnen', 'leise', () => Engine.restart()));
 		}
 	});
 
@@ -1894,27 +2507,33 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	Config.saves.maxSlotSaves = 8;
 	Config.passages.nobr = false;
 })();</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
-&lt;&lt;set $held to null&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
-&lt;&lt;link &quot;Zum Titelbild&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="StoryAuthor" tags="" position="550,100" size="100,100">&lt;span class=&quot;untertitel&quot;&gt;Ein Spielbuch · Prototyp&lt;/span&gt;</tw-passagedata><tw-passagedata pid="5" name="Kurzregeln" tags="" position="100,825" size="100,100">&lt;div class=&quot;kurzregeln&quot;&gt;
+&lt;&lt;set $held to null&gt;&gt;
+&lt;&lt;set $aufgabe to 0, $met to 0, $wald to 0, $beute to &quot;&quot;, $loran to false, $loranAuftrag to false&gt;&gt;
+&lt;&lt;set $vogelGeschlagen to false, $dameBeleidigt to false, $skelettBeraubt to false, $tuerEingetreten to false, $dorfGesehen to false, $dameBesucht to false&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Zum Titelbild&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="StoryAuthor" tags="" position="550,100" size="100,100">&lt;span class=&quot;untertitel&quot;&gt;Ein Spielbuch&lt;/span&gt;</tw-passagedata><tw-passagedata pid="5" name="Kurzregeln" tags="" position="100,825" size="100,100">&lt;div class=&quot;kurzregeln&quot;&gt;
 &#39;&#39;Entscheiden:&#39;&#39; Klicke auf eine der Möglichkeiten. Gute und böse Taten verschieben deine Gesinnung zwischen Mond und Sonne. Die Welt merkt sich das.
 
 &#39;&#39;Proben:&#39;&#39; Wirf einen W20 und zähle deinen Wert dazu (z. B. Geschick). Erreichst du die Schwierigkeit, klappt es. Eine 20 gelingt immer, eine 1 ist ein Patzer.
 
 &#39;&#39;Kämpfe:&#39;&#39; Abwechselnd greifst du an, dann dein Gegner. W20 + Kampfwert muss die Abwehr des Gegners erreichen. Deine Spezialfähigkeit ist stark, braucht danach aber drei Runden Pause.
 
-&#39;&#39;Lebenspunkte&#39;&#39; füllen sich nicht von selbst wieder auf. Halte nach Essen, Tränken und Betten Ausschau.
+&#39;&#39;Lebenspunkte&#39;&#39; füllen sich nicht von selbst wieder auf. Halte nach Tränken und Betten Ausschau. Wer rastet, erholt sich, isst dabei aber von selbst eine Mahlzeit aus dem Beutel. Ohne Essen zehrt der Hunger an dir.
+
+&#39;&#39;Ausrüstung:&#39;&#39; Waffen erhöhen deinen Schaden, Rüstungen deine Abwehr. Im Beutel ist Platz für 8 Dinge. Klicke links in der Leiste auf einen Gegenstand, um ihn zu benutzen.
+
+&#39;&#39;Aufstieg:&#39;&#39; Nach jedem Kapitel und nach besonderen Taten bekommst du einen Attributpunkt.
 
 &#39;&#39;Speichern&#39;&#39; kannst du jederzeit über die Leiste links. Dort findest du auch Musik und Lautstärke unter „Einstellungen“.
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="Titel" tags="ohneleiste bgm-titel titel nobr" position="100,300" size="100,100">&lt;&lt;titelbild&gt;&gt;
 &lt;div class=&quot;titel-text&quot;&gt;
 &lt;h1&gt;Das namenlose Kind&lt;/h1&gt;
-&lt;div class=&quot;untertitel&quot;&gt;Ein Spielbuch · Prototyp: Kapitel 1&lt;/div&gt;
+&lt;div class=&quot;untertitel&quot;&gt;Ein Spielbuch&lt;/div&gt;
 &lt;div class=&quot;aktionen&quot;&gt;
 &lt;&lt;button &quot;Neues Abenteuer&quot; &quot;Charaktererstellung&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;Spielstand laden&quot;&gt;&gt;&lt;&lt;run setup.zeigeSpielstaende()&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;Einstellungen&quot;&gt;&gt;&lt;&lt;run setup.zeigeEinstellungen()&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
-&lt;div class=&quot;hinweis&quot;&gt;Alle Bilder, Klänge und Melodien dieses Prototyps entstehen live im Browser.&lt;br&gt;Klicke einmal irgendwohin, damit der Ton startet.&lt;/div&gt;
+&lt;div class=&quot;hinweis&quot;&gt;Alle Bilder, Klänge und Melodien entstehen live im Browser.&lt;br&gt;Klicke einmal irgendwohin, damit der Ton startet.&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="Charaktererstellung" tags="ohneleiste bgm-titel" position="100,475" size="100,100">&lt;h2&gt;Wer bist du?&lt;/h2&gt;
 Bevor dein Abenteuer beginnen kann, brauche ich ein paar Dinge von dir. Keine Sorge: Würfel, Stift und Papier brauchst du diesmal nicht. Das übernehme ich.
 
@@ -1954,7 +2573,7 @@ Das war wohl nicht das, was der kleine Spatz erwartet hat. Er weicht erschrocken
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ok, ich hab&#39;s verstanden!]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="Ich schlage den Vogel von meinem Knie. Mistvieh!" tags="bgm-wald" position="275,1000" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="Ich schlage den Vogel von meinem Knie. Mistvieh!" tags="bgm-wald" position="275,1000" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;&lt;&lt;set $vogelGeschlagen to true&gt;&gt;\
 Mit einem festen Schlag deiner Handfläche erwischst du den kleinen Spatz genau in dem Moment, in dem er einen kleinen, freudigen Hüpfer macht. Federn fliegen umher, und der kleine Spatz fliegt einen guten Meter weit, bevor er auf den Boden fällt. Du hörst, wie er noch ein paar letzte Zwitscher von sich gibt, kurz zuckt und dann ganz verstummt.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Das war eine &#39;&#39;böse&#39;&#39; Entscheidung. Wie im richtigen Leben haben deine Entscheidungen Konsequenzen. Denk also genau darüber nach, was du tust oder lässt.&lt;/div&gt;
@@ -2056,16 +2675,815 @@ Mit langsamen, vorsichtigen Schritten kommt ein weiterer Wolf aus seinem Verstec
 [[Ich stehe wieder auf und gehe]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="29" name="Ich stehe wieder auf und gehe" tags="bgm-wald" position="275,2050" size="100,100">Du entschließt dich, weiterzugehen und deine Pause erst einmal zu vertagen. Die Begegnung hat dir einen ziemlichen Schrecken eingejagt, und dein Körper ist voller Adrenalin. Zur Ruhe kommen könntest du jetzt ohnehin nicht, und so treiben dich deine wackeligen Beine weiter durch den Wald. Außer Bäumen und dem Zwitschern der Vögel ist weit und breit nichts.
 
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte mich einmal genauer umsehen]]
+[[Ich gehe einfach weiter geradeaus]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="30" name="Ich möchte mich einmal genauer umsehen" tags="bgm-wald" position="625,2225" size="100,100">Du stellst dich auf einen umgekippten Baumstamm, schirmst deine Augen gegen die letzten Sonnenstrahlen ab, die durch das Blattwerk fallen, und konzentrierst dich auf deine Umgebung. Doch du kannst nichts von Bedeutung entdecken. Es gibt keinen Anhaltspunkt, nichts Wichtiges oder gar Nützliches. Der ernüchternde Blick ins Nichts demotiviert dich ein wenig. Mit gesenktem Kopf gehst du weiter deines Weges.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe einfach weiter geradeaus]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="31" name="Ich gehe einfach weiter geradeaus" tags="bgm-wald" position="800,2225" size="100,100">&lt;&lt;szene &quot;morgen&quot; 23&gt;&gt;\
+Nach weiteren Stunden des Wanderns und Stolperns erblickst du plötzlich etwas, das dem Ende des Waldes ähnelt. Es wird heller, das dichte Dickicht bricht vor dir förmlich auf, und du kannst so etwas wie einen Feldweg erkennen. Voller Hoffnung nimmst du deine letzte Kraft zusammen und sprintest zum Waldrand.
+
+Nach einigen Metern hast du es geschafft. Vor dir öffnet sich der Blick auf riesige Felder, umrahmt von einer Bergkette. Die Felder erstrecken sich über viele Kilometer, so schätzt du zumindest, und färben die Landschaft in die verschiedensten Gelbtöne. Mitten durch die Felder führt ein kleiner Trampelpfad. Du gehst auf ihn zu und erfreust dich unterwegs an der Aussicht und dem blauen Himmel. „Endlich aus dem Wald raus“, denkst du dir.
+
+Am Trampelpfad angekommen, trifft dich eine bittere Erkenntnis: Du hast keine Ahnung, in welche Richtung du ihm folgen sollst. Du seufzt und entscheidest dich …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… dem Trampelpfad nach links zu folgen|Dem Trampelpfad nach links folgen]]
+[[… dem Trampelpfad nach rechts zu folgen|Dem Trampelpfad nach rechts folgen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="32" name="Dem Trampelpfad nach links folgen" tags="bgm-wald" position="100,2400" size="100,100">&lt;&lt;include &quot;Grübeln auf dem Trampelpfad&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich folge weiter dem Trampelpfad]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="33" name="Dem Trampelpfad nach rechts folgen" tags="bgm-wald" position="275,2400" size="100,100">&lt;&lt;include &quot;Grübeln auf dem Trampelpfad&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich folge dem Trampelpfad weiter nach rechts]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="34" name="Grübeln auf dem Trampelpfad" tags="" position="100,2575" size="100,100">Du folgst dem Trampelpfad und hoffst, bald an einer Gaststätte, einer Taverne oder wenigstens einer Jägerhütte vorbeizukommen. Du hast Hunger und willst eigentlich nur noch schlafen. Ein Blick in den Himmel sagt dir, dass es Nachmittag sein müsste. Bis zum Einbruch der Dunkelheit bleiben dir also noch ein paar Stunden.
+
+Unterwegs gerätst du ins Grübeln. Wie bist du hierhergekommen? Was tust du hier, und wo ist „hier“ überhaupt? Je mehr du jedoch versuchst, dich zu erinnern oder Schlüsse zu ziehen, desto schlimmer wird das Brummen in deinem Kopf. Mit jedem Gedanken wird es heftiger, bis aus dem Brummen ein stechender Kopfschmerz geworden ist. Es ist fast so, als wollte jemand oder etwas nicht, dass du zu tief in deinen Erinnerungen wühlst. Als hielte eine höhere Macht sie vor dir verborgen. Der Gedanke jagt dir einen Schauer über den Rücken, und du beschließt, dieses Thema erst einmal zu meiden. Stattdessen siehst du dich um.
+
+Ein Feld nach dem anderen und der endlos scheinende Trampelpfad erstrecken sich vor dir. So schön die Aussicht ist, so niederschmetternd ist sie auch. Denn weit und breit ist keine Menschenseele zu sehen: kein Bauer auf den Feldern, kein Händler, der seine Waren ins nächste Dorf bringt. Nicht einmal Wild. Hättest du nicht vor ein paar Stunden gegen Wölfe gekämpft, müsstest du fast glauben, dass es außer dir kein Leben mehr gibt. Der Gedanke lässt dich erneut erschaudern, und du verdrängst ihn so schnell, wie er gekommen ist.</tw-passagedata><tw-passagedata pid="35" name="Ich folge weiter dem Trampelpfad" tags="bgm-wald" position="275,2575" size="100,100">&lt;&lt;szene &quot;nacht&quot; 31&gt;&gt;\
+Als der Abend anbricht und du schon fast aufgegeben hast, erblickst du am Horizont eine kleine Holzhütte. Sie ist nicht größer als ein Jägerhäuschen, und du kannst kein Licht erkennen. Ist jemand dort drin? Wird man dir Unterschlupf gewähren? Diese Fragen schießen dir durch den Kopf, während du mit letzter Kraft auf das Häuschen zuläufst und schließlich vor der mehr schlecht als recht gezimmerten Holztür stehst.
+
+Du fällst auf die Knie und musst erst einmal durchatmen. Das stundenlange Wandern ohne einen Bissen zu essen hat deinem Körper ziemlich zugesetzt. Nachdem du ein paar Minuten nach Luft gerungen hast, entschließt du dich …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… einfach hineinzugehen|Einfach hineingehen]]
+[[… anzuklopfen|Anklopfen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="36" name="Einfach hineingehen" tags="bgm-wald" position="100,2750" size="100,100">&lt;&lt;gesinnung -1&gt;&gt;&lt;&lt;set $tuerEingetreten to true&gt;&gt;\
+Du lässt Höflichkeit und Sitte beiseite und gehst einfach hinein. Dein Hunger und deine Müdigkeit nehmen bereits unmenschliche Ausmaße an. Du drückst die Klinke hinunter, und gerade als du die Tür schwungvoll aufstoßen willst, merkst du, dass sie verschlossen ist. Dir bleibt nichts anderes übrig, als sie aufzubrechen.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Eine &#39;&#39;Stärke-Probe&#39;&#39;.&lt;/div&gt;
+
+&lt;&lt;probe &quot;st&quot; 12 &quot;Ich habe die Tür aufgebrochen&quot; &quot;Ich habe die Tür nicht aufgebrochen&quot; &quot;Die Tür war stärker als ich&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="37" name="Anklopfen" tags="bgm-wald" position="275,2750" size="100,100">Du klopfst vorsichtig, aber beherzt und hältst einen Moment inne. Nichts ist zu hören. Du klopfst noch einmal, doch im Inneren der Hütte regt sich nichts. Es bleibt einfach still. Inzwischen wird es dunkler und kälter, und du entscheidest dich, einfach hineinzugehen. Die Tür ist nicht verschlossen. Dir bleibt ja auch keine andere Wahl, oder?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe hinein]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="38" name="Ich habe die Tür aufgebrochen" tags="bgm-wald" position="100,2925" size="100,100">Als wäre sie aus Pappe, trittst du die Tür ein. Wehgetan hast du dir nicht, aber richtig schließen wird sie wohl nie wieder. Das war ein Tritt wie aus dem Bilderbuch.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe hinein]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="39" name="Ich habe die Tür nicht aufgebrochen" tags="bgm-wald" position="275,2925" size="100,100">Du nimmst Anlauf und verpasst der Tür einen saftigen Tritt. Sie springt zwar auf, aber du hast das Gefühl, gegen Stahl getreten zu haben.
+
+&lt;&lt;wunde 1 6&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe hinein]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="40" name="Die Tür war stärker als ich" tags="bgm-wald" position="450,2925" size="100,100">Du nimmst Anlauf und legst dein ganzes Gewicht in die Schulter. Mit einem lauten Knacken krachst du gegen die Tür. Leider war das Knacken nicht die Tür, sondern deine Schulter.
+
+&lt;&lt;wunde 2 6&gt;&gt;
+
+Nachdem du dir die Schulter wieder eingerenkt hast, öffnet sich die Tür fast höhnisch mit einem leisen Quietschen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe hinein]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="41" name="Ich gehe hinein" tags="bgm-wald" position="625,2925" size="100,100">Es fällt nur noch wenig Licht in die Hütte, und es riecht muffig und alt. Als du eintrittst, bleiben dir Spinnweben im Gesicht kleben, und du schmeckst den Staub in der Luft. Nach einem kurzen Blick in die Runde entdeckst du ein improvisiertes Strohbett in der Ecke. Eine Decke gibt es nicht, aber besser als nichts ist es allemal!
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich lege mich ins Bett und schlafe. Ich bin fix und fertig]]
+[[Ich sehe mich weiter in der Hütte um]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="Ich lege mich ins Bett und schlafe. Ich bin fix und fertig" tags="bgm-titel" position="100,3100" size="100,100">Ein leichter, kalter Luftzug weht durch die Hütte. Erfrieren wirst du nicht, aber erholsam ist die Nacht nur bedingt.
+
+&lt;&lt;rast 50&gt;&gt;
+
+Am nächsten Morgen streckst du dich und brauchst ein paar Augenblicke, um richtig wach zu werden. Noch schlaftrunken und durchgefroren verlässt du die Hütte.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe den Trampelpfad weiter]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="Ich sehe mich weiter in der Hütte um" tags="bgm-titel" position="275,3100" size="100,100">Du schaust dich noch ein wenig in der Hütte um und entdeckst eine kleine Kerze. Daneben liegen ein Feuerstein und ein Stück Metall. Mit etwas Übung und Geduld gelingt es dir, die Kerze zu entzünden. Sie ist klein, aber die Wärme tut gut. Du stellst sie in sicherem Abstand neben das Strohbett. Schließlich willst du nachts nicht Feuer fangen.
+
+&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;\
+Während du dich weiter umsiehst, fällt dir ein Schimmern zwischen den Holzdielen auf. Du bückst dich und erreichst es gerade so mit der Fingerspitze. Es ist ein alter, aber noch brauchbarer Ring. Deine Magie reagiert sofort auf ihn, und du weißt: Du musst diesen Ring tragen.
+
+&lt;&lt;gegenstand &quot;ring&quot;&gt;&gt;\
+&lt;&lt;else&gt;&gt;\
+Während du dich weiter umsiehst, fällt dir ein kleines Messer auf. Es ist verrostet und stumpf, richtet aber trotzdem mehr Schaden an als deine blanke Faust.
+
+&lt;&lt;gegenstand &quot;messer&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+
+&lt;div class=&quot;spielleiter&quot;&gt;Waffen und Rüstungen legst du automatisch an, wenn der Platz frei ist. Links in der Leiste siehst du, was du trägst und was in deinem Beutel liegt. Klicke einen Gegenstand an, um ihn zu benutzen oder abzulegen.&lt;/div&gt;
+
+Sonst entdeckst du nichts mehr. Außer einem Tisch, dem Strohbett und einem kleinen, leeren Schrank gibt es hier nichts.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe jetzt schlafen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="Ich gehe jetzt schlafen" tags="bgm-titel" position="100,3275" size="100,100">Ein leichter, kalter Luftzug weht durch die Hütte und lässt die Flamme der Kerze flackern. Die Kerze ist nicht groß, spendet aber genug Wärme, damit du in der Nacht nicht völlig durchfrierst.
+
+&lt;&lt;rast 100&gt;&gt;
+
+&lt;div class=&quot;spielleiter&quot;&gt;Wer rastet, erholt sich. Bist du hungrig und hast etwas zu essen im Beutel, isst du es vor dem Schlafen von selbst. Hast du nichts, zehrt der Hunger an dir.&lt;/div&gt;
+
+Am nächsten Morgen streckst du dich und brauchst ein paar Augenblicke, um richtig wach zu werden. Noch schlaftrunken verlässt du die Hütte.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe den Trampelpfad weiter]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="Ich gehe den Trampelpfad weiter" tags="bgm-wald" position="275,3275" size="100,100">&lt;&lt;set $beute to &quot;Hasen&quot;&gt;&gt;\
+Als du dem Trampelpfad weiter folgst, fängt dein Magen an zu knurren. Du hast seit gestern nichts gegessen, und so langsam streikt dein Bauch. Du suchst also nach etwas Essbarem, findest aber weder Beeren noch Kräuter.
+
+Als du dich fast schon mit dem Gedanken ans Verhungern angefreundet hast, erblickst du plötzlich einen Hasen. Mit viel Geschick und etwas Glück könntest du ihn erlegen.
+
+Was tust du?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich versuche, den Hasen zu fangen|Ich versuche, das Tier zu fangen]]
+[[Ich lasse den Hasen in Ruhe und gehe weiter|Ich lasse das Tier in Ruhe]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="46" name="Ich folge dem Trampelpfad weiter nach rechts" tags="bgm-wald" position="450,2575" size="100,100">&lt;&lt;szene &quot;nacht&quot; 37&gt;&gt;\
+Nachdem du einige Stunden in raschem Tempo marschiert bist und deine Beine langsam müde werden, entdeckst du unter einem kleinen Felsvorsprung eine Höhle. Sie ist weder groß noch tief, aber als Unterschlupf wird sie allemal reichen.
+
+Als du sie betrittst, ist es bereits dunkel. Der Mond ist aufgegangen, und draußen nieselt es. Viel erkennen kannst du in der Höhle nicht, aber du spürst auch keine Gefahr und hörst keine bedrohlichen Geräusche. Ohnehin ist die Höhle kaum größer als du selbst. Du kannst gerade so die Beine ausstrecken und dich hinlegen, mehr Platz ist nicht, schon gar nicht für ein weiteres Lebewesen.
+
+Ab und zu weht der Regen durch den schmalen Eingang herein, und die Nacht ist ungemütlich und kalt. Vor Erschöpfung schläfst du trotzdem ein paar Stunden.
+
+&lt;&lt;rast 50&gt;&gt;
+
+Als du am Morgen aufwachst, bemerkst du, dass du nicht allein warst. Am Fuß der Höhle liegt ein altes Skelett, das schon viele Jahre dort zu liegen scheint. Entweder hat niemand daran gedacht, es zu begraben, oder niemand hat es je zu Gesicht bekommen. Was bedeuten würde, dass weit und breit kein Mensch lebt.
+
+&lt;&lt;if $held.negativ is &quot;Gierig&quot;&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche ist &#39;&#39;Gierig&#39;&#39;. Du hast keine Wahl.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Respektvoll, aber ein wenig gierig das Skelett durchsuchen]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Du beugst dich vor und betrachtest das Skelett genauer. Willst du …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… respektvoll, aber ein wenig gierig das Skelett durchsuchen?|Respektvoll, aber ein wenig gierig das Skelett durchsuchen]]
+[[… weiter dem Trampelpfad folgen und hoffen, auf jemanden zu treffen?|Weiter dem Trampelpfad folgen]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="47" name="Respektvoll, aber ein wenig gierig das Skelett durchsuchen" tags="bgm-wald" position="450,2750" size="100,100">&lt;&lt;gesinnung -1&gt;&gt;&lt;&lt;set $skelettBeraubt to true&gt;&gt;\
+Du durchsuchst das Skelett nach Habseligkeiten, findest aber nichts, auch nicht darunter. Die Hose ist so gut wie weggefault, und den Speeren und Schwertern hat der Zahn der Zeit zu sehr zugesetzt. Sie sind allesamt unbrauchbar.
+
+Als du dich gerade abwenden willst, fällt dir auf, dass der Lederwams, den das Skelett trägt, eigentlich noch ganz gut ist. Er ist ein wenig durchlöchert, wahrscheinlich von Pfeilen, aber etwas Schutz bietet er trotzdem.
+
+&lt;&lt;gegenstand &quot;lederwams&quot;&gt;&gt;\
+
+&lt;div class=&quot;spielleiter&quot;&gt;Rüstung erhöht deine &#39;&#39;Abwehr&#39;&#39;. Gegner müssen also höher würfeln, um dich zu treffen. Eine Rüstung ist ein wertvoller Fund. Gratulation!&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Weiter dem Trampelpfad folgen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="Weiter dem Trampelpfad folgen" tags="bgm-wald" position="625,2750" size="100,100">&lt;&lt;set $beute to &quot;Fuchs&quot;&gt;&gt;\
+Als du dem Trampelpfad weiter folgst, fängt dein Magen an zu knurren. Du hast seit gestern nichts gegessen, und so langsam streikt dein Bauch. Du suchst also nach etwas Essbarem, findest aber weder Beeren noch Kräuter.
+
+Als du dich fast schon mit dem Gedanken ans Verhungern angefreundet hast, erblickst du plötzlich einen Fuchs. Mit viel Geschick und etwas Glück könntest du ihn erlegen.
+
+Was tust du?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich versuche, den Fuchs zu fangen|Ich versuche, das Tier zu fangen]]
+[[Ich lasse den Fuchs in Ruhe und gehe weiter|Ich lasse das Tier in Ruhe]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="49" name="Ich versuche, das Tier zu fangen" tags="bgm-wald" position="800,2925" size="100,100">Dein Hunger ist einfach zu groß. Von deinen Instinkten gelenkt, willst du &lt;&lt;if $beute is &quot;Fuchs&quot;&gt;&gt;diesen Fuchs&lt;&lt;else&gt;&gt;diesen Hasen&lt;&lt;/if&gt;&gt;. Koste es, was es wolle.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Eine &#39;&#39;Geschick-Probe&#39;&#39;.&lt;/div&gt;
+
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich habe das Tier gefangen&quot; &quot;Das Tier ist entwischt&quot; &quot;Das Tier hat mich gebissen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="50" name="Ich lasse das Tier in Ruhe" tags="bgm-wald" position="975,2925" size="100,100">Du ignorierst deinen Hunger und beschließt, &lt;&lt;if $beute is &quot;Fuchs&quot;&gt;&gt;den Fuchs&lt;&lt;else&gt;&gt;den Hasen&lt;&lt;/if&gt;&gt; nicht zu jagen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte weitergehen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="51" name="Ich habe das Tier gefangen" tags="bgm-wald" position="450,3100" size="100,100">&lt;&lt;satt&gt;&gt;\
+&lt;&lt;if $beute is &quot;Fuchs&quot;&gt;&gt;\
+Stolz auf deine Leistung, ist die Freude auch schon wieder vorbei. Dir wird etwas Wichtiges bewusst: Du hast keine Möglichkeit, das Fleisch zu braten, zu grillen oder wenigstens zu kochen. Doch dein Hunger ist einfach größer. Du reißt den Fuchs in kleine Stücke und isst, was du für „verträglich“ hältst. Es schmeckt absolut widerlich, aber es füllt den Magen. Fragt sich nur, wie lange …
+&lt;&lt;else&gt;&gt;\
+Du bist ein bisschen stolz auf dich, auch wenn dir der Hase irgendwie leidtut. Dich tröstet der Gedanke, dass er wenigstens nicht grundlos gestorben ist.
+
+Nachdem du ihn ausgenommen und das Fell abgezogen hast, gehst du kurz zurück zur Hütte. Mit der kleinen Kerze und etwas Holz entfachst du ein Lagerfeuer und brätst den Hasen eher mittelmäßig durch. Dann schlingst du ihn hinunter. Du hast in deinem Leben schon besser gegessen, aber satt bist du allemal. Du bleibst noch ein paar Minuten sitzen und verdaust deine Beute.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Du bist &#39;&#39;satt&#39;&#39;. Die nächste Rast musst du nicht hungrig antreten.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte weitergehen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="52" name="Das Tier ist entwischt" tags="bgm-wald" position="625,3100" size="100,100">Du schleichst dich leise an. Im letzten Moment trittst du jedoch auf einen Ast. Mit einem lauten „KNACK!“ scheuchst du &lt;&lt;if $beute is &quot;Fuchs&quot;&gt;&gt;den Fuchs&lt;&lt;else&gt;&gt;den Hasen&lt;&lt;/if&gt;&gt; auf. Er rennt davon und mit ihm deine Chance auf ein Frühstück.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Aber ich habe solchen Hunger]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="53" name="Das Tier hat mich gebissen" tags="bgm-wald" position="800,3100" size="100,100">&lt;&lt;if $beute is &quot;Fuchs&quot;&gt;&gt;\
+Du schleichst dich an den Fuchs heran, stolperst und landest ungünstig auf dem Gesicht. Der Fuchs erschrickt so sehr, dass er herumfährt, dich panisch beißt und dann das Weite sucht.
+&lt;&lt;else&gt;&gt;\
+Du schleichst dich an den Hasen heran, stolperst dabei&lt;&lt;if setup.hat(&quot;messer&quot;)&gt;&gt; und schneidest dich im Fallen an deinem eigenen Messer&lt;&lt;/if&gt;&gt;. Der Hase erschrickt so sehr, dass er herumfährt, dich beißt und dann das Weite sucht.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;wunde 1 6&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Aber ich habe solchen Hunger]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="54" name="Aber ich habe solchen Hunger" tags="bgm-wald" position="450,3275" size="100,100">Die Beute ist weg, und dein Magen ist nach wie vor leer. Zu allem Übel knurrt er jetzt auch noch, und du bekommst Bauchschmerzen.
+
+&lt;&lt;wunde 1 6&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte weitergehen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="55" name="Ich möchte weitergehen" tags="bgm-wald" position="975,3100" size="100,100">Wie schon gestern siehst du nichts als Felder und Berge. Der Trampelpfad führt endlos durch die Landschaft, und deine Hoffnung, auf ein Dorf zu treffen, schwindet. Deine Laune ist nicht die beste, und so lässt du deprimiert den Kopf hängen.
+
+Als du mit gesenktem Blick weitergehst, entdeckst du plötzlich etwas Glitzerndes auf dem Trampelpfad.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Ein &#39;&#39;Glückswurf&#39;&#39;: Hier zählt nur der Würfel.&lt;/div&gt;
+
+&lt;&lt;probe &quot;&quot; 11 &quot;Ich hatte Glück&quot; &quot;Ich hatte kein Glück&quot; &quot;Ich hatte so gar kein Glück&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="56" name="Ich hatte Glück" tags="bgm-wald" position="100,3450" size="100,100">Du bückst dich und findest einen leicht angerosteten, aber noch wertvollen Taler. Zufrieden grinsend steckst du ihn ein und gehst stolz wie Oskar weiter deines Weges.
+
+&lt;&lt;taler 1&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ok, ich gehe weiter]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="57" name="Ich hatte kein Glück" tags="bgm-wald" position="275,3450" size="100,100">Du hattest auf einen Taler gehofft, aber es war nur die Sonne, die sich in einem kleinen Rinnsal spiegelt. Enttäuscht gehst du weiter deines Weges.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Och menno!|Ok, ich gehe weiter]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="58" name="Ich hatte so gar kein Glück" tags="bgm-wald" position="450,3450" size="100,100">Du bist felsenfest überzeugt, dass dort ein Taler liegt. Euphorisch und mit zu viel Schwung beugst du dich hinunter, verlierst das Gleichgewicht und fällst mit dem Gesicht voran auf den dreckigen Trampelpfad. Wehgetan hast du dir nicht, aber nun hast du ein dreckiges Gesicht, in das dir langsam die Schamesröte steigt. Hoffentlich hat dich niemand gesehen. Und ein Taler war es auch nicht.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Och menno!|Ok, ich gehe weiter]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="59" name="Ok, ich gehe weiter" tags="bgm-wald" position="625,3450" size="100,100">Ein bisschen gekränkt gehst du weiter. Wieder bist du seit Stunden unterwegs und tief in Gedanken versunken, als du plötzlich ein Tier auf dem Trampelpfad liegen siehst. Ein paar Schritte näher erkennst du einen Wolf. Ist es der Wolf von gestern? Nein, unmöglich. Der wäre nicht so weit gelaufen, um dann hier zu sterben.
+
+Du gehst näher an den toten Körper heran. Als du nur noch eine Armlänge entfernt bist, bemerkst du etwas Seltsames. Der Körper bewegt sich auf merkwürdige Weise, als regte sich etwas in seinen Gedärmen, dabei sieht er tot und zerfallen aus. Irgendetwas stimmt hier nicht!
+
+&lt;&lt;timed 1.5s&gt;&gt;&lt;&lt;sfx &quot;knurren&quot;&gt;&gt;&lt;&lt;/timed&gt;&gt;\
+Bevor du den Gedanken zu Ende denken kannst, springt schon ein Goblin aus dem Kadaver. Er hat den toten Wolf als Tarnung für seinen Hinterhalt benutzt. Kannst du ihm ausweichen?
+
+&lt;div class=&quot;spielleiter&quot;&gt;Eine &#39;&#39;Geschick-Probe&#39;&#39;.&lt;/div&gt;
+
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich konnte dem Goblin ausweichen&quot; &quot;Ich konnte dem Goblin nicht ausweichen&quot; &quot;Der Goblin hat mich umgerissen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="60" name="Ich konnte dem Goblin ausweichen" tags="bgm-kampf" position="800,3450" size="100,100">Geschickt machst du einen Schritt zur Seite und machst dich bereit. Überrascht von deiner Gewandtheit ist der Goblin einen Moment lang überfordert. Du hast den ersten Schlag!
+
+&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="61" name="Ich konnte dem Goblin nicht ausweichen" tags="bgm-kampf" position="975,3450" size="100,100">Der Goblin hat dich völlig überrumpelt. Bevor du reagieren kannst, greift er dich schon an.
+
+&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="62" name="Der Goblin hat mich umgerissen" tags="bgm-kampf" position="1150,3450" size="100,100">Völlig perplex fällst du hin, als der Goblin dich anspringt.
+
+&lt;&lt;wunde 1 6&gt;&gt;
+
+&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="63" name="Der Goblin hat mich besiegt" tags="bgm-titel" position="1325,3450" size="100,100">&lt;&lt;goblinbild&gt;&gt;\
+Du liegst am Boden und spuckst Blut, während der Goblin dir dein Hab und Gut abnimmt. Du hörst sein dreckiges Lachen und siehst ihn vor Freude tanzen, dann wird dir schwarz vor Augen …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="64" name="Ich habe den Goblin besiegt" tags="bgm-wald" position="1500,3450" size="100,100">Gerade als der Goblin zum letzten Schlag ausholt, weichst du gekonnt zur Seite aus. Er gerät ins Straucheln. Du erkennst deine Chance und triffst ihn mit letzter Kraft an der Schläfe. Ein kurzer Schrei, dann ist es aus mit ihm.
+
+Du hast den Kampf gewonnen. Herzlichen Glückwunsch! Du durchsuchst den Goblin.
+
+&lt;&lt;probe &quot;&quot; 11 &quot;Der Goblin hatte Taler dabei&quot; &quot;Der Goblin hatte nichts dabei&quot; &quot;Ich habe beim Goblin einen Taler verloren&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="65" name="Der Goblin hatte Taler dabei" tags="bgm-wald" position="1675,3450" size="100,100">Schwer atmend, aber froh, überlebt zu haben, durchsuchst du den leblosen Körper. Viel hat er nicht, aber in einer versteckten Innentasche seiner Lumpen findest du 3 Taler. Reich an Erfahrung und Talern machst du einen kleinen Freudensprung.
+
+&lt;&lt;taler 3&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich lasse den Goblin hinter mir]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="66" name="Der Goblin hatte nichts dabei" tags="bgm-wald" position="1850,3450" size="100,100">Du durchsuchst seinen leblosen Körper, doch außer den Fetzen, die er als Kleidung trägt, hat er nichts dabei. Gewonnen hast du nur dein Leben und etwas Erfahrung. Das ist ja auch was.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich lasse den Goblin hinter mir]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="67" name="Ich habe beim Goblin einen Taler verloren" tags="bgm-wald" position="2025,3450" size="100,100">Du hoffst auf etwas Brauchbares oder gar Wertvolles, doch der Goblin hat nichts dabei. Du wühlst so stürmisch in seinen Lumpen herum, dass du nicht bemerkst, wie dir selbst ein Taler aus der Tasche fällt. Enttäuscht über die ausbleibende Beute schnaufst du und ärgerst dich.
+
+&lt;&lt;taler -1&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich lasse den Goblin hinter mir]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="68" name="Ich lasse den Goblin hinter mir" tags="bgm-wald" position="2200,3450" size="100,100">Du lässt den toten Goblin zurück. „Sollen ihn doch die Wölfe holen!“, denkst du dir. Der Kampf war anstrengend, und dein ganzer Körper zittert noch. Trotzdem setzt du tapfer einen Fuß vor den anderen. Du musst schließlich weiter!
+
+Der Himmel zieht langsam zu, und das schöne Wetter weicht einem diesigen, dunklen Grau. Noch regnet es nicht, du solltest dich also beeilen. Jetzt nass zu werden, wäre so ziemlich das Schlimmste, was dir passieren kann. Deine Schritte werden schneller. Egal wohin, egal wie anstrengend: Ein Dach über dem Kopf muss her.
+
+Dir fällt auf, dass die Felder kleiner werden und die Berge näher zusammenrücken. Ein paar hundert Meter weiter vorne mündet der Trampelpfad in einen Felsspalt.
+
+Dort angekommen, siehst du dich um. Der Pfad führt geradewegs hindurch. Es scheint der gewöhnliche Weg zu sein, wäre aber auch der perfekte Ort für einen Hinterhalt. Das Ende des Spalts kannst du nicht sehen, dafür ist der Weg zwischen den Bergen zu kurvig und zu lang. Du wirst wohl eine Weile in diesem engen Bergpass unterwegs sein.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe durch den Bergpass]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="69" name="Ich gehe durch den Bergpass" tags="bgm-wald" position="2375,3450" size="100,100">Es ist etwas beengt, aber nicht so eng, dass du nicht normal gehen könntest. Neben dir hätten noch zwei beleibte Krieger Platz. Über dir ragen Felsen und Steinvorsprünge auf. Der Berg ist riesig, und vom Himmel siehst du nur noch einen dünnen, grauen Streifen. Es riecht modrig und nach nassem Gestein.
+
+Als du fasziniert in die Höhe schaust, steigt dir plötzlich der Duft von frisch gebackenem Brot in die Nase. Erst zweifelst du an deinem Verstand, doch dann riechst du neben dem Brot auch geräucherten Fisch und gebratenes Fleisch. Schnuppernd folgst du dem Weg und hörst plötzlich Geräusche: Hämmern auf Holz, das metallische Krachen eines Schmiedehammers auf dem Amboss, Kindergeschrei und jede Menge Tiere. Du beeilst dich und kannst den Ausgang schon erkennen.
+
+&lt;&lt;szene &quot;morgen&quot; 41&gt;&gt;\
+Als du aus dem schmalen Pass trittst, musst du kurz die Augen schließen. Nach dem gedämpften Licht zwischen dem dunklen Gestein ist dir das helle Tageslicht zu viel. Als du sie wieder öffnest, liegt ein kleines Dorf vor dir. Zahlreiche Häuser, Händler und eine Taverne stehen ordentlich beieinander. Umringt von riesigen Bergen muss dieses Dorf so schnell keinen Angriff fürchten, und so entspannt, wie die Menschen hier ihrem Tagwerk nachgehen, wissen sie das auch.
+
+Überall sind kleine Felder verteilt, und auch die Tiere haben ihre eigenen Weiden, abgetrennt durch Holzzäune. Es ist ein schöner Anblick, und in dir breitet sich ein warmes Gefühl der Freude aus. Dein Blick schweift über die Taverne, an den Wiesen und Feldern vorbei und an einem kleinen Bach entlang, an dem eine Frau gerade ihre Wäsche wäscht. Erleichtert atmest du durch und gehst …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… zur Taverne|Zur Taverne]]
+[[… einmal ums Dorf, um dich umzusehen|Einmal ums Dorf]]
+[[… zu der Dame, die am Bach ihre Wäsche wäscht|Zu der Dame am Bach]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="70" name="Einmal ums Dorf" tags="bgm-wald" position="2550,3450" size="100,100">&lt;&lt;set $dorfGesehen to true&gt;&gt;\
+Schon auf den ersten Blick fällt dir auf, dass das Dorf eher klein ist. Du entscheidest dich also für einen kurzen Spaziergang, der nicht allzu lange dauern dürfte. Dein Weg führt dich an Weizen- und Gerstenfeldern vorbei, deren Ähren in der Sonne golden glänzen, an umzäunten Wiesen, auf denen Kühe und Schafe zufrieden grasen, und an einem kleinen Bach. Er fließt direkt am Dorf vorbei und ist wohl die wichtigste Wasserquelle der Bewohner. Du stellst dir vor, wie Kinder mutig von Ufer zu Ufer springen, Waschweiber den neuesten Klatsch verbreiten und so mancher Ehemann in Ruhe die Angel auswirft.
+
+Dieser kleine Flecken Erde, umringt von Bergen und dadurch vor Gefahren geschützt, dazu der praktisch gelegene Bach: Der Ort ist wie geschaffen für ein kleines, friedliches Dorf. Fast so, als hätte der Schöpfer selbst dieses kleine Stück Paradies genau dafür erschaffen.
+
+Du fühlst dich schon jetzt wohl hier. Wohin du auch siehst, siehst du glückliche oder zumindest zufriedene Menschen. Sie mustern dich etwas verwundert, schließlich bist du ein Fremder, doch sie grüßen dich freundlich und wünschen dir einen schönen Tag. Du verbeugst dich höflich und wünschst ihnen dasselbe.
+
+Dieser Ort ist perfekt. Wenn du schon nicht weißt, wie du hierhergekommen bist oder wo du überhaupt bist, ist dieses Dorf wenigstens ein kleiner Trost, der deine rasenden Gedanken beruhigt.
+
+Nach wenigen Minuten bist du wieder an deinem Ausgangspunkt. Erleichtert und gut gelaunt gehst du …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… zur Taverne|Zur Taverne]]
+&lt;&lt;if not $dameBesucht&gt;&gt;[[… zu der Dame am Bach|Zu der Dame am Bach]]&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="71" name="Zu der Dame am Bach" tags="bgm-wald" position="2725,3450" size="100,100">&lt;&lt;set $dameBesucht to true&gt;&gt;\
+Eine Frau mittleren Alters kniet am Bach und wäscht ihre Kleider. Gerade schrubbt sie ein schönes Kleid aus Seide. Du bist so versunken in das kräftige Rot des Stoffes, dass du gar nicht bemerkst, wie sie dich anspricht.
+
+„Hallo! Wie ich sehe, gefällt Euch mein Kleid?“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Hallo! Ja, ich mag es sehr. Es ist schön.“|Das Kleid ist schön]]
+[[„Hallo! Geht so. Eine andere Farbe wäre besser.“|Das Kleid geht so]]
+[[„Pff! Ich frage mich nur, wie Ihr in dieses enge Kleid passt, ohne es zu zerreißen.“|Das Kleid ist zu eng]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="72" name="Das Kleid ist schön" tags="bgm-wald" position="2900,3450" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+Die Dame lächelt und nickt.
+
+„Das ist sehr nett von Euch. Vielen Dank.“
+
+Sie wendet sich wieder ihrem Waschbrett zu und pfeift fröhlich vor sich hin. Sie fühlt sich gut, und dir geht es genauso.
+
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="73" name="Das Kleid geht so" tags="bgm-wald" position="3075,3450" size="100,100">Die Dame nickt verständnisvoll.
+
+„Nun, zum Glück müsst Ihr es ja nicht tragen. Am Ende ist es wohl Geschmackssache. Trotzdem danke für Eure ungefragte Meinung.“
+
+Ein wenig gekränkt hast du sie schon.
+
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="74" name="Das Kleid ist zu eng" tags="bgm-wald" position="3250,3450" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;&lt;&lt;set $dameBeleidigt to true&gt;&gt;\
+Deine Worte sind hart. Die Dame schweigt, ihr freundliches Lächeln erlischt, und sie dreht sich wieder zu ihrem Waschbrett um. Sie ist sprachlos. Deine Worte haben sie tiefer verletzt, als du gedacht hast.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte mich entschuldigen]]
+[[Es ist mir egal]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="75" name="Ich möchte mich entschuldigen" tags="bgm-wald" position="3425,3450" size="100,100">Beschämt siehst du zu Boden und bringst ein „Es tut mir leid. Ich habe es nicht so gemeint“ heraus.
+
+Die Dame dreht sich nicht um. Stattdessen reibt sie ihr Kleid nur schneller und fester über das Waschbrett. Du merkst, wie wütend sie ist. Du entschuldigst dich noch einmal. Wieder dreht sie sich nicht um, nickt aber einmal kurz. Bei ihr bist du unten durch. Vielleicht solltest du künftig vorher nachdenken, was deine Worte bei anderen anrichten.
+
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="76" name="Es ist mir egal" tags="bgm-wald" position="3600,3450" size="100,100">Kalt und gefühllos drehst du dich um.
+
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="77" name="Zurück vom Bach" tags="" position="3775,3450" size="100,100">Du kehrst zu deinem Ausgangspunkt zurück und gehst …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… zur Taverne|Zur Taverne]]
+&lt;&lt;if not $dorfGesehen&gt;&gt;[[… einmal ums Dorf, um dich umzusehen|Einmal ums Dorf]]&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="78" name="Zur Taverne" tags="bgm-titel" position="3950,3450" size="100,100">Auf dem Weg zur Taverne kommst du an ein paar spielenden Kindern vorbei.
+
+&lt;&lt;if $held.gesinnung gte 6&gt;&gt;\
+Das jüngste, ein Mädchen von vielleicht drei Jahren, kommt zu dir gelaufen. Sie lächelt dich herzlich an und zieht einen kleinen Teddybären aus ihrer Tasche. „Den schenk ich dir!“, sagt sie, lächelt dich noch einmal an und läuft zurück zu den anderen.
+
+&lt;&lt;gegenstand &quot;teddy&quot;&gt;&gt;\
+&lt;&lt;elseif $held.gesinnung gte 2&gt;&gt;\
+Die Kinder unterbrechen kurz ihr Spiel und winken dir lächelnd zu, bevor sie weiterspielen.
+&lt;&lt;else&gt;&gt;\
+Du wendest deinen Blick von den Kindern ab. Im selben Moment bekommst du einen Ball an den Kopf. Ob das Zufall war?
+
+&lt;&lt;wunde 1 6&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+Du betrittst die Taverne. Die Atmosphäre ist angenehm und einladend. Du erntest ein paar neugierige Blicke, wirst aber von Gästen und Wirt freundlich begrüßt. Du trittst an den Tresen.
+
+&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="79" name="Am Tresen" tags="" position="4125,3450" size="100,100">„Hallo, $held.geschlecht! Was kann ich für Euch tun?“
+
+Du antwortest …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Wo bin ich hier?“|Wo bin ich hier?]]
+[[„Ich hätte gern etwas zu essen.“ (2 Taler)|Ich hätte gern etwas zu essen]]
+[[„Einen Krug Met, bitte!“ (1 Taler)|Ich hätte gern einen Krug Met]]
+[[„Ich möchte schnell ein paar Taler verdienen.“|Ich möchte schnell ein paar Taler verdienen]]
+&lt;&lt;if $aufgabe is 0&gt;&gt;[[„Habt Ihr eine Aufgabe für mich?“|Habt Ihr eine Aufgabe für mich?]]&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $aufgabe is 2&gt;&gt;[[„Ich habe die Höhle gesäubert.“|Ich habe die Höhle gesäubert]]&lt;&lt;/if&gt;&gt;
+[[„Ich hätte gern ein Zimmer.“ (10 Taler, die Geschichte geht weiter)|Ich hätte gern ein Zimmer]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="80" name="Zurück zum Wirt" tags="bgm-titel" position="4300,3450" size="100,100">Du trittst wieder an den Tresen.
+
+&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="81" name="Wo bin ich hier?" tags="bgm-titel" position="4475,3450" size="100,100">Der Wirt kichert.
+
+„Ihr seid in Willos, $held.geschlecht. Ein kleines, bescheidenes Dorf, tief in Sakram versteckt. Wir haben nicht viel, aber was wir haben, ist uns wichtig. Wir sind freundliche Leute. Verscherzt es Euch nicht mit uns, dann werdet Ihr einen angenehmen Aufenthalt haben. Die Händler sind offen für Verhandlungen und haben einiges im Angebot. Der Schmied dagegen hat alle Hände voll zu tun. Kaufen kann man bei ihm nichts, nur bestellen, und das kann Wochen dauern. Für jemanden, der nicht lange bleibt, ist das also nichts.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Sakram?“|Sakram?]]
+[[Ich habe noch ein Anliegen|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="82" name="Sakram?" tags="bgm-titel" position="4650,3450" size="100,100">Der Wirt kichert erneut.
+
+„Ihr müsst ja ziemlich durch den Wind sein. Habt es letzte Nacht wohl etwas mit dem Met übertrieben, hm? Sakram ist das Land, in dem wir uns befinden. Das solltet Ihr trotz Eures Met-Konsums noch wissen. Wie kann man das eigene Land vergessen? Geht es Euch gut? Ich fürchte, nicht.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich habe noch ein Anliegen|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="83" name="Ich hätte gern etwas zu essen" tags="bgm-titel" position="4825,3450" size="100,100">&lt;&lt;if $held.taler gte 2&gt;&gt;\
+Der Wirt stellt dir eine üppige Portion hin.
+
+„Das macht 2 Taler. Guten Hunger!“, wünscht er dir, bevor du ordentlich reinhaust.
+
+&lt;&lt;taler -2&gt;&gt;&lt;&lt;satt&gt;&gt;&lt;&lt;heilen 8&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Eine warme Mahlzeit: bis zu +8 Lebenspunkte, und du bist &#39;&#39;satt&#39;&#39;.&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Du kramst in deinen Taschen nach Talern. Der Wirt bemerkt es und rät dir, es einmal beim Glücksspieler zu versuchen.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich habe noch ein Anliegen|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="84" name="Ich hätte gern einen Krug Met" tags="bgm-titel" position="5000,3450" size="100,100">&lt;&lt;if $held.taler gte 1&gt;&gt;\
+&lt;&lt;set $met += 1&gt;&gt;\
+Der Wirt stellt dir einen großen Krug Met hin.
+
+„Das macht 1 Taler. Zum Wohl!“, wünscht er dir, bevor du den Krug in einem Zug leerst.
+
+&lt;&lt;taler -1&gt;&gt;\
+&lt;&lt;if $met gte 6&gt;&gt;\
+Der Wirt zieht eine Augenbraue hoch. „Das ist schon Euer $met. Krug. Ihr wisst, dass Ihr morgen früh rausmüsst?“
+&lt;&lt;elseif $met gte 3&gt;&gt;\
+Die Taverne fängt ganz leicht an zu schaukeln. Gemütlich.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+Du kramst in deinen Taschen nach Talern. Der Wirt bemerkt es und rät dir, es einmal beim Glücksspieler zu versuchen.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich habe noch ein Anliegen|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="85" name="Ich möchte schnell ein paar Taler verdienen" tags="bgm-titel" position="5175,3450" size="100,100">Der Wirt deutet auf einen Tisch in der Ecke. Dort sitzt ein undurchsichtiger Mann, die Hutkrempe so tief ins Gesicht gezogen, dass du es nicht erkennen kannst. Vor ihm liegen zwei Würfel. Ein Glücksspieler.
+
+Wortlos schiebt er dir einen Würfel hin. Die Regeln sind einfach: Jeder setzt einen Taler und wirft einen W6. Der höhere Wurf gewinnt.
+
+&lt;&lt;gluecksspiel&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Genug gespielt|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="86" name="Habt Ihr eine Aufgabe für mich?" tags="bgm-titel" position="5350,3450" size="100,100">Der Wirt kichert in seinen Bart und schüttelt den Kopf.
+
+„Ihr immer mit Euren Aufgaben. Wollt Taler und Ausrüstung dafür. Ihr denkt alle, ich hätte etwas für Euch zu tun, als wäre ich reich und könnte jedem meine Taler zustecken und meine beste Rüstung geben.“
+
+Mit dieser Antwort hattest du nicht gerechnet. Obwohl, eigentlich doch. Recht hat er ja. Er unterbricht deine Gedanken.
+
+„Nun … Die letzten Reisenden, die hier vorbeikamen, erzählten von Goblins. Sie stellen Fallen und lauern Wanderern auf. Man munkelt, &#39;&#39;östlich von hier&#39;&#39; verstecke sich eine kleine Bande in &#39;&#39;einer kleinen Höhle&#39;&#39; und schmiede dort ihre Pläne. Verlasst einfach unser Dorf, geht durch den Felsspalt und &#39;&#39;haltet Euch östlich&#39;&#39;. Ihr solltet bald auf eine &#39;&#39;Felswand nahe eines kleinen Waldes&#39;&#39; stoßen. In dieser Felswand ist die Höhle. Dort sollen sie sich aufhalten.“
+
+Du hörst gespannt zu und nickst.
+
+„Geben kann ich Euch dafür nichts, auch wenn ich von mehr Reisenden sehr profitieren würde. Aber ich bin sicher, dass diese kleinen Kröten den einen oder anderen Taler eines unglücklichen Wanderers bei sich tragen oder in ihrem Versteck horten. Vielleicht auch ein Kurzschwert oder gar ein Schild. Ich drücke Euch die Daumen.“
+
+Du nickst dankend.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe zur Höhle!]]
+[[Ich habe noch ein Anliegen|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="87" name="Ich gehe zur Höhle!" tags="bgm-titel" position="5525,3450" size="100,100">&lt;&lt;set $aufgabe to 1&gt;&gt;\
+Der Wirt ahnt anscheinend, was du vorhast, und ruft dich freundlich, aber bestimmt zurück.
+
+„Ein Goblin allein ist vielleicht kein Problem, aber in größerer Zahl sind sie tödlich. Ich kenne Euch nicht, $held.geschlecht, aber Ihr solltet vorsichtig sein und Euch nicht überschätzen.“
+
+Du nickst freundlich und versicherst ihm, dass du aufpassen wirst. Der Wirt lächelt zufrieden. Kurz bevor du dich zur Tür wendest, stellt er dir ein kleines rotes Fläschchen hin.
+
+„Geht aufs Haus. Am Ende ist es ja auch gut für mich, wenn Ihr diese Goblins beseitigt.“
+
+&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
+
+&lt;div class=&quot;spielleiter&quot;&gt;Einen Lebenstrank kannst du jederzeit über den Beutel trinken. Im Kampf erscheint dafür ein eigener Knopf. Das kostet deinen Zug, und du darfst nur einen Trank pro Kampf nehmen.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Klasse! Auf ins Abenteuer!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="88" name="Klasse! Auf ins Abenteuer!" tags="bgm-titel" position="5700,3450" size="100,100">&lt;&lt;if $held.satt&gt;&gt;\
+Ein wenig besorgt, aber motiviert drehst du dich um und verlässt die Taverne.
+&lt;&lt;else&gt;&gt;\
+Du willst gerade die Taverne verlassen, da knurrt dein Magen so laut, dass selbst der Wirt es hört. Er kichert erneut in seinen Bart und schüttelt den Kopf. Dann pfeift er kurz und wirft dir ein üppig belegtes Brot zu. Im Nu hast du es verputzt und bist satt. Das Abenteuer kann beginnen!
+&lt;&lt;satt&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+
+&lt;div class=&quot;spielleiter&quot;&gt;Kleiner Tipp: Speichere ab und zu deinen Fortschritt. Das geht links in der Leiste unter „Spielstände“.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Auf zur Goblin-Höhle!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="89" name="Auf zur Goblin-Höhle!" tags="bgm-wald" position="5875,3450" size="100,100">Du verlässt das Dorf und trittst durch den Felsspalt wieder aus dem sicheren Tal hinaus. Vor dir liegen der Trampelpfad und all die Felder von gestern. Von hier aus geht dein Abenteuer los.
+
+Was hatte der Wirt noch gleich gesagt? Du schließt die Augen und versuchst, dich an die Wegbeschreibung zu erinnern.
+
+&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="90" name="Zurück zum Ausgangspunkt" tags="bgm-wald" position="6050,3450" size="100,100">Du stehst wieder vor dem Felsspalt. Vor dir der Trampelpfad und all die Felder von gestern. Von hier aus geht es los.
+
+Was hat der Wirt noch gleich gesagt?
+
+&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="91" name="Welche Richtung?" tags="" position="6225,3450" size="100,100">&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich muss Richtung Westen]]
+[[Ich muss Richtung Norden]]
+[[Ich muss Richtung Osten]]
+[[Ich muss Richtung Süden]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="92" name="Ich muss Richtung Westen" tags="bgm-wald" position="6400,3450" size="100,100">Du brichst nach Westen auf. Die Landschaft ist malerisch. Wieder scheint die Sonne, und es ist weder zu kalt noch zu warm: perfektes Wanderwetter.
+
+Mit jedem Atemzug füllt die frische Luft deine Lunge, und du kommst innerlich zur Ruhe. Solltest du hier ein Haus bauen? Ein neues Leben beginnen? Eine Familie gründen? Alle im Dorf sind so nett und freundlich. Eigentlich ein perfekter Ort.
+
+Gedankenverloren schmiedest du Pläne und vergisst alles um dich herum. Erst als die Nacht hereinbricht, fällt dir ein, dass du ja eigentlich eine Aufgabe hattest. Von einer Höhle ist weit und breit nichts zu sehen. Du bist wohl in die falsche Richtung gelaufen. Du hättest dem Wirt besser zuhören sollen …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Ausgangspunkt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="93" name="Ich muss Richtung Norden" tags="bgm-wald" position="6575,3450" size="100,100">Du folgst dem Trampelpfad, auf dem du gestern gekommen bist, vorbei an Feldern und noch mehr Feldern. Jetzt, wo du einigermaßen ausgeruht bist und dich im Dorf gestärkt hast, findest du den Anblick gar nicht mehr so schlimm. Eigentlich könnte man hier wirklich gut wohnen.
+
+In Gedanken versunken, vergeht der Tag, und ehe du dich versiehst, wird es dunkel. Norden war wohl doch nicht die richtige Richtung. Du hättest dem Wirt besser zuhören sollen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Ausgangspunkt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="94" name="Ich muss Richtung Süden" tags="bgm-wald" position="6750,3450" size="100,100">Du drehst dich um und siehst den Felsspalt, der zum Dorf führt. Von dort kommst du gerade. Das kann also nicht die richtige Richtung sein.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Ausgangspunkt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="95" name="Ich muss Richtung Osten" tags="bgm-wald" position="6925,3450" size="100,100">Du folgst den Felsen nach Osten und bist eine ganze Weile unterwegs, bevor du am Horizont einen Wald erkennst.
+
+Bald solltest du da sein. Du gerätst ins Grübeln. Schon ein einziger Goblin hat dir zu schaffen gemacht, und nun willst du dich gleich mehreren stellen. Dir wird mulmig, und kurz überlegst du, einfach umzukehren und dem Wirt zu erzählen, du hättest keine Goblins gefunden.
+
+Nein! Das würde nicht nur deinem Ansehen schaden, sondern auch dein Ego ankratzen. Du nimmst also all deinen Mut zusammen und gehst weiter.
+
+Der Gedanke kommt dir noch einmal ganz kurz, doch du verwirfst ihn sofort. So feige bist du nicht. Rückzug ist keine Option! Auch wenn du dich fragst, warum du das alles eigentlich tust. Tja, manche Dinge muss man eben nicht verstehen …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe weiter zur Goblin-Höhle]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="96" name="Ich gehe weiter zur Goblin-Höhle" tags="bgm-wald" position="7100,3450" size="100,100">&lt;&lt;szene &quot;duester&quot; 53&gt;&gt;\
+Du stehst nun an einem kleinen Wald, der an die Felswand grenzt. Bis hierhin scheinst du dich richtig an die Worte des Wirts erinnert zu haben. Zumindest glaubst du das.
+
+Was tust du?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich betrete den Wald. Die Höhle ist im Wald!]]
+[[Ich folge weiter der Felswand. Die Höhle muss an ihrem Ende sein]]
+[[Ich schaue mich um. Irgendwo hier muss die Höhle sein]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="97" name="Ich betrete den Wald. Die Höhle ist im Wald!" tags="bgm-wald" position="7275,3450" size="100,100">&lt;&lt;set $wald to 0&gt;&gt;\
+Du machst dich auf in den Wald. Wie schon gestern siehst du nichts außer Bäumen, deren Laub sich langsam verfärbt. Hier und da ein Busch oder eine Lichtung, aber sonst ist dieser Wald vollkommen unspektakulär.
+
+Als die Dämmerung hereinbricht, beschleicht dich der Gedanke, dass du hier falsch sein könntest. Dabei warst du anfangs so überzeugt, dass der Wirt gesagt hatte, du sollst IN den Wald.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe weiter durch den Wald!]]
+[[Zurück zum Ausgangspunkt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="98" name="Ich gehe weiter durch den Wald!" tags="bgm-wald" position="7450,3450" size="100,100">&lt;&lt;set $wald += 1&gt;&gt;\
+&lt;&lt;if $wald gte 5&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Okay, okay. Damit ich nicht immer wieder dasselbe erzählen muss und du endlich aus dieser Schleife herauskommst, ein Tipp: Du hast dich verlaufen. Komplett. Ausnahmsweise führe ich dich zurück, aber deine Füße werden dir das übel nehmen.&lt;/div&gt;
+
+&lt;&lt;wunde 1 6&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Ausgangspunkt]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Du schlenderst und irrst umher. Eine ungefähre Richtung hast du zwar noch im Kopf, aber an dein Ziel wirst du so wohl nicht mehr kommen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe weiter durch den Wald!]]
+[[Zurück zum Ausgangspunkt]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="99" name="Ich folge weiter der Felswand. Die Höhle muss an ihrem Ende sein" tags="bgm-wald" position="7625,3450" size="100,100">Du folgst der Felswand, felsenfest überzeugt, dass dies der richtige Weg ist. Stundenlang spazierst du an ihr entlang und erwartest jeden Moment, die Höhle zu erblicken. Doch die Höhle kommt nicht. Warum auch? Anscheinend hast du dich geirrt und dem Wirt nicht richtig zugehört.
+
+Der Rückweg ist lang, anstrengend und vor allem völlig unnötig. Das schlägt dir nicht nur aufs Gemüt: Deine Beine schmerzen, und der Hunger krampft dir den Magen zusammen.
+
+&lt;&lt;wunde 1 6&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Ausgangspunkt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="100" name="Ich schaue mich um. Irgendwo hier muss die Höhle sein" tags="bgm-wald" position="7800,3450" size="100,100">Du siehst dich um. Zunächst kannst du nichts erkennen, doch auf den zweiten Blick fällt dir etwas auf.
+
+Hinter einer dichten Wand aus Büschen liegt ein versteckter Höhleneingang. Das Dickicht ist stark abgeknickt und mitgenommen. Hier geht also regelmäßig jemand ein und aus.
+
+Du hast die Höhle der Goblins gefunden. Du rappelst dich noch einmal auf, prüfst, ob dein Lebenstrank noch da ist, und …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… gehst in die Höhle!|Ich gehe in die Höhle]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="101" name="Ich gehe in die Höhle" tags="bgm-wald" position="7975,3450" size="100,100">&lt;&lt;szene &quot;duester&quot; 59&gt;&gt;\
+Du schiebst die Büsche beiseite und betrittst die Höhle. Ein widerlicher Gestank steigt dir in die Nase: Verwesung, Fäulnis und Schweiß. Vor allem Schweiß. Diese Goblins stinken bestialisch. Körperpflege ist für die meisten von ihnen wohl ein Fremdwort. Jetzt bist du dir jedenfalls hundertprozentig sicher, hier richtig zu sein. Du hast zwar noch nie an einem Goblin gerochen und bis gestern auch nie einen gesehen, aber dein Instinkt sagt dir, dass genau so Goblins riechen. Diesen Gestank wirst du nie wieder vergessen.
+
+Die Höhle ist dunkel. Das Einzige, was du erkennen kannst, ist ein langer Gang, der tiefer in die Dunkelheit führt. An seinem Ende scheint ein größerer Raum zu liegen, doch sicher bist du dir nicht. Das Sonnenlicht reicht nicht so weit, und dir bleiben nur Intuition und Logik. Irgendwo müssen sich die Goblins ja aufhalten.
+
+Vorsichtig gehst du den Gang entlang und tastest dich mit den Händen an der rauen Felswand voran. Nur langsam gewöhnen sich deine Augen an die Dunkelheit, und du erkennst ein schwaches Licht in dem entfernten Raum. Es riecht nach Verbranntem. Vermutlich eine Fackel.
+
+Du setzt einen Fuß vor den anderen und versuchst, auf dem feuchten Steinboden nicht auszurutschen. Als du dich dem Raum näherst, hörst du das gierige Gackern der Goblins. Deine Beine fangen an zu zittern, und deine Schritte werden unsicher. Wenn du jetzt ausrutschst, ist die Überraschung dahin.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Eine &#39;&#39;Geschick-Probe&#39;&#39;.&lt;/div&gt;
+
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich konnte die Goblins überraschen&quot; &quot;Ich bin ausgerutscht&quot; &quot;Ich bin der Länge nach hingefallen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="102" name="Ich konnte die Goblins überraschen" tags="bgm-kampf" position="8150,3450" size="100,100">Geschickt wie ein Seiltänzer setzt du trotz deiner Angst jeden Schritt präzise und sicher. Du schleichst dich an die Goblins heran, bis du nur noch eine Handbreit hinter ihnen stehst. Sie kehren dir den Rücken zu und sind abgelenkt: Gerade plündern sie einen unglücklichen Wanderer aus.
+
+&lt;&lt;goblinbild&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Ein &#39;&#39;Überraschungsangriff&#39;&#39;! Dein erster Angriff trifft sicher und richtet doppelten Schaden an. Danach kämpfst du ganz normal gegen zwei Goblins. Vergiss deinen Lebenstrank nicht.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="103" name="Ich bin ausgerutscht" tags="bgm-kampf" position="8325,3450" size="100,100">Deine Schritte sind unsicher, der Boden zu feucht und glitschig. Du rutschst aus, kannst dich aber gerade noch fangen. Gefallen bist du nicht, doch die Goblins haben dein „Mist!“ trotzdem gehört und ziehen ihre Waffen. Überraschen konntest du sie leider nicht.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Du hast den ersten Schlag, aber gleich zwei Goblins gegen dich. Wer noch steht, schlägt zurück.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="104" name="Ich bin der Länge nach hingefallen" tags="bgm-kampf" position="8500,3450" size="100,100">Als du dich den Goblins näherst, werden deine Beine zu Butter. Du rutschst aus und klatschst mit einem lauten Knall auf den Boden. Die Goblins drehen sich verwundert um und stehen grinsend über dir, bevor du wieder auf den Beinen bist.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Die Goblins sind im Vorteil: Sie haben den ersten Schlag.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="105" name="Die Goblins haben mich besiegt" tags="bgm-titel" position="8675,3450" size="100,100">&lt;&lt;goblinbild&gt;&gt;\
+Du liegst am Boden und spuckst Blut, während die Goblins dir dein Hab und Gut abnehmen. Du hörst ihr dreckiges Lachen und siehst sie vor Freude tanzen, dann wird dir schwarz vor Augen …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="106" name="Ich konnte die Goblins besiegen" tags="bgm-kampf" position="8850,3450" size="100,100">Das war kein leichter Kampf. Ganz und gar nicht. Trotzdem hast du ihn gewonnen. Schwer atmend und völlig außer Puste hältst du einen Moment inne. Die beiden Goblins liegen tot vor dir, und du kannst kaum glauben, dass du es wirklich geschafft hast.
+
+Du hast dich gerade beruhigt und willst dich umsehen, da hörst du hinter dir ein schleifendes Geräusch. Noch bevor du dich umdrehst, hörst du das wütende Schnaufen eines Goblins.
+
+&lt;&lt;goblinbild &quot;wuetend&quot;&gt;&gt;\
+Vor dir steht ein Goblin mit einer schweren Keule. Er ist angeschlagen. Sehr angeschlagen sogar. Ist es etwa der Goblin vom Trampelpfad, den du schon besiegt zu haben glaubtest?
+
+Eines steht jedenfalls fest: Dieser Goblin ist richtig sauer. Der Anblick seiner toten Freunde macht es nicht besser. Mit einem Zornesschrei springt er auf dich zu. Du hast den ersten Schlag.
+
+&lt;&lt;kampf &quot;goblinWuetend&quot; &quot;Ich habe den wütenden Goblin besiegt&quot; &quot;Der wütende Goblin hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="107" name="Der wütende Goblin hat mich besiegt" tags="bgm-titel" position="9025,3450" size="100,100">&lt;&lt;goblinbild &quot;wuetend&quot;&gt;&gt;\
+Du liegst am Boden und spuckst Blut, während der Goblin dir dein Hab und Gut abnimmt. Du hörst sein dreckiges Lachen und siehst ihn vor Freude tanzen, dann wird dir schwarz vor Augen …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="108" name="Ich habe den wütenden Goblin besiegt" tags="bgm-wald" position="9200,3450" size="100,100">&lt;&lt;set $aufgabe to 2&gt;&gt;\
+Das war knapp, sehr knapp. Der vorherige Kampf hat dir schon schwer zugesetzt, und dieser hinterhältige Angriff hätte dir fast den Rest gegeben. Für Freude, Erleichterung oder Stolz ist jetzt keine Zeit. Der Schrecken sitzt dir noch zu tief in den Knochen.
+
+Du atmest ein paarmal tief ein und aus, um dein pochendes Herz zu beruhigen. Jetzt hast du endlich Zeit, dich umzusehen und deine Beute zu begutachten.
+
+Die Höhle ist nicht besonders groß und wird nur spärlich von einer kleinen Fackel erhellt. Etwas Stroh liegt herum, das wohl als Bett dient. Es erinnert ein wenig an einen Viehstall, und genauso riecht es auch. Die Goblins haben diese Höhle offenbar nicht nur als Unterschlupf, sondern auch als Abort benutzt.
+
+Viel zu holen gibt es nicht. Außer dem Stroh, den toten Goblins und … Dreck gibt es hier nichts. Nur einen Haufen Knochen und den leblosen Körper des Wanderers. Dir fällt jedoch auf, dass er auf etwas liegt. Vorsichtig und respektvoll hebst du ihn ein Stück an. Siehe da! Ein einfaches Lederschild und ein paar Taler.
+
+&lt;&lt;gegenstand &quot;lederschild&quot;&gt;&gt;\
+&lt;&lt;taler 15&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich mache mich auf den Rückweg]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="109" name="Ich mache mich auf den Rückweg" tags="bgm-wald" position="9375,3450" size="100,100">Du schüttelst Staub, Dreck und Blut von dir ab, freust dich über deine Beute und verlässt siegreich die Höhle. Dieser Kampf war wirklich nicht leicht, und du hast ihn mit Bravour gemeistert. Sehr gut gemacht, $held.name!
+
+Doch ein Schild und ein paar Taler sind nicht alles, was du gewonnen hast. Mit dem Sieg über drei Goblins hast du einiges an Erfahrung gesammelt.
+
+&lt;&lt;aufstieg&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="110" name="Ich gehe zurück zum Wirt" tags="bgm-titel" position="9550,3450" size="100,100">Als du die Taverne betrittst, blickt der Wirt überrascht auf.
+
+&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="111" name="Ich habe die Höhle gesäubert" tags="bgm-titel" position="9725,3450" size="100,100">&lt;&lt;set $aufgabe to 3&gt;&gt;\
+Der Wirt nickt lächelnd und sichtlich erleichtert.
+
+„Gut gemacht, $held.geschlecht. Hätte nicht gedacht, dass Ihr es wirklich schafft. Goblins können gemein und gefährlich sein, auch wenn sie nicht so aussehen. Ich hoffe, die Sache hat sich für Euch gelohnt. Wie gesagt, eine Belohnung habe ich nicht. Aber der Trank war ja schon etwas. Und natürlich die Beute aus der Höhle.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Vielen Dank. Ich habe aber noch ein Anliegen.“|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="112" name="Ich hätte gern ein Zimmer" tags="bgm-titel" position="9900,3450" size="100,100">&lt;div class=&quot;spielleiter&quot;&gt;&#39;&#39;Vorsicht!&#39;&#39; Wenn du jetzt schlafen gehst, geht die Geschichte weiter. &lt;&lt;if $aufgabe lt 2&gt;&gt;Die Aufgabe des Wirts kannst du dann nicht mehr erledigen, und auch&lt;&lt;else&gt;&gt;Auch&lt;&lt;/if&gt;&gt; der Glücksspieler ist morgen nicht mehr da. Bist du dir &#39;&#39;wirklich sicher&#39;&#39;?&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ja, ich hätte jetzt wirklich gern ein Zimmer]]
+[[Lieber noch nicht|Zurück zum Wirt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="113" name="Ja, ich hätte jetzt wirklich gern ein Zimmer" tags="bgm-titel" position="10075,3450" size="100,100">&lt;&lt;if $held.taler gte 10&gt;&gt;\
+Der Wirt nickt.
+
+„Das macht 10 Taler. Ich wünsche eine angenehme Nacht“, brummt er, bevor du dein Zimmer aufsuchst.
+
+&lt;&lt;taler -10&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich betrete mein Zimmer]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Du kramst in deinen Taschen, aber für ein Zimmer reicht es nicht. Du hast nur $held.taler Taler. Der Wirt bemerkt es und rät dir, es einmal beim Glücksspieler zu versuchen&lt;&lt;if $aufgabe is 0&gt;&gt; oder ihn nach einer Aufgabe zu fragen&lt;&lt;/if&gt;&gt;.
+
+„Oder Ihr schlaft im Stall“, brummt er. „Das Stroh ist frisch, und die Kühe beißen nicht.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich habe noch ein Anliegen|Zurück zum Wirt]]
+[[Dann schlafe ich eben im Stall|Im Stall schlafen]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="114" name="Ich betrete mein Zimmer" tags="bgm-titel" position="10250,3450" size="100,100">&lt;&lt;if $met gte 6&gt;&gt;\
+Du hättest nicht so viel Met trinken sollen. Als du zur Ruhe kommen willst, dreht sich das kleine Kämmerchen um dich, und es dauert lange, bis du einschläfst. Die Nacht ist nicht besonders erholsam.
+
+&lt;&lt;rast 50&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+Du hast einen aufregenden und anstrengenden Tag hinter dir. Kaum liegst du unter der frisch gewaschenen Bettwäsche, schläfst du auch schon ein. Die Nacht ist sehr erholsam.
+
+&lt;&lt;rast 100&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if $held.gesinnung lte -7&gt;&gt;[[Gute Nacht!|Eine Gestalt am Fußende]]&lt;&lt;else&gt;&gt;[[Gute Nacht!|Zum nächsten Morgen]]&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="115" name="Im Stall schlafen" tags="bgm-titel" position="10425,3450" size="100,100">Der Stall riecht nach Heu und Tier, und eine Kuh beäugt dich misstrauisch. Du gräbst dich ins Stroh. Gemütlich ist es nicht, aber warm.
+
+&lt;&lt;rast 50&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if $held.gesinnung lte -7&gt;&gt;[[Gute Nacht!|Eine Gestalt am Fußende]]&lt;&lt;else&gt;&gt;[[Gute Nacht!|Zum nächsten Morgen]]&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="116" name="Eine Gestalt am Fußende" tags="bgm-titel" position="10600,3450" size="100,100">&lt;&lt;szene &quot;nacht&quot; 67&gt;&gt;\
+Du schläfst unruhig. Du wälzt dich hin und her und schwitzt. Als du plötzlich aufwachst, bemerkst du eine schwarze Gestalt zu deinen Füßen. Sie steht einfach nur da und sieht dich an. Sie ist ganz in Schwarz gekleidet, trägt einen Ledermantel und einen Schal, der ihr Gesicht verbirgt. Es herrscht eine lange, unangenehme Stille, nur unterbrochen vom lauten Atem der Gestalt. Bedrohlich oder angriffslustig wirkt sie nicht. Eher geduldig. Wartend.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Was willst du?“|Was willst du?]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="117" name="Was willst du?" tags="bgm-titel" position="10775,3450" size="100,100">Die Gestalt reagiert nicht. Du fragst erneut. Da tritt sie einen Schritt näher und steht nun neben deinem Bett. Langsam beugt sie sich zu dir herunter. Dir läuft ein kalter Schauer über den Rücken, und du fängst innerlich an zu frieren.
+
+„Die Frage ist doch eher, was &#39;&#39;du&#39;&#39; willst“, ertönt es leise und ruhig. Die Stimme ist tief und wirkt reif. Ganz eindeutig ein Mann. Du schaust ihn fragend an.
+
+„Ich beobachte dich schon seit gestern. Ich weiß nicht, wo du so plötzlich herkamst, aber du hast mich neugierig gemacht.&lt;&lt;if $vogelGeschlagen&gt;&gt; Wie du ohne nachzudenken diesen Vogel erschlagen hast …&lt;&lt;/if&gt;&gt;“
+
+Du fühlst dich ertappt.
+
+&lt;&lt;if $dameBeleidigt or $skelettBeraubt or $tuerEingetreten&gt;&gt;„&lt;&lt;if $dameBeleidigt&gt;&gt;Wie du eine nette Dame beleidigst … &lt;&lt;/if&gt;&gt;&lt;&lt;if $skelettBeraubt&gt;&gt;Einen Toten beraubst … &lt;&lt;/if&gt;&gt;&lt;&lt;if $tuerEingetreten&gt;&gt;Dir einfach nimmst, was nicht dir gehört … &lt;&lt;/if&gt;&gt;“&lt;&lt;/if&gt;&gt;
+
+Das Gespräch wird dir sehr unangenehm.
+
+„Du trägst viel Gleichgültigkeit und Gier in dir. Das gefällt mir. Ich habe ein Angebot für dich: Du tötest jemanden für mich, und dafür bekommst du etwas sehr Wertvolles.“
+
+So sehr du dieses Angebot verwerflich finden möchtest, tief in deinem Inneren bist du interessiert.
+
+„Dachte ich es mir. Gut, hör zu. Es geht um Loran Dewis. Ich will, dass er für immer verschwindet. Er steht mir im Weg zu dem, was ich so sehr begehre. Räumst du ihn aus dem Weg, bekommst du reichlich Taler. Und eine mächtige Rüstung oder eine sehr scharfe Klinge springt dabei auch noch heraus. Na, was sagst du?“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Ich kümmere mich um Loran Dewis.“|Ich kümmere mich um Loran Dewis]]
+[[„Kein Interesse. Verschwinde und lass mich in Ruhe!“|Kein Interesse]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="118" name="Kein Interesse" tags="bgm-titel" position="10950,3450" size="100,100">Du lehnst sein Angebot ab. Diese Entscheidung überrascht nicht nur ihn, sondern auch dich selbst.
+
+„Gut, ich verstehe. Schade. Wir sehen uns … vielleicht.“
+
+Der Mann verlässt das Zimmer fast lautlos. Fassungslos bleibst du zurück und kannst nicht glauben, was gerade passiert ist. Du legst dich wieder hin, doch an Schlaf ist nicht mehr zu denken.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum nächsten Morgen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="119" name="Ich kümmere mich um Loran Dewis" tags="bgm-titel" position="11125,3450" size="100,100">&lt;&lt;set $loranAuftrag to true&gt;&gt;\
+Die Augen des Mannes beginnen zu leuchten.
+
+„Gut. Sehr gut. Das wollte ich hören. Pass auf: Wenn du die Taverne verlässt und dich rechts hältst, kommst du bald zu einem weißen Haus mit kupfernen Verzierungen an den Fenstern. Dort wohnt Loran. Sein Fenster liegt auf der linken Seite, ich habe es mit einem kleinen roten Kreis markiert. Steig hinein, töte Loran, und deine Aufgabe ist erledigt. Deine Belohnung lasse ich dir bei passender Gelegenheit zukommen. Damit du weißt, dass ich es ernst meine, hier schon mal ein Vorschuss.“
+
+Der Fremde wirft dir einen Beutel zu. Darin sind 15 Taler.
+
+&lt;&lt;taler 15&gt;&gt;
+
+„Solltest du dich anders entscheiden, werde ich es erfahren und mir holen, was mir zusteht. Hintergeh mich also besser nicht. Nutze den Schutz der Nacht und geh gleich zu ihm.“
+
+Der Mann verlässt lautlos das Zimmer und verschwindet. Du sammelst dich ein paar Minuten, dann stehst du auf und ziehst dich an.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich mache mich auf den Weg zu Loran]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="120" name="Ich mache mich auf den Weg zu Loran" tags="bgm-titel" position="11300,3450" size="100,100">Während du der Straße folgst, denkst du über die Ereignisse nach. Wer war dieser Mann? Wieso ist er dir nie aufgefallen, wenn er doch all deine Taten so genau beobachtet hat? Fragen über Fragen. Als dir bewusst wird, wie unaufmerksam du in den letzten Stunden warst, läuft es dir kalt den Rücken hinunter.
+
+Mit einem alten, rostigen Brotmesser aus der Taverne bist du auf dem Weg zu Loran. Wer er wohl ist? Hat Loran eine Affäre mit der Frau des Fremden? Oder hat der Fremde eine Affäre mit Lorans Frau und will sie nun endlich für sich?
+
+Am Ende bist du dir sicher: Es ist dir eigentlich egal. Du hast bereits Taler bekommen, und es winken noch mehr, dazu ein netter Bonus. Du erledigst den Job, kehrst in die Taverne zurück und verlässt morgen früh sofort das Dorf. Niemand kennt dich, niemand kann dir folgen. Also alles kein Problem.
+
+Du stehst vor dem beschriebenen Haus. Du gehst links herum und entdeckst das Fenster mit dem vereinbarten Zeichen. Es ist nur angelehnt, du kannst es einfach aufdrücken.
+
+Im Zimmer brennt kein Licht. Loran schläft wohl. Sein Bett kannst du von hier aus nicht sehen, dir bleibt also nichts anderes übrig, als durch das Fenster in das dunkle Zimmer zu steigen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich steige in Lorans Zimmer]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="121" name="Ich steige in Lorans Zimmer" tags="bgm-titel" position="11475,3450" size="100,100">Vorsichtig und leise steigst du ein. Schon dabei erkennst du aus dem Augenwinkel ein Bett. Als du ganz im Zimmer stehst und kurz innehältst, um dich umzusehen, blickst du zum Bett, und dir gefriert das Blut in den Adern.
+
+Eine Affäre hat Loran ganz sicher nicht. In dem Bett liegt ein kleines Kind. Du schätzt es auf vier Jahre. Als du näher trittst, liest du den Namen „Loran“, eingeschnitzt in das Kopfteil des Bettes. Damit ist es gewiss: Loran ist der vierjährige Knirps vor dir.
+
+Wieso sollte jemand ein Kleinkind loswerden wollen? Eifersucht? Ein uneheliches Kind? Egal. Keine Gedanken verschwenden. Du musst hier schnell wieder weg. Du kannst nicht ewig in einem fremden Haus stehen. Triff deine Entscheidung …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich beseitige Loran]]
+[[Ich drehe sofort um und gehe zurück zur Taverne]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="122" name="Ich beseitige Loran" tags="bgm-titel" position="11650,3450" size="100,100">&lt;&lt;gesinnung -20&gt;&gt;&lt;&lt;set $loran to true&gt;&gt;\
+Deine blutige Tat ist vollbracht. Stolz bist du nicht, doch die Gier in dir ist befriedigt. Du kehrst zur Taverne zurück und verkriechst dich in deinem Zimmer.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Selbst mich hast du an dieser Stelle sprachlos gemacht. An deinen Händen klebt das Blut eines Kindes …&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum nächsten Morgen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="123" name="Ich drehe sofort um und gehe zurück zur Taverne" tags="bgm-titel" position="11825,3450" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+Anscheinend ist deine Gier doch nicht so groß, wie der Fremde und du angenommen habt. Ein Kind ist zu viel. Du steigst wieder aus dem Fenster und kehrst zur Taverne zurück. Du bist erleichtert, das Richtige getan zu haben, doch dir graut vor den Folgen.
+
+In deinem Zimmer schießen dir Dutzende Fragen durch den Kopf: Was wird der Fremde nun mit dir machen? Wird er jemand anderen anheuern, um Loran zu töten? Panik und Angst schnüren dir die Luft ab. Ab sofort solltest du ein Auge offen halten. Der Fremde wird das ganz sicher nicht gutheißen …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum nächsten Morgen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="124" name="Zum nächsten Morgen" tags="bgm-wald" position="12000,3450" size="100,100">&lt;&lt;szene &quot;morgen&quot; 71&gt;&gt;\
+Du wachst auf und brauchst ein paar Minuten, um dich zu erinnern, wo du bist. Du sitzt auf der Bettkante und würdest gern noch ein paar Minuten, nein, Stunden schlafen. Aber du musst weiter.
+
+Also stehst du auf, ziehst dich an, suchst noch einmal die stillen Örtlichkeiten auf und verlässt dein Zimmer.
+
+Beim Hinausgehen wärst du fast über ein Päckchen gestolpert. Etwas Kleines, aber Schweres, in dickes Papier gewickelt, liegt direkt vor deiner Tür. Vorsichtig packst du es aus. Es ist ein … Butterbrot!
+
+&lt;&lt;gegenstand &quot;butterbrot&quot;&gt;&gt;\
+Wohl ein Geschenk des Hauses. Du packst es ein und freust dich. Verhungern wirst du auf deiner Reise so schnell nicht.
+
+&lt;&lt;set _waffe to ($held.klasse is &quot;Magier&quot; ? &quot;ring&quot; : &quot;messer&quot;)&gt;&gt;\
+&lt;&lt;if not setup.hat(_waffe)&gt;&gt;\
+Unter dem Butterbrot ist noch etwas versteckt. &lt;&lt;if _waffe is &quot;ring&quot;&gt;&gt;Ein alter, aber noch brauchbarer Ring. Deine Magie reagiert sofort auf ihn, und du weißt: Du musst ihn tragen.&lt;&lt;else&gt;&gt;Ein altes Messer. Ein bisschen rostig, aber es sollte noch seinen Dienst tun.&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;gegenstand _waffe&gt;&gt;\
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if not setup.hat(&quot;lederwams&quot;)&gt;&gt;\
+Darunter liegt noch etwas: ein alter Lederwams. Ein bisschen löchrig, doch Schutz bietet er allemal! Du ziehst ihn schnell über.
+
+&lt;&lt;gegenstand &quot;lederwams&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Eine Rüstung ist ein wertvoller Fund. Gratulation! Wer dir das wohl vor die Tür gelegt hat?&lt;/div&gt;
+
+Du verlässt die Taverne. Bevor du das Dorf verlässt, gehst du …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… zum Schmied|Zum Schmied]]
+[[… zum Gemischtwarenladen|Zum Gemischtwarenladen]]
+[[… nirgendwohin. Du verlässt sofort das Dorf.|Ich verlasse das Dorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="125" name="Zum Schmied" tags="bgm-wald" position="12175,3450" size="100,100">Du betrittst die Schmiede, und eine Welle heißer Luft schlägt dir ins Gesicht. In einem der Hinterzimmer wird auf einen Amboss gehämmert. Auch mehrmaliges Rufen hilft nichts. Der Schmied ist zu beschäftigt.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Gemischtwarenladen]]
+[[Ich verlasse das Dorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="126" name="Zum Gemischtwarenladen" tags="bgm-wald" position="12350,3450" size="100,100">Du betrittst den Gemischtwarenladen, und eine etwas beleibte, aber sehr freundliche Dame begrüßt dich.
+
+„Hallo, Schätzchen! Tut mir leid, aber ich kann dir gerade nichts verkaufen. Meine Waren sind so gut wie alle weg. Komm doch später noch mal vorbei.“
+
+Mit einem mitfühlenden Blick schickt sie dich wieder hinaus. Hier bekommst du erst einmal nichts.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Schmied]]
+[[Ich verlasse das Dorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="127" name="Ich verlasse das Dorf" tags="bgm-wald" position="12525,3450" size="100,100">Du lässt Willos hinter dir und trittst durch den Felsspalt hinaus in die Welt. Wohin der Weg dich wohl führt?
+
 &lt;&lt;zier&gt;&gt;
 
 &lt;div class=&quot;ende-box&quot;&gt;
-&lt;h3&gt;Hier endet der Prototyp&lt;/h3&gt;
-Danke fürs Spielen, $held.name! Du hast den Wald mit &lt;&lt;print $held.lp&gt;&gt; von &lt;&lt;print setup.regeln.lpMax($held)&gt;&gt; Lebenspunkten überstanden&lt;&lt;if $held.gesinnung gt 0&gt;&gt;, und die Sonne scheint auf deine Taten&lt;&lt;elseif $held.gesinnung lt 0&gt;&gt;, doch ein Schatten liegt auf deinen Taten&lt;&lt;/if&gt;&gt;.
+&lt;h3&gt;Ende von Kapitel 1&lt;/h3&gt;
+Du hast das erste Kapitel überstanden, $held.name! Zur Belohnung bekommst du einen Attributpunkt.
 
-Im fertigen Spiel geht es hier weiter zur Hütte, ins Dorf und zur Goblin-Höhle.
+&lt;&lt;aufstieg&gt;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Weiter zu Kapitel 2|Kapitel 2]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="128" name="Kapitel 2" tags="bgm-wald" position="12700,3450" size="100,100">&lt;&lt;kapitel 2 &quot;Der Weg zum Meer&quot; &quot;morgen&quot; 22&gt;&gt;\
+&lt;div class=&quot;ende-box&quot;&gt;
+&lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
+Kapitel 2 wird gerade umgeschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
 
 &lt;div class=&quot;aktionen&quot;&gt;
-&lt;&lt;button &quot;Noch einmal spielen&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/button&gt;&gt;
+&lt;&lt;button &quot;Spielstand speichern&quot;&gt;&gt;&lt;&lt;run setup.zeigeSpielstaende()&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">

@@ -8,8 +8,8 @@ namen={x[0] for x in ps}
 def ziele(t):
     z=[]
     for l in re.findall(r'\[\[(.*?)\]\]',t): z.append(re.split(r'\||->',l)[-1].strip())
-    for args in re.findall(r'<<(?:button|kampf|probe|include|goto|link|charaktererstellung)\s+(.*?)>>',t):
-        z+= [a for a in re.findall(r'"([^"]+)"',args) if a in namen]
+    for args in re.findall(r'<<(?:button|kampf|probe|include|goto|link|charaktererstellung|raetsel|duell|countdown)\s+(.*?)>>',t):
+        z+= [a for a in re.findall(r'"([^"]*)"',args) if a in namen]
     return [x for x in z if x in namen]
 kanten={n:ziele(t) for n,_,_,t in ps}
 spezial=[n for n,tag,_,_ in ps if n.startswith('Story') or (tag and ('script' in tag or 'stylesheet' in tag))]

@@ -39,6 +39,7 @@ Abgeleitet:
 4. Deine Spezialfähigkeit hat danach 3 Runden Abklingzeit.
 5. Bei mehreren Gegnern greifst du einen an (anklicken), danach schlagen alle zurück, die noch stehen.
 6. Statt anzugreifen, kannst du einen Lebenstrank trinken (2W6+6 LP, ein Trank pro Kampf).
+7. **Verbündete** springen einmal pro Kampf ein, sobald deine LP unter ihre Schwelle fallen, auch wenn du eigentlich schon gefallen wärst (dann mit 1 LP). Der alte Seebär heilt 20 LP, Marcel richtet 15 Schaden an und gibt dir 10 LP zurück.
 
 Ein Kampf dauert so etwa 3–5 Runden.
 
@@ -55,12 +56,24 @@ Ein Kampf dauert so etwa 3–5 Runden.
 - **Beutel:** 8 Plätze, gleiche Tränke und Mahlzeiten stapeln sich.
 - **Rasten:** heilt einen Anteil der Lebenspunkte (Strohlager 50 %, gutes Bett 100 %). Wer hungrig ist, isst dabei von selbst eine Mahlzeit aus dem Beutel. Ohne Essen kostet der Hunger 1W6 LP. Wer vorher gegessen hat, ist satt.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
+- **Leihwaffen:** Eine geliehene Waffe (Säbel +3, Knorrenstab +3) ersetzt die eigene, bis du sie zurückgibst.
+- **Training:** Manche Taten geben direkt +1 auf einen Wert (höchstens 6, sonst ein freier Punkt).
 - **Glück:** Es gibt keinen eigenen Glückswert. Ein Glückswurf ist ein reiner W20 gegen die Schwierigkeit.
 
-## Gegner aus Kapitel 1
+## Gegner
 
 | Gegner | LP | Abwehr | Angriff | Schaden |
 |---|---|---|---|---|
 | Grauer Wolf | 18 | 11 | +3 | W6 |
 | Goblin | 14 | 12 | +2 | W6 |
 | Wütender Goblin | 12 | 11 | +3 | W6+1 |
+| Oger | 26 | 11 | +3 | W8+1 |
+| Baumtroll | 28 | 10 | +3 | W6+2 |
+| Pirat | 12 | 11 | +2 | W6 |
+| Piratenkapitän | 30 | 13 | +4 | W6+2 |
+
+## Minispiele
+
+- **Angeln:** dein W6 gegen den W6 des Fisches. Gleichstand gehört dir, eine 6 des Fisches heißt: entwischt. Jeder Fisch bringt 2 Taler.
+- **Daumenringen:** W6 + Stärke gegen W6 + 3, wer zuerst 3 Runden gewinnt.
+- **Rätsel:** Antwort eintippen. Bei einem Fehler darfst du es noch einmal versuchen.

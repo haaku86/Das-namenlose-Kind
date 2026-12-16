@@ -13,8 +13,10 @@ Die Neufassung von „Das namenlose Kind“. Er läuft weiter mit Twine und Suga
 - **Rasten und Hunger:** Beim Schlafen isst der Held von selbst eine Mahlzeit, ohne Essen kostet der Hunger Lebenspunkte.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
 - **Glücksspiel** in der Taverne: W6 gegen W6 um einen Taler.
-- **Eigene Grafiken:** Wald-Szenen (Nacht, Morgen, düster), Wolf und Goblins, Gegenstände, Klassen- und Element-Symbole, Würfel. Alles ist als SVG-Code erzeugt, es gibt keine Bilddateien.
-- **Eigener Ton:** Drei Musikstücke (Titel, Wald, Kampf) und rund 20 Effekte (Würfel, Treffer, Knurren, Spatz, Münzen …), die live im Browser synthetisiert werden. Es gibt keine Audiodateien. Musik, Effekte und Lautstärke lassen sich unter „Einstellungen“ regeln.
+- **Minispiele:** Angeln, Daumenringen und Rätsel mit Eingabefeld. Bei einer Entscheidung läuft ein Countdown.
+- **Verbündete und Leihwaffen:** Im Kampf können Verbündete einmal einspringen, wenn es eng wird. Geliehene Waffen ersetzen kurzzeitig die eigene.
+- **Eigene Grafiken:** Wald-Szenen (Nacht, Morgen, düster), Wolf, Goblins, Oger, Baumtroll, Pirat und Piratenkapitän, Gegenstände, Klassen- und Element-Symbole, Würfel. Alles ist als SVG-Code erzeugt, es gibt keine Bilddateien.
+- **Eigener Ton:** Fünf Musikstücke (Titel, Wald, Nacht, Meer, Kampf) und rund 25 Effekte (Würfel, Treffer, Knurren, Spatz, Münzen, Wellen, Glocke, Säbel …), die live im Browser synthetisiert werden. Es gibt keine Audiodateien. Musik, Effekte und Lautstärke lassen sich unter „Einstellungen“ regeln.
 - **Neue Regeln:** schlank, siehe [REGELN.md](REGELN.md).
 
 Damit enthält das Spiel **keine fremden Bilder, Klänge oder Musik**.
@@ -28,8 +30,16 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | Makro | Wirkung |
 |---|---|
 | `<<kampf "wolf" "Sieg" "Niederlage">>` | Kampf gegen einen Gegner. Optional danach: eine Flucht-Passage, `"gegnerzuerst"`, `"ueberraschung"`. |
-| `<<kampf "goblin+goblin" "Sieg" "Niederlage">>` | Kampf gegen mehrere Gegner |
-| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `fleisch`, `teddy`) |
+| `<<kampf "goblin+goblin" "Sieg" "Niederlage">>` | Kampf gegen mehrere Gegner. Gegner: `wolf`, `goblin`, `goblinWuetend`, `oger`, `troll`, `pirat`, `kapitaen` |
+| `<<kampf "kapitaen" "Sieg" "Niederlage" "helfer:marcel+seebaer">>` | Verbündete springen einmal ein, wenn die LP unter ihre Schwelle fallen (auch statt des Todes). Genutzte Helfer stehen in `$helferGenutzt`. |
+| `<<leihen "saebel">>` / `<<zurueckgeben "saebel">>` | Leihwaffe anlegen bzw. zurückgeben (`saebel`, `knorrenstab`). Die eigene Waffe kommt danach wieder in die Hand. |
+| `<<wertplus "st">>` | +1 auf einen Wert (bei 6 gibt es stattdessen einen freien Punkt) |
+| `<<angeln>>` | Angel-Minispiel, Fang steht in `$fische` |
+| `<<duell "Sieg" "Niederlage">>` | Daumenringen gegen Marcel, wer zuerst 3 Runden gewinnt |
+| `<<raetsel "echo" "Richtig" "Falsch">>` | Eingabefeld für ein Rätsel. Mehrere Lösungen mit `|` trennen, Artikel und Großschreibung sind egal. |
+| `<<countdown 10 "Passage">>` | Nach 10 Sekunden geht es von selbst zur Passage (nicht im Erzählmodus) |
+| `<<portrait "oger">>` | Porträt: `oger`, `troll`, `pirat`, `kapitaen` (Wolf und Goblin: `<<wolfbild>>`, `<<goblinbild>>`) |
+| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `fleisch`, `teddy`, `saebel`, `knorrenstab`) |
 | `<<if setup.hat("messer")>>` | Hat der Held den Gegenstand? |
 | `<<rast 50>>` | Rasten: heilt 50 % der LP, Hunger wird verrechnet |
 | `<<satt>>` | Der Held hat gegessen |
@@ -45,15 +55,15 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<kapitel 2 "Titel" "duester">>` | Kapitelkopf mit Waldbild (`nacht`, `morgen`, `duester`) |
 | `<<szene "nacht" 4>>` | Waldbild, die Zahl wählt die Variante |
 
-**Musik** wird über Passage-Tags gesteuert: `bgm-titel`, `bgm-wald`, `bgm-kampf` oder `bgm-stille`. Eine Passage ohne Tag behält die laufende Musik.
+**Musik** wird über Passage-Tags gesteuert: `bgm-titel`, `bgm-wald`, `bgm-nacht`, `bgm-meer`, `bgm-kampf` oder `bgm-stille`. Eine Passage ohne Tag behält die laufende Musik.
 
 **Neue Gegner und Gegenstände** kommen im Story-JavaScript unter `GEGNER` und `GEGENSTAENDE` dazu. Das übernimmt am besten Claude.
 
-**Variablen der Geschichte** (in `StoryInit` vorbelegt): `$aufgabe` (Goblin-Auftrag: 0 nein, 1 angenommen, 2 erledigt, 3 gemeldet), `$met`, `$loran`, `$vogelGeschlagen`, `$dameBeleidigt`, `$skelettBeraubt`, `$tuerEingetreten`. Werte des Helden stehen in `$held` (z. B. `$held.name`, `$held.gesinnung`, `$held.taler`).
+**Variablen der Geschichte** (in `StoryInit` vorbelegt): `$aufgabe` (Goblin-Auftrag: 0 nein, 1 angenommen, 2 erledigt, 3 gemeldet), `$met`, `$loran`, `$vogelGeschlagen`, `$dameBeleidigt`, `$skelettBeraubt`, `$tuerEingetreten`; Kapitel 2: `$oger`, `$trollKampf`, `$fische`, `$hilfe` (Deck), `$seil`, `$frage` (Rätsel gelöst), `$daumen`, `$piraten` (`"marine"` oder `"tot"`), `$junge` (Kind auf der Insel gerettet), `$stadt` (Name der Großstadt, Vorgabe „Lanzier“). Werte des Helden stehen in `$held` (z. B. `$held.name`, `$held.gesinnung`, `$held.taler`).
 
 ## Bekannte Grenzen
 
 - Die Musik ist synthetisch (Retro/Ambient). Für die fertige Version kann man sie behalten oder durch eingespielte Stücke ersetzen.
 - Gespeichert wird beim Betreten einer Passage. Wer mitten im Kampf lädt, beginnt den Kampf von vorn.
 - Nach einer Niederlage springt „Noch einmal versuchen“ an den Anfang des Kampfes zurück, mit den Lebenspunkten von damals.
-- Kapitel 2 und 3 werden gerade übertragen.
+- Kapitel 3 wird gerade übertragen.

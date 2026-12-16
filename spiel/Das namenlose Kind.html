@@ -400,7 +400,19 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 .gegenstand-gross .icon.gross { flex: none; }
 .aufstieg { margin: 1em 0; padding: 0.8em 1em; border-radius: 6px; background: rgba(176, 138, 62, 0.15); border: 1px solid rgba(176, 138, 62, 0.5); }
 .aufstieg .aktionen { margin-top: 0.5em; }
-.gluecksspiel .spieler { display: flex; flex-direction: column; align-items: center; gap: 0.2em; }
+.gluecksspiel .spieler, .angeln .spieler, .duell .spieler { display: flex; flex-direction: column; align-items: center; gap: 0.2em; }
+.fangstand { margin: 0.4em 0; }
+@media (max-width: 600px) {
+	.gluecksspiel .probe-reihe, .angeln .probe-reihe, .duell .probe-reihe { flex-wrap: wrap; justify-content: center; }
+	.gluecksspiel .probe-info, .angeln .probe-info, .duell .probe-info { flex-basis: 100%; text-align: center; }
+}
+.fangstand .icon { width: 1.4em; height: 1.4em; vertical-align: middle; }
+.raetsel-feld { font: inherit; font-size: 1.1em; padding: 0.35em 0.6em; margin: 0.3em 0 0.6em; width: min(100%, 18em);
+	background: #f6efdc; color: #2b2118; border: 1px solid #8a6a3e; border-radius: 4px; }
+.countdown { margin: 1em 0; padding: 0.6em 1em; text-align: center; font-size: 1.15em; border-radius: 6px;
+	background: rgba(139, 32, 24, 0.15); border: 1px solid rgba(139, 32, 24, 0.5); }
+.countdown b { font-size: 1.4em; }
+.countdown.knapp { animation: pulsieren 0.5s infinite; color: #8b2018; }
 
 /* ---------- Seitenleiste ---------- */
 
@@ -776,6 +788,12 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			<ellipse cx="32" cy="50" rx="8" ry="7" fill="#e2c49a"/>`,
 		beutel: `<path d="M22,14 L42,14 L38,22 C52,28 56,40 52,50 C48,58 16,58 12,50 C8,40 12,28 26,22 Z" fill="#8a6a44" stroke="#4a3520" stroke-width="2"/>
 			<path d="M24,22 L40,22" stroke="#c9a54a" stroke-width="3" stroke-linecap="round"/>`,
+		fisch: `<path d="M8,32 C18,18 38,16 50,32 C38,48 18,46 8,32 Z" fill="#7a9bb0"/><path d="M50,32 L62,22 L60,32 L62,42 Z" fill="#5f7f94"/>
+			<circle cx="18" cy="29" r="2.5" fill="#1b1208"/><path d="M26,24 Q30,32 26,40" stroke="#5f7f94" stroke-width="2" fill="none"/>`,
+		saebel: `<g transform="rotate(-40 32 32)"><path d="M30,4 C40,16 40,36 34,46 L30,46 C34,34 34,18 30,4 Z" fill="#c9ccd0"/>
+			<rect x="22" y="46" width="20" height="4" rx="2" fill="#c9a54a"/><rect x="29" y="50" width="6" height="12" rx="2" fill="#5b3a22"/></g>`,
+		stab: `<g transform="rotate(30 32 32)"><path d="M30,10 Q34,30 30,62 L34,62 Q38,30 34,10 Z" fill="#6d4a2b"/>
+			<circle cx="32" cy="8" r="7" fill="#5b3a22"/><circle cx="32" cy="8" r="3" fill="#7fd1c7"/></g>`,
 		keule: `<g transform="rotate(35 32 32)"><rect x="29" y="28" width="6" height="32" rx="2" fill="#5b3a22"/>
 			<path d="M24,6 L40,6 L42,30 L22,30 Z" fill="#6d4a2b"/><circle cx="26" cy="14" r="2" fill="#bfc4ca"/><circle cx="38" cy="22" r="2" fill="#bfc4ca"/></g>`,
 		mond: `<path d="M40,6 C26,10 18,22 20,36 C22,50 34,58 48,56 C40,62 26,62 16,52 C4,40 6,18 22,10 C28,7 34,6 40,6 Z" fill="#8c8aa8"/>`
@@ -785,6 +803,89 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const inhalt = ICONS[name] || '';
 		return `<svg class="icon ${klasse || ''}" viewBox="0 0 64 64" aria-hidden="true">${inhalt}</svg>`;
 	}
+
+	/* --------------------------------------------------------------------------
+	   Baukasten für menschenähnliche Köpfe: Oger, Troll, Pirat, Kapitän …
+	   o = { haut, schatten, hell, augen, ohren:'spitz'|'rund'|null, hauer, bandana, hut,
+	         augenklappe, bart, rinde, blaetter, narbe, breit, label }
+	   -------------------------------------------------------------------------- */
+	function kopf(o) {
+		const b = o.breit || 0;
+		let svg = `<svg class="portrait" viewBox="0 0 200 200" role="img" aria-label="${o.label || ''}">`;
+		/* Ohren */
+		if (o.ohren === 'spitz') {
+			svg += poly([[58 - b, 96], [30 - b, 72], [40 - b, 112], [60 - b, 120]], o.schatten);
+			svg += poly([[142 + b, 96], [170 + b, 72], [160 + b, 112], [140 + b, 120]], o.schatten);
+		} else if (o.ohren === 'rund') {
+			svg += `<ellipse cx="${54 - b}" cy="106" rx="10" ry="15" fill="${o.schatten}"/><ellipse cx="${146 + b}" cy="106" rx="10" ry="15" fill="${o.schatten}"/>`;
+		}
+		/* Kopfform */
+		const form = [[100, 36], [134 + b, 48], [150 + b, 88], [146 + b, 134], [126 + b, 164], [100, 174], [74 - b, 164], [54 - b, 134], [50 - b, 88], [66 - b, 48]];
+		svg += poly(form, o.haut);
+		svg += poly([[100, 36], [134 + b, 48], [150 + b, 88], [146 + b, 134], [126 + b, 164], [100, 174]], o.schatten);
+		svg += poly([[70 - b, 54], [100, 42], [96, 70], [62 - b, 82]], o.hell);
+		/* Rinde (Troll) */
+		if (o.rinde) {
+			svg += `<g stroke="${o.rinde}" stroke-width="3" fill="none" stroke-linecap="round">
+				<path d="M70,60 Q76,90 68,120"/><path d="M130,58 Q124,92 134,128"/><path d="M96,44 Q92,60 98,74"/>
+				<path d="M80,140 Q90,150 84,166"/><path d="M118,140 Q112,152 118,166"/></g>`;
+		}
+		/* Blätter (Troll) */
+		if (o.blaetter) {
+			const blatt = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="7" transform="rotate(${r} ${x} ${y})" fill="${o.blaetter}"/>`;
+			svg += blatt(70, 36, -30) + blatt(92, 26, -10) + blatt(114, 24, 15) + blatt(136, 36, 35) + blatt(104, 18, 80);
+			svg += '<path d="M100,36 L100,14" stroke="#5b3a22" stroke-width="4"/>';
+		}
+		/* Bandana / Hut */
+		if (o.bandana) {
+			svg += poly([[58 - b, 74], [72 - b, 40], [100, 30], [128 + b, 40], [142 + b, 74], [100, 64]], o.bandana);
+			svg += '<g fill="#f3ecd2"><circle cx="84" cy="48" r="3"/><circle cx="110" cy="44" r="3"/><circle cx="126" cy="58" r="3"/></g>';
+			svg += poly([[140 + b, 70], [164 + b, 84], [156 + b, 96], [142 + b, 80]], o.bandana);
+		}
+		if (o.hut) {
+			svg += poly([[30, 66], [100, 52], [170, 66], [150, 44], [118, 10], [100, 20], [82, 10], [50, 44]], '#1f1a17');
+			svg += poly([[30, 66], [100, 52], [170, 66], [100, 60]], '#3a2e25');
+			svg += '<path d="M40,62 Q100,46 160,62" stroke="#c9a54a" stroke-width="3" fill="none"/>';
+			svg += '<g transform="translate(100 34)"><circle r="9" fill="#efe6d2"/><circle cx="-3" cy="-2" r="2" fill="#1f1a17"/><circle cx="3" cy="-2" r="2" fill="#1f1a17"/></g>';
+		}
+		/* Brauen und Augen */
+		svg += poly([[64 - b, 84], [94, 90], [92, 96], [66 - b, 90]], '#2b2118');
+		svg += poly([[136 + b, 84], [106, 90], [108, 96], [134 + b, 90]], '#2b2118');
+		const auge = (pts, px) => `<polygon points="${pts}" fill="${o.augen}"/><circle cx="${px}" cy="101" r="3" fill="#1b1208"/>`;
+		svg += auge('68,98 92,100 88,107 72,106', 80);
+		if (o.augenklappe) {
+			svg += '<path d="M60,74 L146,120" stroke="#1f1a17" stroke-width="3"/>';
+			svg += '<ellipse cx="120" cy="102" rx="14" ry="11" fill="#1f1a17"/>';
+		} else {
+			svg += auge('132,98 108,100 112,107 128,106', 120);
+		}
+		if (o.narbe) svg += '<path d="M70,78 L86,114" stroke="#7a2a20" stroke-width="3" stroke-linecap="round"/>';
+		/* Nase */
+		svg += poly([[98, 102], [108, 108], [112, 128], [100, 132], [92, 126]], o.schatten);
+		/* Bart */
+		if (o.bart) {
+			svg += poly([[66 - b, 132], [100, 142], [134 + b, 132], [126 + b, 168], [100, 186], [74 - b, 168]], o.bart);
+			svg += '<g stroke="rgba(0,0,0,0.25)" stroke-width="2"><path d="M86,150 L84,176"/><path d="M100,152 L100,182"/><path d="M114,150 L116,176"/></g>';
+		}
+		/* Mund */
+		svg += poly([[78, 144], [122, 142], [116, 154], [84, 156]], '#2a1410');
+		if (o.hauer) {
+			svg += '<polygon points="80,150 84,126 90,148" fill="#efe6d2" stroke="#8a7a5a" stroke-width="1"/>';
+			svg += '<polygon points="120,150 116,126 110,148" fill="#efe6d2" stroke="#8a7a5a" stroke-width="1"/>';
+		} else {
+			svg += '<rect x="88" y="144" width="24" height="4" fill="#e9e2c6"/>';
+		}
+		svg += '</svg>';
+		return svg;
+	}
+
+	const KOEPFE = {
+		oger: { label: 'Oger', haut: '#8a9470', schatten: '#636b4f', hell: '#a3ad87', augen: '#f2c544', ohren: 'rund', hauer: true, breit: 10, narbe: true },
+		troll: { label: 'Baumtroll', haut: '#6b5238', schatten: '#4c3926', hell: '#82674a', augen: '#9fd36a', rinde: '#3a2a1a', blaetter: '#4f7a34', hauer: true, breit: 6 },
+		pirat: { label: 'Pirat', haut: '#d9a982', schatten: '#b5845f', hell: '#ecc4a0', augen: '#f3ecd2', ohren: 'rund', bandana: '#9b2a1f', bart: '#3a2a1a' },
+		kapitaen: { label: 'Piratenkapitän', haut: '#c9966c', schatten: '#a2734d', hell: '#e0b48c', augen: '#f3ecd2', ohren: 'rund', hut: true, augenklappe: true, bart: '#1f1a17', narbe: true }
+	};
+	function portrait(name) { return kopf(KOEPFE[name]); }
 
 	/* Ein W20 (Ikosaeder in Frontansicht) oder W6 mit Zahl. */
 	function wuerfel(seiten, zahl) {
@@ -813,7 +914,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			<circle cx="178" cy="12" r="2" fill="currentColor"/><circle cx="222" cy="12" r="2" fill="currentColor"/></svg>`;
 	}
 
-	setup.grafik = { wald, wolf, goblin, icon, wuerfel, zierlinie, prng };
+	setup.grafik = { wald, wolf, goblin, portrait, icon, wuerfel, zierlinie, prng };
 })();
 /* twine-user-script #2: "20-audio.js" */
 /* ==========================================================================
@@ -965,6 +1066,27 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	/* ---------- Soundeffekte ---------- */
 
 	const EFFEKTE = {
+		wellen(t) {
+			geraeusch(sfxBus, t, { typ: 'lowpass', f: 300, f2: 1400, a: 0.6, h: 0.2, d: 1.4, pegel: 0.35 });
+		},
+		glocke(t) {
+			[0, 0.7, 1.4].forEach(z => {
+				[1, 2.76, 5.4].forEach((m, i) => ton(sfxBus, t + z, { typ: 'sine', f: 520 * m, a: 0.002, d: 1.6 - i * 0.4, pegel: 0.12 / (i + 1) }));
+			});
+		},
+		saebel(t) {
+			ton(sfxBus, t, { typ: 'square', f: 2400, f2: 1800, d: 0.35, pegel: 0.06, filter: 5000 });
+			ton(sfxBus, t, { typ: 'sine', f: 3200, d: 0.5, pegel: 0.08 });
+			geraeusch(sfxBus, t, { typ: 'highpass', f: 4000, d: 0.08, pegel: 0.3 });
+		},
+		schuss(t) {
+			geraeusch(sfxBus, t, { typ: 'lowpass', f: 3000, f2: 200, a: 0.001, d: 0.5, pegel: 0.9 });
+			ton(sfxBus, t, { typ: 'sine', f: 140, f2: 40, d: 0.4, pegel: 0.5 });
+		},
+		platsch(t) {
+			geraeusch(sfxBus, t, { typ: 'bandpass', f: 1800, f2: 400, q: 1.5, a: 0.005, d: 0.45, pegel: 0.5 });
+			ton(sfxBus, t + 0.02, { typ: 'sine', f: 600, f2: 180, d: 0.2, pegel: 0.12 });
+		},
 		klick(t) {
 			ton(sfxBus, t, { typ: 'triangle', f: 1400, f2: 900, d: 0.05, pegel: 0.12 });
 		},
@@ -1239,6 +1361,68 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				}
 			}
 		},
+		/* Meer: D-Dorisch im 6/8-Takt, wiegendes Shanty mit Wellenrauschen */
+		meer: {
+			takt: 0.19,
+			akkorde: [[50, 57, 62], [48, 55, 60], [46, 53, 58], [45, 52, 57]],
+			melodie: [62, null, 64, 65, null, 64, 62, null, 60, 57, null, null,
+				58, null, 60, 62, null, 60, 58, null, 57, 55, null, null,
+				57, null, 58, 60, null, 62, 64, null, 65, 64, null, 62,
+				61, null, 62, 64, null, 61, 57, null, null, null, null, null],
+			beginn(tr, t) {
+				const src = ctx.createBufferSource();
+				src.buffer = rauschen;
+				src.loop = true;
+				const f = ctx.createBiquadFilter();
+				f.type = 'lowpass';
+				f.frequency.value = 700;
+				const g = ctx.createGain();
+				g.gain.value = 0.05;
+				const lfo = ctx.createOscillator();
+				lfo.frequency.value = 0.11;
+				const tiefe = ctx.createGain();
+				tiefe.gain.value = 0.045;
+				lfo.connect(tiefe); tiefe.connect(g.gain);
+				src.connect(f); f.connect(g); g.connect(tr.aus);
+				src.start(t); lfo.start(t);
+				tr.extra.push(src, lfo);
+			},
+			schritt(tr, s, t) {
+				const def = MUSIK.meer;
+				const pos = s % 6;
+				const takt = Math.floor(s / 12) % 4;
+				const akk = def.akkorde[takt];
+				/* Bass auf 1 und 4, Akkord-Zupfer auf 2-3 und 5-6 */
+				if (pos === 0) ton(tr.aus, t, { typ: 'triangle', f: hz(akk[0] - 12), a: 0.01, d: 0.8, pegel: 0.16 });
+				if (pos === 3) ton(tr.aus, t, { typ: 'triangle', f: hz(akk[1] - 12), a: 0.01, d: 0.6, pegel: 0.1 });
+				if (pos === 1 || pos === 4) akk.forEach((n, i) => zupfen(tr.aus, t + i * 0.012, n + 12, 0.025));
+				const n = def.melodie[s % def.melodie.length];
+				if (n && Math.floor(s / 48) % 3 !== 2) {
+					ton(tr.aus, t, { typ: 'square', f: hz(n + 12), a: 0.02, h: 0.08, d: 0.3, pegel: 0.03, filter: 1600 });
+					ton(tr.aus, t, { typ: 'sine', f: hz(n + 12), a: 0.02, h: 0.1, d: 0.35, pegel: 0.05 });
+				}
+			}
+		},
+		/* Nacht: tiefe Bordune, verstimmte Spieluhr, selten ein Käuzchen */
+		nacht: {
+			takt: 0.6,
+			beginn(tr, t) { windStarten(tr, t); },
+			schritt(tr, s, t) {
+				if (s % 16 === 0) {
+					flaeche(tr.aus, t, [38, 45, 51], 16 * 0.6 + 1, 0.02, 420);
+					ton(tr.aus, t, { typ: 'sine', f: hz(26), a: 2, h: 6, d: 3, pegel: 0.16 });
+				}
+				if (Math.random() < 0.18) {
+					const skala = [62, 63, 66, 69, 70, 74];
+					const n = skala[Math.floor(Math.random() * skala.length)];
+					ton(tr.aus, t, { typ: 'triangle', f: hz(n + 12), a: 0.003, d: 1.8, pegel: 0.04, verstimmt: 25 });
+				}
+				if (s % 37 === 19) {
+					ton(tr.aus, t, { typ: 'sine', f: 620, f2: 560, a: 0.05, d: 0.35, pegel: 0.04 });
+					ton(tr.aus, t + 0.5, { typ: 'sine', f: 600, f2: 520, a: 0.05, d: 0.6, pegel: 0.04 });
+				}
+			}
+		},
 		stille: null
 	};
 
@@ -1351,6 +1535,30 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			bild: () => setup.grafik.goblin(true), geraeusch: 'knurren',
 			verbAngriff: ['drischt mit der Keule auf dich ein', 'trifft dich mit voller Wucht', 'schlägt zornig zu'],
 			verbVerfehlt: ['schlägt mit der Keule in den Dreck', 'verfehlt dich um Haaresbreite', 'brüllt und schlägt ins Leere']
+		},
+		oger: {
+			name: 'Oger', lp: 26, abwehr: 11, angriff: 3, wuerfel: 8, bonus: 1, angriffName: 'Axt',
+			bild: () => setup.grafik.portrait('oger'), geraeusch: 'knurren',
+			verbAngriff: ['lässt die Axt auf dich niedersausen', 'rammt dich mit der Schulter', 'trifft dich mit dem Axtstiel'],
+			verbVerfehlt: ['schlägt die Axt tief in den Waldboden', 'verfehlt dich um eine Handbreit', 'brüllt und hackt ins Leere']
+		},
+		troll: {
+			name: 'Baumtroll', lp: 28, abwehr: 10, angriff: 3, wuerfel: 6, bonus: 2, angriffName: 'Astarm',
+			bild: () => setup.grafik.portrait('troll'), geraeusch: 'knurren',
+			verbAngriff: ['peitscht dich mit seinem Astarm', 'stampft nach dir', 'schleudert dich durch die Luft'],
+			verbVerfehlt: ['schlägt knarrend daneben', 'verliert kurz das Gleichgewicht', 'reißt nur Grasbüschel aus']
+		},
+		pirat: {
+			name: 'Pirat', lp: 12, abwehr: 11, angriff: 2, wuerfel: 6, bonus: 0, angriffName: 'Entermesser',
+			bild: () => setup.grafik.portrait('pirat'), geraeusch: 'saebel',
+			verbAngriff: ['schlitzt dir über den Arm', 'sticht zu', 'tritt dir in den Magen'],
+			verbVerfehlt: ['hackt in die Reling', 'rutscht auf den nassen Planken aus', 'flucht und verfehlt dich']
+		},
+		kapitaen: {
+			name: 'Piratenkapitän', lp: 30, abwehr: 13, angriff: 4, wuerfel: 6, bonus: 2, angriffName: 'Säbel',
+			bild: () => setup.grafik.portrait('kapitaen'), geraeusch: 'saebel',
+			verbAngriff: ['führt einen blitzschnellen Hieb', 'täuscht links an und trifft rechts', 'schlägt dir den Säbelknauf ins Gesicht'],
+			verbVerfehlt: ['pariert und lacht dich aus', 'verfehlt dich knapp', 'tänzelt zurück']
 		}
 	};
 
@@ -1371,8 +1579,19 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Eine Mahlzeit. Wenn du rastest und hungrig bist, isst du sie von selbst.' },
 		fleisch: { name: 'Getrocknetes Fleisch', art: 'essen', stapel: true, icon: 'fleisch',
 			text: 'Eine Mahlzeit. Wenn du rastest und hungrig bist, isst du sie von selbst.' },
+		saebel: { name: 'Säbel des Kapitäns', art: 'waffe', slot: 'waffe', schaden: 3, klassen: ['Krieger', 'Dieb'], icon: 'saebel', leihgabe: true,
+			text: 'Geliehen von Kapitän Lahngbard. Scharf und gut ausbalanciert. +3 Schaden.' },
+		knorrenstab: { name: 'Alter Knorrenstab', art: 'waffe', slot: 'waffe', schaden: 3, klassen: ['Magier'], icon: 'stab', leihgabe: true,
+			text: 'Geliehen von Kapitän Lahngbard, der ihn einst einem Schamanen abnahm. +3 Schaden für deine Zauber.' },
 		teddy: { name: 'Teddybär', art: 'andenken', icon: 'teddy',
 			text: 'Ein Geschenk eines kleinen Mädchens aus Willos. Er wärmt dir das Herz.' }
+	};
+	/* Verbündete im Kampf: springen einmal ein, wenn deine LP unter die Schwelle fallen (auch bei 0). */
+	const HELFER = {
+		seebaer: { name: 'Der alte Seebär', schwelle: 0.4, heilen: 20,
+			text: 'Der betrunkene Seebär schubst deine Gegner beiseite und flößt dir einen warmen Trank ein' },
+		marcel: { name: 'Marcel', schwelle: 0.35, schaden: 15, heilen: 10,
+			text: 'Marcel stürmt heran und rammt deinem Gegner die Faust in die Niere' }
 	};
 	const SLOTS = { waffe: 'Waffe', koerper: 'Rüstung', schild: 'Schild' };
 	const BEUTEL_PLAETZE = 8;
@@ -1698,7 +1917,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				return Object.assign({}, vorlage, { name, nr: i, lpMax: vorlage.lp, brand: 0, gift: 0, eingefroren: 0 });
 			});
 			this.wege = wege;
-			this.opt = Object.assign({ flucht: false, gegnerzuerst: false, ueberraschung: false }, optionen);
+			this.opt = Object.assign({ flucht: false, gegnerzuerst: false, ueberraschung: false, helfer: [] }, optionen);
+			this.helferBereit = this.opt.helfer.filter(id => HELFER[id]);
 			this.abklingen = 0;
 			this.runde = 1;
 			this.zielNr = 0;
@@ -1746,12 +1966,14 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			}));
 			this.ziel.appendChild(box);
 			this.anzeigen();
+			if (this.helferBereit.length) this.log('An deiner Seite: ' + this.helferBereit.map(id => '<b>' + HELFER[id].name + '</b>').join(' und ') + '. Wird es eng, springen sie dir bei.');
 			if (this.gegner.length > 1) this.log('Du kämpfst gegen mehrere Gegner. Klicke auf einen Gegner, um ihn anzugreifen. Alle, die noch stehen, schlagen zurück.');
 			if (this.opt.gegnerzuerst) {
 				this.log('<b>Deine Gegner haben den ersten Schlag!</b>', 'schlecht');
 				this.sperren();
 				setTimeout(async () => {
 					await this.gegnerPhase(false);
+					await this.helferPruefen();
 					if (held().lp <= 0) return this.ende(false);
 					this.knoepfe();
 				}, 700);
@@ -1866,6 +2088,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			if (!this.lebende().length) return this.ende(true);
 
 			await this.gegnerPhase(ausweichen);
+			await this.helferPruefen();
+			if (!this.lebende().length) return this.ende(true);
 			if (h.lp <= 0) return this.ende(false);
 			if (this.abklingen > 0) this.abklingen -= 1;
 			this.runde += 1;
@@ -1964,6 +2188,36 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				this.anzeigen();
 				if (h.lp <= 0) return;
 				await schlafen(450);
+			}
+		}
+
+		async helferPruefen() {
+			const h = held();
+			for (const id of this.helferBereit.slice()) {
+				const hf = HELFER[id];
+				if (h.lp >= lpMax(h) * hf.schwelle) continue;
+				this.helferBereit = this.helferBereit.filter(x => x !== id);
+				const V = State.variables;
+				V.helferGenutzt = Object.assign({}, V.helferGenutzt, { [id]: true });
+				await schlafen(400);
+				if (h.lp < 1) h.lp = 1;
+				let text = `<b>${hf.name}</b> springt dir bei! ${hf.text}`;
+				if (hf.schaden && this.lebende().length) {
+					const g = this.lebende().find(x => x.nr === this.zielNr) || this.lebende()[0];
+					g.lp -= hf.schaden;
+					this.wackeln(this.bildVon(g));
+					setup.audio.sfx('kritisch');
+					text += `: <b>${hf.schaden}</b> Schaden.`;
+					if (g.lp <= 0) text += ` <b>${g.name} ist besiegt!</b>`;
+				} else text += '.';
+				if (hf.heilen) {
+					const vorher = h.lp;
+					h.lp = Math.min(lpMax(h), h.lp + hf.heilen);
+					setup.audio.sfx('gut');
+					text += ` Du schöpfst neue Kraft: <b>+${h.lp - vorher}</b> LP.`;
+				}
+				this.log(text, 'gut');
+				this.anzeigen();
 			}
 		}
 
@@ -2214,11 +2468,172 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		ziel.appendChild(box);
 	}
 
+	/* ---------- Leihgaben ----------
+	   Eine geliehene Waffe ersetzt die eigene, bis sie zurückgegeben wird. */
+	function leihen(id) {
+		const h = held();
+		const g = GEGENSTAENDE[id];
+		h.leihAlt = ausruestung(h).waffe || null;
+		ausruestung(h).waffe = id;
+		toast(`${setup.grafik.icon(g.icon)} Geliehen: ${g.name}`, 'gut');
+		setup.audio.sfx('erfolg');
+		aktualisieren();
+	}
+	function zurueckgeben(id) {
+		const h = held();
+		if (ausruestung(h).waffe === id) ausruestung(h).waffe = h.leihAlt || null;
+		else aus_dem_Beutel(h, id, 1);
+		h.leihAlt = null;
+		aktualisieren();
+	}
+
+	/* Ein Attribut direkt um 1 erhöhen (max. 6). Ist es schon voll, gibt es einen freien Punkt. */
+	function wertPlus(k) {
+		const h = held();
+		if (h[k] >= WERT_MAX) {
+			h.punkte = (h.punkte || 0) + 1;
+			toast(`${WERTE[k]} ist schon ausgereizt: +1 freier Attributpunkt`, 'gut');
+		} else {
+			h[k] += 1;
+			if (k === 'st') h.lp += 4;
+			toast(`${WERTE[k]} steigt auf ${h[k]}!`, 'gut');
+		}
+		setup.audio.sfx('sieg');
+		aktualisieren();
+	}
+
+	/* ---------- Angeln ----------
+	   W6 gegen W6 des Fisches. Gleichstand gehört dir, eine 6 des Fisches heißt: weg. */
+	function angeln(ziel) {
+		const V = State.variables;
+		if (!V.fische) V.fische = 0;
+		const box = el('div', 'probe angeln');
+		box.appendChild(el('div', 'probe-titel', 'Angeln: Dein W6 gegen den W6 des Fisches. Bei Gleichstand gehört er dir, aber eine 6 bedeutet: Er reißt sich los.'));
+		const reihe = el('div', 'probe-reihe');
+		const du = wuerfelElement(6), fisch = wuerfelElement(6);
+		const spalte = (w, t) => { const s = el('div', 'spieler'); s.appendChild(w); s.appendChild(el('small', '', t)); return s; };
+		reihe.appendChild(spalte(du, 'Du'));
+		reihe.appendChild(spalte(fisch, 'Der Fisch'));
+		const info = el('div', 'probe-info', '');
+		reihe.appendChild(info);
+		box.appendChild(reihe);
+		const stand = el('div', 'fangstand');
+		box.appendChild(stand);
+		const aktionen = el('div', 'aktionen');
+		box.appendChild(aktionen);
+		const zeigeStand = () => { stand.innerHTML = `${setup.grafik.icon('fisch')} Gefangen: <b>${V.fische}</b> Fisch${V.fische === 1 ? '' : 'e'} (je 2 Taler beim Wirt)`; };
+		async function wurf(schnell) {
+			const f = schnell ? W(6) : await rollen(fisch, 6);
+			if (!schnell) await schlafen(200);
+			const d = schnell ? W(6) : await rollen(du, 6);
+			setup.audio.sfx('platsch');
+			if (f !== 6 && d >= f) { V.fische += 1; return true; }
+			return false;
+		}
+		const knoepfe = () => {
+			aktionen.innerHTML = '';
+			aktionen.appendChild(knopf('Angel auswerfen', 'primaer', async () => {
+				aktionen.innerHTML = '';
+				const ok = await wurf(false);
+				info.innerHTML = ok ? '<div class="ergebnis gut">Gefangen!</div>' : '<div class="ergebnis schlecht">Er ist dir entwischt.</div>';
+				if (ok) setup.audio.sfx('erfolg');
+				zeigeStand(); knoepfe();
+			}));
+			aktionen.appendChild(knopf('Den ganzen Nachmittag angeln (10×)', '', async () => {
+				aktionen.innerHTML = '';
+				let n = 0;
+				for (let i = 0; i < 10; i++) { if (await wurf(true)) n += 1; }
+				info.innerHTML = `<div class="ergebnis ${n ? 'gut' : 'schlecht'}">Zehn Würfe, <b>${n}</b> Fisch${n === 1 ? '' : 'e'}.</div>`;
+				zeigeStand(); knoepfe();
+			}));
+		};
+		zeigeStand();
+		knoepfe();
+		ziel.appendChild(box);
+	}
+
+	/* ---------- Daumenringen ----------
+	   Wer zuerst drei Runden gewinnt. Du: W6 + Stärke, Marcel: W6 + 3. */
+	function duell(ziel, sieg, niederlage) {
+		const h = held();
+		const box = el('div', 'probe duell');
+		box.appendChild(el('div', 'probe-titel', `Daumenringen: Wer zuerst <b>3 Runden</b> gewinnt. Du würfelst W6 + Stärke (${h.st}), Marcel W6 + 3.`));
+		const reihe = el('div', 'probe-reihe');
+		const du = wuerfelElement(6), er = wuerfelElement(6);
+		const spalte = (w, t) => { const s = el('div', 'spieler'); s.appendChild(w); s.appendChild(el('small', '', t)); return s; };
+		reihe.appendChild(spalte(du, 'Du'));
+		reihe.appendChild(spalte(er, 'Marcel'));
+		const info = el('div', 'probe-info', '');
+		reihe.appendChild(info);
+		box.appendChild(reihe);
+		const aktionen = el('div', 'aktionen');
+		box.appendChild(aktionen);
+		let ich = 0, marcel = 0;
+		const runde = async () => {
+			aktionen.innerHTML = '';
+			const a = await rollen(du, 6);
+			await schlafen(200);
+			const b = await rollen(er, 6);
+			const sa = a + h.st, sb = b + 3;
+			let text;
+			if (sa > sb) { ich += 1; text = `${sa} gegen ${sb}: Du drückst seinen Daumen nieder!`; setup.audio.sfx('treffer'); }
+			else if (sa < sb) { marcel += 1; text = `${sa} gegen ${sb}: Marcel klemmt deinen Daumen ein.`; setup.audio.sfx('verletzt'); }
+			else text = `${sa} gegen ${sb}: Keiner gibt nach.`;
+			info.innerHTML = `<div class="ergebnis">${text}</div><div>Stand: <b>${ich} : ${marcel}</b></div>`;
+			if (ich >= 3) { setup.audio.sfx('sieg'); aktionen.appendChild(knopf('Weiter', 'primaer', () => Engine.play(sieg))); }
+			else if (marcel >= 3) { setup.audio.sfx('fehlschlag'); aktionen.appendChild(knopf('Weiter', 'primaer', () => Engine.play(niederlage))); }
+			else aktionen.appendChild(knopf('Nächste Runde', 'primaer', runde));
+		};
+		aktionen.appendChild(knopf('Daumen hoch!', 'primaer', runde));
+		if (h.erzaehlmodus) aktionen.appendChild(knopf('Überspringen (Sieg)', 'leise', () => Engine.play(sieg)));
+		ziel.appendChild(box);
+	}
+
+	/* ---------- Rätsel ----------
+	   Eingabefeld; Groß-/Kleinschreibung, Artikel und Leerzeichen sind egal. */
+	function raetsel(ziel, loesungen, richtig, falsch) {
+		const box = el('div', 'probe raetsel');
+		box.innerHTML = '<div class="probe-titel">Deine Antwort (ein Wort):</div>';
+		const feld = el('input', 'raetsel-feld');
+		feld.type = 'text'; feld.maxLength = 30; feld.autocomplete = 'off';
+		box.appendChild(feld);
+		const aktionen = el('div', 'aktionen');
+		box.appendChild(aktionen);
+		const pruefen = () => {
+			const a = feld.value.toLowerCase().trim().replace(/^(der|die|das|ein|eine|einen)\s+/, '').replace(/[^a-zäöüß]/g, '');
+			if (!a) { feld.focus(); return; }
+			const ok = loesungen.some(l => l.toLowerCase() === a);
+			setup.audio.sfx(ok ? 'erfolg' : 'fehlschlag');
+			Engine.play(ok ? richtig : falsch);
+		};
+		feld.addEventListener('keydown', e => { if (e.key === 'Enter') pruefen(); });
+		aktionen.appendChild(knopf('Antworten', 'primaer', pruefen));
+		ziel.appendChild(box);
+	}
+
+	/* ---------- Countdown ----------
+	   Läuft die Zeit ab, geht es zur Passage. Im Erzählmodus läuft keine Uhr. */
+	function countdown(ziel, sekunden, passage) {
+		if (held() && held().erzaehlmodus) return;
+		const box = el('div', 'countdown', `Die Crew entscheidet in <b>${sekunden}</b> Sekunden!`);
+		ziel.appendChild(box);
+		const titel = State.passage;
+		let rest = sekunden;
+		const uhr = setInterval(() => {
+			if (State.passage !== titel || !document.body.contains(box)) { clearInterval(uhr); return; }
+			rest -= 1;
+			box.querySelector('b').textContent = rest;
+			if (rest <= 3) { box.classList.add('knapp'); setup.audio.sfx('klick'); }
+			if (rest <= 0) { clearInterval(uhr); Engine.play(passage); }
+		}, 1000);
+	}
+
 	setup.regeln = {
 		W, WERTE, KLASSEN, ELEMENTE, EIGENSCHAFTEN, GEGNER, GEGENSTAENDE, SLOTS,
 		held, lpMax, abwehr, lpAendern, aktualisieren, toast, el, knopf,
 		probe, Kampf, charaktererstellung, heldenbogen, wuerfelElement, rollen,
-		anzahl, hat, gib, nimm, anlegen, ablegen, benutzen, rast, aufstiegAuswahl, gluecksspiel
+		anzahl, hat, gib, nimm, anlegen, ablegen, benutzen, rast, aufstiegAuswahl, gluecksspiel,
+		HELFER, leihen, zurueckgeben, wertPlus, angeln, duell, raetsel, countdown
 	};
 	setup.hat = hat;
 	setup.anzahl = anzahl;
@@ -2271,7 +2686,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			let flucht;
 			for (const a of rest) {
 				if (a === 'gegnerzuerst' || a === 'ueberraschung') opt[a] = true;
-				else flucht = a;
+				else if (String(a).indexOf('helfer:') === 0) opt.helfer = String(a).slice(7).split('+').filter(Boolean);
+				else if (a) flucht = a;
 			}
 			opt.flucht = !!flucht;
 			const ids = String(gegner).split('+').map(s => s.trim());
@@ -2331,6 +2747,62 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			this.output.appendChild(ziel);
 			R().gluecksspiel(ziel);
 		}
+	});
+
+	/* <<leihen "saebel">> leiht eine Waffe (ersetzt die eigene), <<zurueckgeben "saebel">> */
+	Macro.add('leihen', {
+		handler() {
+			const g = R().GEGENSTAENDE[this.args[0]];
+			if (!g) return this.error('Unbekannter Gegenstand: ' + this.args[0]);
+			R().leihen(this.args[0]);
+			ausgabe(this, `<div class="karte">${setup.grafik.icon(g.icon, 'gross')}<div><b>${g.name}</b> <small>(geliehen)</small><br>${g.text}<br><small>Du trägst ihn jetzt als Waffe. Deine eigene Waffe bekommst du danach zurück.</small></div></div>`);
+		}
+	});
+	Macro.add('zurueckgeben', {
+		handler() { R().zurueckgeben(this.args[0]); }
+	});
+
+	/* <<wertplus "st">> +1 auf einen Wert */
+	Macro.add('wertplus', {
+		handler() {
+			const k = this.args[0];
+			if (!R().WERTE[k]) return this.error('Unbekannter Wert: ' + k);
+			R().wertPlus(k);
+			const h = R().held();
+			ausgabe(this, `<div class="spielleiter">${R().WERTE[k]} <b>+1</b> → jetzt ${h[k]}.</div>`);
+		}
+	});
+
+	Macro.add('angeln', {
+		handler() { const z = document.createElement('div'); this.output.appendChild(z); R().angeln(z); }
+	});
+
+	/* <<duell "Sieg" "Niederlage">> Daumenringen */
+	Macro.add('duell', {
+		handler() { const z = document.createElement('div'); this.output.appendChild(z); R().duell(z, this.args[0], this.args[1]); }
+	});
+
+	/* <<raetsel "echo|echos" "Richtig" "Falsch">> */
+	Macro.add('raetsel', {
+		handler() {
+			const z = document.createElement('div'); this.output.appendChild(z);
+			R().raetsel(z, String(this.args[0]).split('|'), this.args[1], this.args[2]);
+		}
+	});
+
+	/* Eingegebene Namen: nur Buchstaben, Ziffern, Leerzeichen, Bindestrich, Apostroph; max. 24 Zeichen */
+	setup.nameSaeubern = function (t) {
+		return String(t || '').replace(/[^0-9A-Za-zÀ-ÖØ-öø-ÿ' -]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+	};
+
+	/* <<countdown 10 "Passage">> */
+	Macro.add('countdown', {
+		handler() { const z = document.createElement('div'); this.output.appendChild(z); R().countdown(z, Number(this.args[0]) || 10, this.args[1]); }
+	});
+
+	/* <<portrait "oger">> oger | troll | pirat | kapitaen */
+	Macro.add('portrait', {
+		handler() { ausgabe(this, `<div class="portrait-rahmen">${setup.grafik.portrait(this.args[0])}</div>`); }
 	});
 
 	Macro.add('goblinbild', {
@@ -2509,7 +2981,10 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 })();</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null&gt;&gt;
 &lt;&lt;set $aufgabe to 0, $met to 0, $wald to 0, $beute to &quot;&quot;, $loran to false, $loranAuftrag to false&gt;&gt;
-&lt;&lt;set $vogelGeschlagen to false, $dameBeleidigt to false, $skelettBeraubt to false, $tuerEingetreten to false, $dorfGesehen to false, $dameBesucht to false&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;set $vogelGeschlagen to false, $dameBeleidigt to false, $skelettBeraubt to false, $tuerEingetreten to false, $dorfGesehen to false, $dameBesucht to false&gt;&gt;
+&lt;&lt;set $oger to false, $trollKampf to false, $kiste to 0, $fische to 0, $fischerdorf to false, $taverneBesucht to false, $kapitaenGetroffen to false&gt;&gt;
+&lt;&lt;set $hilfe to false, $seil to false, $unterDeck to false, $frage to false, $raetselNr to 1, $daumen to false, $daumenSieg to false, $grogKotze to false, $kapitaenLob to false&gt;&gt;
+&lt;&lt;set $helferGenutzt to {}, $piraten to &quot;&quot;, $schatz to false, $junge to false, $stadt to &quot;Lanzier&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Zum Titelbild&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="StoryAuthor" tags="" position="550,100" size="100,100">&lt;span class=&quot;untertitel&quot;&gt;Ein Spielbuch&lt;/span&gt;</tw-passagedata><tw-passagedata pid="5" name="Kurzregeln" tags="" position="100,825" size="100,100">&lt;div class=&quot;kurzregeln&quot;&gt;
 &#39;&#39;Entscheiden:&#39;&#39; Klicke auf eine der Möglichkeiten. Gute und böse Taten verschieben deine Gesinnung zwischen Mond und Sonne. Die Welt merkt sich das.
 
@@ -2880,21 +3355,21 @@ Als du mit gesenktem Blick weitergehst, entdeckst du plötzlich etwas Glitzernde
 
 &lt;div class=&quot;spielleiter&quot;&gt;Ein &#39;&#39;Glückswurf&#39;&#39;: Hier zählt nur der Würfel.&lt;/div&gt;
 
-&lt;&lt;probe &quot;&quot; 11 &quot;Ich hatte Glück&quot; &quot;Ich hatte kein Glück&quot; &quot;Ich hatte so gar kein Glück&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="56" name="Ich hatte Glück" tags="bgm-wald" position="100,3450" size="100,100">Du bückst dich und findest einen leicht angerosteten, aber noch wertvollen Taler. Zufrieden grinsend steckst du ihn ein und gehst stolz wie Oskar weiter deines Weges.
+&lt;&lt;probe &quot;&quot; 11 &quot;Ich hatte Glück&quot; &quot;Ich hatte kein Glück&quot; &quot;Ich hatte so gar kein Glück&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="56" name="Ich hatte Glück" tags="bgm-wald" position="625,3275" size="100,100">Du bückst dich und findest einen leicht angerosteten, aber noch wertvollen Taler. Zufrieden grinsend steckst du ihn ein und gehst stolz wie Oskar weiter deines Weges.
 
 &lt;&lt;taler 1&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ok, ich gehe weiter]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="57" name="Ich hatte kein Glück" tags="bgm-wald" position="275,3450" size="100,100">Du hattest auf einen Taler gehofft, aber es war nur die Sonne, die sich in einem kleinen Rinnsal spiegelt. Enttäuscht gehst du weiter deines Weges.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="57" name="Ich hatte kein Glück" tags="bgm-wald" position="800,3275" size="100,100">Du hattest auf einen Taler gehofft, aber es war nur die Sonne, die sich in einem kleinen Rinnsal spiegelt. Enttäuscht gehst du weiter deines Weges.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Och menno!|Ok, ich gehe weiter]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="58" name="Ich hatte so gar kein Glück" tags="bgm-wald" position="450,3450" size="100,100">Du bist felsenfest überzeugt, dass dort ein Taler liegt. Euphorisch und mit zu viel Schwung beugst du dich hinunter, verlierst das Gleichgewicht und fällst mit dem Gesicht voran auf den dreckigen Trampelpfad. Wehgetan hast du dir nicht, aber nun hast du ein dreckiges Gesicht, in das dir langsam die Schamesröte steigt. Hoffentlich hat dich niemand gesehen. Und ein Taler war es auch nicht.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="58" name="Ich hatte so gar kein Glück" tags="bgm-wald" position="975,3275" size="100,100">Du bist felsenfest überzeugt, dass dort ein Taler liegt. Euphorisch und mit zu viel Schwung beugst du dich hinunter, verlierst das Gleichgewicht und fällst mit dem Gesicht voran auf den dreckigen Trampelpfad. Wehgetan hast du dir nicht, aber nun hast du ein dreckiges Gesicht, in das dir langsam die Schamesröte steigt. Hoffentlich hat dich niemand gesehen. Und ein Taler war es auch nicht.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Och menno!|Ok, ich gehe weiter]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="59" name="Ok, ich gehe weiter" tags="bgm-wald" position="625,3450" size="100,100">Ein bisschen gekränkt gehst du weiter. Wieder bist du seit Stunden unterwegs und tief in Gedanken versunken, als du plötzlich ein Tier auf dem Trampelpfad liegen siehst. Ein paar Schritte näher erkennst du einen Wolf. Ist es der Wolf von gestern? Nein, unmöglich. Der wäre nicht so weit gelaufen, um dann hier zu sterben.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="59" name="Ok, ich gehe weiter" tags="bgm-wald" position="100,3450" size="100,100">Ein bisschen gekränkt gehst du weiter. Wieder bist du seit Stunden unterwegs und tief in Gedanken versunken, als du plötzlich ein Tier auf dem Trampelpfad liegen siehst. Ein paar Schritte näher erkennst du einen Wolf. Ist es der Wolf von gestern? Nein, unmöglich. Der wäre nicht so weit gelaufen, um dann hier zu sterben.
 
 Du gehst näher an den toten Körper heran. Als du nur noch eine Armlänge entfernt bist, bemerkst du etwas Seltsames. Der Körper bewegt sich auf merkwürdige Weise, als regte sich etwas in seinen Gedärmen, dabei sieht er tot und zerfallen aus. Irgendetwas stimmt hier nicht!
 
@@ -2903,40 +3378,40 @@ Bevor du den Gedanken zu Ende denken kannst, springt schon ein Goblin aus dem Ka
 
 &lt;div class=&quot;spielleiter&quot;&gt;Eine &#39;&#39;Geschick-Probe&#39;&#39;.&lt;/div&gt;
 
-&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich konnte dem Goblin ausweichen&quot; &quot;Ich konnte dem Goblin nicht ausweichen&quot; &quot;Der Goblin hat mich umgerissen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="60" name="Ich konnte dem Goblin ausweichen" tags="bgm-kampf" position="800,3450" size="100,100">Geschickt machst du einen Schritt zur Seite und machst dich bereit. Überrascht von deiner Gewandtheit ist der Goblin einen Moment lang überfordert. Du hast den ersten Schlag!
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich konnte dem Goblin ausweichen&quot; &quot;Ich konnte dem Goblin nicht ausweichen&quot; &quot;Der Goblin hat mich umgerissen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="60" name="Ich konnte dem Goblin ausweichen" tags="bgm-kampf" position="100,3625" size="100,100">Geschickt machst du einen Schritt zur Seite und machst dich bereit. Überrascht von deiner Gewandtheit ist der Goblin einen Moment lang überfordert. Du hast den ersten Schlag!
 
-&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="61" name="Ich konnte dem Goblin nicht ausweichen" tags="bgm-kampf" position="975,3450" size="100,100">Der Goblin hat dich völlig überrumpelt. Bevor du reagieren kannst, greift er dich schon an.
+&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="61" name="Ich konnte dem Goblin nicht ausweichen" tags="bgm-kampf" position="275,3625" size="100,100">Der Goblin hat dich völlig überrumpelt. Bevor du reagieren kannst, greift er dich schon an.
 
-&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="62" name="Der Goblin hat mich umgerissen" tags="bgm-kampf" position="1150,3450" size="100,100">Völlig perplex fällst du hin, als der Goblin dich anspringt.
+&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="62" name="Der Goblin hat mich umgerissen" tags="bgm-kampf" position="450,3625" size="100,100">Völlig perplex fällst du hin, als der Goblin dich anspringt.
 
 &lt;&lt;wunde 1 6&gt;&gt;
 
-&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="63" name="Der Goblin hat mich besiegt" tags="bgm-titel" position="1325,3450" size="100,100">&lt;&lt;goblinbild&gt;&gt;\
+&lt;&lt;kampf &quot;goblin&quot; &quot;Ich habe den Goblin besiegt&quot; &quot;Der Goblin hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="63" name="Der Goblin hat mich besiegt" tags="bgm-titel" position="100,3800" size="100,100">&lt;&lt;goblinbild&gt;&gt;\
 Du liegst am Boden und spuckst Blut, während der Goblin dir dein Hab und Gut abnimmt. Du hörst sein dreckiges Lachen und siehst ihn vor Freude tanzen, dann wird dir schwarz vor Augen …
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="64" name="Ich habe den Goblin besiegt" tags="bgm-wald" position="1500,3450" size="100,100">Gerade als der Goblin zum letzten Schlag ausholt, weichst du gekonnt zur Seite aus. Er gerät ins Straucheln. Du erkennst deine Chance und triffst ihn mit letzter Kraft an der Schläfe. Ein kurzer Schrei, dann ist es aus mit ihm.
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="64" name="Ich habe den Goblin besiegt" tags="bgm-wald" position="275,3800" size="100,100">Gerade als der Goblin zum letzten Schlag ausholt, weichst du gekonnt zur Seite aus. Er gerät ins Straucheln. Du erkennst deine Chance und triffst ihn mit letzter Kraft an der Schläfe. Ein kurzer Schrei, dann ist es aus mit ihm.
 
 Du hast den Kampf gewonnen. Herzlichen Glückwunsch! Du durchsuchst den Goblin.
 
-&lt;&lt;probe &quot;&quot; 11 &quot;Der Goblin hatte Taler dabei&quot; &quot;Der Goblin hatte nichts dabei&quot; &quot;Ich habe beim Goblin einen Taler verloren&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="65" name="Der Goblin hatte Taler dabei" tags="bgm-wald" position="1675,3450" size="100,100">Schwer atmend, aber froh, überlebt zu haben, durchsuchst du den leblosen Körper. Viel hat er nicht, aber in einer versteckten Innentasche seiner Lumpen findest du 3 Taler. Reich an Erfahrung und Talern machst du einen kleinen Freudensprung.
+&lt;&lt;probe &quot;&quot; 11 &quot;Der Goblin hatte Taler dabei&quot; &quot;Der Goblin hatte nichts dabei&quot; &quot;Ich habe beim Goblin einen Taler verloren&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="65" name="Der Goblin hatte Taler dabei" tags="bgm-wald" position="100,3975" size="100,100">Schwer atmend, aber froh, überlebt zu haben, durchsuchst du den leblosen Körper. Viel hat er nicht, aber in einer versteckten Innentasche seiner Lumpen findest du 3 Taler. Reich an Erfahrung und Talern machst du einen kleinen Freudensprung.
 
 &lt;&lt;taler 3&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lasse den Goblin hinter mir]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="66" name="Der Goblin hatte nichts dabei" tags="bgm-wald" position="1850,3450" size="100,100">Du durchsuchst seinen leblosen Körper, doch außer den Fetzen, die er als Kleidung trägt, hat er nichts dabei. Gewonnen hast du nur dein Leben und etwas Erfahrung. Das ist ja auch was.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="66" name="Der Goblin hatte nichts dabei" tags="bgm-wald" position="275,3975" size="100,100">Du durchsuchst seinen leblosen Körper, doch außer den Fetzen, die er als Kleidung trägt, hat er nichts dabei. Gewonnen hast du nur dein Leben und etwas Erfahrung. Das ist ja auch was.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lasse den Goblin hinter mir]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="67" name="Ich habe beim Goblin einen Taler verloren" tags="bgm-wald" position="2025,3450" size="100,100">Du hoffst auf etwas Brauchbares oder gar Wertvolles, doch der Goblin hat nichts dabei. Du wühlst so stürmisch in seinen Lumpen herum, dass du nicht bemerkst, wie dir selbst ein Taler aus der Tasche fällt. Enttäuscht über die ausbleibende Beute schnaufst du und ärgerst dich.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="67" name="Ich habe beim Goblin einen Taler verloren" tags="bgm-wald" position="450,3975" size="100,100">Du hoffst auf etwas Brauchbares oder gar Wertvolles, doch der Goblin hat nichts dabei. Du wühlst so stürmisch in seinen Lumpen herum, dass du nicht bemerkst, wie dir selbst ein Taler aus der Tasche fällt. Enttäuscht über die ausbleibende Beute schnaufst du und ärgerst dich.
 
 &lt;&lt;taler -1&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lasse den Goblin hinter mir]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="68" name="Ich lasse den Goblin hinter mir" tags="bgm-wald" position="2200,3450" size="100,100">Du lässt den toten Goblin zurück. „Sollen ihn doch die Wölfe holen!“, denkst du dir. Der Kampf war anstrengend, und dein ganzer Körper zittert noch. Trotzdem setzt du tapfer einen Fuß vor den anderen. Du musst schließlich weiter!
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="68" name="Ich lasse den Goblin hinter mir" tags="bgm-wald" position="100,4150" size="100,100">Du lässt den toten Goblin zurück. „Sollen ihn doch die Wölfe holen!“, denkst du dir. Der Kampf war anstrengend, und dein ganzer Körper zittert noch. Trotzdem setzt du tapfer einen Fuß vor den anderen. Du musst schließlich weiter!
 
 Der Himmel zieht langsam zu, und das schöne Wetter weicht einem diesigen, dunklen Grau. Noch regnet es nicht, du solltest dich also beeilen. Jetzt nass zu werden, wäre so ziemlich das Schlimmste, was dir passieren kann. Deine Schritte werden schneller. Egal wohin, egal wie anstrengend: Ein Dach über dem Kopf muss her.
 
@@ -2946,7 +3421,7 @@ Dort angekommen, siehst du dich um. Der Pfad führt geradewegs hindurch. Es sche
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe durch den Bergpass]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="69" name="Ich gehe durch den Bergpass" tags="bgm-wald" position="2375,3450" size="100,100">Es ist etwas beengt, aber nicht so eng, dass du nicht normal gehen könntest. Neben dir hätten noch zwei beleibte Krieger Platz. Über dir ragen Felsen und Steinvorsprünge auf. Der Berg ist riesig, und vom Himmel siehst du nur noch einen dünnen, grauen Streifen. Es riecht modrig und nach nassem Gestein.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="69" name="Ich gehe durch den Bergpass" tags="bgm-wald" position="100,4325" size="100,100">Es ist etwas beengt, aber nicht so eng, dass du nicht normal gehen könntest. Neben dir hätten noch zwei beleibte Krieger Platz. Über dir ragen Felsen und Steinvorsprünge auf. Der Berg ist riesig, und vom Himmel siehst du nur noch einen dünnen, grauen Streifen. Es riecht modrig und nach nassem Gestein.
 
 Als du fasziniert in die Höhe schaust, steigt dir plötzlich der Duft von frisch gebackenem Brot in die Nase. Erst zweifelst du an deinem Verstand, doch dann riechst du neben dem Brot auch geräucherten Fisch und gebratenes Fleisch. Schnuppernd folgst du dem Weg und hörst plötzlich Geräusche: Hämmern auf Holz, das metallische Krachen eines Schmiedehammers auf dem Amboss, Kindergeschrei und jede Menge Tiere. Du beeilst dich und kannst den Ausgang schon erkennen.
 
@@ -2959,7 +3434,7 @@ Als du aus dem schmalen Pass trittst, musst du kurz die Augen schließen. Nach d
 [[… zur Taverne|Zur Taverne]]
 [[… einmal ums Dorf, um dich umzusehen|Einmal ums Dorf]]
 [[… zu der Dame, die am Bach ihre Wäsche wäscht|Zu der Dame am Bach]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="70" name="Einmal ums Dorf" tags="bgm-wald" position="2550,3450" size="100,100">&lt;&lt;set $dorfGesehen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="70" name="Einmal ums Dorf" tags="bgm-wald" position="100,4500" size="100,100">&lt;&lt;set $dorfGesehen to true&gt;&gt;\
 Schon auf den ersten Blick fällt dir auf, dass das Dorf eher klein ist. Du entscheidest dich also für einen kurzen Spaziergang, der nicht allzu lange dauern dürfte. Dein Weg führt dich an Weizen- und Gerstenfeldern vorbei, deren Ähren in der Sonne golden glänzen, an umzäunten Wiesen, auf denen Kühe und Schafe zufrieden grasen, und an einem kleinen Bach. Er fließt direkt am Dorf vorbei und ist wohl die wichtigste Wasserquelle der Bewohner. Du stellst dir vor, wie Kinder mutig von Ufer zu Ufer springen, Waschweiber den neuesten Klatsch verbreiten und so mancher Ehemann in Ruhe die Angel auswirft.
 
 Dieser kleine Flecken Erde, umringt von Bergen und dadurch vor Gefahren geschützt, dazu der praktisch gelegene Bach: Der Ort ist wie geschaffen für ein kleines, friedliches Dorf. Fast so, als hätte der Schöpfer selbst dieses kleine Stück Paradies genau dafür erschaffen.
@@ -2973,7 +3448,7 @@ Nach wenigen Minuten bist du wieder an deinem Ausgangspunkt. Erleichtert und gut
 &lt;div class=&quot;auswahl&quot;&gt;
 [[… zur Taverne|Zur Taverne]]
 &lt;&lt;if not $dameBesucht&gt;&gt;[[… zu der Dame am Bach|Zu der Dame am Bach]]&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="71" name="Zu der Dame am Bach" tags="bgm-wald" position="2725,3450" size="100,100">&lt;&lt;set $dameBesucht to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="71" name="Zu der Dame am Bach" tags="bgm-wald" position="275,4500" size="100,100">&lt;&lt;set $dameBesucht to true&gt;&gt;\
 Eine Frau mittleren Alters kniet am Bach und wäscht ihre Kleider. Gerade schrubbt sie ein schönes Kleid aus Seide. Du bist so versunken in das kräftige Rot des Stoffes, dass du gar nicht bemerkst, wie sie dich anspricht.
 
 „Hallo! Wie ich sehe, gefällt Euch mein Kleid?“
@@ -2982,37 +3457,37 @@ Eine Frau mittleren Alters kniet am Bach und wäscht ihre Kleider. Gerade schrub
 [[„Hallo! Ja, ich mag es sehr. Es ist schön.“|Das Kleid ist schön]]
 [[„Hallo! Geht so. Eine andere Farbe wäre besser.“|Das Kleid geht so]]
 [[„Pff! Ich frage mich nur, wie Ihr in dieses enge Kleid passt, ohne es zu zerreißen.“|Das Kleid ist zu eng]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="72" name="Das Kleid ist schön" tags="bgm-wald" position="2900,3450" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="72" name="Das Kleid ist schön" tags="bgm-wald" position="100,4675" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
 Die Dame lächelt und nickt.
 
 „Das ist sehr nett von Euch. Vielen Dank.“
 
 Sie wendet sich wieder ihrem Waschbrett zu und pfeift fröhlich vor sich hin. Sie fühlt sich gut, und dir geht es genauso.
 
-&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="73" name="Das Kleid geht so" tags="bgm-wald" position="3075,3450" size="100,100">Die Dame nickt verständnisvoll.
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="73" name="Das Kleid geht so" tags="bgm-wald" position="275,4675" size="100,100">Die Dame nickt verständnisvoll.
 
 „Nun, zum Glück müsst Ihr es ja nicht tragen. Am Ende ist es wohl Geschmackssache. Trotzdem danke für Eure ungefragte Meinung.“
 
 Ein wenig gekränkt hast du sie schon.
 
-&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="74" name="Das Kleid ist zu eng" tags="bgm-wald" position="3250,3450" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;&lt;&lt;set $dameBeleidigt to true&gt;&gt;\
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="74" name="Das Kleid ist zu eng" tags="bgm-wald" position="450,4675" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;&lt;&lt;set $dameBeleidigt to true&gt;&gt;\
 Deine Worte sind hart. Die Dame schweigt, ihr freundliches Lächeln erlischt, und sie dreht sich wieder zu ihrem Waschbrett um. Sie ist sprachlos. Deine Worte haben sie tiefer verletzt, als du gedacht hast.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich möchte mich entschuldigen]]
 [[Es ist mir egal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="75" name="Ich möchte mich entschuldigen" tags="bgm-wald" position="3425,3450" size="100,100">Beschämt siehst du zu Boden und bringst ein „Es tut mir leid. Ich habe es nicht so gemeint“ heraus.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="75" name="Ich möchte mich entschuldigen" tags="bgm-wald" position="100,4850" size="100,100">Beschämt siehst du zu Boden und bringst ein „Es tut mir leid. Ich habe es nicht so gemeint“ heraus.
 
 Die Dame dreht sich nicht um. Stattdessen reibt sie ihr Kleid nur schneller und fester über das Waschbrett. Du merkst, wie wütend sie ist. Du entschuldigst dich noch einmal. Wieder dreht sie sich nicht um, nickt aber einmal kurz. Bei ihr bist du unten durch. Vielleicht solltest du künftig vorher nachdenken, was deine Worte bei anderen anrichten.
 
-&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="76" name="Es ist mir egal" tags="bgm-wald" position="3600,3450" size="100,100">Kalt und gefühllos drehst du dich um.
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="76" name="Es ist mir egal" tags="bgm-wald" position="275,4850" size="100,100">Kalt und gefühllos drehst du dich um.
 
-&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="77" name="Zurück vom Bach" tags="" position="3775,3450" size="100,100">Du kehrst zu deinem Ausgangspunkt zurück und gehst …
+&lt;&lt;include &quot;Zurück vom Bach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="77" name="Zurück vom Bach" tags="" position="450,4850" size="100,100">Du kehrst zu deinem Ausgangspunkt zurück und gehst …
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[… zur Taverne|Zur Taverne]]
 &lt;&lt;if not $dorfGesehen&gt;&gt;[[… einmal ums Dorf, um dich umzusehen|Einmal ums Dorf]]&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="78" name="Zur Taverne" tags="bgm-titel" position="3950,3450" size="100,100">Auf dem Weg zur Taverne kommst du an ein paar spielenden Kindern vorbei.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="78" name="Zur Taverne" tags="bgm-titel" position="450,4500" size="100,100">Auf dem Weg zur Taverne kommst du an ein paar spielenden Kindern vorbei.
 
 &lt;&lt;if $held.gesinnung gte 6&gt;&gt;\
 Das jüngste, ein Mädchen von vielleicht drei Jahren, kommt zu dir gelaufen. Sie lächelt dich herzlich an und zieht einen kleinen Teddybären aus ihrer Tasche. „Den schenk ich dir!“, sagt sie, lächelt dich noch einmal an und läuft zurück zu den anderen.
@@ -3027,7 +3502,7 @@ Du wendest deinen Blick von den Kindern ab. Im selben Moment bekommst du einen B
 &lt;&lt;/if&gt;&gt;
 Du betrittst die Taverne. Die Atmosphäre ist angenehm und einladend. Du erntest ein paar neugierige Blicke, wirst aber von Gästen und Wirt freundlich begrüßt. Du trittst an den Tresen.
 
-&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="79" name="Am Tresen" tags="" position="4125,3450" size="100,100">„Hallo, $held.geschlecht! Was kann ich für Euch tun?“
+&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="79" name="Am Tresen" tags="" position="625,4675" size="100,100">„Hallo, $held.geschlecht! Was kann ich für Euch tun?“
 
 Du antwortest …
 
@@ -3039,22 +3514,22 @@ Du antwortest …
 &lt;&lt;if $aufgabe is 0&gt;&gt;[[„Habt Ihr eine Aufgabe für mich?“|Habt Ihr eine Aufgabe für mich?]]&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $aufgabe is 2&gt;&gt;[[„Ich habe die Höhle gesäubert.“|Ich habe die Höhle gesäubert]]&lt;&lt;/if&gt;&gt;
 [[„Ich hätte gern ein Zimmer.“ (10 Taler, die Geschichte geht weiter)|Ich hätte gern ein Zimmer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="80" name="Zurück zum Wirt" tags="bgm-titel" position="4300,3450" size="100,100">Du trittst wieder an den Tresen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="80" name="Zurück zum Wirt" tags="bgm-titel" position="100,5025" size="100,100">Du trittst wieder an den Tresen.
 
-&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="81" name="Wo bin ich hier?" tags="bgm-titel" position="4475,3450" size="100,100">Der Wirt kichert.
+&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="81" name="Wo bin ich hier?" tags="bgm-titel" position="625,4850" size="100,100">Der Wirt kichert.
 
 „Ihr seid in Willos, $held.geschlecht. Ein kleines, bescheidenes Dorf, tief in Sakram versteckt. Wir haben nicht viel, aber was wir haben, ist uns wichtig. Wir sind freundliche Leute. Verscherzt es Euch nicht mit uns, dann werdet Ihr einen angenehmen Aufenthalt haben. Die Händler sind offen für Verhandlungen und haben einiges im Angebot. Der Schmied dagegen hat alle Hände voll zu tun. Kaufen kann man bei ihm nichts, nur bestellen, und das kann Wochen dauern. Für jemanden, der nicht lange bleibt, ist das also nichts.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Sakram?“|Sakram?]]
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="82" name="Sakram?" tags="bgm-titel" position="4650,3450" size="100,100">Der Wirt kichert erneut.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="82" name="Sakram?" tags="bgm-titel" position="275,5025" size="100,100">Der Wirt kichert erneut.
 
 „Ihr müsst ja ziemlich durch den Wind sein. Habt es letzte Nacht wohl etwas mit dem Met übertrieben, hm? Sakram ist das Land, in dem wir uns befinden. Das solltet Ihr trotz Eures Met-Konsums noch wissen. Wie kann man das eigene Land vergessen? Geht es Euch gut? Ich fürchte, nicht.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="83" name="Ich hätte gern etwas zu essen" tags="bgm-titel" position="4825,3450" size="100,100">&lt;&lt;if $held.taler gte 2&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="83" name="Ich hätte gern etwas zu essen" tags="bgm-titel" position="800,4850" size="100,100">&lt;&lt;if $held.taler gte 2&gt;&gt;\
 Der Wirt stellt dir eine üppige Portion hin.
 
 „Das macht 2 Taler. Guten Hunger!“, wünscht er dir, bevor du ordentlich reinhaust.
@@ -3066,7 +3541,7 @@ Du kramst in deinen Taschen nach Talern. Der Wirt bemerkt es und rät dir, es ei
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="84" name="Ich hätte gern einen Krug Met" tags="bgm-titel" position="5000,3450" size="100,100">&lt;&lt;if $held.taler gte 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="84" name="Ich hätte gern einen Krug Met" tags="bgm-titel" position="975,4850" size="100,100">&lt;&lt;if $held.taler gte 1&gt;&gt;\
 &lt;&lt;set $met += 1&gt;&gt;\
 Der Wirt stellt dir einen großen Krug Met hin.
 
@@ -3083,7 +3558,7 @@ Du kramst in deinen Taschen nach Talern. Der Wirt bemerkt es und rät dir, es ei
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="85" name="Ich möchte schnell ein paar Taler verdienen" tags="bgm-titel" position="5175,3450" size="100,100">Der Wirt deutet auf einen Tisch in der Ecke. Dort sitzt ein undurchsichtiger Mann, die Hutkrempe so tief ins Gesicht gezogen, dass du es nicht erkennen kannst. Vor ihm liegen zwei Würfel. Ein Glücksspieler.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="85" name="Ich möchte schnell ein paar Taler verdienen" tags="bgm-titel" position="1150,4850" size="100,100">Der Wirt deutet auf einen Tisch in der Ecke. Dort sitzt ein undurchsichtiger Mann, die Hutkrempe so tief ins Gesicht gezogen, dass du es nicht erkennen kannst. Vor ihm liegen zwei Würfel. Ein Glücksspieler.
 
 Wortlos schiebt er dir einen Würfel hin. Die Regeln sind einfach: Jeder setzt einen Taler und wirft einen W6. Der höhere Wurf gewinnt.
 
@@ -3091,7 +3566,7 @@ Wortlos schiebt er dir einen Würfel hin. Die Regeln sind einfach: Jeder setzt e
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Genug gespielt|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="86" name="Habt Ihr eine Aufgabe für mich?" tags="bgm-titel" position="5350,3450" size="100,100">Der Wirt kichert in seinen Bart und schüttelt den Kopf.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="86" name="Habt Ihr eine Aufgabe für mich?" tags="bgm-titel" position="1325,4850" size="100,100">Der Wirt kichert in seinen Bart und schüttelt den Kopf.
 
 „Ihr immer mit Euren Aufgaben. Wollt Taler und Ausrüstung dafür. Ihr denkt alle, ich hätte etwas für Euch zu tun, als wäre ich reich und könnte jedem meine Taler zustecken und meine beste Rüstung geben.“
 
@@ -3108,7 +3583,7 @@ Du nickst dankend.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe zur Höhle!]]
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="87" name="Ich gehe zur Höhle!" tags="bgm-titel" position="5525,3450" size="100,100">&lt;&lt;set $aufgabe to 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="87" name="Ich gehe zur Höhle!" tags="bgm-titel" position="450,5025" size="100,100">&lt;&lt;set $aufgabe to 1&gt;&gt;\
 Der Wirt ahnt anscheinend, was du vorhast, und ruft dich freundlich, aber bestimmt zurück.
 
 „Ein Goblin allein ist vielleicht kein Problem, aber in größerer Zahl sind sie tödlich. Ich kenne Euch nicht, $held.geschlecht, aber Ihr solltet vorsichtig sein und Euch nicht überschätzen.“
@@ -3123,7 +3598,7 @@ Du nickst freundlich und versicherst ihm, dass du aufpassen wirst. Der Wirt läc
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Klasse! Auf ins Abenteuer!]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="88" name="Klasse! Auf ins Abenteuer!" tags="bgm-titel" position="5700,3450" size="100,100">&lt;&lt;if $held.satt&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="88" name="Klasse! Auf ins Abenteuer!" tags="bgm-titel" position="100,5200" size="100,100">&lt;&lt;if $held.satt&gt;&gt;\
 Ein wenig besorgt, aber motiviert drehst du dich um und verlässt die Taverne.
 &lt;&lt;else&gt;&gt;\
 Du willst gerade die Taverne verlassen, da knurrt dein Magen so laut, dass selbst der Wirt es hört. Er kichert erneut in seinen Bart und schüttelt den Kopf. Dann pfeift er kurz und wirft dir ein üppig belegtes Brot zu. Im Nu hast du es verputzt und bist satt. Das Abenteuer kann beginnen!
@@ -3134,20 +3609,20 @@ Du willst gerade die Taverne verlassen, da knurrt dein Magen so laut, dass selbs
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Auf zur Goblin-Höhle!]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="89" name="Auf zur Goblin-Höhle!" tags="bgm-wald" position="5875,3450" size="100,100">Du verlässt das Dorf und trittst durch den Felsspalt wieder aus dem sicheren Tal hinaus. Vor dir liegen der Trampelpfad und all die Felder von gestern. Von hier aus geht dein Abenteuer los.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="89" name="Auf zur Goblin-Höhle!" tags="bgm-wald" position="100,5375" size="100,100">Du verlässt das Dorf und trittst durch den Felsspalt wieder aus dem sicheren Tal hinaus. Vor dir liegen der Trampelpfad und all die Felder von gestern. Von hier aus geht dein Abenteuer los.
 
 Was hatte der Wirt noch gleich gesagt? Du schließt die Augen und versuchst, dich an die Wegbeschreibung zu erinnern.
 
-&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="90" name="Zurück zum Ausgangspunkt" tags="bgm-wald" position="6050,3450" size="100,100">Du stehst wieder vor dem Felsspalt. Vor dir der Trampelpfad und all die Felder von gestern. Von hier aus geht es los.
+&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="90" name="Zurück zum Ausgangspunkt" tags="bgm-wald" position="100,5900" size="100,100">Du stehst wieder vor dem Felsspalt. Vor dir der Trampelpfad und all die Felder von gestern. Von hier aus geht es los.
 
 Was hat der Wirt noch gleich gesagt?
 
-&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="91" name="Welche Richtung?" tags="" position="6225,3450" size="100,100">&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="91" name="Welche Richtung?" tags="" position="100,5550" size="100,100">&lt;div class=&quot;auswahl&quot;&gt;
 [[Ich muss Richtung Westen]]
 [[Ich muss Richtung Norden]]
 [[Ich muss Richtung Osten]]
 [[Ich muss Richtung Süden]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="92" name="Ich muss Richtung Westen" tags="bgm-wald" position="6400,3450" size="100,100">Du brichst nach Westen auf. Die Landschaft ist malerisch. Wieder scheint die Sonne, und es ist weder zu kalt noch zu warm: perfektes Wanderwetter.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="92" name="Ich muss Richtung Westen" tags="bgm-wald" position="100,5725" size="100,100">Du brichst nach Westen auf. Die Landschaft ist malerisch. Wieder scheint die Sonne, und es ist weder zu kalt noch zu warm: perfektes Wanderwetter.
 
 Mit jedem Atemzug füllt die frische Luft deine Lunge, und du kommst innerlich zur Ruhe. Solltest du hier ein Haus bauen? Ein neues Leben beginnen? Eine Familie gründen? Alle im Dorf sind so nett und freundlich. Eigentlich ein perfekter Ort.
 
@@ -3155,17 +3630,17 @@ Gedankenverloren schmiedest du Pläne und vergisst alles um dich herum. Erst als
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Ausgangspunkt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="93" name="Ich muss Richtung Norden" tags="bgm-wald" position="6575,3450" size="100,100">Du folgst dem Trampelpfad, auf dem du gestern gekommen bist, vorbei an Feldern und noch mehr Feldern. Jetzt, wo du einigermaßen ausgeruht bist und dich im Dorf gestärkt hast, findest du den Anblick gar nicht mehr so schlimm. Eigentlich könnte man hier wirklich gut wohnen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="93" name="Ich muss Richtung Norden" tags="bgm-wald" position="275,5725" size="100,100">Du folgst dem Trampelpfad, auf dem du gestern gekommen bist, vorbei an Feldern und noch mehr Feldern. Jetzt, wo du einigermaßen ausgeruht bist und dich im Dorf gestärkt hast, findest du den Anblick gar nicht mehr so schlimm. Eigentlich könnte man hier wirklich gut wohnen.
 
 In Gedanken versunken, vergeht der Tag, und ehe du dich versiehst, wird es dunkel. Norden war wohl doch nicht die richtige Richtung. Du hättest dem Wirt besser zuhören sollen.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Ausgangspunkt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="94" name="Ich muss Richtung Süden" tags="bgm-wald" position="6750,3450" size="100,100">Du drehst dich um und siehst den Felsspalt, der zum Dorf führt. Von dort kommst du gerade. Das kann also nicht die richtige Richtung sein.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="94" name="Ich muss Richtung Süden" tags="bgm-wald" position="450,5725" size="100,100">Du drehst dich um und siehst den Felsspalt, der zum Dorf führt. Von dort kommst du gerade. Das kann also nicht die richtige Richtung sein.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Ausgangspunkt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="95" name="Ich muss Richtung Osten" tags="bgm-wald" position="6925,3450" size="100,100">Du folgst den Felsen nach Osten und bist eine ganze Weile unterwegs, bevor du am Horizont einen Wald erkennst.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="95" name="Ich muss Richtung Osten" tags="bgm-wald" position="625,5725" size="100,100">Du folgst den Felsen nach Osten und bist eine ganze Weile unterwegs, bevor du am Horizont einen Wald erkennst.
 
 Bald solltest du da sein. Du gerätst ins Grübeln. Schon ein einziger Goblin hat dir zu schaffen gemacht, und nun willst du dich gleich mehreren stellen. Dir wird mulmig, und kurz überlegst du, einfach umzukehren und dem Wirt zu erzählen, du hättest keine Goblins gefunden.
 
@@ -3175,7 +3650,7 @@ Der Gedanke kommt dir noch einmal ganz kurz, doch du verwirfst ihn sofort. So fe
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe weiter zur Goblin-Höhle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="96" name="Ich gehe weiter zur Goblin-Höhle" tags="bgm-wald" position="7100,3450" size="100,100">&lt;&lt;szene &quot;duester&quot; 53&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="96" name="Ich gehe weiter zur Goblin-Höhle" tags="bgm-wald" position="275,5900" size="100,100">&lt;&lt;szene &quot;duester&quot; 53&gt;&gt;\
 Du stehst nun an einem kleinen Wald, der an die Felswand grenzt. Bis hierhin scheinst du dich richtig an die Worte des Wirts erinnert zu haben. Zumindest glaubst du das.
 
 Was tust du?
@@ -3184,7 +3659,7 @@ Was tust du?
 [[Ich betrete den Wald. Die Höhle ist im Wald!]]
 [[Ich folge weiter der Felswand. Die Höhle muss an ihrem Ende sein]]
 [[Ich schaue mich um. Irgendwo hier muss die Höhle sein]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="97" name="Ich betrete den Wald. Die Höhle ist im Wald!" tags="bgm-wald" position="7275,3450" size="100,100">&lt;&lt;set $wald to 0&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="97" name="Ich betrete den Wald. Die Höhle ist im Wald!" tags="bgm-wald" position="100,6075" size="100,100">&lt;&lt;set $wald to 0&gt;&gt;\
 Du machst dich auf in den Wald. Wie schon gestern siehst du nichts außer Bäumen, deren Laub sich langsam verfärbt. Hier und da ein Busch oder eine Lichtung, aber sonst ist dieser Wald vollkommen unspektakulär.
 
 Als die Dämmerung hereinbricht, beschleicht dich der Gedanke, dass du hier falsch sein könntest. Dabei warst du anfangs so überzeugt, dass der Wirt gesagt hatte, du sollst IN den Wald.
@@ -3192,7 +3667,7 @@ Als die Dämmerung hereinbricht, beschleicht dich der Gedanke, dass du hier fals
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe weiter durch den Wald!]]
 [[Zurück zum Ausgangspunkt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="98" name="Ich gehe weiter durch den Wald!" tags="bgm-wald" position="7450,3450" size="100,100">&lt;&lt;set $wald += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="98" name="Ich gehe weiter durch den Wald!" tags="bgm-wald" position="100,6250" size="100,100">&lt;&lt;set $wald += 1&gt;&gt;\
 &lt;&lt;if $wald gte 5&gt;&gt;\
 &lt;div class=&quot;spielleiter&quot;&gt;Okay, okay. Damit ich nicht immer wieder dasselbe erzählen muss und du endlich aus dieser Schleife herauskommst, ein Tipp: Du hast dich verlaufen. Komplett. Ausnahmsweise führe ich dich zurück, aber deine Füße werden dir das übel nehmen.&lt;/div&gt;
 
@@ -3208,7 +3683,7 @@ Du schlenderst und irrst umher. Eine ungefähre Richtung hast du zwar noch im Ko
 [[Ich gehe weiter durch den Wald!]]
 [[Zurück zum Ausgangspunkt]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="99" name="Ich folge weiter der Felswand. Die Höhle muss an ihrem Ende sein" tags="bgm-wald" position="7625,3450" size="100,100">Du folgst der Felswand, felsenfest überzeugt, dass dies der richtige Weg ist. Stundenlang spazierst du an ihr entlang und erwartest jeden Moment, die Höhle zu erblicken. Doch die Höhle kommt nicht. Warum auch? Anscheinend hast du dich geirrt und dem Wirt nicht richtig zugehört.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="99" name="Ich folge weiter der Felswand. Die Höhle muss an ihrem Ende sein" tags="bgm-wald" position="275,6075" size="100,100">Du folgst der Felswand, felsenfest überzeugt, dass dies der richtige Weg ist. Stundenlang spazierst du an ihr entlang und erwartest jeden Moment, die Höhle zu erblicken. Doch die Höhle kommt nicht. Warum auch? Anscheinend hast du dich geirrt und dem Wirt nicht richtig zugehört.
 
 Der Rückweg ist lang, anstrengend und vor allem völlig unnötig. Das schlägt dir nicht nur aufs Gemüt: Deine Beine schmerzen, und der Hunger krampft dir den Magen zusammen.
 
@@ -3216,7 +3691,7 @@ Der Rückweg ist lang, anstrengend und vor allem völlig unnötig. Das schlägt 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Ausgangspunkt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="100" name="Ich schaue mich um. Irgendwo hier muss die Höhle sein" tags="bgm-wald" position="7800,3450" size="100,100">Du siehst dich um. Zunächst kannst du nichts erkennen, doch auf den zweiten Blick fällt dir etwas auf.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="100" name="Ich schaue mich um. Irgendwo hier muss die Höhle sein" tags="bgm-wald" position="450,6075" size="100,100">Du siehst dich um. Zunächst kannst du nichts erkennen, doch auf den zweiten Blick fällt dir etwas auf.
 
 Hinter einer dichten Wand aus Büschen liegt ein versteckter Höhleneingang. Das Dickicht ist stark abgeknickt und mitgenommen. Hier geht also regelmäßig jemand ein und aus.
 
@@ -3224,7 +3699,7 @@ Du hast die Höhle der Goblins gefunden. Du rappelst dich noch einmal auf, prüf
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[… gehst in die Höhle!|Ich gehe in die Höhle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="101" name="Ich gehe in die Höhle" tags="bgm-wald" position="7975,3450" size="100,100">&lt;&lt;szene &quot;duester&quot; 59&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="101" name="Ich gehe in die Höhle" tags="bgm-wald" position="275,6250" size="100,100">&lt;&lt;szene &quot;duester&quot; 59&gt;&gt;\
 Du schiebst die Büsche beiseite und betrittst die Höhle. Ein widerlicher Gestank steigt dir in die Nase: Verwesung, Fäulnis und Schweiß. Vor allem Schweiß. Diese Goblins stinken bestialisch. Körperpflege ist für die meisten von ihnen wohl ein Fremdwort. Jetzt bist du dir jedenfalls hundertprozentig sicher, hier richtig zu sein. Du hast zwar noch nie an einem Goblin gerochen und bis gestern auch nie einen gesehen, aber dein Instinkt sagt dir, dass genau so Goblins riechen. Diesen Gestank wirst du nie wieder vergessen.
 
 Die Höhle ist dunkel. Das Einzige, was du erkennen kannst, ist ein langer Gang, der tiefer in die Dunkelheit führt. An seinem Ende scheint ein größerer Raum zu liegen, doch sicher bist du dir nicht. Das Sonnenlicht reicht nicht so weit, und dir bleiben nur Intuition und Logik. Irgendwo müssen sich die Goblins ja aufhalten.
@@ -3235,25 +3710,25 @@ Du setzt einen Fuß vor den anderen und versuchst, auf dem feuchten Steinboden n
 
 &lt;div class=&quot;spielleiter&quot;&gt;Eine &#39;&#39;Geschick-Probe&#39;&#39;.&lt;/div&gt;
 
-&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich konnte die Goblins überraschen&quot; &quot;Ich bin ausgerutscht&quot; &quot;Ich bin der Länge nach hingefallen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="102" name="Ich konnte die Goblins überraschen" tags="bgm-kampf" position="8150,3450" size="100,100">Geschickt wie ein Seiltänzer setzt du trotz deiner Angst jeden Schritt präzise und sicher. Du schleichst dich an die Goblins heran, bis du nur noch eine Handbreit hinter ihnen stehst. Sie kehren dir den Rücken zu und sind abgelenkt: Gerade plündern sie einen unglücklichen Wanderer aus.
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich konnte die Goblins überraschen&quot; &quot;Ich bin ausgerutscht&quot; &quot;Ich bin der Länge nach hingefallen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="102" name="Ich konnte die Goblins überraschen" tags="bgm-kampf" position="100,6425" size="100,100">Geschickt wie ein Seiltänzer setzt du trotz deiner Angst jeden Schritt präzise und sicher. Du schleichst dich an die Goblins heran, bis du nur noch eine Handbreit hinter ihnen stehst. Sie kehren dir den Rücken zu und sind abgelenkt: Gerade plündern sie einen unglücklichen Wanderer aus.
 
 &lt;&lt;goblinbild&gt;&gt;\
 &lt;div class=&quot;spielleiter&quot;&gt;Ein &#39;&#39;Überraschungsangriff&#39;&#39;! Dein erster Angriff trifft sicher und richtet doppelten Schaden an. Danach kämpfst du ganz normal gegen zwei Goblins. Vergiss deinen Lebenstrank nicht.&lt;/div&gt;
 
-&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="103" name="Ich bin ausgerutscht" tags="bgm-kampf" position="8325,3450" size="100,100">Deine Schritte sind unsicher, der Boden zu feucht und glitschig. Du rutschst aus, kannst dich aber gerade noch fangen. Gefallen bist du nicht, doch die Goblins haben dein „Mist!“ trotzdem gehört und ziehen ihre Waffen. Überraschen konntest du sie leider nicht.
+&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="103" name="Ich bin ausgerutscht" tags="bgm-kampf" position="275,6425" size="100,100">Deine Schritte sind unsicher, der Boden zu feucht und glitschig. Du rutschst aus, kannst dich aber gerade noch fangen. Gefallen bist du nicht, doch die Goblins haben dein „Mist!“ trotzdem gehört und ziehen ihre Waffen. Überraschen konntest du sie leider nicht.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Du hast den ersten Schlag, aber gleich zwei Goblins gegen dich. Wer noch steht, schlägt zurück.&lt;/div&gt;
 
-&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="104" name="Ich bin der Länge nach hingefallen" tags="bgm-kampf" position="8500,3450" size="100,100">Als du dich den Goblins näherst, werden deine Beine zu Butter. Du rutschst aus und klatschst mit einem lauten Knall auf den Boden. Die Goblins drehen sich verwundert um und stehen grinsend über dir, bevor du wieder auf den Beinen bist.
+&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="104" name="Ich bin der Länge nach hingefallen" tags="bgm-kampf" position="450,6425" size="100,100">Als du dich den Goblins näherst, werden deine Beine zu Butter. Du rutschst aus und klatschst mit einem lauten Knall auf den Boden. Die Goblins drehen sich verwundert um und stehen grinsend über dir, bevor du wieder auf den Beinen bist.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Die Goblins sind im Vorteil: Sie haben den ersten Schlag.&lt;/div&gt;
 
-&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="105" name="Die Goblins haben mich besiegt" tags="bgm-titel" position="8675,3450" size="100,100">&lt;&lt;goblinbild&gt;&gt;\
+&lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="105" name="Die Goblins haben mich besiegt" tags="bgm-titel" position="100,6600" size="100,100">&lt;&lt;goblinbild&gt;&gt;\
 Du liegst am Boden und spuckst Blut, während die Goblins dir dein Hab und Gut abnehmen. Du hörst ihr dreckiges Lachen und siehst sie vor Freude tanzen, dann wird dir schwarz vor Augen …
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="106" name="Ich konnte die Goblins besiegen" tags="bgm-kampf" position="8850,3450" size="100,100">Das war kein leichter Kampf. Ganz und gar nicht. Trotzdem hast du ihn gewonnen. Schwer atmend und völlig außer Puste hältst du einen Moment inne. Die beiden Goblins liegen tot vor dir, und du kannst kaum glauben, dass du es wirklich geschafft hast.
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="106" name="Ich konnte die Goblins besiegen" tags="bgm-kampf" position="275,6600" size="100,100">Das war kein leichter Kampf. Ganz und gar nicht. Trotzdem hast du ihn gewonnen. Schwer atmend und völlig außer Puste hältst du einen Moment inne. Die beiden Goblins liegen tot vor dir, und du kannst kaum glauben, dass du es wirklich geschafft hast.
 
 Du hast dich gerade beruhigt und willst dich umsehen, da hörst du hinter dir ein schleifendes Geräusch. Noch bevor du dich umdrehst, hörst du das wütende Schnaufen eines Goblins.
 
@@ -3262,12 +3737,12 @@ Vor dir steht ein Goblin mit einer schweren Keule. Er ist angeschlagen. Sehr ang
 
 Eines steht jedenfalls fest: Dieser Goblin ist richtig sauer. Der Anblick seiner toten Freunde macht es nicht besser. Mit einem Zornesschrei springt er auf dich zu. Du hast den ersten Schlag.
 
-&lt;&lt;kampf &quot;goblinWuetend&quot; &quot;Ich habe den wütenden Goblin besiegt&quot; &quot;Der wütende Goblin hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="107" name="Der wütende Goblin hat mich besiegt" tags="bgm-titel" position="9025,3450" size="100,100">&lt;&lt;goblinbild &quot;wuetend&quot;&gt;&gt;\
+&lt;&lt;kampf &quot;goblinWuetend&quot; &quot;Ich habe den wütenden Goblin besiegt&quot; &quot;Der wütende Goblin hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="107" name="Der wütende Goblin hat mich besiegt" tags="bgm-titel" position="100,6775" size="100,100">&lt;&lt;goblinbild &quot;wuetend&quot;&gt;&gt;\
 Du liegst am Boden und spuckst Blut, während der Goblin dir dein Hab und Gut abnimmt. Du hörst sein dreckiges Lachen und siehst ihn vor Freude tanzen, dann wird dir schwarz vor Augen …
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="108" name="Ich habe den wütenden Goblin besiegt" tags="bgm-wald" position="9200,3450" size="100,100">&lt;&lt;set $aufgabe to 2&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="108" name="Ich habe den wütenden Goblin besiegt" tags="bgm-wald" position="275,6775" size="100,100">&lt;&lt;set $aufgabe to 2&gt;&gt;\
 Das war knapp, sehr knapp. Der vorherige Kampf hat dir schon schwer zugesetzt, und dieser hinterhältige Angriff hätte dir fast den Rest gegeben. Für Freude, Erleichterung oder Stolz ist jetzt keine Zeit. Der Schrecken sitzt dir noch zu tief in den Knochen.
 
 Du atmest ein paarmal tief ein und aus, um dein pochendes Herz zu beruhigen. Jetzt hast du endlich Zeit, dich umzusehen und deine Beute zu begutachten.
@@ -3281,7 +3756,7 @@ Viel zu holen gibt es nicht. Außer dem Stroh, den toten Goblins und … Dreck g
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich mache mich auf den Rückweg]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="109" name="Ich mache mich auf den Rückweg" tags="bgm-wald" position="9375,3450" size="100,100">Du schüttelst Staub, Dreck und Blut von dir ab, freust dich über deine Beute und verlässt siegreich die Höhle. Dieser Kampf war wirklich nicht leicht, und du hast ihn mit Bravour gemeistert. Sehr gut gemacht, $held.name!
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="109" name="Ich mache mich auf den Rückweg" tags="bgm-wald" position="100,6950" size="100,100">Du schüttelst Staub, Dreck und Blut von dir ab, freust dich über deine Beute und verlässt siegreich die Höhle. Dieser Kampf war wirklich nicht leicht, und du hast ihn mit Bravour gemeistert. Sehr gut gemacht, $held.name!
 
 Doch ein Schild und ein paar Taler sind nicht alles, was du gewonnen hast. Mit dem Sieg über drei Goblins hast du einiges an Erfahrung gesammelt.
 
@@ -3289,21 +3764,21 @@ Doch ein Schild und ein paar Taler sind nicht alles, was du gewonnen hast. Mit d
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="110" name="Ich gehe zurück zum Wirt" tags="bgm-titel" position="9550,3450" size="100,100">Als du die Taverne betrittst, blickt der Wirt überrascht auf.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="110" name="Ich gehe zurück zum Wirt" tags="bgm-titel" position="100,7125" size="100,100">Als du die Taverne betrittst, blickt der Wirt überrascht auf.
 
-&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="111" name="Ich habe die Höhle gesäubert" tags="bgm-titel" position="9725,3450" size="100,100">&lt;&lt;set $aufgabe to 3&gt;&gt;\
+&lt;&lt;include &quot;Am Tresen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="111" name="Ich habe die Höhle gesäubert" tags="bgm-titel" position="1500,4850" size="100,100">&lt;&lt;set $aufgabe to 3&gt;&gt;\
 Der Wirt nickt lächelnd und sichtlich erleichtert.
 
 „Gut gemacht, $held.geschlecht. Hätte nicht gedacht, dass Ihr es wirklich schafft. Goblins können gemein und gefährlich sein, auch wenn sie nicht so aussehen. Ich hoffe, die Sache hat sich für Euch gelohnt. Wie gesagt, eine Belohnung habe ich nicht. Aber der Trank war ja schon etwas. Und natürlich die Beute aus der Höhle.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Vielen Dank. Ich habe aber noch ein Anliegen.“|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="112" name="Ich hätte gern ein Zimmer" tags="bgm-titel" position="9900,3450" size="100,100">&lt;div class=&quot;spielleiter&quot;&gt;&#39;&#39;Vorsicht!&#39;&#39; Wenn du jetzt schlafen gehst, geht die Geschichte weiter. &lt;&lt;if $aufgabe lt 2&gt;&gt;Die Aufgabe des Wirts kannst du dann nicht mehr erledigen, und auch&lt;&lt;else&gt;&gt;Auch&lt;&lt;/if&gt;&gt; der Glücksspieler ist morgen nicht mehr da. Bist du dir &#39;&#39;wirklich sicher&#39;&#39;?&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="112" name="Ich hätte gern ein Zimmer" tags="bgm-titel" position="1675,4850" size="100,100">&lt;div class=&quot;spielleiter&quot;&gt;&#39;&#39;Vorsicht!&#39;&#39; Wenn du jetzt schlafen gehst, geht die Geschichte weiter. &lt;&lt;if $aufgabe lt 2&gt;&gt;Die Aufgabe des Wirts kannst du dann nicht mehr erledigen, und auch&lt;&lt;else&gt;&gt;Auch&lt;&lt;/if&gt;&gt; der Glücksspieler ist morgen nicht mehr da. Bist du dir &#39;&#39;wirklich sicher&#39;&#39;?&lt;/div&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ja, ich hätte jetzt wirklich gern ein Zimmer]]
 [[Lieber noch nicht|Zurück zum Wirt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="113" name="Ja, ich hätte jetzt wirklich gern ein Zimmer" tags="bgm-titel" position="10075,3450" size="100,100">&lt;&lt;if $held.taler gte 10&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="113" name="Ja, ich hätte jetzt wirklich gern ein Zimmer" tags="bgm-titel" position="625,5025" size="100,100">&lt;&lt;if $held.taler gte 10&gt;&gt;\
 Der Wirt nickt.
 
 „Das macht 10 Taler. Ich wünsche eine angenehme Nacht“, brummt er, bevor du dein Zimmer aufsuchst.
@@ -3321,7 +3796,7 @@ Du kramst in deinen Taschen, aber für ein Zimmer reicht es nicht. Du hast nur $
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
 [[Dann schlafe ich eben im Stall|Im Stall schlafen]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="114" name="Ich betrete mein Zimmer" tags="bgm-titel" position="10250,3450" size="100,100">&lt;&lt;if $met gte 6&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="114" name="Ich betrete mein Zimmer" tags="bgm-titel" position="275,5200" size="100,100">&lt;&lt;if $met gte 6&gt;&gt;\
 Du hättest nicht so viel Met trinken sollen. Als du zur Ruhe kommen willst, dreht sich das kleine Kämmerchen um dich, und es dauert lange, bis du einschläfst. Die Nacht ist nicht besonders erholsam.
 
 &lt;&lt;rast 50&gt;&gt;
@@ -3332,17 +3807,17 @@ Du hast einen aufregenden und anstrengenden Tag hinter dir. Kaum liegst du unter
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if $held.gesinnung lte -7&gt;&gt;[[Gute Nacht!|Eine Gestalt am Fußende]]&lt;&lt;else&gt;&gt;[[Gute Nacht!|Zum nächsten Morgen]]&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="115" name="Im Stall schlafen" tags="bgm-titel" position="10425,3450" size="100,100">Der Stall riecht nach Heu und Tier, und eine Kuh beäugt dich misstrauisch. Du gräbst dich ins Stroh. Gemütlich ist es nicht, aber warm.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="115" name="Im Stall schlafen" tags="bgm-titel" position="450,5200" size="100,100">Der Stall riecht nach Heu und Tier, und eine Kuh beäugt dich misstrauisch. Du gräbst dich ins Stroh. Gemütlich ist es nicht, aber warm.
 
 &lt;&lt;rast 50&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if $held.gesinnung lte -7&gt;&gt;[[Gute Nacht!|Eine Gestalt am Fußende]]&lt;&lt;else&gt;&gt;[[Gute Nacht!|Zum nächsten Morgen]]&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="116" name="Eine Gestalt am Fußende" tags="bgm-titel" position="10600,3450" size="100,100">&lt;&lt;szene &quot;nacht&quot; 67&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="116" name="Eine Gestalt am Fußende" tags="bgm-titel" position="275,5375" size="100,100">&lt;&lt;szene &quot;nacht&quot; 67&gt;&gt;\
 Du schläfst unruhig. Du wälzt dich hin und her und schwitzt. Als du plötzlich aufwachst, bemerkst du eine schwarze Gestalt zu deinen Füßen. Sie steht einfach nur da und sieht dich an. Sie ist ganz in Schwarz gekleidet, trägt einen Ledermantel und einen Schal, der ihr Gesicht verbirgt. Es herrscht eine lange, unangenehme Stille, nur unterbrochen vom lauten Atem der Gestalt. Bedrohlich oder angriffslustig wirkt sie nicht. Eher geduldig. Wartend.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Was willst du?“|Was willst du?]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="117" name="Was willst du?" tags="bgm-titel" position="10775,3450" size="100,100">Die Gestalt reagiert nicht. Du fragst erneut. Da tritt sie einen Schritt näher und steht nun neben deinem Bett. Langsam beugt sie sich zu dir herunter. Dir läuft ein kalter Schauer über den Rücken, und du fängst innerlich an zu frieren.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="117" name="Was willst du?" tags="bgm-titel" position="275,5550" size="100,100">Die Gestalt reagiert nicht. Du fragst erneut. Da tritt sie einen Schritt näher und steht nun neben deinem Bett. Langsam beugt sie sich zu dir herunter. Dir läuft ein kalter Schauer über den Rücken, und du fängst innerlich an zu frieren.
 
 „Die Frage ist doch eher, was &#39;&#39;du&#39;&#39; willst“, ertönt es leise und ruhig. Die Stimme ist tief und wirkt reif. Ganz eindeutig ein Mann. Du schaust ihn fragend an.
 
@@ -3363,7 +3838,7 @@ So sehr du dieses Angebot verwerflich finden möchtest, tief in deinem Inneren b
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Ich kümmere mich um Loran Dewis.“|Ich kümmere mich um Loran Dewis]]
 [[„Kein Interesse. Verschwinde und lass mich in Ruhe!“|Kein Interesse]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="118" name="Kein Interesse" tags="bgm-titel" position="10950,3450" size="100,100">Du lehnst sein Angebot ab. Diese Entscheidung überrascht nicht nur ihn, sondern auch dich selbst.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="118" name="Kein Interesse" tags="bgm-titel" position="800,5725" size="100,100">Du lehnst sein Angebot ab. Diese Entscheidung überrascht nicht nur ihn, sondern auch dich selbst.
 
 „Gut, ich verstehe. Schade. Wir sehen uns … vielleicht.“
 
@@ -3371,7 +3846,7 @@ Der Mann verlässt das Zimmer fast lautlos. Fassungslos bleibst du zurück und k
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zum nächsten Morgen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="119" name="Ich kümmere mich um Loran Dewis" tags="bgm-titel" position="11125,3450" size="100,100">&lt;&lt;set $loranAuftrag to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="119" name="Ich kümmere mich um Loran Dewis" tags="bgm-titel" position="975,5725" size="100,100">&lt;&lt;set $loranAuftrag to true&gt;&gt;\
 Die Augen des Mannes beginnen zu leuchten.
 
 „Gut. Sehr gut. Das wollte ich hören. Pass auf: Wenn du die Taverne verlässt und dich rechts hältst, kommst du bald zu einem weißen Haus mit kupfernen Verzierungen an den Fenstern. Dort wohnt Loran. Sein Fenster liegt auf der linken Seite, ich habe es mit einem kleinen roten Kreis markiert. Steig hinein, töte Loran, und deine Aufgabe ist erledigt. Deine Belohnung lasse ich dir bei passender Gelegenheit zukommen. Damit du weißt, dass ich es ernst meine, hier schon mal ein Vorschuss.“
@@ -3386,7 +3861,7 @@ Der Mann verlässt lautlos das Zimmer und verschwindet. Du sammelst dich ein paa
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich mache mich auf den Weg zu Loran]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="120" name="Ich mache mich auf den Weg zu Loran" tags="bgm-titel" position="11300,3450" size="100,100">Während du der Straße folgst, denkst du über die Ereignisse nach. Wer war dieser Mann? Wieso ist er dir nie aufgefallen, wenn er doch all deine Taten so genau beobachtet hat? Fragen über Fragen. Als dir bewusst wird, wie unaufmerksam du in den letzten Stunden warst, läuft es dir kalt den Rücken hinunter.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="120" name="Ich mache mich auf den Weg zu Loran" tags="bgm-titel" position="450,5900" size="100,100">Während du der Straße folgst, denkst du über die Ereignisse nach. Wer war dieser Mann? Wieso ist er dir nie aufgefallen, wenn er doch all deine Taten so genau beobachtet hat? Fragen über Fragen. Als dir bewusst wird, wie unaufmerksam du in den letzten Stunden warst, läuft es dir kalt den Rücken hinunter.
 
 Mit einem alten, rostigen Brotmesser aus der Taverne bist du auf dem Weg zu Loran. Wer er wohl ist? Hat Loran eine Affäre mit der Frau des Fremden? Oder hat der Fremde eine Affäre mit Lorans Frau und will sie nun endlich für sich?
 
@@ -3398,7 +3873,7 @@ Im Zimmer brennt kein Licht. Loran schläft wohl. Sein Bett kannst du von hier a
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in Lorans Zimmer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="121" name="Ich steige in Lorans Zimmer" tags="bgm-titel" position="11475,3450" size="100,100">Vorsichtig und leise steigst du ein. Schon dabei erkennst du aus dem Augenwinkel ein Bett. Als du ganz im Zimmer stehst und kurz innehältst, um dich umzusehen, blickst du zum Bett, und dir gefriert das Blut in den Adern.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="121" name="Ich steige in Lorans Zimmer" tags="bgm-titel" position="625,6075" size="100,100">Vorsichtig und leise steigst du ein. Schon dabei erkennst du aus dem Augenwinkel ein Bett. Als du ganz im Zimmer stehst und kurz innehältst, um dich umzusehen, blickst du zum Bett, und dir gefriert das Blut in den Adern.
 
 Eine Affäre hat Loran ganz sicher nicht. In dem Bett liegt ein kleines Kind. Du schätzt es auf vier Jahre. Als du näher trittst, liest du den Namen „Loran“, eingeschnitzt in das Kopfteil des Bettes. Damit ist es gewiss: Loran ist der vierjährige Knirps vor dir.
 
@@ -3407,21 +3882,21 @@ Wieso sollte jemand ein Kleinkind loswerden wollen? Eifersucht? Ein uneheliches 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich beseitige Loran]]
 [[Ich drehe sofort um und gehe zurück zur Taverne]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="122" name="Ich beseitige Loran" tags="bgm-titel" position="11650,3450" size="100,100">&lt;&lt;gesinnung -20&gt;&gt;&lt;&lt;set $loran to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="122" name="Ich beseitige Loran" tags="bgm-titel" position="450,6250" size="100,100">&lt;&lt;gesinnung -20&gt;&gt;&lt;&lt;set $loran to true&gt;&gt;\
 Deine blutige Tat ist vollbracht. Stolz bist du nicht, doch die Gier in dir ist befriedigt. Du kehrst zur Taverne zurück und verkriechst dich in deinem Zimmer.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Selbst mich hast du an dieser Stelle sprachlos gemacht. An deinen Händen klebt das Blut eines Kindes …&lt;/div&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zum nächsten Morgen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="123" name="Ich drehe sofort um und gehe zurück zur Taverne" tags="bgm-titel" position="11825,3450" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="123" name="Ich drehe sofort um und gehe zurück zur Taverne" tags="bgm-titel" position="625,6250" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
 Anscheinend ist deine Gier doch nicht so groß, wie der Fremde und du angenommen habt. Ein Kind ist zu viel. Du steigst wieder aus dem Fenster und kehrst zur Taverne zurück. Du bist erleichtert, das Richtige getan zu haben, doch dir graut vor den Folgen.
 
 In deinem Zimmer schießen dir Dutzende Fragen durch den Kopf: Was wird der Fremde nun mit dir machen? Wird er jemand anderen anheuern, um Loran zu töten? Panik und Angst schnüren dir die Luft ab. Ab sofort solltest du ein Auge offen halten. Der Fremde wird das ganz sicher nicht gutheißen …
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zum nächsten Morgen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="124" name="Zum nächsten Morgen" tags="bgm-wald" position="12000,3450" size="100,100">&lt;&lt;szene &quot;morgen&quot; 71&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="124" name="Zum nächsten Morgen" tags="bgm-wald" position="450,5375" size="100,100">&lt;&lt;szene &quot;morgen&quot; 71&gt;&gt;\
 Du wachst auf und brauchst ein paar Minuten, um dich zu erinnern, wo du bist. Du sitzt auf der Bettkante und würdest gern noch ein paar Minuten, nein, Stunden schlafen. Aber du musst weiter.
 
 Also stehst du auf, ziehst dich an, suchst noch einmal die stillen Örtlichkeiten auf und verlässt dein Zimmer.
@@ -3450,12 +3925,12 @@ Du verlässt die Taverne. Bevor du das Dorf verlässt, gehst du …
 [[… zum Schmied|Zum Schmied]]
 [[… zum Gemischtwarenladen|Zum Gemischtwarenladen]]
 [[… nirgendwohin. Du verlässt sofort das Dorf.|Ich verlasse das Dorf]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="125" name="Zum Schmied" tags="bgm-wald" position="12175,3450" size="100,100">Du betrittst die Schmiede, und eine Welle heißer Luft schlägt dir ins Gesicht. In einem der Hinterzimmer wird auf einen Amboss gehämmert. Auch mehrmaliges Rufen hilft nichts. Der Schmied ist zu beschäftigt.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="125" name="Zum Schmied" tags="bgm-wald" position="450,5550" size="100,100">Du betrittst die Schmiede, und eine Welle heißer Luft schlägt dir ins Gesicht. In einem der Hinterzimmer wird auf einen Amboss gehämmert. Auch mehrmaliges Rufen hilft nichts. Der Schmied ist zu beschäftigt.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zum Gemischtwarenladen]]
 [[Ich verlasse das Dorf]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="126" name="Zum Gemischtwarenladen" tags="bgm-wald" position="12350,3450" size="100,100">Du betrittst den Gemischtwarenladen, und eine etwas beleibte, aber sehr freundliche Dame begrüßt dich.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="126" name="Zum Gemischtwarenladen" tags="bgm-wald" position="625,5550" size="100,100">Du betrittst den Gemischtwarenladen, und eine etwas beleibte, aber sehr freundliche Dame begrüßt dich.
 
 „Hallo, Schätzchen! Tut mir leid, aber ich kann dir gerade nichts verkaufen. Meine Waren sind so gut wie alle weg. Komm doch später noch mal vorbei.“
 
@@ -3464,7 +3939,7 @@ Mit einem mitfühlenden Blick schickt sie dich wieder hinaus. Hier bekommst du e
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zum Schmied]]
 [[Ich verlasse das Dorf]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="127" name="Ich verlasse das Dorf" tags="bgm-wald" position="12525,3450" size="100,100">Du lässt Willos hinter dir und trittst durch den Felsspalt hinaus in die Welt. Wohin der Weg dich wohl führt?
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="127" name="Ich verlasse das Dorf" tags="bgm-wald" position="800,5550" size="100,100">Du lässt Willos hinter dir und trittst durch den Felsspalt hinaus in die Welt. Wohin der Weg dich wohl führt?
 
 &lt;&lt;zier&gt;&gt;
 
@@ -3477,10 +3952,971 @@ Du hast das erste Kapitel überstanden, $held.name! Zur Belohnung bekommst du ei
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter zu Kapitel 2|Kapitel 2]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="128" name="Kapitel 2" tags="bgm-wald" position="12700,3450" size="100,100">&lt;&lt;kapitel 2 &quot;Der Weg zum Meer&quot; &quot;morgen&quot; 22&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="128" name="Kapitel 2" tags="bgm-wald" position="1150,5725" size="100,100">&lt;&lt;kapitel 2 &quot;Der Weg zum Meer&quot; &quot;morgen&quot; 22&gt;&gt;\
+Mit vollen Taschen, motiviert und voller Tatendrang verlässt du das Dorf. Nein, nein, keine Sorge: diesmal durch den gegenüberliegenden Ausgang. Keine Felder und keine Berge mehr. So gemein bin nicht mal ich.
+
+Hinter einem weiteren Felsspalt erwartet dich ein überwältigender Anblick. Weit entfernt am Horizont liegt das Meer. Sonne und blauer Himmel spiegeln sich darin, und weiße Schäfchenwolken machen das Bild perfekt. Der Weg dorthin schlängelt sich durch Wiesen und Dünen bis zu einem kleinen Fischerdorf. So viel kannst du schon von hier aus erkennen.
+
+Der Weg ist lang, es wird einige Stunden dauern, bis du am Meer bist. Du atmest einmal tief durch. Noch riechst du keine Meerluft, aber das wird sich bald ändern.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Auf zum Meer!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="129" name="Auf zum Meer!" tags="bgm-wald" position="625,5900" size="100,100">Du bist schon einige Stunden unterwegs. Die Sonne steht hoch über dir, es muss Mittag oder früher Nachmittag sein. Zeit für eine Pause. Dein Magen knurrt und freut sich auf das üppig belegte Brot, um das deine Gedanken schon den ganzen Vormittag kreisen. Du hast extra bis jetzt gewartet, damit es noch besser schmeckt. Vorfreude ist die schönste Freude!
+
+Du suchst dir einen flachen, großen Stein zum Sitzen und kramst in deinem Beutel. Dir läuft schon das Wasser im Mund zusammen, da fällt dir ein kleines hölzernes Kästchen im Gras auf. Du hebst es auf.
+
+Es ist aus dunklem Kirschholz, reich verziert und wirkt sehr edel. Für seine Größe ist es auffällig schwer. Vorn im Deckel ist eine kreisrunde Aussparung mit einem winzigen Hebel. Sie hat genau die richtige Größe für einen Taler, und ein Taler würde den Hebel betätigen, so viel kannst du erkennen.
+
+Der Deckel scheint in der Mitte geteilt zu sein, doch die hintere Hälfte bekommst du weder mit Ziehen noch mit Drücken auf.
+
+Was tust du?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich lege einen Taler in die Aussparung]]
+[[Ich lasse das Kästchen liegen und esse mein Butterbrot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="130" name="Ich lege einen Taler in die Aussparung" tags="bgm-wald" position="800,6075" size="100,100">&lt;&lt;if $held.taler gte 1&gt;&gt;\
+&lt;&lt;set $kiste += 1&gt;&gt;\
+&lt;&lt;if $kiste is 1&gt;&gt;\
+Du legst vorsichtig einen Taler in die Aussparung. Zuerst passiert nichts, doch nach ein paar Sekunden klackert und klickt es im Inneren, als liefe ein kleiner Mechanismus aus Holz an. Langsam öffnet sich die hintere Hälfte des Deckels, und eine fein geschnitzte Holzhand kommt heraus. Sie streicht sanft über den Taler und zieht ihn dann so blitzschnell in die Kiste, dass du es erst bemerkst, als es zu spät ist.
+
+Der Taler ist weg. Aber deine Neugier ist geweckt.
+&lt;&lt;elseif $kiste lt 5&gt;&gt;\
+Klackern, Klicken, die kleine Holzhand. Zack, weg ist der Taler. Vielleicht passiert ja beim nächsten Mal etwas anderes?
+&lt;&lt;else&gt;&gt;\
+Klackern, Klicken, Holzhand, weg. Diesmal glaubst du, ganz kurz ein zufriedenes Kichern aus dem Kästchen zu hören. Du hast nun schon $kiste Taler hineingesteckt.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;taler -1&gt;&gt;\
+
+Du hast noch $held.taler Taler.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einen Taler hineinlegen|Ich lege einen Taler in die Aussparung]]
+[[Ich lasse das Kästchen liegen und esse mein Butterbrot]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Du hast keinen einzigen Taler mehr übrig …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich lasse das Kästchen liegen und esse mein Butterbrot]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="131" name="Ich lasse das Kästchen liegen und esse mein Butterbrot" tags="bgm-wald" position="975,6075" size="100,100">&lt;&lt;if setup.hat(&quot;butterbrot&quot;)&gt;&gt;\
+&lt;&lt;run setup.regeln.benutzen(&quot;butterbrot&quot;)&gt;&gt;\
+Du lässt das Kästchen links liegen, packst dein Butterbrot aus und genießt zehn Minuten Ruhe. Das Wetter ist schön, die Vögel zwitschern, und dein Bauch ist voll.
+&lt;&lt;elseif setup.hat(&quot;fleisch&quot;)&gt;&gt;\
+&lt;&lt;run setup.regeln.benutzen(&quot;fleisch&quot;)&gt;&gt;\
+Dein Butterbrot ist weg, aber du hast noch getrocknetes Fleisch dabei. Auch gut. Du genießt zehn Minuten Ruhe. Das Wetter ist schön, die Vögel zwitschern, und dein Bauch ist voll.
+&lt;&lt;else&gt;&gt;\
+Du kramst und kramst, aber in deinem Beutel ist nichts mehr zu essen. Dein Magen knurrt beleidigt. Immerhin: Das Wetter ist schön, und die Vögel zwitschern.
+&lt;&lt;/if&gt;&gt;
+
+Du hast noch einen langen Weg vor dir, aber das kümmert dich gerade nicht. Allmählich solltest du jedoch weiter. Eine Pause ist schön und gut, Zeit vertrödeln solltest du aber nicht.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich mache mich wieder auf den Weg zum Meer]]
+[[Ich mache für einen Moment die Augen zu]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="132" name="Ich mache mich wieder auf den Weg zum Meer" tags="bgm-wald" position="800,6250" size="100,100">&lt;&lt;szene &quot;morgen&quot; 23&gt;&gt;\
+&lt;&lt;if previous() is &quot;Es ist ziemlich gruselig&quot;&gt;&gt;Du lässt das Leuchten hinter dir und tastest dich Schritt für Schritt durch die Nacht, bis endlich der Morgen graut.
+
+&lt;&lt;/if&gt;&gt;\
+Mit dem noch immer fernen Meer als Ziel folgst du dem Kiesweg. Er schlängelt sich durch Täler, über Hügel und durch kleine Wälder. Je länger du unterwegs bist, desto frischer wird der Wind, und bald schmeckst du Salz auf deinen Lippen.
+
+Es ist ein entspannter Spaziergang. Die Ruhe gibt dir Zeit nachzudenken: darüber, wie du hierhergekommen bist. Doch es passiert dasselbe wie gestern. Sobald du dich zu erinnern versuchst, beginnt dein Kopf zu brummen, bis stechende Schmerzen dich aufgeben lassen.
+
+Irgendetwas oder irgendjemand will verhindern, dass du dich erinnerst. Aber das wirst du noch. Du wirst Antworten auf all deine Fragen bekommen, da bist du dir sicher. Doch zuerst willst du ans Meer. Warum, weißt du selbst nicht genau. Du hast es einfach im Gefühl: Etwas wartet dort auf dich. Oder jemand.
+
+Inzwischen riechst du die Meerluft. Der Himmel ist etwas bedeckt, doch die Sonnenstrahlen, die ab und zu durch die Wolken brechen, wärmen Haut und Herz.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte endlich am Meer ankommen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="133" name="Ich mache für einen Moment die Augen zu" tags="bgm-nacht" position="975,6250" size="100,100">&lt;&lt;szene &quot;nacht&quot; 31&gt;&gt;\
+Dein kleines Schläfchen endet. Du streckst dich mit noch geschlossenen Augen und fühlst dich fit und ausgeruht. Dann öffnest du die Augen: Es ist dunkel. Der Mond erhellt den Nachthimmel, und das Vogelgezwitscher ist dem Rufen der Eulen gewichen.
+
+Dein Nickerchen hat deutlich länger gedauert als geplant. Du hast dich gut erholt, dafür aber den Tag verschlafen und musst nun in der Nacht weiterreisen.
+
+&lt;&lt;rast 50&gt;&gt;
+
+Also machst du dich auf den Weg, einen Weg, den du kaum siehst. In jedem Busch hockt ein unbekanntes Geräusch. Manche kommen näher, andere entfernen sich, einige klingen bedrohlich. Auch wenn es nur Geräusche sind: Sie machen dir Angst. Doch deine Reise muss weitergehen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Es ist ziemlich gruselig]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="134" name="Es ist ziemlich gruselig" tags="bgm-nacht" position="625,6425" size="100,100">Hättest du doch nur eine Fackel oder wenigstens eine Kerze. Trotz des hellen Mondes kannst du kaum weiter als zwei Schritte sehen. Als du vorsichtig dem Kiesweg folgst, bemerkst du ein sanftes Leuchten am Rand eines nahen Waldes.
+
+Was es ist, kannst du nicht erkennen. Nur, dass es schwebt oder fliegt. Es tanzt in der Luft, auf und ab, als wollte es deine Aufmerksamkeit. Du hast so etwas noch nie gesehen. Überleg dir also gut, was du tust.
+
+&lt;&lt;if $held.negativ is &quot;Neugierig&quot;&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Deine negative Eigenschaft &#39;&#39;Neugierig&#39;&#39; lässt dir keine Wahl: Du musst einfach herausfinden, was es mit dem Licht auf sich hat.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte mir das Leuchten ansehen]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte mir das Leuchten ansehen]]
+[[Ich lasse das Leuchten links liegen|Ich mache mich wieder auf den Weg zum Meer]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="135" name="Ich möchte mir das Leuchten ansehen" tags="bgm-nacht" position="450,6600" size="100,100">Langsam und stets auf der Hut gehst du auf das Leuchten zu. Auch das Leuchten scheint sich für dich zu interessieren: Je näher du kommst, desto schneller und aufgeregter tanzt es.
+
+Inzwischen erkennst du, dass es etwas Kleines, Fliegendes ist. Wie ein Glühwürmchen, nur viel heller und schneller. Es strahlt so stark, dass es dich blendet.
+
+Als du nur noch wenige Schritte entfernt bist, fliegt es ein Stück in den Wald hinein. In seinem Licht wirkt der Wald bedrohlich. Die Bäume werfen lange Schatten, Nebel kriecht zwischen den Stämmen hindurch. Dein Instinkt sagt dir, dass du ihm nicht folgen solltest.
+
+Doch irgendetwas lässt dich weitergehen. Ist es wirklich nur Neugier? Das Leuchten bemerkt dein Zögern, und plötzlich hörst du ein leises, undeutliches Flüstern. Du verstehst kein Wort, aber es klingt einladend und freundlich. Was will es dir zeigen?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich folge dem Leuchten in den Wald]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="136" name="Ich folge dem Leuchten in den Wald" tags="bgm-nacht" position="450,6775" size="100,100">&lt;&lt;szene &quot;duester&quot; 37&gt;&gt;\
+Im Wald siehst du überhaupt nichts mehr. Nur ein paar Stämme im Schein des Lichts und den Nebel, der sich zwischen ihnen hindurchzwängt. Es ist bitterkalt, doch das ist dir egal. Dich interessiert nur dieses honigfarbene Leuchten. Es flüstert noch immer, jetzt aufgeregter. Nicht bedrohlich, eher gespannt und voller Vorfreude. Es tanzt quer durch den Wald, macht aber immer wieder Pausen, damit du hinterherkommst.
+
+Ohne es zu merken, bist du tief in den Wald geraten und findest den Weg nicht mehr zurück. Das Leuchten hat deinen Verstand völlig benebelt. Doch du bleibst dran.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Dieses schöne honigfarbene Leuchten]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="137" name="Dieses schöne honigfarbene Leuchten" tags="bgm-nacht" position="275,6950" size="100,100">Das Leuchten führt dich in einen abgelegenen Teil des Waldes. Die Bäume stehen so dicht, dass du den Himmel nicht mehr siehst, und im Unterholz bleibst du ständig an Dornen hängen oder stolperst über Wurzeln.
+
+Dann bleibt das Licht stehen und scheint zu warten. Je näher du kommst, desto wärmer wird es um dich herum. Es zieht Kreise in der Luft, als wäre an dieser Stelle etwas versteckt. Du gehst schneller. Doch als du nur noch eine Handbreit vor ihm stehst, erlischt es plötzlich. Stockdunkel.
+
+Etwas Eisernes schlägt direkt vor dir in den Boden, und du hörst das verärgerte Knurren eines Ogers. Im selben Moment flammt das Leuchten wieder auf und blendet dich.
+
+&lt;&lt;portrait &quot;oger&quot;&gt;&gt;\
+Der Oger zieht eine riesige Axt aus dem Boden und holt erneut aus. Geblendet wie du bist, kannst du gerade noch ausweichen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich erschlage diesen Oger!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="138" name="Ich erschlage diesen Oger!" tags="bgm-kampf" position="275,7125" size="100,100">Du weichst auch dem zweiten Hieb aus und machst dich kampfbereit. Du hast tierische Angst, aber du bist auch richtig wütend. Diesen Hinterhalt soll der Oger bereuen. Er hat sich das falsche Opfer ausgesucht!
+
+&lt;div class=&quot;spielleiter&quot;&gt;Der Kampf gegen den &#39;&#39;Oger&#39;&#39; beginnt. Du hast den ersten Schlag. Seine Axt trifft hart: W8+1.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;oger&quot; &quot;Ich habe den Oger besiegt&quot; &quot;Der Oger hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="139" name="Der Oger hat mich besiegt" tags="bgm-titel" position="100,7300" size="100,100">&lt;&lt;portrait &quot;oger&quot;&gt;&gt;\
+Du liegst am Boden und spuckst Blut, während der Oger dir dein Hab und Gut abnimmt. Du spürst noch, wie er dich mit beiden Händen packt und in die Luft hebt, dann wird dir schwarz vor Augen …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="140" name="Ich habe den Oger besiegt" tags="bgm-nacht" position="275,7300" size="100,100">&lt;&lt;set $oger to true&gt;&gt;\
+Geschwächt und schwer verletzt lässt der Oger seine Axt ein letztes Mal auf dich niederfahren. Du machst einen Satz zur Seite. Ihm fehlt die Kraft, die Axt schnell wieder aus dem Boden zu ziehen, und für einen Moment hast du seinen ungeschützten Rücken vor dir. &lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;Du legst alles, was du hast, in einen letzten Zauber und schleuderst ihn zwischen seine Schulterblätter.&lt;&lt;else&gt;&gt;Du nutzt die Gelegenheit und stößt zu, mit aller Kraft, die du noch hast.&lt;&lt;/if&gt;&gt; Der Oger bricht wie ein nasser Sack zusammen und rührt sich nicht mehr.
+
+Der Sieg gehört dir. Leicht war er nicht, aber du hast ihn dir verdient. Außer seinem Lendenschurz trägt der Oger nichts bei sich. Zu holen gibt es hier also nichts. Dafür wirst du anders belohnt:
+
+&lt;&lt;aufstieg&gt;&gt;
+
+Doch jetzt hast du ein Problem. Du hast keine Ahnung, wie du aus dem Wald herausfindest. Alles um dich herum ist dunkel, und du hast dir nicht gemerkt, aus welcher Richtung du gekommen bist.
+
+Da beginnt sich das Leuchten wieder zu bewegen. Du hörst das Flüstern und spürst die Wärme. Es tanzt und will offenbar erneut, dass du ihm folgst. Dir bleibt wohl keine andere Wahl …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich folge erneut dem Leuchten]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="141" name="Ich folge erneut dem Leuchten" tags="bgm-nacht" position="100,7475" size="100,100">Du folgst dem Leuchten und hoffst inständig, dass dich nicht noch eine Überraschung erwartet. Es führt dich stundenlang durch den dunklen Wald, so kommt es dir jedenfalls vor. Und tatsächlich: Langsam wird es wieder hell.
+
+Gerade als du dich fragst, was das Ding eigentlich vorhat, siehst du den Waldrand. Das Leuchten verschwindet, und du stehst genau an der Stelle, an der es dich in den Wald gelockt hat. Wenigstens hat es dich zurückgebracht.
+
+Du ärgerst dich über dich selbst. Wie konntest du nur in so eine Falle tappen? Aber fürs nächste Mal weißt du Bescheid.
+
+Die Sonne geht auf, und der Kampf steckt dir so tief in den Knochen, dass du an Schlaf nicht denken magst, obwohl du die ganze Nacht umhergeirrt bist. Also weiter.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich mache mich wieder auf den Weg zum Meer]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="142" name="Ich möchte endlich am Meer ankommen" tags="bgm-wald" position="800,6425" size="100,100">&lt;&lt;if $oger&gt;&gt;\
+Bald hast du es geschafft. Am Horizont erkennst du ein kleines Fischerdorf, und das Meer liegt schon auf Augenhöhe neben dir.
+
+Da fällt dir ein Baum mitten auf dem Kiesweg auf. Seltsam, denn von einem Wald ist weit und breit nichts zu sehen, nur grüne Wiesen. Als du näherkommst, entdeckst du eine kleine Blutlache, die von dem Baum zu kommen scheint.
+
+Vorsichtig gehst du einmal um ihn herum, und dann fällt es dir auf: Das ist kein Baum. Es ist ein Baumtroll, und jemand hat ihm übel zugesetzt. Der Troll ist tot. Wer auch immer gegen ihn gekämpft hat, muss ziemlich stark gewesen sein.
+
+&lt;&lt;portrait &quot;troll&quot;&gt;&gt;\
+Du betrachtest den Troll noch eine Weile, dann gehst du weiter. Noch etwas verwirrt erreichst du wenige Minuten später das Fischerdorf.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich betrete das Fischerdorf|Im Fischerdorf]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Bald hast du es geschafft. Am Horizont erkennst du ein kleines Fischerdorf, und das Meer liegt schon auf Augenhöhe neben dir.
+
+Da fällt dir ein Baum am Wegesrand auf. Seltsam, denn von einem Wald ist weit und breit nichts zu sehen, nur Wiese und der Kiesweg. Wie kommt der Baum hierher? Hat ihn jemand gepflanzt? Warum sollte jemand das tun? Und warum nur einen?
+
+Du gehst näher heran. Irgendwie sieht er merkwürdig aus. Gerade als du ihn berühren willst, bewegt sich der Baum mit einem lauten, schweren Stöhnen, richtet sich auf und dreht sich zu dir um. Das war leider kein Baum. Du bist auf die List eines Baumtrolls hereingefallen!
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Verdammter Troll!]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="143" name="Verdammter Troll!" tags="bgm-kampf" position="625,6600" size="100,100">&lt;&lt;set $trollKampf to true&gt;&gt;\
+&lt;&lt;portrait &quot;troll&quot;&gt;&gt;\
+Geschockt starrst du dem riesigen Troll ins Gesicht. Er knarrt wütend und holt bereits zum Schlag aus. Leicht wird dieser Kampf nicht, so viel steht fest.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Der Kampf gegen den &#39;&#39;Baumtroll&#39;&#39; beginnt. Er hat dich überrumpelt und schlägt zuerst zu.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;troll&quot; &quot;Ich habe den Troll besiegt&quot; &quot;Der Troll hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="144" name="Der Troll hat mich besiegt" tags="bgm-titel" position="625,6775" size="100,100">Der Troll holt mit seinem riesigen Arm aus und verpasst dir einen Schlag, den du nie vergessen wirst. Dir wird sofort schwarz vor Augen …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="145" name="Ich habe den Troll besiegt" tags="bgm-wald" position="800,6775" size="100,100">Ihr seid beide erschöpft und habt viele Treffer eingesteckt. Einer von euch wird früher oder später zusammenbrechen.
+
+Diesmal ist es der Troll. Als er zu einem weiteren Schlag ausholt und seinen riesigen Arm hochreißt, verliert er das Gleichgewicht und kippt auf den Rücken. Du nutzt die Chance und springst ihm auf die Brust. &lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;Dein letzter Zauber trifft ihn mitten ins knorrige Gesicht.&lt;&lt;else&gt;&gt;Dein letzter Hieb trifft ihn mitten ins knorrige Gesicht.&lt;&lt;/if&gt;&gt; Er bleibt reglos liegen. Noch auf dem toten Troll stehend sackst du zusammen. Bewusstlos wirst du nicht, aber du bleibst ein paar Minuten liegen und sammelst deine Kräfte.
+
+Von Wert hat der Troll nichts bei sich. Du könntest einen Ast abbrechen oder ein Blatt abreißen, aber das bringt dir nichts. Dafür war es ein harter Kampf:
+
+&lt;&lt;aufstieg&gt;&gt;
+
+Nachdem du dich ein wenig ausgeruht hast, rappelst du dich auf und kletterst vom Troll herunter. Das Fischerdorf ist nur noch wenige Minuten entfernt, und mehr humpelnd als gehend machst du dich auf den Weg.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich betrete das Fischerdorf|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="146" name="Im Fischerdorf" tags="bgm-meer" position="800,6600" size="100,100">&lt;&lt;if not $fischerdorf&gt;&gt;\
+&lt;&lt;set $fischerdorf to true&gt;&gt;\
+&lt;&lt;sfx &quot;wellen&quot;&gt;&gt;\
+Das „Dorf“ ist wirklich klein. Die Häuser kannst du an zwei Händen abzählen. Sie sind mit Fischernetzen, Angelruten und Rettungsringen geschmückt, ein typisches Fischerdorf eben. Am Pier liegt ein mittelgroßes Segelschiff. Am Bug steht in verwitterten Buchstaben sein Name: „MS Nini“.
+
+Es riecht nach Meer, Abenteuer und Seemannsgarn. Du genießt kurz den Augenblick und …
+&lt;&lt;else&gt;&gt;\
+Du stehst wieder auf dem kleinen Dorfplatz. Möwen kreischen, die Wellen schlagen gegen den Pier, und die „MS Nini“ schaukelt sanft im Wasser.
+&lt;&lt;/if&gt;&gt;
+
+Du hast &lt;b&gt;$held.taler&lt;/b&gt; Taler in der Tasche.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[… gehst in die Taverne|In der Hafentaverne]]
+[[… sprichst einen Fischer an|Ein Fischer]]
+[[… gehst zum Pier und redest mit dem Kapitän|Am Pier]]
+[[… siehst dich genauer um|Im Fischerdorf umsehen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="147" name="Im Fischerdorf umsehen" tags="bgm-meer" position="975,6775" size="100,100">Es gibt nicht viel zu sehen: ein paar Hütten, der Pier und das Schiff. Nichts Aufregendes. Ein ganz normales Fischerdorf. Vor der Taverne lehnt eine Angelrute, an der ein Zettel hängt: „Nur für Leute, die arbeiten wollen.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="148" name="In der Hafentaverne" tags="bgm-meer" position="1150,6775" size="100,100">&lt;&lt;if not $taverneBesucht&gt;&gt;\
+&lt;&lt;set $taverneBesucht to true&gt;&gt;\
+Du betrittst die Taverne, auch wenn die kleine Hütte nicht nach einer aussieht. Sie erinnert eher an ein Wohnzimmer: ein Tisch in der Mitte, ein paar Stühle drumherum. Für so ein kleines Dorf wäre eine größere Taverne aber auch Unsinn.
+
+Du begrüßt den Wirt, und er erwidert deinen Gruß mit einem freundlichen Nicken.
+
+„Ahoi, Matrose! Was kann ich für dich tun?“
+&lt;&lt;else&gt;&gt;\
+Der Wirt sieht dich fragend an.
+
+„Was gibt&#39;s, Matrose?“
+&lt;&lt;/if&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte ein Zimmer haben]]
+[[Ich hätte gern einen Krug feinsten Met]]
+[[Ich würde gern ein paar Taler verdienen]]
+[[Gibt es eine epische Aufgabe für mich?]]
+&lt;&lt;if $fische gt 0&gt;&gt;[[Ich habe Fische für dich]]
+&lt;&lt;/if&gt;&gt;[[Ich gehe angeln]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="149" name="Ich möchte ein Zimmer haben" tags="bgm-meer" position="450,6950" size="100,100">Der Wirt lacht.
+
+„Sieh dich mal um, Matrose. Sieht das hier aus, als wäre irgendwo ein Gästezimmer versteckt? Ich könnte hier nicht mal eine Maus unterbringen.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich hätte da noch was|In der Hafentaverne]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="150" name="Ich hätte gern einen Krug feinsten Met" tags="bgm-meer" position="625,6950" size="100,100">Der Wirt schüttelt den Kopf.
+
+„Den hätten wir hier alle gern. Aber den Met, den wir von unseren Fahrten mitbringen, verkaufen wir nach Willos. Wir brauchen die Taler dringender als den Met. Hier gibt&#39;s nur gutes Wasser. Mehr nicht.“
+
+Du fragst dich, wofür es dann überhaupt eine Taverne gibt, und die Frage liegt dir schon auf der Zunge. Der Wirt sieht es dir an und hebt drohend eine Augenbraue. Du schluckst die Frage lieber herunter.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich hätte da noch was|In der Hafentaverne]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="151" name="Ich würde gern ein paar Taler verdienen" tags="bgm-meer" position="800,6950" size="100,100">Der Wirt nickt.
+
+„Gern. Ich auch. Hast du ein paar Taler für mich? Hast du eine Aufgabe für mich?“, antwortet er spöttisch. Nach einer kurzen, sehr unangenehmen Pause fährt er fort:
+
+„Sorg dafür, dass ich Taler verdiene, dann bekommst du welche ab. Geh raus, angel Fische und bring sie mir. Die verkaufen wir dann in Übersee oder in Willos. Geschenkt gibt&#39;s hier nichts, hier wird gearbeitet. Schnapp dir die Angel vor der Taverne und mach dich nützlich. Für jeden Fisch zahle ich dir 2 Taler.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe angeln]]
+[[Ich hätte da noch was|In der Hafentaverne]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="152" name="Gibt es eine epische Aufgabe für mich?" tags="bgm-meer" position="975,6950" size="100,100">Der Wirt ist sichtlich genervt.
+
+„Hör mal zu, Matrose. Das hier ist kein Märchen von einem mutigen Helden. Hier machst du nicht mit einer kleinen Nebenaufgabe schnelles Geld, das genau für die Weiterreise reicht. Das hier ist ein Fischerdorf. Hier wird hart gearbeitet. Einfach so kriegst du hier gar nichts.“
+
+Vorsichtig fragst du nach, ob es nicht wenigstens ein paar Goblins gibt, die den Fremdenverkehr stören.
+
+Der Wirt atmet schwer und seufzt …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich hätte da noch was|In der Hafentaverne]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="153" name="Ich gehe angeln" tags="bgm-meer" position="1150,6950" size="100,100">Zeit, dich nützlich zu machen! Du schnappst dir die Angel vor der Taverne, setzt dich ans Ende des Piers und wirfst die Schnur aus.
+
+&lt;&lt;angeln&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Wirt|In der Hafentaverne]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="154" name="Ich habe Fische für dich" tags="bgm-meer" position="1325,6950" size="100,100">&lt;&lt;set _lohn to $fische * 2&gt;&gt;\
+Der Wirt nimmt dir die Fische ab, hält jeden einzelnen prüfend gegen das Licht und nickt schließlich.
+
+„Gute Ware. Hier, &lt;&lt;print _lohn&gt;&gt; Taler. Bring mehr, wenn du mehr willst.“
+
+&lt;&lt;taler _lohn&gt;&gt;\
+&lt;&lt;set $fische to 0&gt;&gt;\
+Du hast jetzt &lt;b&gt;$held.taler&lt;/b&gt; Taler.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe angeln]]
+[[Ich hätte da noch was|In der Hafentaverne]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="155" name="Ein Fischer" tags="bgm-meer" position="1325,6775" size="100,100">Ein Fischer steht vor seiner Hütte und nagelt mit kräftigen Schlägen ein paar lose Bretter fest. Dich bemerkt er nicht. Du sprichst ihn an, und er dreht sich um.
+
+„Moin, moin! Dein Gesicht hab ich hier noch nie gesehen. Kommst aus Willos, was? Wenn du Arbeit suchst, frag in der Taverne. Ich kann dir da nicht helfen.“
+
+Du schüttelst den Kopf und sagst, dass du eigentlich etwas anderes wolltest.
+
+„Dann raus mit der Sprache. Ich helf, wo ich kann.“
+
+&lt;&lt;include &quot;Fragen an den Fischer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="156" name="Noch eine Frage an den Fischer" tags="bgm-meer" position="450,7300" size="100,100">Der Fischer legt den Hammer beiseite.
+
+„Noch was?“
+
+&lt;&lt;include &quot;Fragen an den Fischer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="157" name="Fragen an den Fischer" tags="" position="1500,6950" size="100,100">&lt;div class=&quot;auswahl&quot;&gt;
+[[Wem gehört das Schiff?]]
+[[Wie heißt dieses Dorf?]]
+&lt;&lt;if $oger&gt;&gt;[[Kannst du mir etwas über ein seltsames Leuchten am Waldrand sagen?]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $trollKampf&gt;&gt;[[Ein Troll hat mich angegriffen!]]
+&lt;&lt;/if&gt;&gt;[[Ich habe doch keine Fragen. Entschuldigung]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="158" name="Wem gehört das Schiff?" tags="bgm-meer" position="450,7125" size="100,100">Der Fischer nickt.
+
+„Das Schiff gehört dem alten Kapitän Lahngbard. Ziemlicher Miesepeter, aber für Taler tut er alles. Wenn du mit in die Großstadt willst, musst du ordentlich was hinblättern. Das sag ich dir.“
+
+Du seufzt …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch eine Frage|Noch eine Frage an den Fischer]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="159" name="Wie heißt dieses Dorf?" tags="bgm-meer" position="625,7125" size="100,100">Du fragst nach dem Namen des Dorfes, doch der Fischer schüttelt den Kopf.
+
+„Irgendwann hatte unser kleines Dorf mal einen Namen. Aber alle, die ihn noch kannten, sind längst tot. Und mal ehrlich: Hier stehen keine zehn Hütten. Wozu ein Name? Die einzigen Fremden, die herkommen, sind Wanderer, die zufällig nach Willos geraten sind und unbedingt noch ans Meer wollen. Kommt nicht oft vor. Also hat das Dorf keinen Namen. Jeder nennt es, wie er will. So einfach ist das.“
+
+Du nickst.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch eine Frage|Noch eine Frage an den Fischer]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="160" name="Kannst du mir etwas über ein seltsames Leuchten am Waldrand sagen?" tags="bgm-meer" position="800,7125" size="100,100">Du erzählst dem Fischer, was du erlebt hast. Immer wieder nickt er. Schließlich lacht er.
+
+„Mensch, da bist du einem Irrlicht auf den Leim gegangen! Die sind nicht böse, aber auch nicht wirklich gut. Sie haben nur eine einzige Schwäche, und die ist dafür umso schlimmer: Honig. Sie lieben Honig mehr als ihr eigenes Leben. Deshalb gehen Irrlichter oft einen Pakt mit anderen Geschöpfen ein, in deinem Fall mit einem Oger. Das Irrlicht lockt Opfer zum Oger und bekommt dafür Honig. Wenn&#39;s um Honig geht, werden sie zu willenlosen Söldnern.
+
+Kannst froh sein, dass du noch lebst. Allein, nachts, im Wald einen Oger besiegen … Das schaffen nicht viele. Zumindest hat mir das noch keiner erzählt. Sollte dir zu denken geben, oder?“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch eine Frage|Noch eine Frage an den Fischer]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="161" name="Ein Troll hat mich angegriffen!" tags="bgm-meer" position="975,7125" size="100,100">Noch immer fassungslos erzählst du dem Fischer von dem Troll.
+
+„Jaja, diese Trolle. Treiben überall ihr Unwesen. Gefährliche Biester, sag ich dir. Einen Troll zu erlegen ist nicht einfach. Wir verlassen unser Dorf nur selten und machen einen großen Bogen um jeden Baum, der da nicht hingehört. Hast dir ordentlich in die Hose gemacht, was? Muss dir nicht peinlich sein. Als ich das erste Mal auf einen Troll hereingefallen bin, konnte ich vor Angst nicht mal mehr atmen. Bin gerannt, so weit mich meine Beine trugen. So mutig wie du war ich nicht.“
+
+Du nickst dankbar.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch eine Frage|Noch eine Frage an den Fischer]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="162" name="Ich habe doch keine Fragen. Entschuldigung" tags="bgm-meer" position="1150,7125" size="100,100">Der Fischer nickt dir zu.
+
+„Wenn dir noch was einfällt, komm einfach wieder vorbei.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="163" name="Am Pier" tags="bgm-meer" position="1500,6775" size="100,100">&lt;&lt;if not $kapitaenGetroffen&gt;&gt;\
+&lt;&lt;set $kapitaenGetroffen to true&gt;&gt;\
+Du gehst auf den kleinen Pier und suchst den Kapitän des Schiffes. Vor dir steht ein alter Seebär. Die klischeehafte Kapitänsmütze trägt er nicht, und auch der Rauschebart fehlt. Als du genauer hinsiehst: Er hat überhaupt keine Haare. Nicht einmal Augenbrauen.
+
+„Moin, moin. Kapitän Lahngbard mein Name. Auf der Suche nach &#39;ner Fahrt in die Großstadt, wie? Klar kannste mit. Aber nicht ohne Taler!“
+&lt;&lt;else&gt;&gt;\
+Kapitän Lahngbard sieht dich an.
+
+„Was gibt&#39;s, Landratte?“
+&lt;&lt;/if&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte mit dem Schiff in die Großstadt]]
+[[Du siehst nicht aus wie ein Kapitän]]
+[[Ich will auf deinem Schiff anheuern]]
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="164" name="Ich möchte mit dem Schiff in die Großstadt" tags="bgm-meer" position="1675,6950" size="100,100">Der Kapitän reibt sich gierig die Hände.
+
+„Natürlich. Macht 30 Taler. Sobald du die hast, geht&#39;s los. Also, wie sieht&#39;s aus?“
+
+&lt;&lt;if $held.taler gte 30&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich bezahle die 30 Taler]]
+[[Ich habe noch Fragen an den Kapitän|Am Pier]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Du wühlst in deinem Beutel und kommst auf gerade einmal $held.taler Taler. Der Kapitän sieht es und brummt:
+
+„Versuch&#39;s mal mit Angeln. Komm wieder, wenn du das Geld hast, und verschwende nicht meine Zeit.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Dorfplatz|Im Fischerdorf]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="165" name="Du siehst nicht aus wie ein Kapitän" tags="bgm-meer" position="1850,6950" size="100,100">Der Kapitän sieht dich zornig an und knurrt.
+
+„Hast &#39;nen Bart erwartet und &#39;ne Kapitänsmütze, was? Graue Haare und buschige Augenbrauen. Nee, nee, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;min Deern&lt;&lt;else&gt;&gt;min Jung&lt;&lt;/if&gt;&gt;. So einer bin ich nicht. Wenn du einen Kapitän wie aus dem Märchen willst, such dir wen anders.“
+
+Du erklärst ihm, dass du bei dem Namen „Lahngbard“ einfach etwas anderes erwartet hast. Seine Laune bessert das nicht.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich habe noch Fragen an den Kapitän|Am Pier]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="166" name="Ich will auf deinem Schiff anheuern" tags="bgm-meer" position="2025,6950" size="100,100">Der alte Seebär mustert dich kurz.
+
+„Nee, du. Du bist kein Seemann, das sieht man dir an. Du bleibst mal schön an Land. Bei mir anheuern kannste vergessen.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich habe noch Fragen an den Kapitän|Am Pier]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="167" name="Ich bezahle die 30 Taler" tags="bgm-meer" position="1325,7125" size="100,100">&lt;&lt;taler -30&gt;&gt;\
+Du drückst dem Kapitän die Taler in die Hand. Er zählt zweimal nach.
+
+„Jau. Dann hätten wir das ja geklärt. Spring an Bord, es geht gleich los.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[In See stechen!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="168" name="In See stechen!" tags="bgm-meer" position="625,7300" size="100,100">&lt;&lt;sfx &quot;wellen&quot;&gt;&gt;\
+Das Schiff sticht in See, mit ihm du und eine ganze Ladung Seeleute. Das Wasser ist ruhig, die Sonne strahlt vom blauen Himmel. Wetter wie aus dem Bilderbuch. Der Wind saust dir um die Ohren, und die Seeleute singen.
+
+Goblins und Wölfe sind vergessen, das tagelange Wandern nur noch eine blasse Erinnerung. Vorn am Bug stehst du, blickst aufs Meer hinaus und lässt dir die Sonne auf die Nase scheinen. Du kannst dir nichts Schöneres vorstellen. Die Stimmung an Bord ist großartig: Die Seeleute haben alle Hände voll zu tun und singen trotzdem, singen und singen.
+
+Text und Rhythmus stecken dich an, und du ertappst dich dabei, wie du lauthals mitsingst. Diesen Moment ohne Sorgen kann dir niemand nehmen. Und das Essen an Bord ist auch nicht schlecht.
+
+&lt;&lt;satt&gt;&gt;&lt;&lt;rast 100&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Was mache ich jetzt?|An Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="169" name="An Deck" tags="bgm-meer" position="275,7475" size="100,100">Du stehst an Deck. Über dir knattern die Segel, unter dir knarren die Planken. Was möchtest du tun?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not $hilfe&gt;&gt;[[Ich möchte den Seeleuten an Deck helfen]]
+&lt;&lt;/if&gt;&gt;[[Ich möchte einfach den Moment genießen und dem Gesang lauschen]]
+[[Ich gehe unter Deck und sehe nach, was dort los ist|Unter Deck]]
+[[Ich verschwinde in meine Kajüte, bis wir da sind|Ich verschwinde in meine Kajüte]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="170" name="Ich möchte den Seeleuten an Deck helfen" tags="bgm-meer" position="100,7650" size="100,100">&lt;&lt;set $hilfe to true&gt;&gt;\
+Mit vielen ungeschickten Handgriffen an Seilen, Segeln, Eimern und Masten erntest du zunächst verwirrte und verärgerte Blicke. Die Seeleute wollen offensichtlich nicht, dass du ihnen in die Quere kommst. Also schaust du genauer zu und machst es ihnen nach. Bald verstehen sie, dass du sie nicht ärgern willst, sondern für die Dauer der Reise einer von ihnen sein möchtest.
+
+Immer mehr von ihnen zeigen dir Handgriffe, erklären dir das Nötigste und bringen dir Seemannsknoten bei. Mit der Zeit und mit deinem Schweiß hellen sich ihre Gesichter auf. Sie lächeln dir zu, klopfen dir auf die Schulter und schätzen deine Hilfe sehr. Selbst der Kapitän schaut dir eine Weile zu.
+
+Doch eigentlich ist dir das Ansehen egal. Du tust es nicht für Schulterklopfer, sondern weil du es willst. Mit einem Lied auf den Lippen packst du an, wo du nur kannst. Die tagelange Arbeit an Deck macht dich fit und baut ordentlich Muskeln auf.
+
+&lt;&lt;wertplus &quot;st&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück an Deck|An Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="171" name="Ich möchte einfach den Moment genießen und dem Gesang lauschen" tags="bgm-meer" position="275,7650" size="100,100">&lt;&lt;sfx &quot;wellen&quot;&gt;&gt;\
+Du stehst an der Spitze des Schiffes, siehst aufs weite Meer hinaus und genießt den Moment. Möwen begleiten euch ein Stück, irgendwo springt ein Fisch aus dem Wasser, und hinter dir stimmen die Seeleute das nächste Lied an …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück an Deck|An Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="172" name="Unter Deck" tags="bgm-meer" position="450,7650" size="100,100">&lt;&lt;if not $unterDeck&gt;&gt;\
+&lt;&lt;set $unterDeck to true&gt;&gt;\
+Unter Deck ist die Stimmung nicht weniger gut. Einige Seeleute ringen, andere trinken, wieder andere machen eine seltsame Übung mit einem Seil. Irgendwann hast du so etwas schon einmal gesehen, aber du erinnerst dich nicht mehr, wann oder wozu es gut ist.
+
+In einer Ecke sitzt ein alter Seebär sturzbetrunken auf einem Fass und stammelt seltsame Fragen. Immer und immer wieder.
+&lt;&lt;else&gt;&gt;\
+Du bist unter Deck. Es riecht nach Teer, Schweiß und Grog.
+&lt;&lt;/if&gt;&gt;
+
+Was tust du?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not $seil&gt;&gt;[[Ich gehe zu den Seeleuten mit dem Seil]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if not $frage&gt;&gt;[[Ich gehe zu dem betrunkenen Seebären]]
+&lt;&lt;/if&gt;&gt;[[Zurück an Deck|An Deck]]
+[[Ich verschwinde in meine Kajüte, bis wir da sind|Ich verschwinde in meine Kajüte]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="173" name="Ich gehe zu den Seeleuten mit dem Seil" tags="bgm-meer" position="100,7825" size="100,100">Drei Seeleute stehen beieinander. Zwei halten ein dickes Seil, der dritte kehrt ihnen den Rücken zu und steht in einer Schlaufe dieses Seils. Dein Gesicht schreit förmlich „Wofür soll das gut sein?!“, und ein Seemann, der in der Nähe steht, kommt zu dir herüber.
+
+„Sieht seltsam aus, oder? Ist aber wichtig. Trainiert Reaktion und Geschick. Einer der beiden mit dem Seil gibt ein Zeichen durch Nicken. Dann werfen sich beide nach hinten und ziehen das Seil stramm. Der Dritte muss dem Seil ausweichen, das auf ihn zuschießt. Die perfekte Übung für die Arbeit an Deck. Kommt nicht selten vor, dass ein Seil reißt und übers Deck peitscht. Das hat schon manchen über Bord gerissen oder ihm die Beine weggeschlagen. Aber Vorsicht: Nur weil hier unten kein Mast oder Anker dranhängt, heißt das nicht, dass es nicht wehtut.“
+
+Er zieht ein Hosenbein hoch. Sein Schienbein schimmert blau und lila. Du hast verstanden: Dem Seil sollte man wirklich ausweichen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich möchte es auch einmal versuchen!]]
+[[Lieber nicht|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="174" name="Ich möchte es auch einmal versuchen!" tags="bgm-meer" position="100,8000" size="100,100">&lt;&lt;set $seil to true&gt;&gt;\
+Du fragst, ob du auch mal darfst. Erst erntest du spöttische Blicke und Gelächter. Als du erklärst, dass du es ernst meinst, macht der Seemann in der Schlaufe Platz. Du stellst dich hinein, drehst den beiden den Rücken zu und schwörst dir, schnell genug zu sein. Du wirst es ihnen zeigen. Du wirst ihnen zeigen, dass du besser bist als jeder vor dir, dass du …
+
+… mit der Nase auf dem Boden liegst. Das Seil hat dir die Beine weggerissen, und du hast es nicht einmal kommen sehen. Deine Schienbeine brennen, und das plötzliche Treffen mit den harten Holzdielen war keine schöne Erfahrung. Aber aufgeben? Nicht nach so einer Blamage. Du rappelst dich auf und versuchst es noch einmal.
+
+Und schon liegst du wieder auf der Nase.
+
+So stehst du stundenlang unter Deck, bekommst das Seil immer wieder gegen die Schienbeine, fällst hin und stehst wieder auf. Du bleibst am Ball. Oder eher: am Seil.
+
+Die Mühe zahlt sich aus. Deine Reaktionen sind noch lange nicht perfekt, aber deutlich besser als vorher.
+
+&lt;&lt;wertplus &quot;ge&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Mir tut alles weh]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="175" name="Ich gehe zu dem betrunkenen Seebären" tags="bgm-meer" position="275,7825" size="100,100">Der alte Seebär sitzt mehr oder weniger sicher auf seinem Fass. Was darin ist, weißt du nicht, aber seinem Zustand nach zu urteilen hat er sich daran schon reichlich bedient. Er schwankt, lallt und stellt immer wieder dieselben Fragen.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Der Seebär stellt dir &#39;&#39;fünf Rätsel&#39;&#39;. Die Antwort ist immer ein einzelnes Wort. Groß- und Kleinschreibung sind egal. Liegst du falsch, darfst du es noch einmal versuchen.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich höre mir seine erste Frage an|Rätsel 1]]
+[[Zurück|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="176" name="Rätsel 1" tags="bgm-meer" position="275,8000" size="100,100">Er stammelt:
+
+„Dieser körperlose Geist antwortet in allen Sprachen der Welt. Er hat nie eine davon gelernt und spricht sie doch so gut wie ihr. Nur zögernd antwortet er auf alles, was ihr sagt. Was ist es?“
+
+&lt;&lt;raetsel &quot;echo&quot; &quot;Rätsel 2&quot; &quot;Falsche Antwort&quot;&gt;&gt;
+&lt;&lt;set $raetselNr to 1&gt;&gt;\
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gebe auf|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="177" name="Rätsel 2" tags="bgm-meer" position="100,8175" size="100,100">Er nickt zufrieden und stammelt weiter:
+
+„Erst stehe ich im Westen, bin erst lang und dann kurz. Ich begleite dich dein Leben lang und habe erst nachts meine Ruh. Wer bin ich?“
+
+&lt;&lt;raetsel &quot;schatten&quot; &quot;Rätsel 3&quot; &quot;Falsche Antwort&quot;&gt;&gt;
+&lt;&lt;set $raetselNr to 2&gt;&gt;\
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gebe auf|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="178" name="Rätsel 3" tags="bgm-meer" position="100,8350" size="100,100">„Richtig, richtig …“, murmelt er und hebt einen zittrigen Finger.
+
+„Jeder will es werden, doch keiner will es sein. Was ist es?“
+
+&lt;&lt;raetsel &quot;alt&quot; &quot;Rätsel 4&quot; &quot;Falsche Antwort&quot;&gt;&gt;
+&lt;&lt;set $raetselNr to 3&gt;&gt;\
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gebe auf|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="179" name="Rätsel 4" tags="bgm-meer" position="100,8525" size="100,100">Er rülpst anerkennend.
+
+„Zwei Löcher hab ich, zwei Finger brauch ich. So mache ich Langes und Großes klein und trenne, was nicht soll beisammen sein. Was bin ich?“
+
+&lt;&lt;raetsel &quot;schere&quot; &quot;Rätsel 5&quot; &quot;Falsche Antwort&quot;&gt;&gt;
+&lt;&lt;set $raetselNr to 4&gt;&gt;\
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gebe auf|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="180" name="Rätsel 5" tags="bgm-meer" position="100,8700" size="100,100">Die letzte Frage. Er sieht dich plötzlich erstaunlich klar an:
+
+„Du gibst ihn deinem Kind. Du gibst ihn deinem Liebsten. Du gibst ihn deinen Eltern und deinen engsten Freunden. Du gibst jedem den gleichen, und doch ist er bei jedem anders. Wer bin ich?“
+
+&lt;&lt;raetsel &quot;kuss&quot; &quot;Alle Rätsel gelöst&quot; &quot;Falsche Antwort&quot;&gt;&gt;
+&lt;&lt;set $raetselNr to 5&gt;&gt;\
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gebe auf|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="181" name="Falsche Antwort" tags="bgm-meer" position="275,8175" size="100,100">Der Seebär schüttelt so heftig den Kopf, dass er fast vom Fass fällt. Die Antwort war wohl falsch. Er stellt dir dieselbe Frage noch einmal.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;link &quot;Noch ein Versuch&quot; `&quot;Rätsel &quot; + $raetselNr`&gt;&gt;&lt;&lt;/link&gt;&gt;
+[[Ich gebe auf|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="182" name="Alle Rätsel gelöst" tags="bgm-meer" position="100,8875" size="100,100">&lt;&lt;set $frage to true&gt;&gt;\
+Der Seebär verstummt und sagt kein Wort mehr. Stattdessen lächelt er dich an, ein breites, zahnlückiges Lächeln, und tippt sich an die Mütze.
+
+Ein Gelehrter bist du noch immer nicht, aber dein Verstand hat sich wunderbar herausgefordert gefühlt.
+
+&lt;&lt;wertplus &quot;in&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Unter Deck]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="183" name="Mir tut alles weh" tags="bgm-meer" position="450,8175" size="100,100">Halb kriechend schleppst du dich zu einem Stuhl an einem großen Tisch und ziehst dich mit letzter Kraft hinauf.
+
+Die Seeleute lachen, aber nicht abfällig. Es ist ein bisschen gesunde Schadenfreude, sie alle standen wohl schon einmal an deiner Stelle. Schließlich holen sich einige Stühle und Hocker und setzen sich zu dir. Andere bringen Krüge und Flaschen mit einer dunklen Flüssigkeit. Sie klopfen dir auf die Schulter und reißen Witze.
+
+Als ein gutes Dutzend Seeleute um den Tisch sitzt, wird ausgeschenkt. Machen wir uns nichts vor: Es sind Seeleute, die Flüssigkeit ist dunkel, und es gibt Krüge. Das ist Grog.
+
+Du riechst daran. Sehr stark. Auf deine Frage, was drin ist, beginnt ein Seemann aufzuzählen:
+
+„Lampenöl, Schießpulver, Teer, ein Schuss Rum …“
+
+Ein anderer unterbricht ihn. Das dürfe er nicht verraten, das sei ein altes Geheimrezept.
+
+Die Seeleute heben ihre Krüge.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Was soll&#39;s. Runter damit!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="184" name="Was soll&#39;s. Runter damit!" tags="bgm-meer" position="275,8350" size="100,100">Du nimmst einen großen ersten Schluck. Einer der Seeleute beginnt zu singen, ein anderer spielt Banjo dazu.
+
+Was auch immer in diesem Krug ist, es ist stark. Du ringst nach Luft und kannst den Grog kaum bei dir behalten. Es fühlt sich an, als ätze er dir ein Loch in den Magen.
+
+„Keine Sorge, mit den nächsten Schlucken wird&#39;s besser!“, ruft einer, und er soll recht behalten. Nach ein paar Schlucken hast du dich daran gewöhnt. Es wird gesungen, erzählt und gescherzt.
+
+Nach ein paar Krügen bist du gut abgefüllt, und deine Stimmung steigt. Doch wie immer beim Trinken gilt: Entweder man hört früh genug auf, oder es ist schon zu spät.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Ein &#39;&#39;Glückswurf&#39;&#39; entscheidet, ob du rechtzeitig aufhörst.&lt;/div&gt;
+
+&lt;&lt;probe &quot;&quot; 11 &quot;Ich konnte früh genug aufhören&quot; &quot;Isch binn foll … Hicks!&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="185" name="Ich konnte früh genug aufhören" tags="bgm-meer" position="275,8525" size="100,100">Sehr gut gelaunt und doch einigermaßen nüchtern machst du eine annähernd stattliche Figur. So mancher Seemann hat sich längst ins Traumland verabschiedet, ob mit dem Kopf auf dem Tisch oder ungesund vom Hocker hängend.
+
+Gerade willst du aufstehen und dich in dein Bett retten, da drängt sich ein Seemann vor, der genauso breit wie hoch ist.
+
+„Du glaubst, du kannst meine Freunde einfach so unter den Tisch saufen?!“, brüllt er. „Nicht mit mir! Jetzt wird gerungen! Wir beide! Sofort! Ich reiß dich in Stücke!“
+
+Krachend saust seine Faust auf den Tisch, der sich gefährlich durchbiegt, aber hält. Die Knöchel treten weiß hervor. Innerlich hast du schon mit allem abgeschlossen. Leb wohl, schöne See. Leb wohl, schönes Leben. Der Kerl ist ein Schrank, und seine tiefe Stimme schüchtert dich nur noch mehr ein.
+
+Unter Deck wird es still. Alle Blicke sind auf euch gerichtet. Nur ein Seemann stottert:
+
+„Bist du sicher, Marcel? Tu das dem Grünschnabel nicht an. Vergiss nicht, der arbeitet nicht für den Kapitän.“
+
+Marcel scheint das nicht zu interessieren. Sein Blick bleibt fest auf dich gerichtet. Du schluckst. Dir bleibt keine Wahl …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich ringe mit dem Seemann]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="186" name="Ich ringe mit dem Seemann" tags="bgm-kampf" position="275,8700" size="100,100">&lt;&lt;set $daumen to true&gt;&gt;\
+Eingeschüchtert nickst du, und Marcel knurrt. Du willst gerade aufstehen, da stellt er seine Faust auf den Tisch und streckt den Daumen aus.
+
+Du schaust verwirrt.
+
+„Daumenringen! JETZT!“
+
+Du weißt nicht, ob du lachen oder weinen sollst. Aber Daumenringen ist dir allemal lieber.
+
+&lt;&lt;duell &quot;Ich habe Marcel besiegt&quot; &quot;Marcel hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="187" name="Ich habe Marcel besiegt" tags="bgm-meer" position="275,8875" size="100,100">&lt;&lt;set $daumenSieg to true&gt;&gt;\
+Mit einem lauten Schrei reißt du die Hände in die Luft. Du hast ihn ziemlich fertiggemacht, das muss man an dieser Stelle einfach mal sagen. Du hast also jedes Recht, deinen Sieg gebührend zu feiern.
+
+Marcel kommt auf dich zu. Er schlingt seine kräftigen Arme um dich und hebt dich umarmend hoch. Dann setzt er dich wieder ab, dreht sich um und geht wortlos davon. Die anderen jubeln und klopfen dir auf die Schulter, ein paar ziehen Marcel ein wenig auf.
+
+&lt;&lt;include &quot;Der Kapitän kommt unter Deck&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="188" name="Marcel hat mich besiegt" tags="bgm-meer" position="450,8875" size="100,100">Mit einem lauten Schrei reißt Marcel die Hände in die Luft. Er hat dich ziemlich fertiggemacht, das muss man neidlos anerkennen.
+
+Er packt die Tischkante und reißt den Tisch hoch, dass er scheppernd zu Boden fällt. Dann schlingt er die Arme um dich und hebt dich hoch, als würdest du nichts wiegen. Er setzt dich wieder ab, dreht sich um und geht wortlos davon. Die anderen jubeln ihm zu, ein paar ziehen dich ein wenig auf.
+
+&lt;&lt;include &quot;Der Kapitän kommt unter Deck&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="189" name="Der Kapitän kommt unter Deck" tags="" position="100,9050" size="100,100">Plötzlich steht der Kapitän im Raum. Er betrachtet die Sauerei und das Durcheinander und brüllt:
+
+„Schluss jetzt! Ihr habt genug Unfug getrieben! Das hier ist keiner von euch, sondern ein Gast, der reichlich Taler bezahlt hat! Ihr Trunkenbolde habt euch wohl alle das Hirn weggesoffen! Zurück an die Arbeit! ALLE MANN! Und du, „Gast“, kommst sofort in meine Kajüte!“
+
+Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halten sie vor die Brust und senken die Köpfe. Einige flüstern leise „Oh-oh …“. Du hast das Gefühl, dass dein Besuch in der Kapitänskajüte nicht ohne Folgen bleiben wird.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe in die Kajüte des Kapitäns]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="190" name="Isch binn foll … Hicks!" tags="bgm-meer" position="450,8525" size="100,100">Es war zu viel. Der schöne Grog will wieder raus, und zwar auf dem schnellsten Weg. Bevor du die Hand vor den Mund halten kannst, ist es schon passiert. Den Tisch hast du gerade noch verfehlt, dafür hat es einen der Seeleute erwischt. Wenig begeistert steht er auf und flucht.
+
+Leider sind auch andere Mägen nicht besonders stark, und mehrere Seeleute müssen sich ebenfalls übergeben. Es wird eine riesige Sauerei, und dir ist alles nur noch peinlich. Du kippst nach hinten und fällst in einen tiefen Rausch …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[…|Über dem Meer]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="191" name="Über dem Meer" tags="bgm-meer" position="450,8700" size="100,100">&lt;&lt;sfx &quot;wellen&quot;&gt;&gt;\
+Dein Schädel hämmert, alles dreht sich, und du bekommst die Augen nicht auf. In deinen Ohren rauscht das Meer, und immer wieder klatscht dir eine Ladung Wasser ins Gesicht, als wollten dich die Wellen wecken.
+
+Deine Glieder schmerzen. Ein Seil ist um deinen Oberkörper und deine Beine geschlungen und schneidet dir ins Fleisch. Alles schwankt, wippt und dreht sich. Und dann noch dieses Wasser.
+
+Langsam öffnest du die Augen. Nach mehrmaligem Blinzeln erkennst du: Du hängst steif wie ein Brett über dem Meer, nur eine Handbreit über den Wellen.
+
+Du siehst nach oben. Du hängst an zwei Seilen, und die Seeleute stehen lachend an der Reling. Das passiert wohl, wenn man auf einem Schiff eine Kotzorgie anzettelt. Lustig findest du es nicht, aber verdient hast du es wohl. Und ganz ehrlich: Du hättest auch in einer schlimmeren Lage aufwachen können. Oder gar nicht …
+
+Die Seeleute rufen dir Dinge zu, die du im Rauschen nicht verstehst. Dass sie nicht sehr schmeichelhaft sind, sagt dir dein gesunder Menschenverstand. Vielleicht ist es besser so.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zieht mich wieder rauf!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="192" name="Zieht mich wieder rauf!" tags="bgm-meer" position="625,8875" size="100,100">&lt;&lt;set $grogKotze to true&gt;&gt;\
+Nach langem Betteln, Flehen und nicht ganz jugendfreiem Fluchen erbarmen sich die Seeleute und ziehen dich hoch. Die Fesseln lassen sie vorerst dran.
+
+Du zappelst wie ein Fisch an Deck, und das Gelächter der Crew ist dir sicher. Gerade als du selbst anfangen kannst, über dich zu lachen, stürmt der Kapitän aus seiner Kajüte.
+
+„Schluss jetzt! Ihr habt genug Unfug getrieben! Das hier ist keiner von euch, sondern ein Gast, der reichlich Taler bezahlt hat! Ihr Trunkenbolde habt euch wohl alle das Hirn weggesoffen!“
+
+Wortlos schneidet die Crew die Seile durch und hilft dir auf die Beine.
+
+„Zurück an die Arbeit! ALLE MANN! Und du, „Gast“, kommst sofort hierher!“
+
+Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halten sie vor die Brust und senken die Köpfe. Einige flüstern „Oh-oh …“. Diese Geste macht dir Angst. Dir bleibt nichts anderes übrig …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe in die Kajüte des Kapitäns]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="193" name="Ich gehe in die Kajüte des Kapitäns" tags="bgm-meer" position="275,9050" size="100,100">Mit gesenktem Kopf und rasendem Herzen betrittst du die Kajüte des Kapitäns. Warum du solche Angst hast, weißt du eigentlich nicht. Du bist nur ein Fahrgast, und wenn sich die Crew ablenken lässt, ist das nicht deine Schuld. Und über Bord werfen kann er dich auch schlecht. Trotzdem hast du Muffensausen.
+
+Der Kapitän mustert dich argwöhnisch und holt tief Luft.
+
+„Ich weiß nicht, wer du bist oder wo du herkommst. Ich weiß auch nicht, was du dir dabei denkst, aber so einen „Gast“ hatte ich noch nie. Statt dich in deine Kajüte zu verziehen, bis wir da sind, &lt;&lt;if $hilfe&gt;&gt;gehst du meinen Männern tagelang an Deck zur Hand, lernst, wie man hier anpackt, und &lt;&lt;/if&gt;&gt;trainierst unter Deck mit ihnen&lt;&lt;if $daumen&gt;&gt;. Sogar mit Marcel hast du Daumen gerungen&lt;&lt;if $daumenSieg&gt;&gt;, und gewonnen hast du auch noch&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $grogKotze&gt;&gt;. Und unter den Tisch getrunken hast du dich, bis meine Männer dich über die Reling hängen mussten&lt;&lt;/if&gt;&gt;.
+
+&lt;&lt;if $frage&gt;&gt;Du hast dir sogar die Rätsel von dem alten Seebären aufschwatzen lassen. ICH kann sie nicht mehr hören und ignoriere ihn seit Jahren, und meine Männer sind leider nicht die hellsten Sterne am Himmel. Niemand hat in all den Jahren auch nur eine seiner Fragen beantwortet.
+
+&lt;&lt;/if&gt;&gt;Ich weiß nicht, was in dich gefahren ist, aber so hat sich noch keiner meiner Gäste aufgeführt. Hier hast du deine 30 Taler zurück. Du bist kein Gast. Du bist einer von uns, und so sollst du auch behandelt werden. Wir schätzen dich hier an Bord. So viel sei gesagt.“
+
+&lt;&lt;taler 30&gt;&gt;\
+&lt;&lt;set $kapitaenLob to true&gt;&gt;\
+Als der Kapitän gerade zum nächsten Satz ansetzt, hallt ein lauter Ruf von draußen herein:
+
+„PIIIRAAATEEEN!“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Was war das?!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="194" name="Ich verschwinde in meine Kajüte" tags="bgm-meer" position="625,7650" size="100,100">Du ziehst dich in deine kleine Kajüte zurück, legst dich in die schaukelnde Hängematte und lässt die Tage an dir vorbeiziehen. Ab und zu hörst du die Seeleute singen, ansonsten nur das Knarren der Planken und das Rauschen der Wellen.
+
+Am dritten Tag reißt dich ein Hämmern an der Tür aus dem Halbschlaf. Kapitän Lahngbard steht im Türrahmen, und hinter ihm hallt ein Ruf übers Deck:
+
+„PIIIRAAATEEEN!“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Was war das?!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="195" name="Was war das?!" tags="bgm-kampf" position="450,7825" size="100,100">&lt;&lt;sfx &quot;glocke&quot;&gt;&gt;\
+Deine Frage war wohl überflüssig. Der Kapitän raunzt dich an:
+
+„Na, was wohl? Einer meiner Männer hat Piraten gesichtet.“
+
+Er hat den Satz noch nicht beendet, da läutet schon die Schiffsglocke.
+
+„Das Läuten bedeutet nichts Gutes. Mach dich auf einen Kampf gefasst. Wenn wir die Piraten sehen, sehen sie uns auch. Und dass Piraten nicht einfach friedlich an anderen Schiffen vorbeifahren, weißt sogar du. Ich hoffe, du kannst kämpfen. Sonst würde ich dir raten, jetzt über Bord zu springen.“
+
+Dir sitzt die Angst in den Knochen, aber du willst dich trotzdem in den Kampf stürzen. Gäbe es da nicht ein Problem: Deine &lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;Waffe&lt;&lt;else&gt;&gt;Klinge&lt;&lt;/if&gt;&gt; liegt sicher verstaut in deiner Kiste, ganz unten im Schiffsbauch. Der Kapitän bemerkt deinen Griff ins Leere.
+
+&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;\
+„Bereit zu kämpfen, aber nichts Nützliches dabei, was? Hier, nimm diesen Stab. Den hab ich vor langer Zeit einem Schamanen abgenommen.“
+
+&lt;&lt;leihen &quot;knorrenstab&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+„Bereit zu kämpfen, aber keine Klinge dabei, was? Hier, nimm meinen Säbel. Ich hab noch genug andere.“
+
+&lt;&lt;leihen &quot;saebel&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;\
+„Und das hier nimmst du auch mit. Und jetzt raus mit dir!“
+
+Er wirft dir einen Lebenstrank zu.
+
+&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich stürme an Deck!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="196" name="Ich stürme an Deck!" tags="bgm-kampf" position="450,8000" size="100,100">&lt;&lt;sfx &quot;saebel&quot;&gt;&gt;\
+Du stürmst an Deck. Die ersten Piraten haben das Schiff bereits geentert. Schüsse fallen, überall klirren Säbel.
+
+&lt;&lt;portrait &quot;pirat&quot;&gt;&gt;\
+Kaum hast du dir einen Überblick verschafft, stürmen auch schon zwei Piraten auf dich zu.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Der Kampf gegen &#39;&#39;zwei Piraten&#39;&#39; beginnt. Sie greifen zuerst an.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;pirat+pirat&quot; &quot;Ich konnte die Piraten besiegen&quot; &quot;Die Piraten haben mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="197" name="Die Piraten haben mich besiegt" tags="bgm-titel" position="625,8175" size="100,100">Ein Säbelhieb setzt deinem Leben ein trauriges Ende, und mit dir enden die Leben Dutzender Seeleute. Das Letzte, was du siehst, ist ein Deck voller Piraten und sterbender Kameraden. Du schließt die Augen …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="198" name="Ich konnte die Piraten besiegen" tags="bgm-kampf" position="800,8175" size="100,100">&lt;&lt;sfx &quot;saebel&quot;&gt;&gt;\
+Leicht war es nicht, aber mit geschicktem Ausweichen und einer ordentlichen Portion roher Gewalt hast du die beiden Piraten niedergerungen.
+
+Gerade sackt der zweite zu Boden, da stürmen schon drei weitere von vorn auf dich zu. Ein Seemann wirft dir im Vorbeilaufen einen Trank zu.
+
+&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;
+
+&lt;&lt;if $frage&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Der Kampf gegen &#39;&#39;drei Piraten&#39;&#39; beginnt. Du hast den ersten Schlag. Irgendwo hinter dir torkelt der alte Seebär über das Deck. Er scheint dich im Auge zu behalten.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;pirat+pirat+pirat&quot; &quot;Ich habe die drei Piraten besiegt&quot; &quot;Die Piraten haben mich besiegt&quot; &quot;helfer:seebaer&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Der Kampf gegen &#39;&#39;drei Piraten&#39;&#39; beginnt. Du hast den ersten Schlag.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;pirat+pirat+pirat&quot; &quot;Ich habe die drei Piraten besiegt&quot; &quot;Die Piraten haben mich besiegt&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="199" name="Ich habe die drei Piraten besiegt" tags="bgm-kampf" position="450,8350" size="100,100">&lt;&lt;if $helferGenutzt.seebaer&gt;&gt;Der alte Seebär klopft dir auf die Schulter, nimmt einen Schluck aus seinem Fläschchen und torkelt davon.
+
+&lt;&lt;/if&gt;&gt;\
+Die Piraten fallen, und du hast einen Moment zum Verschnaufen. Überall auf dem Deck kämpfen Piraten und tapfere Seeleute gegeneinander. Viele Piraten sind gefallen, aber auch viele Seeleute.
+
+Da entdeckst du einen Piraten, der deutlich heraussticht. Seine Kleidung, sein Kampfstil, sein Geschick: Das muss der Kapitän der Piraten sein. Du holst tief Luft, nimmst all deinen Mut zusammen und stürmst auf ihn zu.
+
+&lt;&lt;portrait &quot;kapitaen&quot;&gt;&gt;\
+Gerade zieht er seinen Säbel aus der Brust eines Seemanns, da greifst du an. Er kann den Angriff gerade noch abwehren, ist aber sichtlich überrumpelt. Aus dem Augenwinkel siehst du Marcel, der sich zu dir durchkämpft.
+
+&lt;&lt;if $frage and not $helferGenutzt.seebaer&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Der Kampf gegen den &#39;&#39;Piratenkapitän&#39;&#39; beginnt. Du hast den ersten Schlag. Wird es eng, springen dir Marcel und der alte Seebär bei.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;kapitaen&quot; &quot;Ich habe den Kapitän besiegt&quot; &quot;Der Piratenkapitän hat mich besiegt&quot; &quot;helfer:marcel+seebaer&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Der Kampf gegen den &#39;&#39;Piratenkapitän&#39;&#39; beginnt. Du hast den ersten Schlag. Wird es eng, springt dir Marcel bei.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;kapitaen&quot; &quot;Ich habe den Kapitän besiegt&quot; &quot;Der Piratenkapitän hat mich besiegt&quot; &quot;helfer:marcel&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="200" name="Der Piratenkapitän hat mich besiegt" tags="bgm-titel" position="625,8525" size="100,100">&lt;&lt;portrait &quot;kapitaen&quot;&gt;&gt;\
+Ein Säbelhieb setzt deinem Leben ein trauriges Ende, und mit dir enden die Leben Dutzender Seeleute. Das Letzte, was du siehst, ist das hämische Grinsen des Piratenkapitäns. Du schließt die Augen …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="201" name="Ich habe den Kapitän besiegt" tags="bgm-meer" position="800,8525" size="100,100">Der Piratenkapitän liegt schwer verletzt am Boden. Er kann kaum noch atmen und ist keine Bedrohung mehr. Seine Leute sehen es und lassen die Säbel fallen. Es wird still an Deck. Auch die Seeleute senken ihre Waffen. Jeder Kamerad zählt, aber wenn der Kapitän fällt, ist die Schlacht vorbei.
+
+Die Piraten versammeln sich um ihren sterbenden Kapitän, und auch du lässt deine Waffe sinken. Die Gefahr ist vorüber, das spürst sogar du Grünschnabel.
+
+&lt;&lt;sfx &quot;schuss&quot;&gt;&gt;\
+Da fliegt mit einem lauten Knall die Tür zur Kajüte eures Kapitäns auf. Ihr fahrt herum und seht einen Piraten mit rauchender Pistole. Er war mit Kapitän Lahngbard in der Kajüte. Als er seinen sterbenden Anführer sieht, lässt er die Waffe sinken und läuft zu ihm.
+
+Kurz darauf kriecht euer Kapitän aus der Kajüte, auf allen vieren, die Brust blutüberströmt, nach Luft schnappend. Eine Kugel hat ihn getroffen. Ihr lauft zu ihm, doch jede Hilfe kommt zu spät. Mit letzter Kraft sagt er:
+
+„Hört auf den Grünschnabel hier. Da steckt was Besonderes drin.“
+
+Dann ist er still. Die Blicke der Seeleute richten sich auf dich …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Leb wohl, Kapitän]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="202" name="Leb wohl, Kapitän" tags="bgm-meer" position="625,8700" size="100,100">&lt;&lt;set _waffe to ($held.klasse is &quot;Magier&quot; ? &quot;knorrenstab&quot; : &quot;saebel&quot;)&gt;&gt;\
+&lt;&lt;zurueckgeben _waffe&gt;&gt;\
+&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+Seit dem Angriff sind einige Stunden vergangen. Ihr habt euch vom Kampf erholt, die gefallenen Piraten über Bord geworfen und euren eigenen Toten mit einer Seebestattung die letzte Ehre erwiesen. Die Trauer um den Kapitän schluckt jeder für sich herunter. Nach einer kurzen Gedenkpause wirfst du den &lt;&lt;if _waffe is &quot;saebel&quot;&gt;&gt;Säbel&lt;&lt;else&gt;&gt;Stab&lt;&lt;/if&gt;&gt; des Kapitäns hinterher ins Wasser, zu Ehren des Bezwingers der Wogen, an dessen letzter Fahrt du teilhaben durftest.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Der geliehene &lt;&lt;if _waffe is &quot;saebel&quot;&gt;&gt;Säbel&lt;&lt;else&gt;&gt;Knorrenstab&lt;&lt;/if&gt;&gt; ist weg. Du trägst wieder deine eigene Ausrüstung.&lt;/div&gt;
+
+Die übrigen Piraten und ihren noch lebenden Kapitän habt ihr gefangen genommen. Gefesselt knien sie an Deck. Du und die Seeleute steht vor ihnen.
+
+Einer der Seeleute ergreift das Wort:
+
+„Wir sollten sie alle gefesselt über Bord werfen. Sie haben uns angegriffen und den Kapitän auf dem Gewissen. Wenn wir sie nicht töten, überfallen sie weitere Schiffe und nehmen noch mehr Leben. Lasst uns nicht schuld daran sein, nur weil wir Gnade walten ließen!“
+
+Du nickst. Irgendwie hat er recht. Da meldet sich Marcel zu Wort:
+
+„Niemand sagt, dass wir sie laufen lassen müssen. Wir können sie gefesselt unter Deck bringen, ihnen nur das Nötigste zu essen geben und bei der nächsten Gelegenheit der Marine übergeben. Die wird schon entscheiden, was mit ihnen passiert.“
+
+Auch er hat einen Punkt. Die Lage überfordert dich, doch die Seeleute erwarten eine Entscheidung von DIR. Sie haben die letzten Worte ihres Kapitäns nicht vergessen und befolgen sie treu.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich muss kurz darüber nachdenken]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="203" name="Ich muss kurz darüber nachdenken" tags="bgm-kampf" position="800,8875" size="100,100">Triff deine Entscheidung, oder die Crew trifft sie für dich.
+
+&lt;&lt;countdown 10 &quot;Wir werfen sie über Bord! Sie sollen sterben!&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wir lassen sie am Leben und übergeben sie der Marine]]
+[[Wir werfen sie über Bord! Sie sollen sterben!]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="204" name="Wir werfen sie über Bord! Sie sollen sterben!" tags="bgm-meer" position="450,9050" size="100,100">&lt;&lt;set $piraten to &quot;tot&quot;&gt;&gt;\
+&lt;&lt;gesinnung -30&gt;&gt;\
+Die schrecklichste aller Entscheidungen ist gefallen. Ihr werft die gefesselten Piraten über Bord und überlasst sie dem qualvollen Tod durch Ertrinken.
+
+Die Seeleute stoßen und treten die Gefangenen über die Reling. Einige betteln unter Tränen darum, wenigstens von den Fesseln befreit zu werden, doch das kümmert weder dich noch die Crew. Ihre Schreie hallen übers Deck, bis das Meer sie verschluckt.
+
+Diese blutige Entscheidung wird für immer an deinen Händen kleben. Ruhig schlafen wirst du so schnell nicht mehr. Zumindest hoffe ich das.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wir setzen unsere Reise fort]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="205" name="Wir lassen sie am Leben und übergeben sie der Marine" tags="bgm-meer" position="625,9050" size="100,100">&lt;&lt;set $piraten to &quot;marine&quot;&gt;&gt;\
+&lt;&lt;gesinnung 3&gt;&gt;\
+Die Piraten haben jedes Wort mitbekommen. Einige brechen bereits in Tränen aus. Die Vorstellung, gefesselt über Bord geworfen zu werden, ist selbst für Piraten zu viel.
+
+Du beratschlagst dich noch eine Weile mit der Crew und flüsterst ihr dann etwas zu. Die Piraten verstummen und versuchen, ein paar Fetzen aufzuschnappen, aber ihr sprecht zu leise.
+
+Plötzlich drehst du dich zu ihnen um und rufst: „WERFT SIE ÜBER BORD!“ Die Piraten schreien, betteln und flehen. Ihr geht auf sie zu, und das Geschrei wird lauter. Doch statt sie über Bord zu werfen, packt ihr sie an ihren Fesseln und führt sie unter Deck.
+
+Nachdem ihr sie eingesperrt und ihren Kapitän so gut es geht versorgt habt, geht ihr schweigend wieder nach oben. Einer der Seeleute nimmt dich beiseite:
+
+„Ähm … wieso haben wir sie jetzt doch nicht über Bord geworfen?“
+
+Leise erklärst du ihm, dass die Piraten es glauben sollen. Das hält sie still und gefügig, bis ihr einen Stützpunkt der Marine erreicht. Und die Ungewissheit soll ihre gerechte Strafe sein. Der Seemann nickt.
+
+„Aber ist das nicht fast grausamer, als sie über Bord zu werfen?“
+
+Du nickst. Aber es sind noch immer Piraten, die viele Menschen getötet und viele Schiffe versenkt haben. Sie behalten ihr Leben. Ihre Ruhe allerdings nicht.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wir setzen unsere Reise fort]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="206" name="Wir setzen unsere Reise fort" tags="bgm-meer" position="100,9225" size="100,100">Die Entscheidung ist gefallen, und ihr setzt eure Reise fort. Ob es die richtige war, weißt du nicht, aber du musst nun damit leben.
+
+Die Stimmung an Deck ist gedrückt. Du hörst nur noch das Rauschen des Meeres und das Pfeifen des Windes. Niemand singt mehr, niemand lächelt. Schweigend fahrt ihr weiter und versucht, das Geschehene zu verdauen.
+
+Ein paar Tage vergehen, und die Großstadt rückt in greifbare Nähe.
+
+&lt;&lt;if $piraten is &quot;marine&quot;&gt;&gt;\
+Du hast bei den Seeleuten durchgesetzt, dass die Gefangenen jeden Tag ein paar Minuten an Deck dürfen, um sich die Beine zu vertreten. Du bist hart, aber tief in dir steckt ein weicher Kern, und das ständige Rufen und Flehen von unten nagt an dir.
+
+Du stehst an Deck und beobachtest sie. Sie wirken fast glücklich. Wahrscheinlich hatten sie nicht mehr damit gerechnet, je wieder die Sonne zu spüren. Da kommt einer von ihnen auf dich zu:
+
+„Äh … ja … Ich weiß, es ist unpassend, und eigentlich sollte ich euch damit nicht behelligen. Aber wenn wir ein paar Grad nach Steuerbord abweichen und uns dann weiter nördlich halten, kommen wir an einer kleinen Insel vorbei. Einige Piraten verstecken dort ihre Schätze. Nicht viel und nichts allzu Wertvolles, aber ein paar Taler sollten drin sein.“
+
+Du musterst ihn misstrauisch. Sagt er die Wahrheit, oder will er euch in eine Falle locken? Je länger du ihn ansiehst, desto mehr hast du den Eindruck, dass er es ehrlich meint.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wir fahren zur Insel!]]
+[[Wir fahren direkt in die Stadt|Ankunft in der Großstadt]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich verschwinde in meine Kajüte, bis wir da sind|Ankunft in der Großstadt]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="207" name="Wir fahren zur Insel!" tags="bgm-meer" position="100,9400" size="100,100">Die Seeleute sind skeptisch, aber die Beute wollen sie sich nicht entgehen lassen. Auch sie müssen irgendwie an Taler kommen, und mit dem Tod des Kapitäns brauchen sie eine neue Einnahmequelle.
+
+Schon am nächsten Tag erreicht ihr eine winzige Insel, versteckt zwischen schroffen Felsen. Die Fahrt dorthin war gefährlich. Niemand würde sich freiwillig durch diese Klippen zwängen, und genau deshalb haben die Piraten sie wohl ausgesucht.
+
+Mit ein paar Seeleuten lässt du dich im Beiboot zu Wasser und ruderst die letzten Meter an den Strand. Das große Schiff würde an den Felsen zerschellen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wir betreten die Insel]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="208" name="Wir betreten die Insel" tags="bgm-meer" position="100,9575" size="100,100">&lt;&lt;sfx &quot;wellen&quot;&gt;&gt;\
+Du und vier Seeleute steigt aus dem Beiboot. Der Strand ist übersät mit Fußspuren. Manche stammen von längst vergangenen Raubzügen, andere sehen frisch aus. Hier ist offenbar regelmäßig jemand. Die Spuren führen in alle Richtungen.
+
+Die Insel selbst ist nichts Besonderes. Nicht sonderlich groß, mit Palmen am Strand und einem Dickicht, das zur Mitte hin immer dichter wird. Trotzdem hast du das Gefühl, ein kleines Paradies gefunden zu haben.
+
+Besonders clever sind die Piraten allerdings nicht. Überall sind kleine Erdhügel, Kreuze und Stöcke im Boden. Entweder vertrauen Piraten einander blind, oder sie sind nicht die hellsten Kerzen auf der Torte. Schätze verstecken geht anders. Da hätten sie gleich ein großes X auf den Boden malen können! Innerhalb weniger Sekunden entdeckst du gleich mehrere „Verstecke“.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich grabe ein paar Schätze aus und gehe wieder an Bord]]
+[[Ich sehe mich noch etwas auf der Insel um]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="209" name="Ich grabe ein paar Schätze aus und gehe wieder an Bord" tags="bgm-meer" position="100,9750" size="100,100">&lt;&lt;set $schatz to true&gt;&gt;\
+Mit einem zufriedenen Lächeln gräbst du zusammen mit den Seeleuten ein paar Truhen aus. Manche sind leer, andere enthalten nur wichtig aussehende Dokumente, wieder andere eine ordentliche Menge Taler.
+
+Insgesamt grabt ihr 800 Taler aus. Nachdem alle ihren Anteil bekommen haben, bleiben für dich 40 Taler.
+
+&lt;&lt;taler 40&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wir gehen zurück an Bord]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="210" name="Ich sehe mich noch etwas auf der Insel um" tags="bgm-meer" position="275,9750" size="100,100">&lt;&lt;set $junge to true&gt;&gt;\
+Nach wenigen Schritten hörst du ein leises Wimmern. Je weiter du ins Innere der Insel gehst, desto lauter wird es, bis es zu einem verzweifelten Weinen wird. Zwischen den Büschen entdeckst du ein paar zusammengenagelte Bretter, eine notdürftige Luke über einem ziemlich großen Loch.
+
+Das Weinen kommt genau von dort.
+
+Du rennst hin. Es klingt nach einem Kind! Du reißt die Luke auf. Unten kauert ein kleiner Junge. Er zuckt zusammen und macht sich so klein wie möglich. Er rechnet wohl mit den Piraten.
+
+Du sprichst ruhig auf ihn ein, und nach ein paar Minuten hat er sich ein wenig gefangen. Vertrauen hat er noch nicht, aber die panische Angst lässt nach. Du hebst ihn aus dem Loch und fragst, was passiert ist. Er stottert:
+
+„D-d-die Piraten sind gekommen und haben mich einfach mitgenommen. Die haben nicht mal Mama gefragt, ob ich mitdarf.“
+
+Der Junge ist vielleicht vier Jahre alt, das Sprechen fällt ihm noch schwer. Er und seine Kleidung sind schmutzig, aber ausgehungert sieht er nicht aus. Lange kann er noch nicht hier sein. Du fragst ihn, seit wann er hier ist.
+
+„Mama hat mich ins Bett gebracht. So wie immer. Und dann waren mitten in der Nacht auf einmal die Männer in meinem Zimmer.“
+
+Zum Glück war er nicht lange in diesem Loch. Für ein so kleines Kind zu lange, keine Frage, aber es hätte schlimmer kommen können. Du redest noch eine Weile mit ihm, damit er spürt, dass er jetzt in Sicherheit ist. Dann geht ihr gemeinsam zurück zum Beiboot.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wir gehen zurück an Bord]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="211" name="Wir gehen zurück an Bord" tags="bgm-meer" position="100,9925" size="100,100">&lt;&lt;if $junge&gt;&gt;\
+Zurück an Bord schickst du den Jungen mit einem der Seeleute in die Kombüse. Er soll erst einmal essen und trinken und nicht zufällig allein den Piraten unter Deck begegnen. Er fragt, ob du nicht mitkommen kannst. Leider musst du verneinen. Du hast noch etwas zu erledigen.
+
+Du gehst unter Deck und holst den Piraten, der dir von der Insel erzählt hat, aus einer der Kajüten, die ihr zu Zellen umgebaut habt. Du fragst ihn, ob er von dem Kind wusste und euch deshalb dorthin gelockt hat.
+
+Er schweigt. Wahrscheinlich hat er Angst davor, was die anderen Piraten mit ihm machen, wenn sie erfahren, dass er das Versteck verraten hat. Du fragst noch einmal. Er schweigt weiter.
+
+Doch an seinem Blick erkennst du, dass er es dir absichtlich erzählt hat. Er mag ein Pirat sein, aber sein moralischer Kompass ist noch nicht ganz zerbrochen. Du drückst ihm einen Krug Grog in die Hand. Er nimmt ein paar Schlucke, dann bringst du ihn zurück zu den anderen.
+
+Die letzten Tage waren anstrengend, und bald erreicht ihr die Stadt. Seltsam eigentlich, dass noch keiner der Seeleute ihren Namen erwähnt hat.
+
+Wie könnte diese Stadt wohl heißen?
+
+&lt;&lt;textbox &quot;$stadt&quot; &quot;&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Vielleicht so]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Erschöpft, aber um einige Taler reicher kehrst du an Bord zurück. Die Seeleute freuen sich über die Beute. Nachdem sie aufgeteilt ist, treten alle schweigend an die Reling und lassen jeder einen Taler ins Meer fallen. Du musst nicht fragen, für wen die Taler sind. Du wirfst auch einen hinein.
+
+Die letzten Tage waren anstrengend, und die Großstadt ist nur noch wenige Tage entfernt. Du könntest eine Pause gebrauchen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich verschwinde in meine Kajüte, bis wir da sind|Ankunft in der Großstadt]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="212" name="Vielleicht so" tags="bgm-meer" position="100,10100" size="100,100">&lt;&lt;set $stadt to setup.nameSaeubern($stadt)&gt;&gt;\
+&lt;&lt;if $stadt is &quot;&quot;&gt;&gt;\
+&lt;&lt;set $stadt to &quot;Lanzier&quot;&gt;&gt;\
+Dir will partout kein Name einfallen. Lanzier vielleicht? Ja, das klingt gut.
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;- $stadt&gt;&gt;. Ja, das könnte sein. Man wird es noch erfahren.
+&lt;&lt;/if&gt;&gt;
+
+Die letzten Tage waren anstrengend, und die Großstadt ist nur noch wenige Tage entfernt. Du könntest eine Pause gebrauchen.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich verschwinde in meine Kajüte, bis wir da sind|Ankunft in der Großstadt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="213" name="Ankunft in der Großstadt" tags="bgm-meer" position="275,9400" size="100,100">&lt;&lt;if $piraten is &quot;marine&quot;&gt;&gt;\
+Nach einigen Tagen erreicht ihr die Großstadt. Die Seeleute verabschieden sich von dir und bringen die Piraten zum Stützpunkt der Marine. Du bedankst dich noch einmal bei allen und verlässt den Hafen.&lt;&lt;if $junge&gt;&gt; Der kleine Junge hält deine Hand fest umklammert und weicht dir nicht von der Seite. Irgendwo in dieser Stadt muss seine Mutter sein.&lt;&lt;/if&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+Nach einigen Tagen erreicht ihr die Großstadt. Der Erste Maat verabschiedet sich von dir. Du dankst ihm noch einmal und verlässt den Hafen, ohne dich umzudrehen.
+&lt;&lt;/if&gt;&gt;
+
+Der Name „Großstadt“ ist mehr als treffend. Schon vom Hafen aus siehst du unzählige Häuser, Gasthäuser, Tavernen, Türme und Bibliotheken. Stimmen, Glocken und Möwengeschrei vermischen sich zu einem einzigen Rauschen.
+
+&lt;&lt;zier&gt;&gt;
+
+&lt;div class=&quot;ende-box&quot;&gt;
+&lt;h3&gt;Ende von Kapitel 2&lt;/h3&gt;
+Du hast das Meer überquert, $held.name! Zur Belohnung bekommst du einen Attributpunkt.
+
+&lt;&lt;aufstieg&gt;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich gehe zur Stadtmitte|Kapitel 3]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="214" name="Kapitel 3" tags="bgm-wald" position="275,9575" size="100,100">&lt;&lt;kapitel 3 &quot;Die Großstadt&quot; &quot;morgen&quot; 33&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
-Kapitel 2 wird gerade umgeschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
+Kapitel 3 wird gerade umgeschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
 
 &lt;div class=&quot;aktionen&quot;&gt;
 &lt;&lt;button &quot;Spielstand speichern&quot;&gt;&gt;&lt;&lt;run setup.zeigeSpielstaende()&gt;&gt;&lt;&lt;/button&gt;&gt;

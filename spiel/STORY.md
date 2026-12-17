@@ -202,6 +202,9 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 
 ## 12. Technische Notizen
 
+**Schon gebaut:** Kreiszahl, Klassensperre, Nachhall, Schwierigkeit, Splitter (`<<splitter>>`), Kreisende (`<<kreisende>>`), freies Spiel, „Alle Kreise vergessen“, Kerbe im ersten Baum. Gespeichert über `State.metadata` (Schlüssel `kreis`). Noch offen: eigene Startgebiete für Kreis 2 und 3 (bis dahin beginnen alle Kreise im Wald).
+
+
 - Neue Variablen: `$kreis`, `$splitter` (Liste), `$ibbo` (Vertrauen), Zähler für Eigenschaften.
 - Kreisübergreifende Werte mit `memorize`/`recall` (SugarCube) speichern.
 - Schwierigkeit: Aufschlag in der Kampf-Engine und im Probe-Makro abhängig von `$kreis`.

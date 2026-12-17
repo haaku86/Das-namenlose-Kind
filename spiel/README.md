@@ -57,6 +57,10 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<kapitel 2 "Titel" "duester">>` | Kapitelkopf mit Waldbild (`nacht`, `morgen`, `duester`) oder Stadtbild (`stadt`) |
 | `<<stadtbild 33>>` / `<<stadtbild 33 "nacht">>` | Stadtansicht, die Zahl wählt die Variante |
 | `<<szene "nacht" 4>>` | Waldbild, die Zahl wählt die Variante |
+| `<<splitter "balkon">>Text<</splitter>>` | Erinnerungssplitter: kursiver Kasten, wird über alle Kreise gespeichert. Jede ID zählt nur einmal. |
+| `<<kreisende>>` | Schließt den aktuellen Kreis ab (Gesinnung wird gemerkt) und zeigt den Knopf „Erwachen“, der zum Titelbild führt. Beispiel: Passage „Der Kreis schließt sich“. |
+| `<<if $held.kreis gt 1>>` | Text nur ab dem 2. Kreis. `$held.freiesSpiel` ist im freien Spiel wahr. |
+| `<<if setup.kreis.hatSplitter("balkon")>>` | Hat der Spieler diesen Splitter in irgendeinem Kreis gefunden? Außerdem: `setup.kreis.nr()`, `setup.kreis.anzahlSplitter()`, `setup.kreis.gesinnungSchnitt()`, `setup.kreis.freischalten()` (freies Spiel). |
 
 **Story-Karte:** Die Passagen sind nach Kapiteln gruppiert, ein Block pro Kapitel nebeneinander. Die farbigen Tags `start`, `kapitel-1`, `kapitel-2` … zeigen, wozu eine Passage gehört. Neue Passagen bekommen ihr Tag beim nächsten Einpacken durch Claude automatisch, du kannst es aber auch selbst setzen.
 
@@ -65,6 +69,8 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 **Neue Gegner und Gegenstände** kommen im Story-JavaScript unter `GEGNER` und `GEGENSTAENDE` dazu. Das übernimmt am besten Claude.
 
 **Variablen der Geschichte** (in `StoryInit` vorbelegt): `$aufgabe` (Goblin-Auftrag: 0 nein, 1 angenommen, 2 erledigt, 3 gemeldet), `$met`, `$loran`, `$vogelGeschlagen`, `$dameBeleidigt`, `$skelettBeraubt`, `$tuerEingetreten`; Kapitel 2: `$oger`, `$trollKampf`, `$fische`, `$hilfe` (Deck), `$seil`, `$frage` (Rätsel gelöst), `$daumen`, `$piraten` (`"marine"` oder `"tot"`), `$junge` (Kind auf der Insel gerettet), `$stadt` (Name der Großstadt, Vorgabe „Lanzier“); Kapitel 3: `$gilde` (Tipp des Bettlers), `$quest` (`"oger"` oder `"mord"`), `$ogertot` / `$ogerlaufen` (Anführer hingerichtet bzw. laufen gelassen), `$ogerfertig`, `$mineBonus` (Optimismus in der Mine), `$schmiedDank`, `$licht`, `$wz`, `$sz`, `$kz` (Räume der Hütte durchsucht), `$clue` (Hinweise im Mordfall), `$mordSpur`, `$kindweg`, `$mordfertig`, `$imwar` (Hinweis auf die Magierschule), `$kindgerettet`, `$schattenGefangen`; Sklavenhändler: `$lagerSpaeht` (`false`, `true` oder `"nichts"`), `$gefangeneFrei`, `$elsterBesiegt`, `$haendlerLebend`, `$haendlertot`, `$haendlerErledigt`, `$haendlerfertig`. Werte des Helden stehen in `$held` (z. B. `$held.name`, `$held.gesinnung`, `$held.taler`).
+
+**Der Kreis:** Das Spiel merkt sich im Browser, wie oft man es schon durchgespielt hat (unabhängig von Spielständen). Kreis 1: Krieger, Kreis 2: Magier, Kreis 3: Dieb, danach bleibt es beim Dieb. Die anderen Klassen sind in der Charaktererstellung verschlossen. Ab Kreis 2 gibt es einen Nachhall (+1 auf den Hauptwert der vorigen Klasse), Gegner haben +15 % bzw. +30 % LP und +1 bzw. +2 Angriff, Proben sind 1 bzw. 2 schwerer. Im freien Spiel ist alles frei wählbar und normal schwer. Auf dem Titelbild setzt „Alle Kreise vergessen“ alles zurück.
 
 ## Bekannte Grenzen
 

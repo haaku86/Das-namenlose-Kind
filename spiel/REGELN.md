@@ -23,6 +23,16 @@ Abgeleitet:
 - **Lebenspunkte** = 24 + 4 × Stärke
 - **Abwehr** = 10 + Geschick + Rüstung
 
+### Klasse und Kreis
+
+Die Klasse wählt man nicht frei, sie ergibt sich aus dem Durchgang („Kreis“): Im 1. Kreis spielt man den Krieger, im 2. den Magier, im 3. den Dieb. Nach dem wahren Ende ist die Wahl frei.
+
+| Kreis | Gegner-LP | Gegnerangriff | Proben | Nachhall |
+|---|---|---|---|---|
+| 1 | normal | normal | normal | – |
+| 2 | +15 % | +1 | +1 schwerer | +1 Stärke |
+| 3 | +30 % | +2 | +2 schwerer | +1 Intellekt |
+
 ## Die eine Formel
 
 > **W20 + Wert ≥ Schwierigkeit**

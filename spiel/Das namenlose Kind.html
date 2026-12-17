@@ -3688,7 +3688,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	Config.history.maxStates = 40;
 	Config.saves.maxSlotSaves = 8;
 	Config.passages.nobr = false;
-})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kreis-2" color="yellow"></tw-tag><tw-tag name="kreis-3" color="green"></tw-tag><tw-tag name="technik" color="yellow"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kreis-2" color="yellow"></tw-tag><tw-tag name="kreis-3" color="green"></tw-tag><tw-tag name="technik" color="yellow"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $aufgabe to 0, $met to 0, $wald to 0, $beute to &quot;&quot;, $loran to false, $loranAuftrag to false&gt;&gt;
 &lt;&lt;set $vogelGeschlagen to false, $dameBeleidigt to false, $skelettBeraubt to false, $tuerEingetreten to false, $dorfGesehen to false, $dameBesucht to false&gt;&gt;
@@ -4229,7 +4229,7 @@ Die Dame dreht sich nicht um. Stattdessen reibt sie ihr Kleid nur schneller und 
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="78" name="Zur Taverne" tags="bgm-titel kapitel-1" position="1125,3500" size="100,100">Auf dem Weg zur Taverne kommst du an ein paar spielenden Kindern vorbei.
 
 &lt;&lt;if $held.gesinnung gte 6&gt;&gt;\
-Das jüngste, ein Mädchen von vielleicht drei Jahren, kommt zu dir gelaufen. Sie lächelt dich herzlich an und zieht einen kleinen Teddybären aus ihrer Tasche. „Den schenk ich dir!“, sagt sie, lächelt dich noch einmal an und läuft zurück zu den anderen.
+Das jüngste, ein Mädchen von vielleicht drei Jahren, kommt zu dir gelaufen. Sie lächelt dich herzlich an und zieht einen kleinen Teddybären aus ihrer Tasche. „Den schenk ich Euch!“, sagt sie, lächelt dich noch einmal an und läuft zurück zu den anderen.
 
 &lt;&lt;gegenstand &quot;teddy&quot;&gt;&gt;\
 &lt;&lt;elseif $held.gesinnung gte 2&gt;&gt;\
@@ -4558,21 +4558,21 @@ Du schläfst unruhig. Du wälzt dich hin und her und schwitzt. Als du plötzlich
 [[„Was willst du?“|Was willst du?]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="117" name="Was willst du?" tags="bgm-titel kapitel-1" position="825,4550" size="100,100">Die Gestalt reagiert nicht. Du fragst erneut. Da tritt sie einen Schritt näher und steht nun neben deinem Bett. Langsam beugt sie sich zu dir herunter. Dir läuft ein kalter Schauer über den Rücken, und du fängst innerlich an zu frieren.
 
-„Die Frage ist doch eher, was &#39;&#39;du&#39;&#39; willst“, ertönt es leise und ruhig. Die Stimme ist tief und wirkt reif. Ganz eindeutig ein Mann. Du schaust ihn fragend an.
+„Die Frage ist doch eher, was &#39;&#39;Ihr&#39;&#39; wollt“, ertönt es leise und ruhig. Die Stimme ist tief und wirkt reif. Ganz eindeutig ein Mann. Du schaust ihn fragend an.
 
-„Ich beobachte dich schon seit gestern. Ich weiß nicht, wo du so plötzlich herkamst, aber du hast mich neugierig gemacht.&lt;&lt;if $vogelGeschlagen&gt;&gt; Wie du ohne nachzudenken diesen Vogel erschlagen hast …&lt;&lt;/if&gt;&gt;“
+„Ich beobachte Euch schon seit gestern. Ich weiß nicht, wo Ihr so plötzlich herkamt, aber Ihr habt mich neugierig gemacht.&lt;&lt;if $vogelGeschlagen&gt;&gt; Wie Ihr ohne nachzudenken diesen Vogel erschlagen habt …&lt;&lt;/if&gt;&gt;“
 
 Du fühlst dich ertappt.
 
-&lt;&lt;if $dameBeleidigt or $skelettBeraubt or $tuerEingetreten&gt;&gt;„&lt;&lt;if $dameBeleidigt&gt;&gt;Wie du eine nette Dame beleidigst … &lt;&lt;/if&gt;&gt;&lt;&lt;if $skelettBeraubt&gt;&gt;Einen Toten beraubst … &lt;&lt;/if&gt;&gt;&lt;&lt;if $tuerEingetreten&gt;&gt;Dir einfach nimmst, was nicht dir gehört … &lt;&lt;/if&gt;&gt;“&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $dameBeleidigt or $skelettBeraubt or $tuerEingetreten&gt;&gt;„&lt;&lt;if $dameBeleidigt&gt;&gt;Wie Ihr eine nette Dame beleidigt … &lt;&lt;/if&gt;&gt;&lt;&lt;if $skelettBeraubt&gt;&gt;Einen Toten beraubt … &lt;&lt;/if&gt;&gt;&lt;&lt;if $tuerEingetreten&gt;&gt;Euch einfach nehmt, was nicht Euch gehört … &lt;&lt;/if&gt;&gt;“&lt;&lt;/if&gt;&gt;
 
 Das Gespräch wird dir sehr unangenehm.
 
-„Du trägst viel Gleichgültigkeit und Gier in dir. Das gefällt mir. Ich habe ein Angebot für dich: Du tötest jemanden für mich, und dafür bekommst du etwas sehr Wertvolles.“
+„Ihr tragt viel Gleichgültigkeit und Gier in Euch. Das gefällt mir. Ich habe ein Angebot für Euch: Ihr tötet jemanden für mich, und dafür bekommt Ihr etwas sehr Wertvolles.“
 
 So sehr du dieses Angebot verwerflich finden möchtest, tief in deinem Inneren bist du interessiert.
 
-„Dachte ich es mir. Gut, hör zu. Es geht um Loran Dewis. Ich will, dass er für immer verschwindet. Er steht mir im Weg zu dem, was ich so sehr begehre. Räumst du ihn aus dem Weg, bekommst du reichlich Taler. Und eine mächtige Rüstung oder eine sehr scharfe Klinge springt dabei auch noch heraus. Na, was sagst du?“
+„Dachte ich es mir. Gut, hört zu. Es geht um Loran Dewis. Ich will, dass er für immer verschwindet. Er steht mir im Weg zu dem, was ich so sehr begehre. Räumt Ihr ihn aus dem Weg, bekommt Ihr reichlich Taler. Und eine mächtige Rüstung oder eine sehr scharfe Klinge springt dabei auch noch heraus. Na, was sagt Ihr?“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Ich kümmere mich um Loran Dewis.“|Ich kümmere mich um Loran Dewis]]
@@ -4588,13 +4588,13 @@ Der Mann verlässt das Zimmer fast lautlos. Fassungslos bleibst du zurück und k
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="119" name="Ich kümmere mich um Loran Dewis" tags="bgm-titel kapitel-1" position="1350,4700" size="100,100">&lt;&lt;set $loranAuftrag to true&gt;&gt;\
 Die Augen des Mannes beginnen zu leuchten.
 
-„Gut. Sehr gut. Das wollte ich hören. Pass auf: Wenn du die Taverne verlässt und dich rechts hältst, kommst du bald zu einem weißen Haus mit kupfernen Verzierungen an den Fenstern. Dort wohnt Loran. Sein Fenster liegt auf der linken Seite, ich habe es mit einem kleinen roten Kreis markiert. Steig hinein, töte Loran, und deine Aufgabe ist erledigt. Deine Belohnung lasse ich dir bei passender Gelegenheit zukommen. Damit du weißt, dass ich es ernst meine, hier schon mal ein Vorschuss.“
+„Gut. Sehr gut. Das wollte ich hören. Passt auf: Wenn Ihr die Taverne verlasst und Euch rechts haltet, kommt Ihr bald zu einem weißen Haus mit kupfernen Verzierungen an den Fenstern. Dort wohnt Loran. Sein Fenster liegt auf der linken Seite, ich habe es mit einem kleinen roten Kreis markiert. Steigt hinein, tötet Loran, und Eure Aufgabe ist erledigt. Eure Belohnung lasse ich Euch bei passender Gelegenheit zukommen. Damit Ihr wisst, dass ich es ernst meine, hier schon mal ein Vorschuss.“
 
 Der Fremde wirft dir einen Beutel zu. Darin sind 15 Taler.
 
 &lt;&lt;taler 15&gt;&gt;
 
-„Solltest du dich anders entscheiden, werde ich es erfahren und mir holen, was mir zusteht. Hintergeh mich also besser nicht. Nutze den Schutz der Nacht und geh gleich zu ihm.“
+„Solltet Ihr Euch anders entscheiden, werde ich es erfahren und mir holen, was mir zusteht. Hintergeht mich also besser nicht. Nutzt den Schutz der Nacht und geht gleich zu ihm.“
 
 Der Mann verlässt lautlos das Zimmer und verschwindet. Du sammelst dich ein paar Minuten, dann stehst du auf und ziehst dich an.
 
@@ -4671,7 +4671,7 @@ Du verlässt die Taverne. Bevor du das Dorf verlässt, gehst du …
 [[Ich verlasse das Dorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="126" name="Zum Gemischtwarenladen" tags="bgm-wald kapitel-1" position="1125,4550" size="100,100">Du betrittst den Gemischtwarenladen, und eine etwas beleibte, aber sehr freundliche Dame begrüßt dich.
 
-„Hallo, Schätzchen! Tut mir leid, aber ich kann dir gerade nichts verkaufen. Meine Waren sind so gut wie alle weg. Komm doch später noch mal vorbei.“
+„Hallo, Schätzchen! Tut mir leid, aber ich kann Euch gerade nichts verkaufen. Meine Waren sind so gut wie alle weg. Kommt doch später noch mal vorbei.“
 
 Mit einem mitfühlenden Blick schickt sie dich wieder hinaus. Hier bekommst du erst einmal nichts.
 
@@ -4925,7 +4925,7 @@ Du betrittst die Taverne, auch wenn die kleine Hütte nicht nach einer aussieht.
 
 Du begrüßt den Wirt, und er erwidert deinen Gruß mit einem freundlichen Nicken.
 
-„Ahoi, Matrose! Was kann ich für dich tun?“
+„Ahoi, Matrose! Was kann ich für Euch tun?“
 &lt;&lt;else&gt;&gt;\
 Der Wirt sieht dich fragend an.
 
@@ -4942,7 +4942,7 @@ Der Wirt sieht dich fragend an.
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="149" name="Ich möchte ein Zimmer haben" tags="bgm-meer kapitel-2" position="2000,1550" size="100,100">Der Wirt lacht.
 
-„Sieh dich mal um, Matrose. Sieht das hier aus, als wäre irgendwo ein Gästezimmer versteckt? Ich könnte hier nicht mal eine Maus unterbringen.“
+„Seht Euch mal um, Matrose. Sieht das hier aus, als wäre irgendwo ein Gästezimmer versteckt? Ich könnte hier nicht mal eine Maus unterbringen.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich hätte da noch was|In der Hafentaverne]]
@@ -4956,16 +4956,16 @@ Du fragst dich, wofür es dann überhaupt eine Taverne gibt, und die Frage liegt
 [[Ich hätte da noch was|In der Hafentaverne]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="151" name="Ich würde gern ein paar Taler verdienen" tags="bgm-meer kapitel-2" position="2300,1550" size="100,100">Der Wirt nickt.
 
-„Gern. Ich auch. Hast du ein paar Taler für mich? Hast du eine Aufgabe für mich?“, antwortet er spöttisch. Nach einer kurzen, sehr unangenehmen Pause fährt er fort:
+„Gern. Ich auch. Habt Ihr ein paar Taler für mich? Habt Ihr eine Aufgabe für mich?“, antwortet er spöttisch. Nach einer kurzen, sehr unangenehmen Pause fährt er fort:
 
-„Sorg dafür, dass ich Taler verdiene, dann bekommst du welche ab. Geh raus, angel Fische und bring sie mir. Die verkaufen wir dann in Übersee oder in Willos. Geschenkt gibt&#39;s hier nichts, hier wird gearbeitet. Schnapp dir die Angel vor der Taverne und mach dich nützlich. Für jeden Fisch zahle ich dir 2 Taler.“
+„Sorgt dafür, dass ich Taler verdiene, dann bekommt Ihr welche ab. Geht raus, angelt Fische und bringt sie mir. Die verkaufen wir dann in Übersee oder in Willos. Geschenkt gibt&#39;s hier nichts, hier wird gearbeitet. Schnappt Euch die Angel vor der Taverne und macht Euch nützlich. Für jeden Fisch zahle ich Euch 2 Taler.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe angeln]]
 [[Ich hätte da noch was|In der Hafentaverne]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="152" name="Gibt es eine epische Aufgabe für mich?" tags="bgm-meer kapitel-2" position="2450,1550" size="100,100">Der Wirt ist sichtlich genervt.
 
-„Hör mal zu, Matrose. Das hier ist kein Märchen von einem mutigen Helden. Hier machst du nicht mit einer kleinen Nebenaufgabe schnelles Geld, das genau für die Weiterreise reicht. Das hier ist ein Fischerdorf. Hier wird hart gearbeitet. Einfach so kriegst du hier gar nichts.“
+„Hört mal zu, Matrose. Das hier ist kein Märchen von einem mutigen Helden. Hier macht Ihr nicht mit einer kleinen Nebenaufgabe schnelles Geld, das genau für die Weiterreise reicht. Das hier ist ein Fischerdorf. Hier wird hart gearbeitet. Einfach so kriegt Ihr hier gar nichts.“
 
 Vorsichtig fragst du nach, ob es nicht wenigstens ein paar Goblins gibt, die den Fremdenverkehr stören.
 
@@ -4983,7 +4983,7 @@ Der Wirt atmet schwer und seufzt …
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="154" name="Ich habe Fische für dich" tags="bgm-meer kapitel-2" position="1925,1700" size="100,100">&lt;&lt;set _lohn to $fische * 2&gt;&gt;\
 Der Wirt nimmt dir die Fische ab, hält jeden einzelnen prüfend gegen das Licht und nickt schließlich.
 
-„Gute Ware. Hier, &lt;&lt;print _lohn&gt;&gt; Taler. Bring mehr, wenn du mehr willst.“
+„Gute Ware. Hier, &lt;&lt;print _lohn&gt;&gt; Taler. Bringt mehr, wenn Ihr mehr wollt.“
 
 &lt;&lt;taler _lohn&gt;&gt;\
 &lt;&lt;set $fische to 0&gt;&gt;\
@@ -4995,7 +4995,7 @@ Du hast jetzt &lt;b&gt;$held.taler&lt;/b&gt; Taler.
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="155" name="Ein Fischer" tags="bgm-meer kapitel-2" position="2600,1250" size="100,100">Ein Fischer steht vor seiner Hütte und nagelt mit kräftigen Schlägen ein paar lose Bretter fest. Dich bemerkt er nicht. Du sprichst ihn an, und er dreht sich um.
 
-„Moin, moin! Dein Gesicht hab ich hier noch nie gesehen. Kommst aus Willos, was? Wenn du Arbeit suchst, frag in der Taverne. Ich kann dir da nicht helfen.“
+„Moin, moin! Euer Gesicht hab ich hier noch nie gesehen. Kommt Ihr aus Willos? Wenn Ihr Arbeit sucht, fragt in der Taverne. Ich kann Euch da nicht helfen.“
 
 Du schüttelst den Kopf und sagst, dass du eigentlich etwas anderes wolltest.
 
@@ -5013,7 +5013,7 @@ Du schüttelst den Kopf und sagst, dass du eigentlich etwas anderes wolltest.
 &lt;&lt;/if&gt;&gt;[[Ich habe doch keine Fragen. Entschuldigung]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="158" name="Wem gehört das Schiff?" tags="bgm-meer kapitel-2" position="2000,1850" size="100,100">Der Fischer nickt.
 
-„Das Schiff gehört dem alten Kapitän Lahngbard. Ziemlicher Miesepeter, aber für Taler tut er alles. Wenn du mit in die Großstadt willst, musst du ordentlich was hinblättern. Das sag ich dir.“
+„Das Schiff gehört dem alten Kapitän Lahngbard. Ziemlicher Miesepeter, aber für Taler tut er alles. Wenn Ihr mit in die Großstadt wollt, müsst Ihr ordentlich was hinblättern. Das sag ich Euch.“
 
 Du seufzt …
 
@@ -5031,16 +5031,16 @@ Du nickst.
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="160" name="Kannst du mir etwas über ein seltsames Leuchten am Waldrand sagen?" tags="bgm-meer kapitel-2" position="2300,1850" size="100,100">Du erzählst dem Fischer, was du erlebt hast. Immer wieder nickt er. Schließlich lacht er.
 
-„Mensch, da bist du einem Irrlicht auf den Leim gegangen! Die sind nicht böse, aber auch nicht wirklich gut. Sie haben nur eine einzige Schwäche, und die ist dafür umso schlimmer: Honig. Sie lieben Honig mehr als ihr eigenes Leben. Deshalb gehen Irrlichter oft einen Pakt mit anderen Geschöpfen ein, in deinem Fall mit einem Oger. Das Irrlicht lockt Opfer zum Oger und bekommt dafür Honig. Wenn&#39;s um Honig geht, werden sie zu willenlosen Söldnern.
+„Mensch, da seid Ihr einem Irrlicht auf den Leim gegangen! Die sind nicht böse, aber auch nicht wirklich gut. Sie haben nur eine einzige Schwäche, und die ist dafür umso schlimmer: Honig. Sie lieben Honig mehr als ihr eigenes Leben. Deshalb gehen Irrlichter oft einen Pakt mit anderen Geschöpfen ein, in Eurem Fall mit einem Oger. Das Irrlicht lockt Opfer zum Oger und bekommt dafür Honig. Wenn&#39;s um Honig geht, werden sie zu willenlosen Söldnern.
 
-Kannst froh sein, dass du noch lebst. Allein, nachts, im Wald einen Oger besiegen … Das schaffen nicht viele. Zumindest hat mir das noch keiner erzählt. Sollte dir zu denken geben, oder?“
+Ihr könnt froh sein, dass Ihr noch lebt. Allein, nachts, im Wald einen Oger besiegen … Das schaffen nicht viele. Zumindest hat mir das noch keiner erzählt. Sollte Euch zu denken geben, oder?“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch eine Frage|Noch eine Frage an den Fischer]]
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="161" name="Ein Troll hat mich angegriffen!" tags="bgm-meer kapitel-2" position="2450,1850" size="100,100">Noch immer fassungslos erzählst du dem Fischer von dem Troll.
 
-„Jaja, diese Trolle. Treiben überall ihr Unwesen. Gefährliche Biester, sag ich dir. Einen Troll zu erlegen ist nicht einfach. Wir verlassen unser Dorf nur selten und machen einen großen Bogen um jeden Baum, der da nicht hingehört. Hast dir ordentlich in die Hose gemacht, was? Muss dir nicht peinlich sein. Als ich das erste Mal auf einen Troll hereingefallen bin, konnte ich vor Angst nicht mal mehr atmen. Bin gerannt, so weit mich meine Beine trugen. So mutig wie du war ich nicht.“
+„Jaja, diese Trolle. Treiben überall ihr Unwesen. Gefährliche Biester, sag ich Euch. Einen Troll zu erlegen ist nicht einfach. Wir verlassen unser Dorf nur selten und machen einen großen Bogen um jeden Baum, der da nicht hingehört. Habt Euch ordentlich in die Hose gemacht, was? Muss Euch nicht peinlich sein. Als ich das erste Mal auf einen Troll hereingefallen bin, konnte ich vor Angst nicht mal mehr atmen. Bin gerannt, so weit mich meine Beine trugen. So mutig wie Ihr war ich nicht.“
 
 Du nickst dankbar.
 
@@ -5049,7 +5049,7 @@ Du nickst dankbar.
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="162" name="Ich habe doch keine Fragen. Entschuldigung" tags="bgm-meer kapitel-2" position="2600,1850" size="100,100">Der Fischer nickt dir zu.
 
-„Wenn dir noch was einfällt, komm einfach wieder vorbei.“
+„Wenn Euch noch was einfällt, kommt einfach wieder vorbei.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
@@ -5071,7 +5071,7 @@ Kapitän Lahngbard sieht dich an.
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="164" name="Ich möchte mit dem Schiff in die Großstadt" tags="bgm-meer kapitel-2" position="2225,1700" size="100,100">Der Kapitän reibt sich gierig die Hände.
 
-„Natürlich. Macht 30 Taler. Sobald du die hast, geht&#39;s los. Also, wie sieht&#39;s aus?“
+„Natürlich. Macht 30 Taler. Sobald Ihr die habt, geht&#39;s los. Also, wie sieht&#39;s aus?“
 
 &lt;&lt;if $held.taler gte 30&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -5081,14 +5081,14 @@ Kapitän Lahngbard sieht dich an.
 &lt;&lt;else&gt;&gt;\
 Du wühlst in deinem Beutel und kommst auf gerade einmal $held.taler Taler. Der Kapitän sieht es und brummt:
 
-„Versuch&#39;s mal mit Angeln. Komm wieder, wenn du das Geld hast, und verschwende nicht meine Zeit.“
+„Versucht&#39;s mal mit Angeln. Kommt wieder, wenn Ihr das Geld habt, und verschwendet nicht meine Zeit.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="165" name="Du siehst nicht aus wie ein Kapitän" tags="bgm-meer kapitel-2" position="2375,1700" size="100,100">Der Kapitän sieht dich zornig an und knurrt.
 
-„Hast &#39;nen Bart erwartet und &#39;ne Kapitänsmütze, was? Graue Haare und buschige Augenbrauen. Nee, nee, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;min Deern&lt;&lt;else&gt;&gt;min Jung&lt;&lt;/if&gt;&gt;. So einer bin ich nicht. Wenn du einen Kapitän wie aus dem Märchen willst, such dir wen anders.“
+„Habt &#39;nen Bart erwartet und &#39;ne Kapitänsmütze, was? Graue Haare und buschige Augenbrauen. Nee, nee, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;min Deern&lt;&lt;else&gt;&gt;min Jung&lt;&lt;/if&gt;&gt;. So einer bin ich nicht. Wenn Ihr einen Kapitän wie aus dem Märchen wollt, sucht Euch wen anders.“
 
 Du erklärst ihm, dass du bei dem Namen „Lahngbard“ einfach etwas anderes erwartet hast. Seine Laune bessert das nicht.
 
@@ -5096,14 +5096,14 @@ Du erklärst ihm, dass du bei dem Namen „Lahngbard“ einfach etwas anderes er
 [[Ich habe noch Fragen an den Kapitän|Am Pier]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="166" name="Ich will auf deinem Schiff anheuern" tags="bgm-meer kapitel-2" position="2525,1700" size="100,100">Der alte Seebär mustert dich kurz.
 
-„Nee, du. Du bist kein Seemann, das sieht man dir an. Du bleibst mal schön an Land. Bei mir anheuern kannste vergessen.“
+„Nee, nee. Ihr seid kein Seemann, das sieht man Euch an. Ihr bleibt mal schön an Land. Bei mir anheuern könnt Ihr vergessen.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich habe noch Fragen an den Kapitän|Am Pier]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="167" name="Ich bezahle die 30 Taler" tags="bgm-meer kapitel-2" position="2225,2000" size="100,100">&lt;&lt;taler -30&gt;&gt;\
 Du drückst dem Kapitän die Taler in die Hand. Er zählt zweimal nach.
 
-„Jau. Dann hätten wir das ja geklärt. Spring an Bord, es geht gleich los.“
+„Jau. Dann hätten wir das ja geklärt. Springt an Bord, es geht gleich los.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In See stechen!]]
@@ -5199,7 +5199,7 @@ Die Mühe zahlt sich aus. Deine Reaktionen sind noch lange nicht perfekt, aber d
 [[Ich gebe auf|Unter Deck]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="177" name="Rätsel 2" tags="bgm-meer kapitel-2" position="1925,2900" size="100,100">Er nickt zufrieden und stammelt weiter:
 
-„Erst stehe ich im Westen, bin erst lang und dann kurz. Ich begleite dich dein Leben lang und habe erst nachts meine Ruh. Wer bin ich?“
+„Erst stehe ich im Westen, bin erst lang und dann kurz. Ich begleite Euch Euer Leben lang und habe erst nachts meine Ruh. Wer bin ich?“
 
 &lt;&lt;raetsel &quot;schatten&quot; &quot;Rätsel 3&quot; &quot;Falsche Antwort&quot;&gt;&gt;
 &lt;&lt;set $raetselNr to 2&gt;&gt;\
@@ -5226,7 +5226,7 @@ Die Mühe zahlt sich aus. Deine Reaktionen sind noch lange nicht perfekt, aber d
 [[Ich gebe auf|Unter Deck]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="180" name="Rätsel 5" tags="bgm-meer kapitel-2" position="2000,3350" size="100,100">Die letzte Frage. Er sieht dich plötzlich erstaunlich klar an:
 
-„Du gibst ihn deinem Kind. Du gibst ihn deinem Liebsten. Du gibst ihn deinen Eltern und deinen engsten Freunden. Du gibst jedem den gleichen, und doch ist er bei jedem anders. Wer bin ich?“
+„Ihr gebt ihn Eurem Kind. Ihr gebt ihn Eurem Liebsten. Ihr gebt ihn Euren Eltern und Euren engsten Freunden. Ihr gebt jedem den gleichen, und doch ist er bei jedem anders. Wer bin ich?“
 
 &lt;&lt;raetsel &quot;kuss&quot; &quot;Alle Rätsel gelöst&quot; &quot;Falsche Antwort&quot;&gt;&gt;
 &lt;&lt;set $raetselNr to 5&gt;&gt;\
@@ -5277,7 +5277,7 @@ Nach ein paar Krügen bist du gut abgefüllt, und deine Stimmung steigt. Doch wi
 
 Gerade willst du aufstehen und dich in dein Bett retten, da drängt sich ein Seemann vor, der genauso breit wie hoch ist.
 
-„Du glaubst, du kannst meine Freunde einfach so unter den Tisch saufen?!“, brüllt er. „Nicht mit mir! Jetzt wird gerungen! Wir beide! Sofort! Ich reiß dich in Stücke!“
+„Ihr glaubt, Ihr könnt meine Freunde einfach so unter den Tisch saufen?!“, brüllt er. „Nicht mit mir! Jetzt wird gerungen! Wir beide! Sofort! Ich reiß Euch in Stücke!“
 
 Krachend saust seine Faust auf den Tisch, der sich gefährlich durchbiegt, aber hält. Die Knöchel treten weiß hervor. Innerlich hast du schon mit allem abgeschlossen. Leb wohl, schöne See. Leb wohl, schönes Leben. Der Kerl ist ein Schrank, und seine tiefe Stimme schüchtert dich nur noch mehr ein.
 
@@ -5309,7 +5309,7 @@ Er packt die Tischkante und reißt den Tisch hoch, dass er scheppernd zu Boden f
 
 &lt;&lt;include &quot;Der Kapitän kommt unter Deck&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="189" name="Der Kapitän kommt unter Deck" tags="kapitel-2" position="2000,3650" size="100,100">Plötzlich steht der Kapitän im Raum. Er betrachtet die Sauerei und das Durcheinander und brüllt:
 
-„Schluss jetzt! Ihr habt genug Unfug getrieben! Das hier ist keiner von euch, sondern ein Gast, der reichlich Taler bezahlt hat! Ihr Trunkenbolde habt euch wohl alle das Hirn weggesoffen! Zurück an die Arbeit! ALLE MANN! Und du, „Gast“, kommst sofort in meine Kajüte!“
+„Schluss jetzt! Ihr habt genug Unfug getrieben! Das hier ist keiner von euch, sondern ein Gast, der reichlich Taler bezahlt hat! Ihr Trunkenbolde habt euch wohl alle das Hirn weggesoffen! Zurück an die Arbeit! ALLE MANN! Und Ihr, „Gast“, kommt sofort in meine Kajüte!“
 
 Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halten sie vor die Brust und senken die Köpfe. Einige flüstern leise „Oh-oh …“. Du hast das Gefühl, dass dein Besuch in der Kapitänskajüte nicht ohne Folgen bleiben wird.
 
@@ -5343,7 +5343,7 @@ Du zappelst wie ein Fisch an Deck, und das Gelächter der Crew ist dir sicher. G
 
 Wortlos schneidet die Crew die Seile durch und hilft dir auf die Beine.
 
-„Zurück an die Arbeit! ALLE MANN! Und du, „Gast“, kommst sofort hierher!“
+„Zurück an die Arbeit! ALLE MANN! Und Ihr, „Gast“, kommt sofort hierher!“
 
 Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halten sie vor die Brust und senken die Köpfe. Einige flüstern „Oh-oh …“. Diese Geste macht dir Angst. Dir bleibt nichts anderes übrig …
 
@@ -5353,11 +5353,11 @@ Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halte
 
 Der Kapitän mustert dich argwöhnisch und holt tief Luft.
 
-„Ich weiß nicht, wer du bist oder wo du herkommst. Ich weiß auch nicht, was du dir dabei denkst, aber so einen „Gast“ hatte ich noch nie. Statt dich in deine Kajüte zu verziehen, bis wir da sind, &lt;&lt;if $hilfe&gt;&gt;gehst du meinen Männern tagelang an Deck zur Hand, lernst, wie man hier anpackt, und &lt;&lt;/if&gt;&gt;trainierst unter Deck mit ihnen&lt;&lt;if $daumen&gt;&gt;. Sogar mit Marcel hast du Daumen gerungen&lt;&lt;if $daumenSieg&gt;&gt;, und gewonnen hast du auch noch&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $grogKotze&gt;&gt;. Und unter den Tisch getrunken hast du dich, bis meine Männer dich über die Reling hängen mussten&lt;&lt;/if&gt;&gt;.
+„Ich weiß nicht, wer Ihr seid oder wo Ihr herkommt. Ich weiß auch nicht, was Ihr Euch dabei denkt, aber so einen „Gast“ hatte ich noch nie. Statt Euch in Eure Kajüte zu verziehen, bis wir da sind, &lt;&lt;if $hilfe&gt;&gt;geht Ihr meinen Männern tagelang an Deck zur Hand, lernt, wie man hier anpackt, und &lt;&lt;/if&gt;&gt;trainiert unter Deck mit ihnen&lt;&lt;if $daumen&gt;&gt;. Sogar mit Marcel habt Ihr Daumen gerungen&lt;&lt;if $daumenSieg&gt;&gt;, und gewonnen habt Ihr auch noch&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $grogKotze&gt;&gt;. Und unter den Tisch getrunken habt Ihr Euch, bis meine Männer Euch über die Reling hängen mussten&lt;&lt;/if&gt;&gt;.
 
-&lt;&lt;if $frage&gt;&gt;Du hast dir sogar die Rätsel von dem alten Seebären aufschwatzen lassen. ICH kann sie nicht mehr hören und ignoriere ihn seit Jahren, und meine Männer sind leider nicht die hellsten Sterne am Himmel. Niemand hat in all den Jahren auch nur eine seiner Fragen beantwortet.
+&lt;&lt;if $frage&gt;&gt;Ihr habt Euch sogar die Rätsel von dem alten Seebären aufschwatzen lassen. ICH kann sie nicht mehr hören und ignoriere ihn seit Jahren, und meine Männer sind leider nicht die hellsten Sterne am Himmel. Niemand hat in all den Jahren auch nur eine seiner Fragen beantwortet.
 
-&lt;&lt;/if&gt;&gt;Ich weiß nicht, was in dich gefahren ist, aber so hat sich noch keiner meiner Gäste aufgeführt. Hier hast du deine 30 Taler zurück. Du bist kein Gast. Du bist einer von uns, und so sollst du auch behandelt werden. Wir schätzen dich hier an Bord. So viel sei gesagt.“
+&lt;&lt;/if&gt;&gt;Ich weiß nicht, was in Euch gefahren ist, aber so hat sich noch keiner meiner Gäste aufgeführt. Hier habt Ihr Eure 30 Taler zurück. Ihr seid kein Gast. Ihr seid einer von uns, und so sollt Ihr auch behandelt werden. Wir schätzen Euch hier an Bord. So viel sei gesagt.“
 
 &lt;&lt;taler 30&gt;&gt;\
 &lt;&lt;set $kapitaenLob to true&gt;&gt;\
@@ -5382,7 +5382,7 @@ Deine Frage war wohl überflüssig. Der Kapitän raunzt dich an:
 
 Er hat den Satz noch nicht beendet, da läutet schon die Schiffsglocke.
 
-„Das Läuten bedeutet nichts Gutes. Mach dich auf einen Kampf gefasst. Wenn wir die Piraten sehen, sehen sie uns auch. Und dass Piraten nicht einfach friedlich an anderen Schiffen vorbeifahren, weißt sogar du. Ich hoffe, du kannst kämpfen. Sonst würde ich dir raten, jetzt über Bord zu springen.“
+„Das Läuten bedeutet nichts Gutes. Macht Euch auf einen Kampf gefasst. Wenn wir die Piraten sehen, sehen sie uns auch. Und dass Piraten nicht einfach friedlich an anderen Schiffen vorbeifahren, wisst sogar Ihr. Ich hoffe, Ihr könnt kämpfen. Sonst würde ich Euch raten, jetzt über Bord zu springen.“
 
 Dir sitzt die Angst in den Knochen, aber du willst dich trotzdem in den Kampf stürzen. Gäbe es da nicht ein Problem: Deine &lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;Waffe&lt;&lt;else&gt;&gt;Klinge&lt;&lt;/if&gt;&gt; liegt sicher verstaut in deiner Kiste, ganz unten im Schiffsbauch. Der Kapitän bemerkt deinen Griff ins Leere.
 
@@ -5395,7 +5395,7 @@ Dir sitzt die Angst in den Knochen, aber du willst dich trotzdem in den Kampf st
 
 &lt;&lt;leihen &quot;saebel&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;\
-„Und das hier nimmst du auch mit. Und jetzt raus mit dir!“
+„Und das hier nehmt Ihr auch mit. Und jetzt raus mit Euch!“
 
 Er wirft dir einen Lebenstrank zu.
 
@@ -5703,18 +5703,18 @@ Die Frau sackt in sich zusammen und wimmert nur noch. Du verstehst kein Wort meh
 &lt;&lt;set $schmiedDank to true&gt;&gt;\
 Als du laut rufst, verstummt das Hämmern. Ein Mann mittleren Alters mit breiten Schultern und gewaltigen Oberarmen kommt hervor.
 
-„Na, wenn das mal nicht $held.name ist! Hab schon viel von dir gehört. Dank dir hab ich endlich wieder Arbeit, und meine Familie wieder was zu essen. Was soll ein Schmied schon groß ohne Eisen machen? Ich danke dir vielmals! Und meine Familie natürlich auch!“
+„Na, wenn das mal nicht $held.name ist! Hab schon viel von Euch gehört. Dank Euch hab ich endlich wieder Arbeit, und meine Familie wieder was zu essen. Was soll ein Schmied schon groß ohne Eisen machen? Ich danke Euch vielmals! Und meine Familie natürlich auch!“
 
 Du nickst bescheiden und willst ihn nicht länger von der Arbeit abhalten. Gerade als du zur Tür hinaus willst, ruft er dich zurück.
 
 &lt;&lt;if $ogertot&gt;&gt;\
-„Hier, nimm das mit. Das haben mir die Minenarbeiter gegeben, aber ich kann damit nichts anfangen. Hab davon leider keine Ahnung. Vielleicht findest du jemanden, der was damit anfangen kann.“
+„Hier, nehmt das mit. Das haben mir die Minenarbeiter gegeben, aber ich kann damit nichts anfangen. Hab davon leider keine Ahnung. Vielleicht findet Ihr jemanden, der was damit anfangen kann.“
 
 Er wirft dir ein mittelgroßes, sehr schweres Päckchen zu. Du knickst kurz ein. Darin liegt ein seltsam schimmerndes Stück Erz.
 
 &lt;&lt;gegenstand &quot;erz&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
-„Hier! Das haben die Minenarbeiter dem Anführer abgenommen und mir zur Reparatur gebracht. Um so ein Ding zu schärfen, braucht man aber ein besonderes Erz. Das hab ich nicht, und es übersteigt auch meine Fähigkeiten. Vielleicht nützt sie dir trotzdem was.“
+„Hier! Das haben die Minenarbeiter dem Anführer abgenommen und mir zur Reparatur gebracht. Um so ein Ding zu schärfen, braucht man aber ein besonderes Erz. Das hab ich nicht, und es übersteigt auch meine Fähigkeiten. Vielleicht nützt sie Euch trotzdem was.“
 
 Er wirft eine Axt in einen großen Holzklotz, der als Rüstungsständer dient. Mit einem kräftigen Ruck ziehst du sie heraus.
 
@@ -5775,7 +5775,7 @@ Du nickst gezwungen freundlich und verlässt die Taverne. &lt;&lt;if _schonGehoe
 &lt;&lt;if $held.negativ is &quot;Lüstling&quot;&gt;&gt;\
 Eine schwarzhaarige, sehr beleibte Dame kommt auf dich zu, schmiegt sich an dich und fragt:
 
-„Du siehst aus, als hättest du viel durchgemacht in den letzten Tagen. Soll ich dir helfen, die schlechten Tage zu vergessen?“
+„Ihr seht aus, als hättet Ihr viel durchgemacht in den letzten Tagen. Soll ich Euch helfen, die schlechten Tage zu vergessen?“
 
 &lt;div class=&quot;spielleiter&quot;&gt;Deine negative Eigenschaft &#39;&#39;Lüstling&#39;&#39; lässt dir hier keine Wahl.&lt;/div&gt;
 
@@ -5785,7 +5785,7 @@ Eine schwarzhaarige, sehr beleibte Dame kommt auf dich zu, schmiegt sich an dich
 &lt;&lt;else&gt;&gt;\
 Eine langhaarige blonde Schönheit kommt auf dich zu, schmiegt sich an dich und flüstert dir ins Ohr:
 
-„Du siehst aus, als hättest du viel durchgemacht in den letzten Tagen. Soll ich dir helfen, die schlechten Tage zu vergessen?“
+„Ihr seht aus, als hättet Ihr viel durchgemacht in den letzten Tagen. Soll ich Euch helfen, die schlechten Tage zu vergessen?“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Lass uns in ein Zimmer gehen. Ich erzähle dir, was los war …]]
@@ -5793,14 +5793,14 @@ Eine langhaarige blonde Schönheit kommt auf dich zu, schmiegt sich an dich und 
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="223" name="Lass uns in ein Zimmer gehen. Ich erzähle dir, was los war …" tags="bgm-stadt kapitel-3" position="3550,950" size="100,100">Du gehst mit der Dame in ein freies Zimmer. Sie legt sich aufs Bett und sagt:
 
-„&lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Ich hab es zwar noch nie mit einer Frau gemacht, aber irgendwann ist immer das erste Mal, nicht wahr? &lt;&lt;/if&gt;&gt;Leg die 40 Taler schon mal auf den Tisch. Nicht dass du danach einfach abhaust, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Süße&lt;&lt;else&gt;&gt;Süßer&lt;&lt;/if&gt;&gt;.“
+„&lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Ich hab es zwar noch nie mit einer Frau gemacht, aber irgendwann ist immer das erste Mal, nicht wahr? &lt;&lt;/if&gt;&gt;Legt die 40 Taler schon mal auf den Tisch. Nicht dass Ihr danach einfach abhaut, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Süße&lt;&lt;else&gt;&gt;Süßer&lt;&lt;/if&gt;&gt;.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lege die Taler auf den Tisch]]
 [[40 Taler?! Wucher! Ich gehe!]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="224" name="Da musst du nicht zweimal fragen!" tags="bgm-stadt kapitel-3" position="3700,950" size="100,100">Du gehst mit der Dame in ein freies Zimmer. Sie legt sich aufs Bett und sagt:
 
-„&lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Ich hab es zwar noch nie mit einer Frau gemacht, aber irgendwann ist immer das erste Mal, nicht wahr? &lt;&lt;/if&gt;&gt;Leg alles, was du an Talern hast, schon mal auf den Tisch. Nicht dass du danach einfach abhaust, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Süße&lt;&lt;else&gt;&gt;Süßer&lt;&lt;/if&gt;&gt;.“
+„&lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Ich hab es zwar noch nie mit einer Frau gemacht, aber irgendwann ist immer das erste Mal, nicht wahr? &lt;&lt;/if&gt;&gt;Legt alles, was Ihr an Talern habt, schon mal auf den Tisch. Nicht dass Ihr danach einfach abhaut, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;Süße&lt;&lt;else&gt;&gt;Süßer&lt;&lt;/if&gt;&gt;.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lege alle Taler auf den Tisch]]
@@ -5810,7 +5810,7 @@ Du legst 40 Taler auf den Tisch und gesellst dich zu ihr. Es kommt, was kommen m
 
 Dein Verlangen ist fürs Erste gestillt. Du hast noch $held.taler Taler.
 &lt;&lt;else&gt;&gt;\
-Du kramst in deinem Beutel nach Talern. Die Dame merkt es, zieht sich wieder an und verlässt mit den Worten „Komm wieder, wenn du die nötigen Taler hast“ das Zimmer. Du seufzt laut …
+Du kramst in deinem Beutel nach Talern. Die Dame merkt es, zieht sich wieder an und verlässt mit den Worten „Kommt wieder, wenn Ihr die nötigen Taler habt“ das Zimmer. Du seufzt laut …
 &lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -5822,7 +5822,7 @@ Du legst alle &lt;&lt;print _alle&gt;&gt; Taler auf den Tisch und gesellst dich 
 
 Dein Verlangen ist fürs Erste gestillt. Dein Beutel allerdings auch: Er ist leer.
 &lt;&lt;else&gt;&gt;\
-Du kramst in deinem Beutel nach Talern, findest aber keinen einzigen. Die Dame zieht sich wieder an und verlässt mit den Worten „Komm wieder, wenn du die nötigen Taler hast“ das Zimmer. Du seufzt laut …
+Du kramst in deinem Beutel nach Talern, findest aber keinen einzigen. Die Dame zieht sich wieder an und verlässt mit den Worten „Kommt wieder, wenn Ihr die nötigen Taler habt“ das Zimmer. Du seufzt laut …
 &lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -5833,7 +5833,7 @@ Du kramst in deinem Beutel nach Talern, findest aber keinen einzigen. Die Dame z
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="228" name="Nein danke. Wenn ich vergessen will, gehe ich in die Taverne" tags="bgm-stadt kapitel-3" position="3850,950" size="100,100">Die Dame lässt von dir ab, streicht dir aber noch einmal übers Gesicht.
 
-„Dann eben nicht. Wenn du es dir anders überlegst, komm einfach wieder. Für dich hab ich immer einen Platz frei.“
+„Dann eben nicht. Wenn Ihr es Euch anders überlegt, kommt einfach wieder. Für Euch hab ich immer einen Platz frei.“
 
 Du nickst und verlässt das Freudenhaus.
 
@@ -5842,12 +5842,12 @@ Du nickst und verlässt das Freudenhaus.
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="229" name="In den Gemischtwarenladen" tags="bgm-stadt kapitel-3" position="3700,650" size="100,100">&lt;&lt;if $ladenBesucht&gt;&gt;\
 Die Ladenglocke bimmelt, und Hedda winkt dir schon hinter der Theke zu.
 
-„Da bist du ja wieder, Schätzchen! Hast du auch genug gegessen? Du siehst so dünn aus.“
+„Da seid Ihr ja wieder, Schätzchen! Habt Ihr auch genug gegessen? Ihr seht so dünn aus.“
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;set $ladenBesucht to true&gt;&gt;\
 Die Ladenglocke bimmelt. Drinnen riecht es nach Seife, Räucherwurst und getrockneten Kräutern. Regale bis unter die Decke, vollgestopft mit Säcken, Töpfen, Seilen und Gläsern. Hinter der Theke steht eine etwas beleibte, aber sehr freundliche Dame und strahlt dich an.
 
-„Hallo, Schätzchen! Ich bin Hedda. Komm rein, komm rein. Du siehst aus, als hättest du einen weiten Weg hinter dir. Und einen noch weiteren vor dir, was?“ Sie mustert dich von oben bis unten. „Viel Gepäck hast du ja nicht. Wer reist, braucht zu essen. Und wer so aussieht wie du, braucht wohl auch den einen oder anderen Trank.“
+„Hallo, Schätzchen! Ich bin Hedda. Kommt rein, kommt rein. Ihr seht aus, als hättet Ihr einen weiten Weg hinter Euch. Und einen noch weiteren vor Euch, was?“ Sie mustert dich von oben bis unten. „Viel Gepäck habt Ihr ja nicht. Wer reist, braucht zu essen. Und wer so aussieht wie Ihr, braucht wohl auch den einen oder anderen Trank.“
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;spielleiter&quot;&gt;Wenn du rastest und hungrig bist, isst du von selbst eine Mahlzeit aus deinem Beutel. Ohne Essen erholst du dich nicht. Für eine lange Reise lohnt sich ein kleiner Vorrat.&lt;/div&gt;
 
@@ -6414,7 +6414,7 @@ Vor dem Altar steht ein Mann mit dem Rücken zu dir. Ein Hüne in einer schwarze
 
 Er dreht sich langsam um. Unter der Kapuze siehst du ein graues, eingefallenes Gesicht und Augen, die im selben Grün glühen wie die Kerzen.
 
-„Die Eltern habe ich in den Wald geschickt, die Stadtwache mit ein bisschen falschem Blut verscheucht. Und doch steht jetzt jemand in meinem Keller. Wie ärgerlich.“ Er lächelt. „Weißt du, wie lange ein Leben hält, wenn man es sich von einem Kind leiht? Lange. Sehr lange. Und heute Nacht ist es so weit.“
+„Die Eltern habe ich in den Wald geschickt, die Stadtwache mit ein bisschen falschem Blut verscheucht. Und doch steht jetzt jemand in meinem Keller. Wie ärgerlich.“ Er lächelt. „Wisst Ihr, wie lange ein Leben hält, wenn man es sich von einem Kind leiht? Lange. Sehr lange. Und heute Nacht ist es so weit.“
 
 Nicht, wenn du es verhindern kannst.
 
@@ -6423,7 +6423,7 @@ Nicht, wenn du es verhindern kannst.
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="280" name="Ich stelle mich dem Schattenmagier" tags="bgm-kampf kapitel-3" position="3475,3200" size="100,100">Der Schattenmagier hebt langsam den Kopf. Seine Augen glühen im selben giftigen Grün wie die Kerzen.
 
-„Ein Magier? Hier? Wie rührend. Du kommst genau richtig, um zuzusehen.“
+„Ein Magier? Hier? Wie rührend. Ihr kommt genau richtig, um zuzusehen.“
 
 Du hast nicht vor, irgendwem zuzusehen.
 &lt;&lt;if $clue gte 3&gt;&gt;
@@ -6444,7 +6444,7 @@ Auf dem Altar, zwischen den heruntergebrannten Kerzen, liegt ein silberner Ring 
 
 Hinter dir hustet der Schattenmagier. Er kniet am Boden, kraftlos, und starrt dich hasserfüllt an.
 
-„Mach schon. Bring es zu Ende.“
+„Macht schon. Bringt es zu Ende.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich bringe ihn zur Stadtwache. Soll ein Richter über ihn urteilen]]
@@ -6717,7 +6717,7 @@ Ob du rechtzeitig merkst, was hier gespielt wird, entscheidet eine Intellekt-Pro
 
 Als hätten sie gemerkt, dass du sie durchschaut hast, hören die Lichter auf zu tanzen. Zwei von ihnen schweben langsam auf dich zu. Aus der Nähe siehst du, dass sie Gesichter haben. Leere Augen, ein runder Mund. Und dann flüstern sie, mit einer Stimme, die genauso klingt wie deine eigene:
 
-„Wir kennen dich.“
+„Wir kennen Euch.“
 
 Dir stellen sich die Nackenhaare auf. Dann greifen sie an.
 
@@ -6801,11 +6801,11 @@ Na, wunderbar.
 &lt;&lt;portrait &quot;hexe&quot;&gt;&gt;
 Die Alte schnüffelt. Einmal, zweimal. Dann kneift sie die Augen zusammen.
 
-„Du riechst alt, Kind“, sagt sie. „Älter als mein Turm. Und der ist älter als ich.“
+„Ihr riecht alt, Kind“, sagt sie. „Älter als mein Turm. Und der ist älter als ich.“
 
 Bevor du etwas erwidern kannst, macht sie die Tür ganz auf.
 
-„Na komm schon rein, bevor du mir das Moor ins Haus tropfst. Ich bin Mutter Unke. Das da ist Herr Quak. Fass ihn nicht an, er beißt.“
+„Na kommt schon rein, bevor Ihr mir das Moor ins Haus tropft. Ich bin Mutter Unke. Das da ist Herr Quak. Fasst ihn nicht an, er beißt.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich trete ein|In Mutter Unkes Turm]]
@@ -6813,12 +6813,12 @@ Bevor du etwas erwidern kannst, macht sie die Tür ganz auf.
 
 &lt;&lt;probe &quot;ge&quot; 13 &quot;Ich bin unbemerkt im Turm&quot; &quot;Ich trete auf etwas Weiches&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="328" name="Ich bin unbemerkt im Turm" tags="bgm-titel kreis-2" position="5075,1250" size="100,100">Lautlos huschst du durch die Tür und drückst dich in einen dunklen Winkel. Vor einem großen Kessel steht eine kleine, alte Frau mit einem spitzen Hut und rührt. Auf ihrer Schulter sitzt eine fette Kröte. Du hältst den Atem an.
 
-„Die Tür hätte auch geklopft, weißt du?“, sagt die Alte, ohne sich umzudrehen.
+„Die Tür hätte auch geklopft, wisst Ihr?“, sagt die Alte, ohne sich umzudrehen.
 
 Du erstarrst. Sie dreht sich langsam um und mustert dich von oben bis unten. Dann schnüffelt sie.
 
 &lt;&lt;portrait &quot;hexe&quot;&gt;&gt;
-„Du riechst alt, Kind. Älter als mein Turm. Und der ist älter als ich.“ Sie zeigt mit dem Kochlöffel auf einen wackeligen Hocker. „Setz dich. Ich bin Mutter Unke. Das da ist Herr Quak. Fass ihn nicht an, er beißt.“
+„Ihr riecht alt, Kind. Älter als mein Turm. Und der ist älter als ich.“ Sie zeigt mit dem Kochlöffel auf einen wackeligen Hocker. „Setzt Euch. Ich bin Mutter Unke. Das da ist Herr Quak. Fasst ihn nicht an, er beißt.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich|In Mutter Unkes Turm]]
@@ -6828,7 +6828,7 @@ Du erstarrst. Sie dreht sich langsam um und mustert dich von oben bis unten. Dan
 &lt;&lt;portrait &quot;hexe&quot;&gt;&gt;
 Vor dir steht eine kleine, alte Frau mit einem spitzen Hut und hebt die Kröte vom Boden auf. Sie streichelt sie und funkelt dich an.
 
-„Unhöflich. Ein Einbrecher und unhöflich.“ Dann schnüffelt sie. Einmal, zweimal. Ihre Augen werden schmal. „Und du riechst alt, Kind. Älter als mein Turm. Und der ist älter als ich. Hungrig siehst du auch aus. Setz dich. Ich bin Mutter Unke, und das hier ist Herr Quak. Fass ihn nicht noch mal an.“
+„Unhöflich. Ein Einbrecher und unhöflich.“ Dann schnüffelt sie. Einmal, zweimal. Ihre Augen werden schmal. „Und Ihr riecht alt, Kind. Älter als mein Turm. Und der ist älter als ich. Hungrig seht Ihr auch aus. Setzt Euch. Ich bin Mutter Unke, und das hier ist Herr Quak. Fasst ihn nicht noch mal an.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich kleinlaut|In Mutter Unkes Turm]]
@@ -6844,11 +6844,11 @@ Du hast zu großen Hunger, um wählerisch zu sein. Und, so ungern du es zugibst:
 &lt;&lt;satt&gt;&gt;&lt;&lt;heilen 10&gt;&gt;\
 Mutter Unke setzt sich dir gegenüber und beobachtet dich beim Essen. Herr Quak beobachtet dich auch.
 
-„Das Moor spuckt nicht oft etwas aus“, sagt sie nach einer Weile. „Meistens behält es, was es hat. Dich hat es ausgespuckt. Das heißt, entweder bist du zäh, oder du schmeckst ihm nicht.“ Sie beugt sich vor. „Und Magie klebt an dir wie Moorschlamm. Fremde Magie. Nicht deine.“
+„Das Moor spuckt nicht oft etwas aus“, sagt sie nach einer Weile. „Meistens behält es, was es hat. Euch hat es ausgespuckt. Das heißt, entweder seid Ihr zäh, oder Ihr schmeckt ihm nicht.“ Sie beugt sich vor. „Und Magie klebt an Euch wie Moorschlamm. Fremde Magie. Nicht Eure.“
 
 Bevor du fragen kannst, was sie damit meint, steht sie auf.
 
-„Ich hab da unten noch was für dich. Warte hier. Und fass nichts an.“
+„Ich hab da unten noch was für Euch. Wartet hier. Und fasst nichts an.“
 
 Sie verschwindet über eine knarrende Treppe nach unten. Herr Quak bleibt auf dem Tisch sitzen und starrt dich an. Du bist allein. Fast allein.
 
@@ -6916,32 +6916,32 @@ Herumsitzen liegt dir nicht. Du nimmst dir eine Bürste und schrubbst den Kessel
 &lt;&lt;if $unkeGeholfen&gt;&gt;\
 Dann sieht sie den Kessel. Sie bleibt stehen, schaut zu dir, schaut wieder zum Kessel. Zum ersten Mal lächelt sie richtig.
 
-„Na, sieh mal einer an. Das hat seit vierzig Jahren niemand mehr gemacht.“ Sie kramt in ihrer Schürze und drückt dir eine kleine Flasche in die Hand. „Für den Notfall. Und du wirst einen haben.“
+„Na, sieh mal einer an. Das hat seit vierzig Jahren niemand mehr gemacht.“ Sie kramt in ihrer Schürze und drückt dir eine kleine Flasche in die Hand. „Für den Notfall. Und Ihr werdet einen haben.“
 
 &lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $unkeBuch&gt;&gt;\
 Ihr Blick fällt auf das Buch. Das Schloss ist offen. Ihr Lächeln verschwindet.
 
-„Du hast gelesen“, sagt sie leise. Es ist keine Frage. „Was hast du gesehen?“
+„Ihr habt gelesen“, sagt sie leise. Es ist keine Frage. „Was habt Ihr gesehen?“
 
 Du erzählst ihr von dem Kreis aus Kreide, von dem Kind auf dem Steintisch und von der Stimme, die „Majestät“ gesagt hat. Mutter Unke wird blass. Sehr blass. Dann schließt sie das Buch und legt ihre Hand darauf, als könnte sie es damit beruhigen.
 
-„Das ist kein Buch für Kinder“, murmelt sie. „Und auch keins für das, was in dir steckt.“ Mehr sagt sie nicht.
+„Das ist kein Buch für Kinder“, murmelt sie. „Und auch keins für das, was in Euch steckt.“ Mehr sagt sie nicht.
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $unkeBestohlen&gt;&gt;\
 Dann schaut sie zur Truhe. Und zu dir. Und zu Herrn Quak. Herr Quak quakt einmal.
 
-„Behalt sie“, sagt Mutter Unke kühl. „Du wirst sie brauchen. Aber das Moor vergisst nichts, Kind. Gar nichts.“
+„Behalt sie“, sagt Mutter Unke kühl. „Ihr werdet sie brauchen. Aber das Moor vergisst nichts, Kind. Gar nichts.“
 &lt;&lt;/if&gt;&gt;\
 
 Sie setzt sich wieder zu dir, nimmt deine Hand und dreht sie im Licht des Feuers hin und her. Sie fährt mit ihrem krummen Finger die Linien entlang. Lange. Viel zu lange.
 
-„Zu viele Linien“, sagt sie schließlich. „Viel zu viele. Das sind nicht alles deine.“
+„Zu viele Linien“, sagt sie schließlich. „Viel zu viele. Das sind nicht alles Eure.“
 
 Du willst wissen, was sie damit meint, aber sie schüttelt nur den Kopf.
 
-„Manche Dinge muss man selbst finden. Sonst glaubt man sie nicht.“ Sie zeigt auf eine Strohmatte am Feuer. „Schlaf jetzt. Morgen bringe ich dich auf den Weg.“
+„Manche Dinge muss man selbst finden. Sonst glaubt man sie nicht.“ Sie zeigt auf eine Strohmatte am Feuer. „Schlaft jetzt. Morgen bringe ich Euch auf den Weg.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lege mich ans Feuer]]
@@ -6955,13 +6955,13 @@ Am nächsten Morgen weckt dich Mutter Unke mit einem Stück Brot, das so schwer 
 &lt;&lt;gegenstand &quot;moorbrot&quot;&gt;&gt;\
 Sie bringt dich hinaus. Der Nebel ist dünner geworden, und zwischen den toten Bäumen siehst du einen kleinen Bach, der sich durch das Moor schlängelt.
 
-„Folge dem Bach, der rückwärts fließt“, sagt sie, „dann kommst du zum Fluss. An der Krötenfurt fährt der alte Jost mit seinem Kahn nach &lt;&lt;- $stadt&gt;&gt;. Der nimmt jeden mit, der zahlt. Und manchmal sogar die, die nicht zahlen.“
+„Folgt dem Bach, der rückwärts fließt“, sagt sie, „dann kommt Ihr zum Fluss. An der Krötenfurt fährt der alte Jost mit seinem Kahn nach &lt;&lt;- $stadt&gt;&gt;. Der nimmt jeden mit, der zahlt. Und manchmal sogar die, die nicht zahlen.“
 
 Du schaust auf den Bach. Er fließt tatsächlich rückwärts. Das heißt, bergauf. Du beschließt, nicht weiter darüber nachzudenken.
 
 Als du dich zum Abschied umdrehst, steht Mutter Unke in der Tür und sieht dir nach. Herr Quak sitzt auf ihrer Schulter.
 
-„Pass auf dich auf, Kind“, ruft sie. „Und wenn du herausfindest, wem die anderen Linien gehören … komm nicht zurück und erzähl es mir. Ich will es gar nicht wissen.“
+„Passt auf Euch auf, Kind“, ruft sie. „Und wenn Ihr herausfindet, wem die anderen Linien gehören … kommt nicht zurück und erzählt es mir. Ich will es gar nicht wissen.“
 
 &lt;&lt;aufstieg&gt;&gt;
 
@@ -6988,7 +6988,7 @@ Der Fährmann schaut nicht einmal auf, als du näher kommst.
 &lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Du zählst ihm die Taler in die schwielige Hand. Jost beißt auf einen davon, nickt zufrieden und rollt seine Angelschnur auf.
 
-„Na, dann steig ein. Und setz dich in die Mitte, sonst kippen wir.“
+„Na, dann steigt ein. Und setzt Euch in die Mitte, sonst kippen wir.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
@@ -7011,7 +7011,7 @@ Du stemmst die Stange in den Flussgrund, drückst mit aller Kraft, und der Kahn 
 
 Als du prustend wieder auftauchst, liegt Jost im Kahn und lacht so sehr, dass ihm die Tränen in den Bart laufen.
 
-„Ach, herrlich!“, keucht er. „So gut hab ich seit Jahren nicht gelacht. Komm rein, komm rein. Das war die Fahrt wert.“
+„Ach, herrlich!“, keucht er. „So gut hab ich seit Jahren nicht gelacht. Kommt rein, kommt rein. Das war die Fahrt wert.“
 
 &lt;&lt;if $held.positiv is &quot;Frohnatur&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Stärke &#39;&#39;Frohnatur&#39;&#39; lässt dich mitlachen. Jost klopft dir auf die Schulter. Ihr werdet gute Freunde.&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 
@@ -7023,7 +7023,7 @@ Als du prustend wieder auftauchst, liegt Jost im Kahn und lacht so sehr, dass ih
 &lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 10 : 12` &quot;Jost lässt sich erweichen&quot; &quot;Jost bleibt hart&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="345" name="Jost lässt sich erweichen" tags="bgm-wald kreis-2" position="5225,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Jost brummt. Dann seufzt er. Dann brummt er noch einmal.
 
-„Aus dem Moor, sagst du? Bei Mutter Unke gewesen?“ Er schüttelt den Kopf. „Wer die überlebt, hat genug gelitten. Steig ein. Aber erzähl&#39;s keinem. Sonst kommen alle.“
+„Aus dem Moor, sagt Ihr? Bei Mutter Unke gewesen?“ Er schüttelt den Kopf. „Wer die überlebt, hat genug gelitten. Steigt ein. Aber erzählt&#39;s keinem. Sonst kommen alle.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
@@ -7039,7 +7039,7 @@ Jost brummt. Dann seufzt er. Dann brummt er noch einmal.
 &lt;&lt;set $jost to &quot;neutral&quot;&gt;&gt;\
 Seufzend zählst du ihm die Taler in die Hand. Jost nickt, als hätte er nichts anderes erwartet.
 
-„Na, geht doch. Steig ein.“
+„Na, geht doch. Steigt ein.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
@@ -7048,7 +7048,7 @@ Seufzend zählst du ihm die Taler in die Hand. Jost nickt, als hätte er nichts 
 &lt;&lt;set $jost to &quot;feind&quot;&gt;&gt;\
 Du hebst die Hand, und zwischen deinen Fingern knistert es. Funken springen auf den Steg und hinterlassen kleine, schwarze Brandflecken. Jost wird kreidebleich und lässt seine Angel fallen.
 
-„Schon gut, schon gut!“, ruft er und hebt die Hände. „Steig ein. Umsonst. Aber steck das weg!“
+„Schon gut, schon gut!“, ruft er und hebt die Hände. „Steigt ein. Umsonst. Aber steckt das weg!“
 
 Die ganze Fahrt über wird er dich nicht mehr ansehen. Gewonnen hast du trotzdem. Irgendwie.
 
@@ -7104,7 +7104,7 @@ Jost schüttelt den Kopf, sagt aber nichts. Der Kahn gleitet unter der Brücke h
 &lt;&lt;else&gt;&gt;\
 Hinter dir hörst du es poltern. Jost klettert dir nach, das Ruder in der Hand.
 
-„Ich lass dich doch nicht allein!“, schnauft er. „Wer meinen Kahn bezahlt hat, wird auch beschützt.“
+„Ich lass Euch doch nicht allein!“, schnauft er. „Wer meinen Kahn bezahlt hat, wird auch beschützt.“
 
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;helfer:jost&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="353" name="Ich durchtrenne das Tau mit einem Zauber" tags="bgm-kampf kreis-2" position="5375,2300" size="100,100">Du konzentrierst dich auf das Tau. Wenn du es triffst, seid ihr durch, bevor die beiden überhaupt merken, was passiert.
@@ -7174,7 +7174,7 @@ Jost legt an einem kleinen Steg an.
 &lt;&lt;if $jost is &quot;feind&quot;&gt;&gt;\
 „Raus“, sagt er nur. Du steigst aus, und er stößt den Kahn sofort wieder ab, ohne sich umzudrehen.
 &lt;&lt;else&gt;&gt;\
-„Da wären wir“, sagt er und reicht dir die Hand. „Pass auf dich auf in der großen Stadt. Da gibt&#39;s Leute, gegen die sind Wegelagerer noch Heilige.“ Er überlegt kurz. „Und wenn du ins Gildenhaus gehst, sag, man hätte dir erzählt, dort stelle man keine Ansprüche. Das sagen die Neuen da immer. Die mögen das.“
+„Da wären wir“, sagt er und reicht dir die Hand. „Passt auf Euch auf in der großen Stadt. Da gibt&#39;s Leute, gegen die sind Wegelagerer noch Heilige.“ Er überlegt kurz. „Und wenn Ihr ins Gildenhaus geht, sagt, man hätte Euch erzählt, dort stelle man keine Ansprüche. Das sagen die Neuen da immer. Die mögen das.“
 
 &lt;&lt;set $gilde to true&gt;&gt;\
 Er zwinkert dir zu und stößt den Kahn ab. Du winkst ihm nach, bis er hinter der nächsten Biegung verschwunden ist.
@@ -7227,11 +7227,11 @@ Schritte nähern sich, und im Guckloch erscheinen zwei kleine, missmutige Augen 
 
 Kinderdieb? Du willst protestieren, aber der Wärter redet schon weiter.
 
-„Haben dich heute Nacht gefunden. Im Keller von einem Haus in der Gerbergasse. Hast da gelegen, bewusstlos, direkt neben einem Kinderbett. Und das Bett war leer.“ Er spuckt durch das Gitter. „Der Junge ist seitdem weg. Zehn Jahre alt. Und du willst mir jetzt sicher erzählen, dass du dich an nichts erinnerst.“
+„Haben Euch heute Nacht gefunden. Im Keller von einem Haus in der Gerbergasse. Habt da gelegen, bewusstlos, direkt neben einem Kinderbett. Und das Bett war leer.“ Er spuckt durch das Gitter. „Der Junge ist seitdem weg. Zehn Jahre alt. Und Ihr wollt mir jetzt sicher erzählen, dass Ihr Euch an nichts erinnert.“
 
 Du erinnerst dich an nichts. Aber das sagst du lieber nicht.
 
-„Morgen früh kommst du vor den Richter“, sagt der Wärter. „Und für so was gibt&#39;s den Strick. Schlaf gut.“
+„Morgen früh kommt Ihr vor den Richter“, sagt der Wärter. „Und für so was gibt&#39;s den Strick. Schlaft gut.“
 
 Er lacht und stapft davon. Du sitzt im Stroh und starrst auf die Tür. Ein Kind. Ein leeres Bett. Und du daneben. Hast du …? Nein. Das kann nicht sein. Oder?
 
@@ -7240,11 +7240,11 @@ Er lacht und stapft davon. Du sitzt im Stroh und starrst auf die Tür. Ein Kind.
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="364" name="Ich wecke den schnarchenden Alten" tags="bgm-nacht kreis-3" position="6625,500" size="100,100">Du stupst die Decke an. Nichts. Du stupst fester. Die Decke grunzt, dreht sich um und schnarcht weiter. Erst als du sie wegziehst, fährt darunter ein alter Mann hoch, mit einem schneeweißen Bart, einem einzigen Zahn und den wachsten Augen, die du je gesehen hast.
 
 &lt;&lt;portrait &quot;pip&quot;&gt;&gt;
-„Hände weg von meiner Decke!“, zischt er. Dann mustert er dich. „Ach, du bist das. Der Neue. Haben dich heute Nacht hergeschleppt. Ich bin Pip. Der alte Pip, sagen sie. Fünfzig Jahre im Geschäft und erst siebenmal erwischt.“ Er grinst stolz. „Diesmal war&#39;s ein Löffel. Silber, zugegeben. Aber nur einer.“
+„Hände weg von meiner Decke!“, zischt er. Dann mustert er dich. „Ach, Ihr seid das. Der Neue. Haben Euch heute Nacht hergeschleppt. Ich bin Pip. Der alte Pip, sagen sie. Fünfzig Jahre im Geschäft und erst siebenmal erwischt.“ Er grinst stolz. „Diesmal war&#39;s ein Löffel. Silber, zugegeben. Aber nur einer.“
 
 Er rückt näher und senkt die Stimme.
 
-„Die Wachen sagen, du bist ein Kinderdieb. Hast einen Jungen aus seinem Bett geholt.“ Er sieht dich lange an. „Warst du&#39;s?“
+„Die Wachen sagen, Ihr seid ein Kinderdieb. Habt einen Jungen aus seinem Bett geholt.“ Er sieht dich lange an. „Wart Ihr&#39;s?“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich weiß es nicht]]
@@ -7256,15 +7256,15 @@ Du sagst ihm die Wahrheit. Dass du dich an nichts erinnerst. Nicht an das Haus, 
 
 Pip schweigt eine Weile. Dann nickt er langsam.
 
-„Ehrlich. Das gibt&#39;s hier unten selten.“ Er kratzt sich am Bart. „Weißt du, in den letzten Monaten verschwinden viele Kinder in der Stadt. Nicht nur der eine. Arme Kinder, meistens, nach denen keiner fragt. Man munkelt, ein Kerl am Hafen kauft sie. Einer mit einem roten Anker über der Tür. Aber der kauft sie nur, er behält sie nicht. Er bringt sie zu einem anderen. Einem in Grau, der nie spricht.“
+„Ehrlich. Das gibt&#39;s hier unten selten.“ Er kratzt sich am Bart. „Wisst Ihr, in den letzten Monaten verschwinden viele Kinder in der Stadt. Nicht nur der eine. Arme Kinder, meistens, nach denen keiner fragt. Man munkelt, ein Kerl am Hafen kauft sie. Einer mit einem roten Anker über der Tür. Aber der kauft sie nur, er behält sie nicht. Er bringt sie zu einem anderen. Einem in Grau, der nie spricht.“
 
 Er zuckt mit den Schultern.
 
-„Du siehst mir nicht aus wie einer in Grau. Und auch nicht wie einer, der Kinder kauft. Eher wie einer, der selbst gerade erst gekauft wurde.“ Er grinst seinen einen Zahn an. „Also, hör zu. Ich zeig dir einen Weg hier raus. Unter meiner Decke ist ein loser Stein. Dahinter geht&#39;s in einen alten Gang, der führt direkt zur Asservatenkammer. Da liegen deine Sachen. Und von da kommst du in die Kanäle.“
+„Ihr seht mir nicht aus wie einer in Grau. Und auch nicht wie einer, der Kinder kauft. Eher wie einer, der selbst gerade erst gekauft wurde.“ Er grinst seinen einen Zahn an. „Also, hört zu. Ich zeig Euch einen Weg hier raus. Unter meiner Decke ist ein loser Stein. Dahinter geht&#39;s in einen alten Gang, der führt direkt zur Asservatenkammer. Da liegen Eure Sachen. Und von da kommt Ihr in die Kanäle.“
 
 „Und du?“, fragst du.
 
-„Ich?“ Pip lacht leise. „Ich bleib hier. In meinem Alter ist eine Zelle auch nur ein Zimmer mit schlechter Aussicht. Morgen lassen sie mich eh wieder raus, das machen sie immer. Ach, und noch was: Wenn du draußen bist, geh ins Gildenhaus. Sag, man hätte dir erzählt, dort stelle man keine Ansprüche. Das hilft.“
+„Ich?“ Pip lacht leise. „Ich bleib hier. In meinem Alter ist eine Zelle auch nur ein Zimmer mit schlechter Aussicht. Morgen lassen sie mich eh wieder raus, das machen sie immer. Ach, und noch was: Wenn Ihr draußen seid, geht ins Gildenhaus. Sagt, man hätte Euch erzählt, dort stelle man keine Ansprüche. Das hilft.“
 
 &lt;&lt;set $gilde to true&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -7285,7 +7285,7 @@ Kurz darauf schnarcht er wieder. Irgendwie hast du das Gefühl, dass du gerade e
 
 Pip sieht dich an. Lange. Dann rückt er von dir weg, so weit, wie es in einer kleinen Zelle eben geht.
 
-„Fünfzig Jahre hab ich gestohlen“, sagt er leise. „Löffel, Geldbeutel, Pferde. Einmal sogar eine Kirchenglocke, frag nicht, wie. Aber nie ein Kind.“ Er dreht dir den Rücken zu. „Lass mich in Ruhe.“
+„Fünfzig Jahre hab ich gestohlen“, sagt er leise. „Löffel, Geldbeutel, Pferde. Einmal sogar eine Kirchenglocke, frag nicht, wie. Aber nie ein Kind.“ Er dreht dir den Rücken zu. „Lasst mich in Ruhe.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich in der Zelle um|In der Zelle]]
@@ -7329,7 +7329,7 @@ Knack. Der Nagel bricht ab, und die Spitze bleibt im Schloss stecken. Du fluchst
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="374" name="Ich stoße gegen einen Eimer" tags="bgm-kampf kreis-3" position="6475,1400" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
 Scheppernd rollt ein Eimer über den Steinboden. Der Wärter fährt hoch, sieht dich und greift nach seinem Schlagstock.
 
-„Na warte, du kleine Ratte!“
+„Na wartet, Ihr kleine Ratte!“
 
 &lt;&lt;portrait &quot;waerter&quot;&gt;&gt;
 &lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="375" name="Ich schlage ihn nieder, solange er schläft" tags="bgm-kampf kreis-3" position="6325,1250" size="100,100">&lt;&lt;gesinnung -2&gt;&gt;\
@@ -7340,7 +7340,7 @@ Du schleichst dich von hinten an und holst aus. Der Wärter merkt es im letzten 
 
 Endlich klappern Schlüssel. Die Tür geht auf, und der Wärter kommt herein, den Schlagstock in der Hand.
 
-„Was ist denn los? Wenn du mir hier stirbst, krieg ich Ärger.“
+„Was ist denn los? Wenn Ihr mir hier sterbt, krieg ich Ärger.“
 
 Als er sich über dich beugt, springst du auf.
 
@@ -7363,7 +7363,7 @@ Als er sich wieder umdreht, ist die Tür zu. Von außen abgeschlossen. Und du bi
 [[Ich renne zur Asservatenkammer|In der Asservatenkammer]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="379" name="Der Wärter lacht mich aus" tags="bgm-nacht kreis-3" position="6550,950" size="100,100">Der Wärter hört dir eine Weile zu. Dann lacht er.
 
-„Netter Versuch. Weißt du, wie viele das schon probiert haben? Ich hab nur einen Rücken, kein Herz.“
+„Netter Versuch. Wisst Ihr, wie viele das schon probiert haben? Ich hab nur einen Rücken, kein Herz.“
 
 Er schlägt mit dem Schlagstock gegen das Gitter, so fest, dass du zurückweichst und dir den Kopf an der Wand stößt.
 
@@ -7372,7 +7372,7 @@ Er schlägt mit dem Schlagstock gegen das Gitter, so fest, dass du zurückweichs
 [[Zurück|In der Zelle]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="380" name="Pip zeigt mir den losen Stein" tags="bgm-nacht kreis-3" position="6550,800" size="100,100">Pip schiebt seine Decke beiseite. Darunter ist ein großer Stein in der Wand, der ein wenig hervorsteht. Gemeinsam ruckelt ihr daran, bis er sich löst. Dahinter liegt ein schmaler, dunkler Gang, gerade groß genug, um hindurchzukriechen.
 
-„Viel Glück, Kleines“, flüstert Pip. „Und wenn du den Kerl mit dem roten Anker triffst … grüß ihn nicht von mir.“
+„Viel Glück, Kleines“, flüstert Pip. „Und wenn Ihr den Kerl mit dem roten Anker trefft … grüßt ihn nicht von mir.“
 
 Er schiebt den Stein hinter dir wieder zu. Du kriechst durch Staub und Spinnweben, bis der Gang vor einer Holzklappe endet. Du drückst sie auf.
 
@@ -7467,7 +7467,7 @@ Enttäuscht drehst du um. Bleibt nur der andere Weg.
 Ein Mädchen tritt vor. Es ist vielleicht zwölf, hat rote, wirre Haare und hält einen angespitzten Stock in der Hand, als wäre es ein Schwert.
 
 &lt;&lt;portrait &quot;fiete&quot;&gt;&gt;
-„Keinen Schritt weiter!“, ruft es. „Wir sind die Kanalratten, und das hier ist unser Revier! Bist du von der Wache?“
+„Keinen Schritt weiter!“, ruft es. „Wir sind die Kanalratten, und das hier ist unser Revier! Seid Ihr von der Wache?“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich hebe die Hände und erkläre mich]]
@@ -7488,7 +7488,7 @@ Du setzt dich mit ihnen ans Feuer. Sie haben nicht viel, aber sie teilen. Ein St
 Ein Kind. Ein leeres Bett. Der Zettel in deiner Tasche wird plötzlich sehr schwer.
 
 &lt;&lt;satt&gt;&gt;\
-„Du willst hier raus?“, fragt Fiete. „Gibt nur einen Weg, der nicht verriegelt ist. Unterm Fischmarkt. Aber da müssen wir am Nest vorbei.“
+„Ihr wollt hier raus?“, fragt Fiete. „Gibt nur einen Weg, der nicht verriegelt ist. Unterm Fischmarkt. Aber da müssen wir am Nest vorbei.“
 
 „Am Nest?“
 
@@ -7538,7 +7538,7 @@ Im glänzenden Kram auf dem Nest findest du Taler, viele Taler. Die Ratten haben
 &lt;&lt;if $kanalkinder&gt;&gt;\
 Fiete jubelt, springt auf und ab und umarmt dich so fest, dass dir die Luft wegbleibt. Dann wird sie plötzlich verlegen und lässt los.
 
-„Das erzähl ich allen“, sagt sie. „Allen! Du bist jetzt eine Kanalratte. Ehrenhalber.“ Sie drückt dir ein paar Taler aus dem Nest in die Hand und behält den Rest für die anderen. Das findest du nur gerecht. „Und wenn du mal Hilfe brauchst, klopf dreimal an ein Gitter. Irgendeiner von uns hört&#39;s immer.“
+„Das erzähl ich allen“, sagt sie. „Allen! Ihr seid jetzt eine Kanalratte. Ehrenhalber.“ Sie drückt dir ein paar Taler aus dem Nest in die Hand und behält den Rest für die anderen. Das findest du nur gerecht. „Und wenn Ihr mal Hilfe braucht, klopft dreimal an ein Gitter. Irgendeiner von uns hört&#39;s immer.“
 
 Sie zeigt dir eine Leiter, die nach oben führt. Durch das Gitter am Ende fällt Tageslicht, und es riecht nach Fisch.
 

@@ -54,7 +54,7 @@ Ein Kampf dauert so etwa 3–5 Runden.
 
 ## Ausrüstung, Beutel, Rasten
 
-- **Getragen** werden Waffe, Rüstung und Schild. Waffen geben Schadensbonus (Messer +2, Einhandaxt +3; Magier: Ring +2), Rüstungen erhöhen die Abwehr (Lederwams +2, Lederschild +1). Ist der Platz frei, legt der Held Gefundenes selbst an.
+- **Getragen** werden Waffe, Rüstung und Schild. Waffen geben Schadensbonus (Messer +2, Einhandaxt +3, Dolch der Elster +4; Magier: Ring +2, Mondsteinring +4), Rüstungen erhöhen die Abwehr (Lederwams +2, Lederschild +1). Ist der Platz frei, legt der Held Gefundenes selbst an.
 - **Beutel:** 8 Plätze, gleiche Tränke und Mahlzeiten stapeln sich.
 - **Rasten:** heilt einen Anteil der Lebenspunkte (Strohlager 50 %, gutes Bett 100 %). Wer hungrig ist, isst dabei von selbst eine Mahlzeit aus dem Beutel. Ohne Essen gibt es keine Erholung. Wer vorher gegessen hat, ist satt.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
@@ -75,6 +75,8 @@ Ein Kampf dauert so etwa 3–5 Runden.
 | Piratenkapitän | 30 | 13 | +4 | W6+2 |
 | Minen-Oger | 22 | 11 | +3 | W6+1 |
 | Anführer der Oger | 30 | 13 | +4 | W8+2 |
+| Schattenmagier | 32 | 12 | +4 | W6+3 |
+| Die Elster | 24 | 14 | +4 | W6+2 |
 
 ## Minispiele
 

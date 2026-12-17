@@ -780,6 +780,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			<path d="M28,12 L36,12 L36,22 C48,26 52,34 52,42 C52,53 43,60 32,60 C21,60 12,53 12,42 C12,34 16,26 28,22 Z" fill="#e9e2d0" opacity="0.5" stroke="#6b5a48" stroke-width="2"/>
 			<path d="M14,40 C24,36 40,44 50,40 C51,52 43,58 32,58 C21,58 13,52 14,40 Z" fill="#c22a2a"/>
 			<circle cx="24" cy="46" r="2.5" fill="#ffb0a0" opacity="0.7"/>`,
+		mondring: `<ellipse cx="32" cy="40" rx="17" ry="13" fill="none" stroke="#c8ccd4" stroke-width="5"/><ellipse cx="32" cy="26" rx="9" ry="8" fill="#e9eef5" stroke="#8a93a3" stroke-width="2"/><ellipse cx="29" cy="23" rx="3" ry="2" fill="#ffffff"/>`,
+		dolch: `<g transform="rotate(-40 32 32)"><polygon points="32,4 37,14 36,40 28,40 27,14" fill="#2c2b33" stroke="#0f0e14" stroke-width="1.5"/><path d="M32,8 L32,38" stroke="#5c5b66" stroke-width="1.5"/><rect x="20" y="40" width="24" height="5" rx="2" fill="#3a2a1a"/><rect x="29" y="45" width="6" height="14" rx="2" fill="#1f1a17"/><circle cx="32" cy="61" r="3" fill="#8a7a5a"/></g>`,
 		beeren: `<path d="M30,14 C36,6 46,6 50,10 C44,12 38,14 32,18 Z" fill="#4f7a3a" stroke="#2e4a22" stroke-width="1.5"/><path d="M32,18 L32,24" stroke="#2e4a22" stroke-width="2"/><circle cx="24" cy="36" r="9" fill="#3b2a5c" stroke="#1e1530" stroke-width="2"/><circle cx="40" cy="36" r="9" fill="#46306b" stroke="#1e1530" stroke-width="2"/><circle cx="32" cy="48" r="9" fill="#3b2a5c" stroke="#1e1530" stroke-width="2"/><circle cx="21" cy="33" r="2" fill="#a99bd0"/><circle cx="37" cy="33" r="2" fill="#a99bd0"/><circle cx="29" cy="45" r="2" fill="#a99bd0"/>`,
 		zwieback: `<rect x="10" y="20" width="44" height="26" rx="7" fill="#d9a55a" stroke="#7a4f1f" stroke-width="2"/><rect x="14" y="24" width="36" height="18" rx="5" fill="#ecc98a"/><path d="M20,28 l3,2 M30,31 l3,2 M40,27 l3,2 M25,37 l3,2 M37,36 l3,2" stroke="#b07a35" stroke-width="2" stroke-linecap="round"/>`,
 		brot: `<path d="M8,40 C8,24 20,16 32,16 C44,16 56,24 56,40 L56,48 L8,48 Z" fill="#c98b45" stroke="#7a4f1f" stroke-width="2"/>
@@ -830,6 +832,9 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		} else if (o.ohren === 'rund') {
 			svg += `<ellipse cx="${54 - b}" cy="106" rx="10" ry="15" fill="${o.schatten}"/><ellipse cx="${146 + b}" cy="106" rx="10" ry="15" fill="${o.schatten}"/>`;
 		}
+		/* Kapuze (hinten) und lange Haare (hinten) */
+		if (o.kapuze) svg += poly([[34 - b, 196], [36 - b, 96], [54 - b, 40], [100, 10], [146 + b, 40], [164 + b, 96], [166 + b, 196]], o.kapuze);
+		if (o.haare) svg += poly([[46 - b, 92], [60 - b, 40], [100, 22], [140 + b, 40], [154 + b, 92], [160 + b, 182], [134 + b, 186], [100, 176], [66 - b, 186], [40 - b, 182]], o.haare);
 		/* Kopfform */
 		const form = [[100, 36], [134 + b, 48], [150 + b, 88], [146 + b, 134], [126 + b, 164], [100, 174], [74 - b, 164], [54 - b, 134], [50 - b, 88], [66 - b, 48]];
 		svg += poly(form, o.haut);
@@ -847,6 +852,13 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			svg += blatt(70, 36, -30) + blatt(92, 26, -10) + blatt(114, 24, 15) + blatt(136, 36, 35) + blatt(104, 18, 80);
 			svg += '<path d="M100,36 L100,14" stroke="#5b3a22" stroke-width="4"/>';
 		}
+		/* Kapuze (vorne): Rand über der Stirn, Schatten über den Augen */
+		if (o.kapuze) {
+			svg += poly([[48 - b, 100], [56 - b, 50], [100, 26], [144 + b, 50], [152 + b, 100], [138 + b, 80], [100, 66], [62 - b, 80]], o.kapuze);
+			svg += poly([[60 - b, 80], [100, 66], [140 + b, 80], [146 + b, 112], [54 - b, 112]], 'rgba(0,0,0,0.35)');
+		}
+		/* Haare (vorne): Pony */
+		if (o.haare) svg += poly([[54 - b, 90], [62 - b, 48], [100, 32], [138 + b, 48], [146 + b, 90], [128 + b, 66], [104, 58], [80, 64], [66 - b, 78]], o.haare);
 		/* Lederhelm */
 		if (o.helm) {
 			svg += poly([[54 - b, 82], [60 - b, 46], [100, 26], [140 + b, 46], [146 + b, 82], [128 + b, 70], [100, 64], [72 - b, 70]], o.helm);
@@ -891,6 +903,11 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		} else {
 			svg += '<rect x="88" y="144" width="24" height="4" fill="#e9e2c6"/>';
 		}
+		/* Tuchmaske über Nase und Mund */
+		if (o.maske) {
+			svg += poly([[54 - b, 114], [146 + b, 114], [142 + b, 146], [100, 172], [58 - b, 146]], o.maske);
+			svg += '<path d="M62,122 Q100,132 138,122" stroke="rgba(255,255,255,0.12)" stroke-width="3" fill="none"/>';
+		}
 		svg += '</svg>';
 		return svg;
 	}
@@ -900,6 +917,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		ogerAnfuehrer: { label: 'Anführer der Oger', haut: '#6f7a58', schatten: '#4f573e', hell: '#88936d', augen: '#e2402b', ohren: 'rund', hauer: true, breit: 14, narbe: true, helm: '#5b3a22' },
 		troll: { label: 'Baumtroll', haut: '#6b5238', schatten: '#4c3926', hell: '#82674a', augen: '#9fd36a', rinde: '#3a2a1a', blaetter: '#4f7a34', hauer: true, breit: 6 },
 		pirat: { label: 'Pirat', haut: '#d9a982', schatten: '#b5845f', hell: '#ecc4a0', augen: '#f3ecd2', ohren: 'rund', bandana: '#9b2a1f', bart: '#3a2a1a' },
+		schattenmagier: { label: 'Schattenmagier', haut: '#9aa39a', schatten: '#6f776f', hell: '#b4bcb2', augen: '#8dff6e', breit: 12, kapuze: '#1c1a22', bart: '#2b2a2e' },
+		elster: { label: 'Die Elster', haut: '#d8b08c', schatten: '#b58a66', hell: '#ecc8a6', augen: '#e8e2d0', breit: -6, haare: '#16141a', maske: '#25222b', narbe: true },
 		kapitaen: { label: 'Piratenkapitän', haut: '#c9966c', schatten: '#a2734d', hell: '#e0b48c', augen: '#f3ecd2', ohren: 'rund', hut: true, augenklappe: true, bart: '#1f1a17', narbe: true }
 	};
 	function portrait(name) { return kopf(KOEPFE[name]); }
@@ -1660,6 +1679,18 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			verbAngriff: ['peitscht dich mit seinem Astarm', 'stampft nach dir', 'schleudert dich durch die Luft'],
 			verbVerfehlt: ['schlägt knarrend daneben', 'verliert kurz das Gleichgewicht', 'reißt nur Grasbüschel aus']
 		},
+		schattenmagier: {
+			name: 'Schattenmagier', lp: 32, abwehr: 12, angriff: 4, wuerfel: 6, bonus: 3, angriffName: 'Schattenpeitsche',
+			bild: () => setup.grafik.portrait('schattenmagier'), geraeusch: 'zauber',
+			verbAngriff: ['peitscht dich mit Ranken aus Schatten', 'schleudert einen grünen Blitz auf dich', 'taucht aus der Wand auf und packt dich'],
+			verbVerfehlt: ['verschwindet in der Wand und taucht zu spät wieder auf', 'schickt einen Blitz knapp an dir vorbei', 'zischt einen Fluch, der ins Leere geht']
+		},
+		elster: {
+			name: 'Die Elster', lp: 24, abwehr: 14, angriff: 4, wuerfel: 6, bonus: 2, angriffName: 'Doppeldolch',
+			bild: () => setup.grafik.portrait('elster'), geraeusch: 'saebel',
+			verbAngriff: ['sticht blitzschnell zu', 'ritzt dir mit beiden Dolchen über den Arm', 'taucht hinter dir auf und sticht zu'],
+			verbVerfehlt: ['sticht in eine Kiste', 'weicht zurück in den Schatten', 'verfehlt dich um eine Fingerbreite']
+		},
 		minenOger: {
 			name: 'Minen-Oger', lp: 22, abwehr: 11, angriff: 3, wuerfel: 6, bonus: 1, angriffName: 'Spitzhacke',
 			bild: () => setup.grafik.portrait('oger'), geraeusch: 'knurren',
@@ -1713,6 +1744,10 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Geliehen von Kapitän Lahngbard, der ihn einst einem Schamanen abnahm. +3 Schaden für deine Zauber.' },
 		einhandaxt: { genus: 'f', name: 'Stumpfe prunkvolle Einhandaxt', art: 'waffe', slot: 'waffe', schaden: 3, klassen: ['Krieger', 'Dieb'], icon: 'axt',
 			text: 'Die Axt des Oger-Anführers. Stumpf, aber schwer und prächtig verziert. Ein Meisterschmied könnte sie schärfen. +3 Schaden.' },
+		mondsteinring: { name: 'Mondsteinring', art: 'waffe', slot: 'waffe', schaden: 4, klassen: ['Magier'], icon: 'mondring',
+			text: 'Ein silberner Ring mit einem milchigen Mondstein. Er lag auf dem Altar des Schattenmagiers. In deiner Hand leuchtet der Stein warm und hell. +4 Schaden.' },
+		elsterdolch: { name: 'Dolch der Elster', art: 'waffe', slot: 'waffe', schaden: 4, klassen: ['Krieger', 'Dieb'], icon: 'dolch',
+			text: 'Schmal, schwarz und rasiermesserscharf. Die Elster hat ihn nicht mehr gebraucht. +4 Schaden.' },
 		erz: { genus: 'n', name: 'Schimmerndes Erz', art: 'andenken', icon: 'erz',
 			text: 'Ein schweres, seltsam schimmerndes Stück Erz aus der Mine. Vielleicht weiß jemand damit etwas anzufangen.' },
 		teddy: { name: 'Teddybär', art: 'andenken', icon: 'teddy',
@@ -3199,7 +3234,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 &lt;&lt;set $hilfe to false, $seil to false, $unterDeck to false, $frage to false, $raetselNr to 1, $daumen to false, $daumenSieg to false, $grogKotze to false, $kapitaenLob to false&gt;&gt;
 &lt;&lt;set $helferGenutzt to {}, $piraten to &quot;&quot;, $schatz to false, $junge to false, $stadt to &quot;Lanzier&quot;&gt;&gt;
 &lt;&lt;set $stadtBesucht to false, $gilde to false, $quest to &quot;&quot;, $mineBonus to false, $ogertot to false, $ogerlaufen to false, $ogerfertig to false, $schmiedDank to false&gt;&gt;
-&lt;&lt;set $licht to false, $wz to false, $sz to false, $kz to false, $clue to 0, $mordSpur to false, $kindweg to false, $mordfertig to false, $imwar to false&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="technik" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="technik" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;set $licht to false, $wz to false, $sz to false, $kz to false, $clue to 0, $mordSpur to false, $kindweg to false, $mordfertig to false, $imwar to false&gt;&gt;
+&lt;&lt;set $kindgerettet to false, $schattenGefangen to false, $lagerSpaeht to false, $gefangeneFrei to false, $elsterBesiegt to false, $haendlerLebend to false, $haendlertot to false, $haendlerErledigt to false, $haendlerfertig to false&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="technik" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="technik" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Zum Titelbild&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="StoryAuthor" tags="technik" position="550,100" size="100,100">&lt;span class=&quot;untertitel&quot;&gt;Ein Spielbuch&lt;/span&gt;</tw-passagedata><tw-passagedata pid="5" name="Kurzregeln" tags="start" position="100,800" size="100,100">&lt;div class=&quot;kurzregeln&quot;&gt;
 &#39;&#39;Entscheiden:&#39;&#39; Klicke auf eine der Möglichkeiten. Gute und böse Taten verschieben deine Gesinnung zwischen Mond und Sonne. Die Welt merkt sich das.
 
@@ -5159,7 +5195,8 @@ Du stehst wieder auf dem großen Platz von &lt;&lt;- $stadt&gt;&gt;. Händler pr
 [[Ins Gildenhaus]]
 [[In den Gemischtwarenladen]]
 &lt;&lt;if $quest is &quot;oger&quot; and not ($ogertot or $ogerlaufen)&gt;&gt;[[Zur Mine]]
-&lt;&lt;/if&gt;&gt;&lt;&lt;if $quest is &quot;mord&quot; and not $kindweg&gt;&gt;[[Zur rotgestrichenen Holzhütte]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $quest is &quot;mord&quot; and not ($kindweg or $kindgerettet)&gt;&gt;[[Zur rotgestrichenen Holzhütte]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $quest is &quot;haendler&quot; and not $haendlerErledigt&gt;&gt;[[Zum Lagerhaus am Hafen]]
 &lt;&lt;/if&gt;&gt;[[Die Stadt verlassen und weiterziehen]]
 &lt;/div&gt;
 &lt;&lt;if not $junge&gt;&gt;
@@ -5315,7 +5352,7 @@ Mit einem mitfühlenden Blick schickt sie dich wieder hinaus.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="230" name="Die Stadt verlassen und weiterziehen" tags="bgm-stadt kapitel-3" position="3850,650" size="100,100">&lt;&lt;if $ogerfertig or $mordfertig&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="230" name="Die Stadt verlassen und weiterziehen" tags="bgm-stadt kapitel-3" position="3850,650" size="100,100">&lt;&lt;if $ogerfertig or $mordfertig or $haendlerfertig&gt;&gt;\
 Nachdem du der Gilde geholfen hast und es hier nichts mehr für dich zu tun gibt, beschließt du weiterzuziehen. Du weißt noch immer nicht, wie und warum du in dieser seltsamen Welt aufgewacht bist. Und vor allem nicht, wie du wieder nach Hause kommst. Aber jetzt hast du eine Spur: die Magierschule Imwar, drei Tagesmärsche östlich von hier.
 
 &lt;&lt;zier&gt;&gt;
@@ -5346,7 +5383,7 @@ Kapitel 4 ist noch nicht geschrieben. Speichere dein Spiel, dann kannst du spät
 &lt;div class=&quot;aktionen&quot;&gt;
 &lt;&lt;button &quot;Spielstand speichern&quot;&gt;&gt;&lt;&lt;run setup.zeigeSpielstaende()&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="232" name="Ins Gildenhaus" tags="bgm-stadt kapitel-3" position="3325,800" size="100,100">&lt;&lt;if $quest is &quot;&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="232" name="Ins Gildenhaus" tags="bgm-stadt kapitel-3" position="3250,800" size="100,100">&lt;&lt;if $quest is &quot;&quot;&gt;&gt;\
 Du betrittst das Gildenhaus und stehst in einer großen Eingangshalle. Wappen und Flaggen schmücken die Wände, riesige Kronleuchter hängen von der Decke, und überall tummeln sich erfahrene Kämpfer. Alle reden durcheinander. Ein paar junge Kämpfer fechten mit Holzwaffen, und ergraute Veteranen rufen ihnen Tipps zu. Wer mit dem Kämpfen Geld verdienen will, ist hier genau richtig.
 
 Du gehst zur Rezeption. Ein muskulöser Mann steht dahinter und mustert dich, als du näher kommst. Er nickt freundlich, aber mit ernster Miene.
@@ -5371,6 +5408,12 @@ Du stellst dich vor den Mann an der Rezeption …
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Wegen der Sache mit den Ogern …]]
+&lt;/div&gt;
+&lt;&lt;elseif $quest is &quot;haendler&quot;&gt;&gt;\
+Du stellst dich vor den Mann an der Rezeption …
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Wegen der Sache mit dem Sklavenhändler …]]
 &lt;/div&gt;
 &lt;&lt;else&gt;&gt;\
 Du stellst dich vor den Mann an der Rezeption …
@@ -5429,28 +5472,21 @@ Er selbst ist schwach und kein Problem. Aber er ist &#39;&#39;extrem&#39;&#39; v
 [[Ich kümmere mich um den Sklavenhändler]]
 [[Habt Ihr noch etwas anderes?]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="236" name="Habt Ihr noch etwas anderes?" tags="bgm-stadt kapitel-3" position="3100,1700" size="100,100">Der Mann kratzt sich am Kinn.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="236" name="Habt Ihr noch etwas anderes?" tags="bgm-stadt kapitel-3" position="3100,1850" size="100,100">Der Mann kratzt sich am Kinn.
 
 „Etwas anderes … Da wären noch die Oger in unserer Mine. Eigentlich ist das eine Aufgabe für Muskelpakete, aber wenn Ihr Euch das zutraut, will ich Euch nicht aufhalten. Die ganze Stadt lebt vom Eisen aus dieser Mine, und die Stadtwache traut sich nicht hinein. Also?“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich kümmere mich um die Oger]]
 [[Sagt mir noch einmal, was ich tun kann|Sagt mir, was ich tun kann]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="237" name="Ich kümmere mich um den Sklavenhändler" tags="bgm-stadt kapitel-3" position="3250,1700" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
-&lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
-Der Auftrag mit dem Sklavenhändler ist noch nicht geschrieben. Frag den Mann solange nach einem anderen Auftrag.
-&lt;/div&gt;
-
-&lt;div class=&quot;auswahl&quot;&gt;
-[[Zurück zur Rezeption|Sagt mir, was ich tun kann]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="238" name="Ich kümmere mich um die Oger" tags="bgm-stadt kapitel-3" position="3400,1700" size="100,100">&lt;&lt;set $quest to &quot;oger&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="237" name="Ich kümmere mich um die Oger" tags="bgm-stadt kapitel-3" position="3250,1850" size="100,100">&lt;&lt;set $quest to &quot;oger&quot;&gt;&gt;\
 Er nickt zufrieden.
 
 „Sehr gut. Mutig und ein bisschen verrückt, das ist eine gute Mischung. Aber geht gut vorbereitet hinein. Verrückt ist nicht dumm: Ein Verrückter geht Risiken ein, nur ein Dummer zieht unvorbereitet in die Schlacht. Verlasst einfach die Stadt und folgt den Schildern, die Mine könnt Ihr nicht verfehlen. Hals- und Beinbruch, Neuling!“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="239" name="Ich kümmere mich um den Mord" tags="bgm-stadt kapitel-3" position="3550,1700" size="100,100">&lt;&lt;set $quest to &quot;mord&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="238" name="Ich kümmere mich um den Mord" tags="bgm-stadt kapitel-3" position="3400,1850" size="100,100">&lt;&lt;set $quest to &quot;mord&quot;&gt;&gt;\
 Er nickt zufrieden.
 
 „Sehr gut. Ein messerscharfer Verstand schneidet manchmal tiefer als jede Klinge. Nicht mein Ding, aber das muss es ja auch nicht. Mehr kann ich Euch leider nicht sagen: Ein achtjähriges Mädchen ist tot, es hat literweise Blut verloren, und weder die Leiche noch die Waffe noch sonst eine Spur sind zu finden. Nicht einmal Fußabdrücke im Blut. Als wäre der Mörder ein Geist gewesen. Echt gruselig.
@@ -5459,7 +5495,7 @@ Die Familie wohnt im einzigen roten Haus der Stadt. Genauer gesagt vor der Stadt
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="240" name="Wegen der Sache mit den Ogern …" tags="bgm-stadt kapitel-3" position="3400,1100" size="100,100">&lt;&lt;if $ogerfertig&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="239" name="Wegen der Sache mit den Ogern …" tags="bgm-stadt kapitel-3" position="3400,1100" size="100,100">&lt;&lt;if $ogerfertig&gt;&gt;\
 „Da ist ja unser Ogerschlächter! Tut mir leid, aber im Moment habe ich keine weitere Aufgabe für Euch.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -5501,11 +5537,30 @@ Du stehst mit fragendem Blick vor dem Mann. Er schüttelt den Kopf und seufzt.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="241" name="Wegen der Sache mit dem Mord …" tags="bgm-stadt kapitel-3" position="3550,1100" size="100,100">&lt;&lt;if $mordfertig&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="240" name="Wegen der Sache mit dem Mord …" tags="bgm-stadt kapitel-3" position="3550,1100" size="100,100">&lt;&lt;if $mordfertig&gt;&gt;\
 „Schön, Euch zu sehen, $held.name. Im Moment habe ich leider keine weitere Aufgabe für Euch.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
+&lt;/div&gt;
+&lt;&lt;elseif $kindgerettet&gt;&gt;\
+&lt;&lt;set $mordfertig to true&gt;&gt;\
+Kaum hast du das Gildenhaus betreten, geht hinter dir die Tür auf. Ein Mann und eine Frau stürzen herein, beide blass und mit verweinten Augen. Als sie Lotte auf deinem Arm sehen, bleiben sie wie angewurzelt stehen. Dann rennen sie los. Lotte springt von deinem Arm, und die drei fallen sich weinend in die Arme. Im ganzen Gildenhaus wird es still. Selbst die ergrauten Veteranen schauen verlegen auf ihre Stiefel.
+
+Die Mutter kommt zu dir, nimmt deine Hände und bringt kein Wort heraus. Muss sie auch nicht.
+
+Der Mann hinter der Rezeption räuspert sich. Auch er hat glasige Augen.
+
+„Lebend. Ihr habt sie lebend zurückgebracht. Ich … ich hätte nicht gedacht, dass das noch möglich ist. Die Stadtwache wird sich in Grund und Boden schämen.&lt;&lt;if $schattenGefangen&gt;&gt; Und der Kerl, der das getan hat, sitzt im Kerker und wartet auf seinen Richter. Das Schafott ist ihm sicher.&lt;&lt;/if&gt;&gt; Ihr habt meinen tiefsten Respekt, $held.name. Das hier gehört Euch.“
+
+&lt;&lt;taler 60&gt;&gt;\
+&lt;&lt;gesinnung 10&gt;&gt;\
+Du hast jetzt $held.taler Taler.
+
+Doch dir brennen noch Fragen auf der Seele, und du stellst sie ihm. Wo bist du? Wie bist du hierhergekommen? Und wie kommst du wieder nach Hause?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich erzähle dem Mann meine Geschichte]]
 &lt;/div&gt;
 &lt;&lt;elseif $kindweg&gt;&gt;\
 &lt;&lt;set $mordfertig to true&gt;&gt;\
@@ -5529,7 +5584,7 @@ Er nickt dir zu.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="242" name="Ich erzähle dem Mann meine Geschichte" tags="bgm-stadt kapitel-3" position="3700,1400" size="100,100">&lt;&lt;set $imwar to true&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="241" name="Ich erzähle dem Mann meine Geschichte" tags="bgm-stadt kapitel-3" position="3700,1400" size="100,100">&lt;&lt;set $imwar to true&gt;&gt;\
 Du erzählst ihm von deinem Erwachen im Wald, von deinem bisherigen Abenteuer, und fragst ihn, wie du zurückkommst. Er merkt dir an, wie sehr dich das alles mitnimmt. Nach einer kurzen Stille zuckt er ratlos mit den Schultern.
 
 „Es tut mir leid, $held.name. Ich habe keine Ahnung, was Euch passiert ist. Es klingt seltsam. Und zugegeben ein wenig gruselig, fast wie verhext. Davon lasse ich lieber die Finger. Aber ein paar Tage von hier gibt es eine kleine Magierschule. Wenn Euch jemand sagen kann, was mit Euch los ist, dann die Magier. Sie sind weit herumgekommen, gebildet und weise.
@@ -5540,14 +5595,14 @@ Er schaut entschuldigend, aber freundlich. Du nickst, reichst ihm zum Abschied d
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="243" name="Zur Mine" tags="bgm-nacht kapitel-3" position="3475,800" size="100,100">Dank der guten Beschilderung findest du die Mine schnell. Der Eingang sieht gepflegt aus. Man sieht ihm an, dass die Mine wichtig ist und noch immer stark genutzt wird. Doch überall liegen Knochen herum. Menschliche Knochen, abgenagt. An manchen hängt noch verwesendes Fleisch. Die Oger hatten wohl keinen Hunger mehr. Es stinkt fürchterlich, und du hältst dir die Nase zu.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="242" name="Zur Mine" tags="bgm-nacht kapitel-3" position="3400,800" size="100,100">Dank der guten Beschilderung findest du die Mine schnell. Der Eingang sieht gepflegt aus. Man sieht ihm an, dass die Mine wichtig ist und noch immer stark genutzt wird. Doch überall liegen Knochen herum. Menschliche Knochen, abgenagt. An manchen hängt noch verwesendes Fleisch. Die Oger hatten wohl keinen Hunger mehr. Es stinkt fürchterlich, und du hältst dir die Nase zu.
 
 Durch die Holztür hörst du das rhythmische Schlagen von Spitzhacken auf Stein. Ab und zu grunzt ein Oger, oder ein Mensch schreit vor Schmerz. Du zählst mindestens vier verschiedene Ogerstimmen. Atme noch einmal tief durch und fass dir ein Herz. Das wird nicht leicht.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Die von Ogern besetzte Mine betreten]]
 [[Lieber noch einmal zurück in die Stadt|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="244" name="Die von Ogern besetzte Mine betreten" tags="bgm-nacht kapitel-3" position="3700,1100" size="100,100">&lt;&lt;if $held.positiv is &quot;Optimistisch&quot; and not $mineBonus&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="243" name="Die von Ogern besetzte Mine betreten" tags="bgm-nacht kapitel-3" position="3700,1100" size="100,100">&lt;&lt;if $held.positiv is &quot;Optimistisch&quot; and not $mineBonus&gt;&gt;\
 &lt;&lt;set $mineBonus to true&gt;&gt;&lt;&lt;set $held.st += 1&gt;&gt;\
 &lt;div class=&quot;spielleiter&quot;&gt;Deine positive Eigenschaft &#39;&#39;Optimistisch&#39;&#39; zahlt sich aus: Solange du in dieser Mine bist, bekommst du &#39;&#39;+1 auf Stärke&#39;&#39;.&lt;/div&gt;
 
@@ -5562,7 +5617,7 @@ Vor dir führt ein langer Schacht in die Tiefe. Dir bleibt nichts anderes übrig
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Dem Minenschacht folgen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="245" name="Dem Minenschacht folgen" tags="bgm-nacht kapitel-3" position="3850,1400" size="100,100">Auf deinem Weg durch den langen Schacht kommst du an einigen Minenarbeitern vorbei. Du sagst ihnen, sie sollen fliehen, du kümmerst dich um die Oger. Doch die Oger haben ihnen so viel Angst eingejagt, dass sie sich nicht von der Stelle rühren. Lieber arbeiten sie weiter, selbst wenn gerade kein Oger in der Nähe ist. Leicht werden diese Kämpfe nicht.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="244" name="Dem Minenschacht folgen" tags="bgm-nacht kapitel-3" position="3850,1400" size="100,100">Auf deinem Weg durch den langen Schacht kommst du an einigen Minenarbeitern vorbei. Du sagst ihnen, sie sollen fliehen, du kümmerst dich um die Oger. Doch die Oger haben ihnen so viel Angst eingejagt, dass sie sich nicht von der Stelle rühren. Lieber arbeiten sie weiter, selbst wenn gerade kein Oger in der Nähe ist. Leicht werden diese Kämpfe nicht.
 
 Der Hauptschacht führt weiter geradeaus. Irgendwo an seinem Ende sollten die Oger ihr Lager haben. Links und rechts gehen Nebenschächte ab.
 
@@ -5570,14 +5625,14 @@ Der Hauptschacht führt weiter geradeaus. Irgendwo an seinem Ende sollten die Og
 [[Weiter den Hauptschacht entlang]]
 [[Links in einen Nebenschacht|Ein Nebenschacht]]
 [[Rechts in einen Nebenschacht|Ein Nebenschacht]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="246" name="Ein Nebenschacht" tags="bgm-nacht kapitel-3" position="3700,1700" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="245" name="Ein Nebenschacht" tags="bgm-nacht kapitel-3" position="3550,1850" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
 Die Nebenschächte der Mine sind noch nicht erkundet. Folge solange dem Hauptschacht.
 &lt;/div&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Hauptschacht|Weiter den Hauptschacht entlang]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="247" name="Weiter den Hauptschacht entlang" tags="bgm-nacht kapitel-3" position="3850,1700" size="100,100">Du folgst dem Hauptschacht. Du willst das Problem direkt angehen und dich nicht ablenken lassen. Irgendwo müssen die Oger ja ihr Lager haben, und sobald du es gefunden hast, können sie sich warm anziehen. Von überall her hallen Schreie und Ogerrufe.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="246" name="Weiter den Hauptschacht entlang" tags="bgm-nacht kapitel-3" position="3700,1850" size="100,100">Du folgst dem Hauptschacht. Du willst das Problem direkt angehen und dich nicht ablenken lassen. Irgendwo müssen die Oger ja ihr Lager haben, und sobald du es gefunden hast, können sie sich warm anziehen. Von überall her hallen Schreie und Ogerrufe.
 
 Nach einem langen Fußmarsch endet der Schacht in einer großen Höhle, von der viele kleinere Schächte abgehen. In der Mitte stehen Tische, Pulte und Stühle. An einer Wand steht ein etwas prunkvollerer Holzbau, wohl das Quartier der Leute, die diese Mine eigentlich leiten. Jetzt schlafen dort vermutlich die Oger. Überall auf dem kalten, feuchten Boden liegen menschliche Knochen. Schienen führen in die Nebenschächte, und leere Loren warten auf ihre Abholung. Aus den Schächten klingt das Schlagen der Spitzhacken und das Rumpeln der Loren.
 
@@ -5592,21 +5647,21 @@ Du könntest aber auch die beiden Oger angreifen, die abseits sitzen. Schnell un
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich greife den Anführer direkt an!]]
 [[Ich greife die beiden Oger an und hoffe aufs Beste!]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="248" name="Ich greife den Anführer direkt an!" tags="bgm-kampf kapitel-3" position="3100,2000" size="100,100">Du gehst aufs Ganze. Dir ist klar: Wenn du den Anführer nicht erledigst, kommst du hier nicht lebend raus. Du atmest tief ein und stürmst los. Voller Adrenalin packst du einen der massiven Eichentische und schleuderst ihn den beiden abseits sitzenden Ogern entgegen. Getötet hast du sie nicht, aber sie liegen benommen am Boden. Der Anführer und sein Begleiter sind völlig verdutzt.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="247" name="Ich greife den Anführer direkt an!" tags="bgm-kampf kapitel-3" position="3100,2300" size="100,100">Du gehst aufs Ganze. Dir ist klar: Wenn du den Anführer nicht erledigst, kommst du hier nicht lebend raus. Du atmest tief ein und stürmst los. Voller Adrenalin packst du einen der massiven Eichentische und schleuderst ihn den beiden abseits sitzenden Ogern entgegen. Getötet hast du sie nicht, aber sie liegen benommen am Boden. Der Anführer und sein Begleiter sind völlig verdutzt.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Sonderregel: Die beiden benommenen Oger kommen in &#39;&#39;Runde 4&#39;&#39; wieder auf die Beine und greifen sofort an. Fällt der Anführer, fliehen alle übrigen Oger.&lt;/div&gt;
 
-&lt;&lt;kampf &quot;ogerAnfuehrer+minenOger&quot; &quot;Ich habe den Anführer der Oger besiegt!&quot; &quot;Ich habe gegen die Oger verloren&quot; &quot;anfuehrer:ogerAnfuehrer&quot; &quot;aufgabe:Nur der Anführer lebt noch!&quot; &quot;verstaerkung:4:minenOger+minenOger&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="249" name="Ich greife die beiden Oger an und hoffe aufs Beste!" tags="bgm-kampf kapitel-3" position="3250,2000" size="100,100">Du setzt auf dein Glück. Dir ist klar: Wenn du den Anführer nicht einschüchtern kannst, kommst du hier nicht lebend raus. Du atmest tief ein und stürmst auf die beiden Oger zu. Voller Adrenalin packst du einen der massiven Eichentische und schleuderst ihn dem Anführer und seinem Begleiter entgegen. Getötet hast du sie nicht, aber sie liegen benommen am Boden. Die beiden Oger vor dir sind völlig verdutzt.
+&lt;&lt;kampf &quot;ogerAnfuehrer+minenOger&quot; &quot;Ich habe den Anführer der Oger besiegt!&quot; &quot;Ich habe gegen die Oger verloren&quot; &quot;anfuehrer:ogerAnfuehrer&quot; &quot;aufgabe:Nur der Anführer lebt noch!&quot; &quot;verstaerkung:4:minenOger+minenOger&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="248" name="Ich greife die beiden Oger an und hoffe aufs Beste!" tags="bgm-kampf kapitel-3" position="3250,2300" size="100,100">Du setzt auf dein Glück. Dir ist klar: Wenn du den Anführer nicht einschüchtern kannst, kommst du hier nicht lebend raus. Du atmest tief ein und stürmst auf die beiden Oger zu. Voller Adrenalin packst du einen der massiven Eichentische und schleuderst ihn dem Anführer und seinem Begleiter entgegen. Getötet hast du sie nicht, aber sie liegen benommen am Boden. Die beiden Oger vor dir sind völlig verdutzt.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Sonderregel: Der Anführer und sein Begleiter kommen in &#39;&#39;Runde 6&#39;&#39; wieder auf die Beine und greifen sofort an. Besiege die beiden Oger vorher!&lt;/div&gt;
 
-&lt;&lt;kampf &quot;minenOger+minenOger&quot; &quot;Ich habe die beiden Oger besiegt!&quot; &quot;Ich habe gegen die Oger verloren&quot; &quot;anfuehrer:ogerAnfuehrer&quot; &quot;anfuehrertot:Ich habe den Anführer der Oger besiegt!&quot; &quot;aufgabe:Nur der Anführer lebt noch!&quot; &quot;verstaerkung:6:ogerAnfuehrer+minenOger&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="250" name="Ich habe die beiden Oger besiegt!" tags="bgm-kampf kapitel-3" position="3100,2300" size="100,100">Noch bevor der Anführer und sein Begleiter wieder bei sich sind, liegen die beiden Oger tot am Boden. Du stürmst weiter und versetzt dem dritten Oger einen tödlichen Schlag, bevor er sich wehren kann. Der Anführer ist zwar schon wach, aber noch schwer benommen. Jetzt kommt es auf dein Glück an …
+&lt;&lt;kampf &quot;minenOger+minenOger&quot; &quot;Ich habe die beiden Oger besiegt!&quot; &quot;Ich habe gegen die Oger verloren&quot; &quot;anfuehrer:ogerAnfuehrer&quot; &quot;anfuehrertot:Ich habe den Anführer der Oger besiegt!&quot; &quot;aufgabe:Nur der Anführer lebt noch!&quot; &quot;verstaerkung:6:ogerAnfuehrer+minenOger&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="249" name="Ich habe die beiden Oger besiegt!" tags="bgm-kampf kapitel-3" position="3100,2600" size="100,100">Noch bevor der Anführer und sein Begleiter wieder bei sich sind, liegen die beiden Oger tot am Boden. Du stürmst weiter und versetzt dem dritten Oger einen tödlichen Schlag, bevor er sich wehren kann. Der Anführer ist zwar schon wach, aber noch schwer benommen. Jetzt kommt es auf dein Glück an …
 
-&lt;&lt;probe &quot;&quot; 11 &quot;Ich habe den Anführer der Oger besiegt!&quot; &quot;Ich konnte den Anführer nicht überwältigen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="251" name="Ich konnte den Anführer nicht überwältigen" tags="bgm-kampf kapitel-3" position="3175,2600" size="100,100">Der Anführer reißt im letzten Moment seine Axt hoch und wehrt deinen Schlag ab. Doch er ist noch benommen und kann kaum geradeaus sehen.
+&lt;&lt;probe &quot;&quot; 11 &quot;Ich habe den Anführer der Oger besiegt!&quot; &quot;Ich konnte den Anführer nicht überwältigen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="250" name="Ich konnte den Anführer nicht überwältigen" tags="bgm-kampf kapitel-3" position="3175,2900" size="100,100">Der Anführer reißt im letzten Moment seine Axt hoch und wehrt deinen Schlag ab. Doch er ist noch benommen und kann kaum geradeaus sehen.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Dank seiner Benommenheit ist dein erster Treffer sicher und richtet doppelten Schaden an.&lt;/div&gt;
 
-&lt;&lt;kampf &quot;ogerAnfuehrer&quot; &quot;Ich habe den Anführer der Oger besiegt!&quot; &quot;Der Anführer der Oger hat mich besiegt&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="252" name="Ich habe den Anführer der Oger besiegt!" tags="bgm-nacht kapitel-3" position="3250,2300" size="100,100">&lt;&lt;set $ogertot to true&gt;&gt;\
+&lt;&lt;kampf &quot;ogerAnfuehrer&quot; &quot;Ich habe den Anführer der Oger besiegt!&quot; &quot;Der Anführer der Oger hat mich besiegt&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="251" name="Ich habe den Anführer der Oger besiegt!" tags="bgm-nacht kapitel-3" position="3250,2600" size="100,100">&lt;&lt;set $ogertot to true&gt;&gt;\
 &lt;&lt;include &quot;Minenbonus endet&quot;&gt;&gt;\
 Mit einem letzten, kräftigen Schlag enthauptest du den Anführer. Sein Körper sackt zu Boden, und der Kopf rollt ein paar Meter weiter. Vom Kampflärm angelockt, haben sich einige Minenarbeiter in die Höhle geschlichen und dich angefeuert. Als der Kopf liegen bleibt, jubeln sie aus vollem Hals. Die übrigen Oger lassen ihre Waffen fallen und humpeln davon, und auch jene, die in dunklen Ecken auf ihre Chance gelauert haben, suchen das Weite. Die abgemagerten Arbeiter heben dich mit letzter Kraft hoch und feiern dich.
 
@@ -5619,14 +5674,14 @@ Du schickst die Arbeiter nach Hause. Sie sollen sich ausruhen, zu ihren Familien
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in die Stadt|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="253" name="Nur der Anführer lebt noch!" tags="bgm-kampf kapitel-3" position="3400,2300" size="100,100">Das Blut seiner Untergebenen färbt den Boden. Du reißt einem der toten Oger den Kopf von den Schultern und wirfst ihn dem Anführer vor die Füße. Er brüllt einmal laut auf, dann senkt er Arme und Kopf. Er gibt auf.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="252" name="Nur der Anführer lebt noch!" tags="bgm-kampf kapitel-3" position="3400,2600" size="100,100">Das Blut seiner Untergebenen färbt den Boden. Du reißt einem der toten Oger den Kopf von den Schultern und wirfst ihn dem Anführer vor die Füße. Er brüllt einmal laut auf, dann senkt er Arme und Kopf. Er gibt auf.
 
 Du kannst den Anführer hinrichten, um ein Exempel zu statuieren, oder ihn laufen lassen und Gnade zeigen.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Den Anführer hinrichten]]
 [[Den Anführer laufen lassen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="254" name="Den Anführer hinrichten" tags="bgm-nacht kapitel-3" position="3325,2600" size="100,100">&lt;&lt;set $ogertot to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="253" name="Den Anführer hinrichten" tags="bgm-nacht kapitel-3" position="3325,2900" size="100,100">&lt;&lt;set $ogertot to true&gt;&gt;\
 &lt;&lt;include &quot;Minenbonus endet&quot;&gt;&gt;\
 Mit einem kräftigen Schlag enthauptest du den Anführer. Sein Körper sackt zu Boden, und der Kopf rollt ein paar Meter weiter. Vom Kampflärm angelockt, haben sich einige Minenarbeiter in die Höhle geschlichen. Als der Kopf liegen bleibt, jubeln sie aus vollem Hals. Die Oger, die sich vielleicht noch in dunklen Ecken versteckt haben, suchen das Weite, und die abgemagerten Arbeiter heben dich mit letzter Kraft hoch.
 
@@ -5640,7 +5695,7 @@ Du schickst die Arbeiter nach Hause. Sie sollen sich ausruhen, zu ihren Familien
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in die Stadt|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="255" name="Den Anführer laufen lassen" tags="bgm-nacht kapitel-3" position="3475,2600" size="100,100">&lt;&lt;set $ogerlaufen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="254" name="Den Anführer laufen lassen" tags="bgm-nacht kapitel-3" position="3475,2900" size="100,100">&lt;&lt;set $ogerlaufen to true&gt;&gt;\
 &lt;&lt;include &quot;Minenbonus endet&quot;&gt;&gt;\
 Du verschonst den Oger. Er hat seine Ehre verloren und ist gedemütigt, doch er nutzt die Chance und rennt, so schnell er kann. Dabei stolpert er und fällt den jubelnden Minenarbeitern direkt vor die Füße.
 
@@ -5656,15 +5711,15 @@ Du schickst die Arbeiter nach Hause. Sie sollen sich ausruhen, zu ihren Familien
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in die Stadt|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="256" name="Minenbonus endet" tags="kapitel-3" position="3625,2600" size="100,100">&lt;&lt;if $mineBonus&gt;&gt;&lt;&lt;set $mineBonus to false&gt;&gt;&lt;&lt;set $held.st -= 1&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="257" name="Ich habe gegen die Oger verloren" tags="bgm-titel kapitel-3" position="3550,2300" size="100,100">Du liegst am Boden und spuckst Blut, während die Oger dir dein Hab und Gut abnehmen. Du hörst ihr dreckiges Grunzen und siehst, wie sie, aufgeheizt vom Kampf, einen Minenarbeiter niederprügeln …
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="255" name="Minenbonus endet" tags="kapitel-3" position="3625,2900" size="100,100">&lt;&lt;if $mineBonus&gt;&gt;&lt;&lt;set $mineBonus to false&gt;&gt;&lt;&lt;set $held.st -= 1&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="256" name="Ich habe gegen die Oger verloren" tags="bgm-titel kapitel-3" position="3550,2600" size="100,100">Du liegst am Boden und spuckst Blut, während die Oger dir dein Hab und Gut abnehmen. Du hörst ihr dreckiges Grunzen und siehst, wie sie, aufgeheizt vom Kampf, einen Minenarbeiter niederprügeln …
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="258" name="Der Anführer der Oger hat mich besiegt" tags="bgm-titel kapitel-3" position="3400,2750" size="100,100">Du liegst am Boden und spuckst Blut, während der Anführer der Oger dir dein Hab und Gut abnimmt. Du hörst seinen Siegesschrei und siehst, wie er, aufgeheizt vom Kampf, einen Minenarbeiter niederprügelt …
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="257" name="Der Anführer der Oger hat mich besiegt" tags="bgm-titel kapitel-3" position="3400,3050" size="100,100">Du liegst am Boden und spuckst Blut, während der Anführer der Oger dir dein Hab und Gut abnimmt. Du hörst seinen Siegesschrei und siehst, wie er, aufgeheizt vom Kampf, einen Minenarbeiter niederprügelt …
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="259" name="Zur rotgestrichenen Holzhütte" tags="bgm-nacht kapitel-3" position="3625,800" size="100,100">&lt;&lt;sfx &quot;donner&quot;&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="258" name="Zur rotgestrichenen Holzhütte" tags="bgm-nacht kapitel-3" position="3550,800" size="100,100">&lt;&lt;sfx &quot;donner&quot;&gt;&gt;\
 Wenige Minuten später stehst du vor einer großen Holzhütte. Rot gestrichen, wie der Mann in der Gilde gesagt hat.
 
 Der Himmel hat sich zugezogen, und es regnet in Strömen. Blitze zucken durch die Wolken, und der Donner lässt dein Innerstes erbeben. „Wie klischeehaft. Das perfekte Wetter, um einen Mord aufzuklären“, denkst du, und erschrickst trotzdem beim nächsten Donnerschlag. Deine Kleidung ist völlig durchnässt.
@@ -5675,10 +5730,10 @@ In der Hütte brennt kein Licht, nicht einmal eine Kerze. Die Eltern scheinen ni
 [[Ich betrete die Hütte]]
 &lt;&lt;if not $mordSpur&gt;&gt;[[Ich suche erst einmal draußen nach Hinweisen]]
 &lt;&lt;/if&gt;&gt;[[Zurück in die Stadt|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="260" name="Ich suche erst einmal draußen nach Hinweisen" tags="bgm-nacht kapitel-3" position="3850,1100" size="100,100">&lt;&lt;set $mordSpur to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="259" name="Ich suche erst einmal draußen nach Hinweisen" tags="bgm-nacht kapitel-3" position="3850,1100" size="100,100">&lt;&lt;set $mordSpur to true&gt;&gt;\
 Dein Verstand allein wird hier draußen im Regen nicht reichen. Mit einem kleinen Zauber könntest du aber verborgene Spuren sichtbar machen.
 
-&lt;&lt;probe &quot;in&quot; 12 &quot;Ich konnte den Spurenzauber wirken&quot; &quot;Ich konnte den Spurenzauber nicht wirken&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="261" name="Ich konnte den Spurenzauber wirken" tags="bgm-nacht kapitel-3" position="3325,1550" size="100,100">&lt;&lt;set $clue += 1&gt;&gt;\
+&lt;&lt;probe &quot;in&quot; 12 &quot;Ich konnte den Spurenzauber wirken&quot; &quot;Ich konnte den Spurenzauber nicht wirken&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="260" name="Ich konnte den Spurenzauber wirken" tags="bgm-nacht kapitel-3" position="3100,1550" size="100,100">&lt;&lt;set $clue += 1&gt;&gt;\
 Du schnippst mit den Fingern, und wie von Geisterhand verschwinden alle Fußspuren, Abdrücke und Kratzer. Auch die Dunkelheit und der Regen treten vor deinem inneren Auge zurück. Nur eine einzige Spur bleibt übrig und leuchtet in hellem Blau.
 
 Du gehst einmal um die ganze Hütte herum. Alle Fenster sind verriegelt, und auch die Kellerluke ist fest verschlossen und verrammelt. Die Spur besteht aus Fußabdrücken, etwa Größe 45. Ein Mann also. Oder eine Frau mit sehr großen Füßen. Die Abdrücke kommen aus dem nahen Wald und sind tief eingesunken. Wer hier ging, war schwer, gut 110 Kilo, schätzt du.
@@ -5689,13 +5744,13 @@ Seltsamerweise führen die Spuren nur zur Hütte hin und enden direkt an der Wan
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich betrete die Hütte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="262" name="Ich konnte den Spurenzauber nicht wirken" tags="bgm-nacht kapitel-3" position="3475,1550" size="100,100">Du strengst dich an, so sehr du kannst. Doch alles, was du zustande bringst, ist ein Rauchwölkchen, das dir mit beißendem Schwefelgeruch in die Nase steigt. Ein wenig niedergeschlagen gehst du ins Haus.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="261" name="Ich konnte den Spurenzauber nicht wirken" tags="bgm-nacht kapitel-3" position="3250,1550" size="100,100">Du strengst dich an, so sehr du kannst. Doch alles, was du zustande bringst, ist ein Rauchwölkchen, das dir mit beißendem Schwefelgeruch in die Nase steigt. Ein wenig niedergeschlagen gehst du ins Haus.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich betrete die Hütte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="263" name="Ich betrete die Hütte" tags="bgm-nacht kapitel-3" position="3475,1250" size="100,100">Du betrittst die Hütte und siehst dich um. Auf den ersten Blick nichts Besonderes: eine kleine, gemütlich eingerichtete Holzhütte mit wenigen Zimmern und dünnen Holztüren. Es ist dunkel, und über dir prasselt der Regen unaufhörlich aufs Dach. Um dir ein Bild zu machen, brauchst du Licht.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="262" name="Ich betrete die Hütte" tags="bgm-nacht kapitel-3" position="3100,1250" size="100,100">Du betrittst die Hütte und siehst dich um. Auf den ersten Blick nichts Besonderes: eine kleine, gemütlich eingerichtete Holzhütte mit wenigen Zimmern und dünnen Holztüren. Es ist dunkel, und über dir prasselt der Regen unaufhörlich aufs Dach. Um dir ein Bild zu machen, brauchst du Licht.
 
-&lt;&lt;include &quot;Im Vorraum&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="264" name="Zurück in den Vorraum" tags="bgm-nacht kapitel-3" position="3400,2000" size="100,100">&lt;&lt;include &quot;Im Vorraum&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="265" name="Im Vorraum" tags="kapitel-3" position="3625,1550" size="100,100">Du stehst in einem kleinen Vorraum. Von hier aus kommst du in alle Räume.
+&lt;&lt;include &quot;Im Vorraum&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="263" name="Zurück in den Vorraum" tags="bgm-nacht kapitel-3" position="3400,2300" size="100,100">&lt;&lt;include &quot;Im Vorraum&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="264" name="Im Vorraum" tags="kapitel-3" position="3400,1550" size="100,100">Du stehst in einem kleinen Vorraum. Von hier aus kommst du in alle Räume.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if not $licht&gt;&gt;[[Ich sorge für Licht]]
@@ -5703,14 +5758,14 @@ Seltsamerweise führen die Spuren nur zur Hütte hin und enden direkt an der Wan
 [[Ich betrete den zweiten Raum links]]
 [[Ich betrete den Raum rechts]]
 [[Ich verlasse die Hütte|Zur rotgestrichenen Holzhütte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="266" name="Ich sorge für Licht" tags="bgm-nacht kapitel-3" position="3250,1850" size="100,100">&lt;&lt;set $licht to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="265" name="Ich sorge für Licht" tags="bgm-nacht kapitel-3" position="3850,1850" size="100,100">&lt;&lt;set $licht to true&gt;&gt;\
 Für ein wenig Licht zu sorgen ist für dich kein Problem. Du schnippst mit den Fingern, und ein warmes, gelbliches Licht erfüllt die Hütte. Schon besser. Endlich siehst du etwas. Und ganz so gruselig ist es jetzt auch nicht mehr.
 
-&lt;&lt;include &quot;Im Vorraum&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="267" name="Kein Licht" tags="kapitel-3" position="3550,2000" size="100,100">Du siehst absolut nichts. Nur wenn ein Blitz aufleuchtet, erhaschst du einen kurzen Blick in den Raum. So erkennst du nichts. Du brauchst erst einmal Licht.
+&lt;&lt;include &quot;Im Vorraum&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="266" name="Kein Licht" tags="kapitel-3" position="3550,2300" size="100,100">Du siehst absolut nichts. Nur wenn ein Blitz aufleuchtet, erhaschst du einen kurzen Blick in den Raum. So erkennst du nichts. Du brauchst erst einmal Licht.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in den Vorraum]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="268" name="Ich betrete den ersten Raum links" tags="bgm-nacht kapitel-3" position="3400,1850" size="100,100">&lt;&lt;if not $licht&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="267" name="Ich betrete den ersten Raum links" tags="bgm-nacht kapitel-3" position="3100,2000" size="100,100">&lt;&lt;if not $licht&gt;&gt;\
 &lt;&lt;include &quot;Kein Licht&quot;&gt;&gt;
 &lt;&lt;elseif $wz&gt;&gt;\
 Das Wohnzimmer hast du schon durchsucht. Ein zweites Mal würde nur wertvolle Zeit kosten.
@@ -5727,8 +5782,8 @@ Du achtest auf alles, was nicht ins Bild passt. Doch dir will partout nichts auf
 [[Das Wohnzimmer mit Magie absuchen]]
 [[Zurück in den Vorraum]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="269" name="Das Wohnzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3700,2000" size="100,100">&lt;&lt;set $wz to true&gt;&gt;\
-&lt;&lt;probe &quot;in&quot; 12 &quot;Ich konnte das Wohnzimmer mit Magie absuchen&quot; &quot;Der Zauber im Wohnzimmer misslingt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="270" name="Ich konnte das Wohnzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3700,2300" size="100,100">&lt;&lt;set $clue += 1&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="268" name="Das Wohnzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3700,2300" size="100,100">&lt;&lt;set $wz to true&gt;&gt;\
+&lt;&lt;probe &quot;in&quot; 12 &quot;Ich konnte das Wohnzimmer mit Magie absuchen&quot; &quot;Der Zauber im Wohnzimmer misslingt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="269" name="Ich konnte das Wohnzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3700,2600" size="100,100">&lt;&lt;set $clue += 1&gt;&gt;\
 Du schnippst mit den Fingern, und ein blaues Licht erhellt für einen Augenblick das Zimmer. Du schließt die Augen, und als du sie wieder öffnest, umgibt ein blaues Schimmern den Teppich. Er liegt schief und ist zerzaust. Das Zimmer ist nicht pedantisch aufgeräumt, aber irgendwie ordentlich. Der schiefe, zerzauste Teppich passt nicht dazu. Irgendwer hat sich an ihm zu schaffen gemacht. Da bist du dir sicher.
 &lt;&lt;if $mordSpur and $clue gte 2&gt;&gt;
 Außerdem siehst du durch die Wand hindurch die Fußspuren, die du draußen entdeckt hast. Sie enden genau vor dem Wohnzimmer. Vielleicht ist der Eindringling irgendwie hier hereingekommen und hat dabei den Teppich verschoben.
@@ -5737,11 +5792,11 @@ Außerdem siehst du durch die Wand hindurch die Fußspuren, die du draußen entd
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in den Vorraum]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="271" name="Der Zauber im Wohnzimmer misslingt" tags="bgm-nacht kapitel-3" position="3850,2300" size="100,100">Du strengst dich an, so sehr du kannst. Doch alles, was du zustande bringst, ist ein Rauchwölkchen, das dir mit beißendem Schwefelgeruch in die Nase steigt. Etwas in dir ist gerade gestorben. Du lässt den Kopf hängen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="270" name="Der Zauber im Wohnzimmer misslingt" tags="bgm-nacht kapitel-3" position="3850,2600" size="100,100">Du strengst dich an, so sehr du kannst. Doch alles, was du zustande bringst, ist ein Rauchwölkchen, das dir mit beißendem Schwefelgeruch in die Nase steigt. Etwas in dir ist gerade gestorben. Du lässt den Kopf hängen.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in den Vorraum]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="272" name="Ich betrete den Raum rechts" tags="bgm-nacht kapitel-3" position="3550,1850" size="100,100">&lt;&lt;if not $licht&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="271" name="Ich betrete den Raum rechts" tags="bgm-nacht kapitel-3" position="3250,2000" size="100,100">&lt;&lt;if not $licht&gt;&gt;\
 &lt;&lt;include &quot;Kein Licht&quot;&gt;&gt;
 &lt;&lt;elseif $sz&gt;&gt;\
 Das Schlafzimmer hast du schon durchsucht. Ein zweites Mal würde nur wertvolle Zeit kosten.
@@ -5758,10 +5813,10 @@ Du hebst eine Augenbraue. Da stimmt etwas nicht. Wer morgens aufsteht, zieht sei
 [[Das Schlafzimmer mit Magie absuchen]]
 [[Zurück in den Vorraum]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="273" name="Das Schlafzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3850,2000" size="100,100">&lt;&lt;set $sz to true&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="272" name="Das Schlafzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3850,2300" size="100,100">&lt;&lt;set $sz to true&gt;&gt;\
 Das ist ein schwieriger Zauber.
 
-&lt;&lt;probe &quot;in&quot; 13 &quot;Ich konnte das Schlafzimmer mit Magie absuchen&quot; &quot;Der Zauber im Schlafzimmer misslingt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="274" name="Ich konnte das Schlafzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3325,2450" size="100,100">&lt;&lt;set $clue += 1&gt;&gt;\
+&lt;&lt;probe &quot;in&quot; 13 &quot;Ich konnte das Schlafzimmer mit Magie absuchen&quot; &quot;Der Zauber im Schlafzimmer misslingt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="273" name="Ich konnte das Schlafzimmer mit Magie absuchen" tags="bgm-nacht kapitel-3" position="3175,2750" size="100,100">&lt;&lt;set $clue += 1&gt;&gt;\
 Du schnippst mit den Fingern, und ein blaues Licht erhellt für einen Augenblick das Zimmer. Du schließt die Augen, und als du sie wieder öffnest, erkennst du ganz schwach drei Schemen, wie aus schwarzem Rauch. Zwei liegen im Bett. Der dritte schwebt aus der Wand und stellt sich vor sie. Er macht eine Bewegung mit der Hand. Daraufhin stehen die beiden auf und verlassen das Zimmer durch die Tür. Sie bewegen sich merkwürdig, wie in Trance. Danach schwebt der dritte Schemen hinüber zum Raum gegenüber und löst sich auf.
 
 Du bist dir sicher: Du hast gerade gesehen, was hier vor ein paar Nächten geschehen ist.
@@ -5770,11 +5825,11 @@ Du bist dir sicher: Du hast gerade gesehen, was hier vor ein paar Nächten gesch
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in den Vorraum]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="275" name="Der Zauber im Schlafzimmer misslingt" tags="bgm-nacht kapitel-3" position="3475,2450" size="100,100">Du strengst dich an, so sehr du kannst. Doch alles, was du zustande bringst, ist ein Rauchwölkchen, das dir mit beißendem Schwefelgeruch in die Nase steigt. Etwas in dir ist gerade gestorben. Du lässt den Kopf hängen. Aber das war auch ein schwerer Zauber.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="274" name="Der Zauber im Schlafzimmer misslingt" tags="bgm-nacht kapitel-3" position="3325,2750" size="100,100">Du strengst dich an, so sehr du kannst. Doch alles, was du zustande bringst, ist ein Rauchwölkchen, das dir mit beißendem Schwefelgeruch in die Nase steigt. Etwas in dir ist gerade gestorben. Du lässt den Kopf hängen. Aber das war auch ein schwerer Zauber.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in den Vorraum]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="276" name="Ich betrete den zweiten Raum links" tags="bgm-nacht kapitel-3" position="3700,1850" size="100,100">&lt;&lt;if not $licht&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="275" name="Ich betrete den zweiten Raum links" tags="bgm-nacht kapitel-3" position="3400,2000" size="100,100">&lt;&lt;if not $licht&gt;&gt;\
 &lt;&lt;include &quot;Kein Licht&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;set $kz to true&gt;&gt;\
@@ -5786,7 +5841,7 @@ Auf dem Fensterbrett steht eine winzige Leinwand auf einer winzigen Staffelei. D
 [[Das Kinderzimmer genauer untersuchen]]
 [[Zurück in den Vorraum]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="277" name="Das Kinderzimmer genauer untersuchen" tags="bgm-nacht kapitel-3" position="3475,2150" size="100,100">Du schnippst mit den Fingern, und ein blaues Licht erhellt für einen Augenblick das Zimmer. Du schließt die Augen, und als du sie wieder öffnest, siehst du einen Schemen aus schwarzem Rauch. Es ist das Kind. Es liegt im Bett. Plötzlich schwebt ein zweiter, großer Schemen herein und macht eine merkwürdige Handbewegung. Der Schemen des Kindes schrumpft zu einer kleinen Kugel und verschwindet in dem Bild auf dem Fensterbrett. Der große Schemen wird ebenfalls kleiner und folgt ihm hinein.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="276" name="Das Kinderzimmer genauer untersuchen" tags="bgm-nacht kapitel-3" position="3100,2450" size="100,100">Du schnippst mit den Fingern, und ein blaues Licht erhellt für einen Augenblick das Zimmer. Du schließt die Augen, und als du sie wieder öffnest, siehst du einen Schemen aus schwarzem Rauch. Es ist das Kind. Es liegt im Bett. Plötzlich schwebt ein zweiter, großer Schemen herein und macht eine merkwürdige Handbewegung. Der Schemen des Kindes schrumpft zu einer kleinen Kugel und verschwindet in dem Bild auf dem Fensterbrett. Der große Schemen wird ebenfalls kleiner und folgt ihm hinein.
 
 Du bist dir sicher: Das Kind ist irgendwie in diesem Bild gefangen. Und noch etwas fällt dir auf: Die Blutlache ist verschwunden. War sie nur ein Trugbild, um die Stadtwache auf eine falsche Fährte zu locken?
 
@@ -5795,20 +5850,20 @@ Du stellst dich vor das Bild und …
 &lt;div class=&quot;auswahl&quot;&gt;
 [[… berühre das Bild]]
 [[Zurück in den Vorraum]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="278" name="… berühre das Bild" tags="bgm-nacht kapitel-3" position="3625,2450" size="100,100">Bist du sicher, dass du alles durchsucht hast?
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="277" name="… berühre das Bild" tags="bgm-nacht kapitel-3" position="3475,2750" size="100,100">Bist du sicher, dass du alles durchsucht hast?
 
 &lt;div class=&quot;spielleiter&quot;&gt;Was du jetzt nicht gefunden hast, findest du nicht mehr.&lt;/div&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ja, ich berühre das Bild]]
 [[Zurück in den Vorraum]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="279" name="Ja, ich berühre das Bild" tags="bgm-stille kapitel-3" position="3775,2600" size="100,100">Kaum streifst du das Bild mit der Fingerspitze, schießt schwarzer Rauch daraus hervor, schlängelt sich blitzschnell um deinen Arm und reißt dich hinein. Dir wird schwarz vor Augen. Du fällst, und ein ungeheurer Druck presst sich auf deinen ganzen Körper, als würdest du gleich zerplatzen. Dann wirst du plötzlich federleicht, das Fallen hört abrupt auf, und du siehst wieder klar.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="278" name="Ja, ich berühre das Bild" tags="bgm-stille kapitel-3" position="3775,2900" size="100,100">Kaum streifst du das Bild mit der Fingerspitze, schießt schwarzer Rauch daraus hervor, schlängelt sich blitzschnell um deinen Arm und reißt dich hinein. Dir wird schwarz vor Augen. Du fällst, und ein ungeheurer Druck presst sich auf deinen ganzen Körper, als würdest du gleich zerplatzen. Dann wirst du plötzlich federleicht, das Fallen hört abrupt auf, und du siehst wieder klar.
 
 Du bist in einem Keller. Steinwände, feuchte Flecken, Kälte. Ein langer Gang. Nur an seinem Ende schimmert ein kleines Licht durch das Schlüsselloch einer Tür. Du weißt nicht, warum, aber du bist dir sicher, dass du hinter dieser Tür das Kind und seinen Entführer findest. Du sprintest auf die Tür zu und …
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[… reiße die Tür auf!]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="280" name="… reiße die Tür auf!" tags="bgm-nacht kapitel-3" position="3550,2750" size="100,100">&lt;&lt;if $clue lt 2&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="279" name="… reiße die Tür auf!" tags="bgm-nacht kapitel-3" position="3550,3050" size="100,100">&lt;&lt;if $clue lt 2&gt;&gt;\
 &lt;&lt;set $kindweg to true&gt;&gt;\
 Du reißt die Tür mit aller Kraft auf und machst dich auf einen harten Kampf gefasst. Dein Herz rast, Adrenalin schießt durch deine Adern, jeder Muskel ist angespannt, und in Gedanken gehst du schon die Verse deiner Angriffszauber durch. Doch als sich der Staub legt und du die Arme vom Gesicht nimmst, siehst du … nichts. Kein Kind, kein Entführer. Nur ein paar Bücherregale, einen blutverschmierten Altar und drei heruntergebrannte Kerzen.
 
@@ -5822,15 +5877,273 @@ Den Auftrag hast du abgeschlossen, aber nicht so, wie du es wolltest. Die Eltern
 [[Zurück in die Stadt|Stadtmitte]]
 &lt;/div&gt;
 &lt;&lt;else&gt;&gt;\
-Du reißt die Tür mit aller Kraft auf. Dein Herz rast, und in Gedanken gehst du schon die Verse deiner Angriffszauber durch. Dank deiner Hinweise weißt du genau, wonach du suchen musst …
+Du reißt die Tür mit aller Kraft auf. Dein Herz rast, und in Gedanken gehst du schon die Verse deiner Angriffszauber durch. Diesmal bist du vorbereitet. Dank deiner Hinweise weißt du ziemlich genau, wonach du suchst.
 
-&lt;div class=&quot;ende-box&quot;&gt;
-&lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
-Du hast genug Hinweise gefunden, um dem Entführer auf die Spur zu kommen. Wie es hinter dieser Tür weitergeht, ist aber noch nicht geschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
+Der Raum sieht genauso aus wie auf dem Bild: Bücherregale an den Wänden, in der Mitte ein steinerner Altar, darum herum drei Kerzen, die in einem kränklichen Grün brennen. Auf dem Altar liegt das Mädchen. Es ist gefesselt und schläft, oder es ist ohnmächtig. Aber die Brust hebt und senkt sich. Es lebt!
 
-&lt;div class=&quot;aktionen&quot;&gt;
-&lt;&lt;button &quot;Spielstand speichern&quot;&gt;&gt;&lt;&lt;run setup.zeigeSpielstaende()&gt;&gt;&lt;&lt;/button&gt;&gt;
+Vor dem Altar steht ein Mann mit dem Rücken zu dir. Ein Hüne in einer schwarzen Kutte, breit wie ein Schrank. Größe 45, schätzt du mit einem Blick auf seine Stiefel, und gut 110 Kilo. Die Spuren im Matsch. Jetzt ergibt alles einen Sinn. Er murmelt Worte in einer Sprache, die du nicht kennst, und die grünen Flammen flackern bei jedem Wort.
+
+&lt;&lt;portrait &quot;schattenmagier&quot;&gt;&gt;
+
+Er dreht sich langsam um. Unter der Kapuze siehst du ein graues, eingefallenes Gesicht und Augen, die im selben Grün glühen wie die Kerzen.
+
+„Die Eltern habe ich in den Wald geschickt, die Stadtwache mit ein bisschen falschem Blut verscheucht. Und doch steht jetzt jemand in meinem Keller. Wie ärgerlich.“ Er lächelt. „Weißt du, wie lange ein Leben hält, wenn man es sich von einem Kind leiht? Lange. Sehr lange. Und heute Nacht ist es so weit.“
+
+Nicht, wenn du es verhindern kannst.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich stelle mich dem Schattenmagier]]
 &lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="280" name="Ich stelle mich dem Schattenmagier" tags="bgm-kampf kapitel-3" position="3475,3200" size="100,100">Der Schattenmagier hebt langsam den Kopf. Seine Augen glühen im selben giftigen Grün wie die Kerzen.
+
+„Ein Magier? Hier? Wie rührend. Du kommst genau richtig, um zuzusehen.“
+
+Du hast nicht vor, irgendwem zuzusehen.
+&lt;&lt;if $clue gte 3&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Du hast &#39;&#39;alle Hinweise&#39;&#39; gefunden und weißt, wie er sich bewegt: aus den Wänden heraus. Als er im Stein verschwindet, wartest du schon auf ihn. Dein erster Treffer ist sicher und richtet doppelten Schaden an.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;schattenmagier&quot; &quot;Ich habe den Schattenmagier besiegt&quot; &quot;Der Schattenmagier hat mich besiegt&quot; &quot;ueberraschung&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Er ist stark, und er kennt diesen Ort besser als du. Aber du bist nicht ahnungslos hier hereingestolpert. Zeig ihm, was du kannst!&lt;/div&gt;
+
+&lt;&lt;kampf &quot;schattenmagier&quot; &quot;Ich habe den Schattenmagier besiegt&quot; &quot;Der Schattenmagier hat mich besiegt&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="281" name="Ich habe den Schattenmagier besiegt" tags="bgm-nacht kapitel-3" position="3400,3350" size="100,100">Mit einem letzten Zauber triffst du ihn mitten auf die Brust. Der Schattenmagier taumelt gegen den Altar, und eine der grünen Kerzen kippt um und erlischt. Dann die zweite. Dann die dritte. Er sackt auf die Knie. Die Schatten, die eben noch wie Schlangen um ihn herum gekrochen sind, lösen sich in dünnen Rauch auf.
+
+Du stürzt zum Altar. Das Mädchen ist blass, die Hände sind mit einem schwarzen Band gefesselt, aber es atmet! Als du das Band berührst, zerfällt es zu Asche. Die Kleine schlägt die Augen auf, sieht dich an und fängt an zu weinen. Du nimmst sie in den Arm. Sie klammert sich so fest an dich, dass du kaum Luft bekommst. Aber das ist dir gerade herzlich egal.
+
+Auf dem Altar, zwischen den heruntergebrannten Kerzen, liegt ein silberner Ring mit einem milchigen Stein. Als du ihn ansiehst, beginnt der Stein zu leuchten. Nicht grün, sondern warm und hell. Der Ring hat seinen Besitzer gewechselt.
+
+&lt;&lt;gegenstand &quot;mondsteinring&quot;&gt;&gt;
+
+Hinter dir hustet der Schattenmagier. Er kniet am Boden, kraftlos, und starrt dich hasserfüllt an.
+
+„Mach schon. Bring es zu Ende.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich bringe ihn zur Stadtwache. Soll ein Richter über ihn urteilen]]
+[[Ich mache kurzen Prozess]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="282" name="Ich bringe ihn zur Stadtwache. Soll ein Richter über ihn urteilen" tags="bgm-nacht kapitel-3" position="3400,3500" size="100,100">&lt;&lt;set $schattenGefangen to true&gt;&gt;\
+Du schüttelst den Kopf. Du bist kein Henker. Der Gildenmann wollte ihn auf dem Schafott sehen, und dort soll er auch hin. Vor aller Augen, damit die Eltern wissen, dass er nie wieder jemandem etwas antun kann.
+
+Du fesselst ihn mit einem Zauber, den er so schnell nicht lösen wird.
+
+&lt;&lt;gesinnung 5&gt;&gt;\
+&lt;&lt;include &quot;Rückkehr aus dem Bild&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="283" name="Ich mache kurzen Prozess" tags="bgm-nacht kapitel-3" position="3550,3500" size="100,100">Du hebst die Hand, und ein letzter Zauber trifft ihn. Der Schattenmagier zerfällt zu Rauch und Asche, bis nur noch seine schwarze Kutte auf dem Boden liegt. Das Mädchen hat sein Gesicht an deiner Schulter vergraben und nichts gesehen. Zum Glück.
+
+Gerecht war das vielleicht. Richtig? Da bist du dir nicht so sicher.
+
+&lt;&lt;gesinnung -10&gt;&gt;\
+&lt;&lt;include &quot;Rückkehr aus dem Bild&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="284" name="Rückkehr aus dem Bild" tags="kapitel-3" position="3475,3650" size="100,100">Plötzlich beginnt der Keller zu zittern. Die Steinwände werden durchsichtig wie Rauch, und das vertraute Gefühl zu fallen packt dich wieder. Du drückst das Mädchen fest an dich und schließt die Augen.
+
+Als du sie wieder öffnest, stehst du in einem echten Keller. Er ist klein, feucht und modrig, aber er ist echt. Über dir ist eine Falltür.
+&lt;&lt;if $wz&gt;&gt;
+Und da fällt es dir wie Schuppen von den Augen: der schiefe, zerzauste Teppich im Wohnzimmer! Er hat die Falltür verdeckt. Der Keller aus dem Bild war die ganze Zeit direkt unter deinen Füßen.
+&lt;&lt;/if&gt;&gt;
+Du drückst die Falltür auf und kletterst mit dem Mädchen auf dem Arm hinaus. &lt;&lt;if $wz&gt;&gt;Natürlich direkt ins Wohnzimmer.&lt;&lt;else&gt;&gt;Du stehst im Wohnzimmer der Hütte. Die Falltür lag unter dem Teppich!&lt;&lt;/if&gt;&gt; Draußen hat es aufgehört zu regnen, und durch das Fenster fällt das erste Morgenlicht.
+
+Auf dem Fensterbrett im Kinderzimmer steht noch immer die kleine Staffelei. Die Leinwand ist leer und weiß.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Mit dem Mädchen zurück in die Stadt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="285" name="Mit dem Mädchen zurück in die Stadt" tags="bgm-stadt kapitel-3" position="3475,3800" size="100,100">&lt;&lt;set $kindgerettet to true&gt;&gt;\
+Auf dem Weg in die Stadt erzählt dir die Kleine leise, dass sie Lotte heißt und acht Jahre alt ist. Und dass sie ganz große Angst hatte. Du sagst ihr, dass sie das gar nicht mehr braucht.
+
+Am Stadttor sehen die Wachen dich und das Mädchen auf deinem Arm. &lt;&lt;if $schattenGefangen&gt;&gt;Und den gefesselten Schattenmagier, den du hinter dir herziehst. Ohne viele Fragen übernehmen sie ihn und bringen ihn in den Kerker. &lt;&lt;/if&gt;&gt;Einer der Wachen bekommt große Augen.
+
+„Das ist doch … Das ist das Mädchen aus der roten Hütte! Wir dachten, sie wäre … Die Eltern wohnen gerade bei Verwandten am Marktplatz. Bringt sie ins Gildenhaus, ich hole sie her. Schnell!“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ins Gildenhaus|Wegen der Sache mit dem Mord …]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="286" name="Der Schattenmagier hat mich besiegt" tags="bgm-titel kapitel-3" position="3550,3350" size="100,100">Die Schatten schlingen sich um deine Arme und Beine und drücken dich zu Boden. Du kannst dich nicht mehr rühren. Das Letzte, was du siehst, ist das grüne Licht der Kerzen und das zufriedene Lächeln des Schattenmagiers …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="287" name="Ich kümmere mich um den Sklavenhändler" tags="bgm-stadt kapitel-3" position="3550,2000" size="100,100">&lt;&lt;set $quest to &quot;haendler&quot;&gt;&gt;\
+Er nickt zufrieden und senkt die Stimme.
+
+„Gut. Sehr gut. Hört zu: Der Kerl heißt Oswin Kral. Er versteckt sich in einem alten Lagerhaus am Hafen, das mit dem verblichenen roten Anker über der Tür. Tagsüber lässt er sich dort nicht blicken, aber nachts schleppt er seine ‚Ware‘ an. Menschen, $held.name. Männer, Frauen, sogar Kinder. Die hält er im Lagerhaus fest, bis ein Schiff kommt und sie abholt.
+
+Und dann ist da die Elster. So nennen sie seine Leibwächterin. Weil sie alles klaut, was glänzt, und weil man sie nie kommen sieht. Wenn Ihr klug seid, legt Ihr Euch nicht mit ihr an. Wenn Ihr sehr klug seid, merkt sie nicht einmal, dass Ihr da wart.
+
+Und noch einmal: Ich will Kral &#39;&#39;lebend&#39;&#39;. Tot nützt er uns wenig. Wir wollen wissen, wer seine Kunden sind.“
+
+&lt;div class=&quot;spielleiter&quot;&gt;Die Elster ist eine gefährliche Gegnerin. Mit &#39;&#39;Geschick&#39;&#39; kommst du vielleicht ganz ohne Kampf an ihr vorbei.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Marktplatz|Stadtmitte]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="288" name="Zum Lagerhaus am Hafen" tags="bgm-nacht kapitel-3" position="3700,800" size="100,100">&lt;&lt;stadtbild 71 &quot;nacht&quot;&gt;&gt;\
+Du wartest, bis es dunkel ist. Am Hafen ist es still, nur das Wasser schwappt gegen die Kaimauer, und irgendwo knarrt ein Schiff an seinem Tau. Ab und zu torkelt ein Seemann aus einer der Hafenkneipen.
+
+Das Lagerhaus mit dem roten Anker findest du schnell. Der Anker über der Tür ist so verblichen, dass man ihn kaum noch erkennt. Das Gebäude ist groß, aus dunklem Holz, und die Fenster sind mit Brettern vernagelt. Hinter einem der Bretter schimmert Licht. Kral ist also da.
+&lt;&lt;if $lagerSpaeht is true&gt;&gt;
+Du weißt, dass das Fenster auf der Rückseite lose ist und wann die Elster ihre Runden dreht.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if $lagerSpaeht is false&gt;&gt;[[Ich sehe mich erst einmal in Ruhe um]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $lagerSpaeht is true&gt;&gt;[[Durch das lose Fenster auf der Rückseite]]
+&lt;&lt;else&gt;&gt;[[Ich klettere über das Dach hinein]]
+&lt;&lt;/if&gt;&gt;[[Ich gehe einfach durch die Vordertür]]
+[[Zurück in die Stadt|Stadtmitte]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="289" name="Ich sehe mich erst einmal in Ruhe um" tags="bgm-nacht kapitel-3" position="3250,1250" size="100,100">Ein guter Dieb stürmt nicht einfach drauflos. Du drückst dich in den Schatten eines Stapels Fischkisten und beobachtest das Lagerhaus eine Weile. Es stinkt nach Fisch, aber dafür sieht dich hier niemand.
+
+&lt;&lt;probe &quot;in&quot; 11 &quot;Ich habe eine Schwachstelle entdeckt&quot; &quot;Ich habe nichts entdeckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="290" name="Ich habe eine Schwachstelle entdeckt" tags="bgm-nacht kapitel-3" position="3550,1550" size="100,100">&lt;&lt;set $lagerSpaeht to true&gt;&gt;\
+Deine Geduld zahlt sich aus. Auf der Rückseite des Lagerhauses ist eines der Bretter vor dem Fenster nur noch an einem Nagel befestigt. Das ließe sich leise zur Seite schieben.
+
+Und noch etwas fällt dir auf: Hinter den Ritzen in der Wand wandert ein Schatten von einem Ende des Lagerhauses zum anderen. Immer im gleichen Takt. Hin, kurze Pause, zurück. Das muss die Elster sein. Wer ihren Takt kennt, kann an ihr vorbeischleichen.
+
+&lt;div class=&quot;spielleiter&quot;&gt;Du kennst jetzt den Weg hinein und den Rundgang der Elster. Das macht das Schleichen leichter.&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Lagerhaus|Zum Lagerhaus am Hafen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="291" name="Ich habe nichts entdeckt" tags="bgm-nacht kapitel-3" position="3700,1550" size="100,100">&lt;&lt;set $lagerSpaeht to &quot;nichts&quot;&gt;&gt;\
+Du beobachtest und beobachtest, aber außer einer Ratte, die dir frech über den Fuß läuft, passiert nichts. Die Bretter vor den Fenstern sehen alle gleich fest aus. Na gut. Dann eben anders.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Lagerhaus|Zum Lagerhaus am Hafen]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="292" name="Durch das lose Fenster auf der Rückseite" tags="bgm-nacht kapitel-3" position="3400,1250" size="100,100">Du schleichst um das Lagerhaus herum, schiebst das lose Brett vorsichtig zur Seite und gleitest durch das Fenster. Kein Knarren, kein Laut. Wie ein Schatten. Du bist drin.
+
+&lt;&lt;include &quot;Im Lagerhaus&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="293" name="Ich klettere über das Dach hinein" tags="bgm-nacht kapitel-3" position="3550,1250" size="100,100">Du kletterst an einem Stapel Kisten hoch auf das Dach. Zwischen den Dachziegeln ist eine Lücke, gerade groß genug für dich. Aber die Ziegel sind alt, feucht und rutschig …
+
+&lt;&lt;probe &quot;ge&quot; 13 &quot;Ich bin unbemerkt im Lagerhaus&quot; &quot;Ein Ziegel rutscht vom Dach&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="294" name="Ich bin unbemerkt im Lagerhaus" tags="bgm-nacht kapitel-3" position="3850,1550" size="100,100">Vorsichtig zwängst du dich durch die Lücke, hängst dich an einen Balken und lässt dich lautlos auf einen Stapel Säcke fallen. Niemand hat etwas gehört. Du bist drin.
+
+&lt;&lt;include &quot;Im Lagerhaus&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="295" name="Ein Ziegel rutscht vom Dach" tags="bgm-kampf kapitel-3" position="3325,1700" size="100,100">Gerade als du durch die Lücke steigen willst, löst sich ein Ziegel unter deinem Fuß. Er rutscht über das Dach und zerschellt mit einem lauten Klirren auf dem Pflaster. Mist!
+
+Du lässt dich trotzdem ins Lagerhaus fallen. Doch kaum hast du den Boden berührt, steht sie schon vor dir.
+
+&lt;&lt;include &quot;Die Elster stellt sich dir in den Weg&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="296" name="Ich gehe einfach durch die Vordertür" tags="bgm-kampf kapitel-3" position="3700,1250" size="100,100">Schleichen ist was für Feiglinge! Du stößt die Vordertür auf und marschierst hinein, als würde dir das Lagerhaus gehören.
+
+Weit kommst du nicht. Aus dem Dunkel zwischen den Kisten tritt eine Gestalt.
+
+&lt;&lt;include &quot;Die Elster stellt sich dir in den Weg&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="297" name="Die Elster stellt sich dir in den Weg" tags="kapitel-3" position="3475,1700" size="100,100">Eine Frau, ganz in Schwarz, das Gesicht hinter einem Tuch verborgen. Nur die Augen sind zu sehen, und eine Narbe über der linken Braue. In jeder Hand hält sie einen schmalen, schwarzen Dolch.
+
+&lt;&lt;portrait &quot;elster&quot;&gt;&gt;
+
+„Na, wen haben wir denn da?“, fragt sie leise. „Noch ein Held, der sich das Kopfgeld verdienen will? Der Letzte liegt im Hafenbecken.“
+
+&lt;div class=&quot;spielleiter&quot;&gt;Die Elster ist schneller als du. Sie hat den ersten Schlag.&lt;/div&gt;
+
+&lt;&lt;kampf &quot;elster&quot; &quot;Ich habe die Elster besiegt&quot; &quot;Die Elster hat mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="298" name="Im Lagerhaus" tags="kapitel-3" position="3625,1700" size="100,100">Im Lagerhaus ist es dunkel und stickig. Überall stehen Kisten und Fässer, und es riecht nach Salz, Teer und … Angst. Dann siehst du sie: An der hinteren Wand stehen Käfige. Darin kauern Menschen. Ein alter Mann, zwei Frauen, ein paar junge Burschen und ein kleines Mädchen, das sich an seine Mutter drückt. Sie sehen dich mit großen Augen an, aber keiner sagt einen Ton.
+
+Am anderen Ende des Lagerhauses, hinter einer Bretterwand, brennt eine Lampe. Du hörst das Klimpern von Münzen. Das muss Kral sein. Und auf einer Galerie unter dem Dach wandert langsam ein Schatten auf und ab. Die Elster.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not $gefangeneFrei&gt;&gt;[[Ich befreie zuerst die Gefangenen]]
+&lt;&lt;/if&gt;&gt;[[Ich schleiche an der Elster vorbei zu Kral]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="299" name="Ich befreie zuerst die Gefangenen" tags="bgm-nacht kapitel-3" position="3700,2000" size="100,100">Du kannst diese Menschen nicht einfach hier sitzen lassen. Auftrag hin oder her. Du legst einen Finger auf die Lippen und machst dich am Schloss des ersten Käfigs zu schaffen. Es ist alt und verrostet. Jetzt bloß kein Geräusch …
+
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich habe die Gefangenen befreit&quot; &quot;Das Schloss quietscht&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="300" name="Ich habe die Gefangenen befreit" tags="bgm-nacht kapitel-3" position="3250,2450" size="100,100">&lt;&lt;set $gefangeneFrei to true&gt;&gt;\
+Klick. Das erste Schloss springt auf. Dann das zweite, dann das dritte. Einer nach dem anderen schleichen die Gefangenen aus ihren Käfigen. Du zeigst ihnen den Weg nach draußen, und sie verschwinden lautlos in der Nacht. Die Mutter mit dem kleinen Mädchen dreht sich noch einmal um und formt mit den Lippen ein stummes „Danke“.
+
+Oben auf der Galerie wandert der Schatten weiter auf und ab. Die Elster hat nichts bemerkt.
+
+&lt;&lt;gesinnung 10&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich schleiche an der Elster vorbei zu Kral]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="301" name="Das Schloss quietscht" tags="bgm-kampf kapitel-3" position="3400,2450" size="100,100">&lt;&lt;set $gefangeneFrei to true&gt;&gt;\
+Das Schloss springt auf, aber die rostige Käfigtür quietscht so laut, dass es durch das ganze Lagerhaus hallt. Die Gefangenen zucken zusammen. Oben auf der Galerie bleibt der Schatten stehen.
+
+„Lauft!“, zischst du. Die Gefangenen stolpern aus dem Käfig und rennen zur Tür hinaus. Wenigstens sie sind frei. Du dagegen nicht: Mit einem eleganten Satz springt die Elster von der Galerie und landet direkt vor dir.
+
+&lt;&lt;gesinnung 10&gt;&gt;\
+&lt;&lt;include &quot;Die Elster stellt sich dir in den Weg&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="302" name="Ich schleiche an der Elster vorbei zu Kral" tags="bgm-nacht kapitel-3" position="3850,2000" size="100,100">Du drückst dich an die Kisten und schleichst Schritt für Schritt durch das Lagerhaus. Über dir knarren die Bretter der Galerie. Die Elster ist ganz nah.
+&lt;&lt;if $lagerSpaeht is true&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Du kennst ihren Rundgang. Das macht es leichter.&lt;/div&gt;
+
+&lt;&lt;probe &quot;ge&quot; 10 &quot;Ich stehe vor Kral&quot; &quot;Die Elster hat mich entdeckt&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;
+&lt;&lt;probe &quot;ge&quot; 13 &quot;Ich stehe vor Kral&quot; &quot;Die Elster hat mich entdeckt&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="303" name="Die Elster hat mich entdeckt" tags="bgm-kampf kapitel-3" position="3550,2450" size="100,100">Ein Fass, das du übersehen hast. Du stößt mit dem Knie dagegen, und es poltert gegen die Wand. Über dir verstummen die Schritte.
+
+&lt;&lt;include &quot;Die Elster stellt sich dir in den Weg&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="304" name="Ich stehe vor Kral" tags="bgm-nacht kapitel-3" position="3700,2450" size="100,100">Unbemerkt schlüpfst du hinter die Bretterwand. Da sitzt er: ein dürrer Mann mit schütterem Haar und dünnem Bart, über einen Tisch voller Münzen gebeugt. Er zählt leise vor sich hin und hat keine Ahnung, dass du direkt hinter ihm stehst. Neben ihm liegt ein Messer.
+
+Jetzt muss es schnell gehen. Wenn er dich bemerkt, greift er zum Messer. Und der Gildenmann hat dich gewarnt, gegen wen er es richten würde.
+
+&lt;&lt;probe &quot;ge&quot; 11 &quot;Ich habe Kral überwältigt&quot; &quot;Kral greift zum Messer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="305" name="Ich habe die Elster besiegt" tags="bgm-nacht kapitel-3" position="3400,2150" size="100,100">&lt;&lt;set $elsterBesiegt to true&gt;&gt;\
+Die Elster sinkt gegen eine Kiste. Einer ihrer Dolche fällt klirrend zu Boden. Sie atmet noch, aber kämpfen wird sie heute nicht mehr. Du hebst den Dolch auf. Gut ausbalanciert, schwarz, scharf. Den behältst du.
+
+&lt;&lt;gegenstand &quot;elsterdolch&quot;&gt;&gt;
+
+Doch der Lärm war nicht zu überhören. Hinter der Bretterwand am Ende des Lagerhauses klirren Münzen zu Boden, ein Stuhl fällt um. Kral weiß, dass du da bist!
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich stürme in Krals Kammer]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="306" name="Ich stürme in Krals Kammer" tags="bgm-kampf kapitel-3" position="3850,2450" size="100,100">Du rennst los und reißt die Bretterwand fast aus den Angeln. Kral steht hinter seinem Tisch, das Gesicht kreidebleich, und hält ein Messer in der zitternden Hand. Aber er richtet es nicht gegen dich. Er hält es an seinen eigenen Hals.
+
+„Keinen Schritt weiter!“, kreischt er. „Lebend kriegt ihr mich nicht!“
+
+&lt;div class=&quot;spielleiter&quot;&gt;Er ist auf der Hut. Das wird schwer.&lt;/div&gt;
+
+&lt;&lt;probe &quot;ge&quot; 14 &quot;Ich habe Kral überwältigt&quot; &quot;Kral greift zum Messer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="307" name="Ich habe Kral überwältigt" tags="bgm-nacht kapitel-3" position="3625,2750" size="100,100">&lt;&lt;set $haendlerLebend to true, $haendlerErledigt to true&gt;&gt;\
+Blitzschnell packst du sein Handgelenk und drehst es ihm auf den Rücken. Das Messer fällt scheppernd zu Boden. Kral jault auf, aber da hast du ihm schon einen Lappen in den Mund gestopft. Ein paar Augenblicke später ist er verschnürt wie ein Paket.
+&lt;&lt;if not $gefangeneFrei&gt;&gt;
+Auf dem Weg nach draußen öffnest du mit Krals Schlüsselbund die Käfige. &lt;&lt;if $elsterBesiegt&gt;&gt;Jetzt, wo die Elster dich nicht mehr aufhalten kann, gibt es keinen Grund mehr, leise zu sein.&lt;&lt;else&gt;&gt;Die Elster schleicht noch immer oben auf der Galerie herum, aber mit dem Schlüssel geht es leise.&lt;&lt;/if&gt;&gt; Die Gefangenen schleichen hinaus in die Freiheit.
+
+&lt;&lt;gesinnung 10&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+Du wirfst dir Kral über die Schulter. Er ist leichter, als er aussieht. So ein elender Wicht, und so viel Leid hat er angerichtet.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ab zum Gildenhaus!|Wegen der Sache mit dem Sklavenhändler …]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="308" name="Kral greift zum Messer" tags="bgm-nacht kapitel-3" position="3775,2750" size="100,100">&lt;&lt;set $haendlertot to true, $haendlerErledigt to true&gt;&gt;\
+Du bist zu langsam. Kral wirbelt herum, sieht dich und reißt das Messer hoch. Doch er sticht nicht nach dir. Er zieht es sich selbst über die Kehle.
+
+Du springst zu ihm, aber es ist zu spät. Kral bricht über seinen Münzen zusammen. Er hat es wahrgemacht. Lebend hat ihn niemand bekommen.
+
+Du starrst eine Weile auf den Tisch. So hattest du dir das nicht vorgestellt.
+&lt;&lt;if not $gefangeneFrei&gt;&gt;
+An seinem Gürtel hängt ein Schlüsselbund. Wenigstens die Gefangenen kannst du noch befreien. Einer nach dem anderen schleichen sie hinaus in die Freiheit.
+
+&lt;&lt;gesinnung 10&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Gildenhaus|Wegen der Sache mit dem Sklavenhändler …]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="309" name="Die Elster hat mich besiegt" tags="bgm-titel kapitel-3" position="3550,2150" size="100,100">Du hast sie nicht einmal kommen sehen. Ein kalter Stich, dann noch einer. Du sinkst zwischen den Kisten zu Boden. Das Letzte, was du hörst, ist das leise Lachen der Elster …
+
+Wir werden dich nie vergessen, $held.name.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="310" name="Wegen der Sache mit dem Sklavenhändler …" tags="bgm-stadt kapitel-3" position="3850,1250" size="100,100">&lt;&lt;if $haendlerfertig&gt;&gt;\
+„Schön, Euch zu sehen, $held.name. Im Moment habe ich leider keine weitere Aufgabe für Euch.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Marktplatz|Stadtmitte]]
+&lt;/div&gt;
+&lt;&lt;elseif $haendlerLebend&gt;&gt;\
+&lt;&lt;set $haendlerfertig to true&gt;&gt;\
+Du lässt Kral vor der Rezeption auf den Boden plumpsen. Im Gildenhaus wird es schlagartig still. Der Mann hinter der Rezeption reißt die Augen auf, dann breitet sich ein breites Grinsen auf seinem Gesicht aus.
+
+„Oswin Kral. Lebend! Bei allen Göttern, Ihr habt es tatsächlich geschafft!“
+
+Er ruft zwei Wachen herbei, die Kral unsanft wegschleifen.&lt;&lt;if $gefangeneFrei&gt;&gt; „Und die Gefangenen sind auch frei, habe ich gehört? Die halbe Stadt spricht schon davon.“&lt;&lt;/if&gt;&gt;&lt;&lt;if $elsterBesiegt&gt;&gt; „Und die Elster habt Ihr auch erledigt? Respekt. Davon werden die Leute noch lange erzählen.“&lt;&lt;else&gt;&gt; „Und die Elster hat nicht einmal gemerkt, dass Ihr da wart? Davon werden die Leute noch lange erzählen. Na ja, wenn sie es denn je erfahren.“&lt;&lt;/if&gt;&gt;
+
+„Das hier habt Ihr Euch mehr als verdient.“
+
+&lt;&lt;taler 80&gt;&gt;\
+Du hast jetzt $held.taler Taler.
+
+Doch dir brennen noch Fragen auf der Seele, und du stellst sie ihm. Wo bist du? Wie bist du hierhergekommen? Und wie kommst du wieder nach Hause?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich erzähle dem Mann meine Geschichte]]
+&lt;/div&gt;
+&lt;&lt;elseif $haendlertot&gt;&gt;\
+&lt;&lt;set $haendlerfertig to true&gt;&gt;\
+Du erzählst dem Mann, was im Lagerhaus passiert ist. Er seufzt tief.
+
+„Ich hatte Euch gewarnt. Schade. Seine Kunden nimmt er jetzt mit ins Grab. Aber gut, wenigstens richtet er keinen Schaden mehr an.&lt;&lt;if $gefangeneFrei&gt;&gt; Und die Gefangenen sind frei. Das ist mehr wert als alles, was er uns hätte erzählen können.&lt;&lt;/if&gt;&gt; Hier, Euer Lohn. Nicht ganz das, was ich versprochen hatte, aber auch nicht nichts.“
+
+&lt;&lt;taler 30&gt;&gt;\
+Doch dir brennen noch Fragen auf der Seele, und du stellst sie ihm. Wo bist du? Wie bist du hierhergekommen? Und wie kommst du wieder nach Hause?
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ich erzähle dem Mann meine Geschichte]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Er nickt dir zu.
+
+„Das Lagerhaus mit dem roten Anker, unten am Hafen. Und vergesst nicht: Ich will Kral lebend!“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">

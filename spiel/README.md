@@ -15,7 +15,7 @@ Die Neufassung von „Das namenlose Kind“. Er läuft weiter mit Twine und Suga
 - **Glücksspiel** in der Taverne: W6 gegen W6 um einen Taler.
 - **Minispiele:** Angeln, Daumenringen und Rätsel mit Eingabefeld. Bei einer Entscheidung läuft ein Countdown.
 - **Verbündete und Leihwaffen:** Im Kampf können Verbündete einmal einspringen, wenn es eng wird. Geliehene Waffen ersetzen kurzzeitig die eigene.
-- **Eigene Grafiken:** Wald-Szenen (Nacht, Morgen, düster), Stadtansichten, Wolf, Goblins, Oger, Ogeranführer, Baumtroll, Pirat und Piratenkapitän, Gegenstände, Klassen- und Element-Symbole, Würfel. Alles ist als SVG-Code erzeugt, es gibt keine Bilddateien.
+- **Eigene Grafiken:** Wald-Szenen (Nacht, Morgen, düster), Stadtansichten, Wolf, Goblins, Oger, Ogeranführer, Schattenmagier, die Elster, Baumtroll, Pirat und Piratenkapitän, Gegenstände, Klassen- und Element-Symbole, Würfel. Alles ist als SVG-Code erzeugt, es gibt keine Bilddateien.
 - **Eigener Ton:** Sechs Musikstücke (Titel, Wald, Nacht, Meer, Stadt, Kampf) und rund 25 Effekte (Würfel, Treffer, Knurren, Spatz, Münzen, Wellen, Glocke, Säbel, Donner …), die live im Browser synthetisiert werden. Es gibt keine Audiodateien. Musik, Effekte und Lautstärke lassen sich unter „Einstellungen“ regeln.
 - **Neue Regeln:** schlank, siehe [REGELN.md](REGELN.md).
 
@@ -30,7 +30,7 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | Makro | Wirkung |
 |---|---|
 | `<<kampf "wolf" "Sieg" "Niederlage">>` | Kampf gegen einen Gegner. Optional danach: eine Flucht-Passage, `"gegnerzuerst"`, `"ueberraschung"`. |
-| `<<kampf "goblin+goblin" "Sieg" "Niederlage">>` | Kampf gegen mehrere Gegner. Gegner: `wolf`, `goblin`, `goblinWuetend`, `oger`, `troll`, `pirat`, `kapitaen`, `minenOger`, `ogerAnfuehrer` |
+| `<<kampf "goblin+goblin" "Sieg" "Niederlage">>` | Kampf gegen mehrere Gegner. Gegner: `wolf`, `goblin`, `goblinWuetend`, `oger`, `troll`, `pirat`, `kapitaen`, `minenOger`, `ogerAnfuehrer`, `schattenmagier`, `elster` |
 | `<<kampf "kapitaen" "Sieg" "Niederlage" "helfer:marcel+seebaer">>` | Verbündete springen einmal ein, wenn die LP unter ihre Schwelle fallen (auch statt des Todes). Genutzte Helfer stehen in `$helferGenutzt`. |
 | `<<kampf "minenOger+minenOger" "Sieg" "Niederlage" "verstaerkung:6:ogerAnfuehrer+minenOger">>` | Verstärkung: In Runde 6 kommen weitere Gegner dazu und schlagen sofort zu. |
 | `… "anfuehrer:ogerAnfuehrer" "anfuehrertot:Passage" "aufgabe:Passage">>` | Anführer-Regel: Fällt der Anführer, fliehen die anderen (Passage `anfuehrertot`, sonst Sieg). Steht nur noch er und keine Verstärkung mehr aus, ergibt er sich (Passage `aufgabe`). |
@@ -40,8 +40,8 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<duell "Sieg" "Niederlage">>` | Daumenringen gegen Marcel, wer zuerst 3 Runden gewinnt |
 | `<<raetsel "echo" "Richtig" "Falsch">>` | Eingabefeld für ein Rätsel. Mehrere Lösungen mit `|` trennen, Artikel und Großschreibung sind egal. |
 | `<<countdown 10 "Passage">>` | Nach 10 Sekunden geht es von selbst zur Passage (nicht im Erzählmodus) |
-| `<<portrait "oger">>` | Porträt: `oger`, `troll`, `pirat`, `kapitaen`, `ogerAnfuehrer` (Wolf und Goblin: `<<wolfbild>>`, `<<goblinbild>>`) |
-| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `zwieback`, `beeren`, `fleisch`, `teddy`, `saebel`, `knorrenstab`, `einhandaxt`, `erz`) |
+| `<<portrait "oger">>` | Porträt: `oger`, `troll`, `pirat`, `kapitaen`, `ogerAnfuehrer`, `schattenmagier`, `elster` (Wolf und Goblin: `<<wolfbild>>`, `<<goblinbild>>`) |
+| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `zwieback`, `beeren`, `fleisch`, `teddy`, `saebel`, `knorrenstab`, `einhandaxt`, `erz`, `mondsteinring`, `elsterdolch`) |
 | `<<if setup.hat("messer")>>` | Hat der Held den Gegenstand? |
 | `<<rast 50>>` | Rasten: heilt 50 % der LP, Hunger wird verrechnet |
 | `<<satt>>` | Der Held hat gegessen |
@@ -64,11 +64,11 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 
 **Neue Gegner und Gegenstände** kommen im Story-JavaScript unter `GEGNER` und `GEGENSTAENDE` dazu. Das übernimmt am besten Claude.
 
-**Variablen der Geschichte** (in `StoryInit` vorbelegt): `$aufgabe` (Goblin-Auftrag: 0 nein, 1 angenommen, 2 erledigt, 3 gemeldet), `$met`, `$loran`, `$vogelGeschlagen`, `$dameBeleidigt`, `$skelettBeraubt`, `$tuerEingetreten`; Kapitel 2: `$oger`, `$trollKampf`, `$fische`, `$hilfe` (Deck), `$seil`, `$frage` (Rätsel gelöst), `$daumen`, `$piraten` (`"marine"` oder `"tot"`), `$junge` (Kind auf der Insel gerettet), `$stadt` (Name der Großstadt, Vorgabe „Lanzier“); Kapitel 3: `$gilde` (Tipp des Bettlers), `$quest` (`"oger"` oder `"mord"`), `$ogertot` / `$ogerlaufen` (Anführer hingerichtet bzw. laufen gelassen), `$ogerfertig`, `$mineBonus` (Optimismus in der Mine), `$schmiedDank`, `$licht`, `$wz`, `$sz`, `$kz` (Räume der Hütte durchsucht), `$clue` (Hinweise im Mordfall), `$mordSpur`, `$kindweg`, `$mordfertig`, `$imwar` (Hinweis auf die Magierschule). Werte des Helden stehen in `$held` (z. B. `$held.name`, `$held.gesinnung`, `$held.taler`).
+**Variablen der Geschichte** (in `StoryInit` vorbelegt): `$aufgabe` (Goblin-Auftrag: 0 nein, 1 angenommen, 2 erledigt, 3 gemeldet), `$met`, `$loran`, `$vogelGeschlagen`, `$dameBeleidigt`, `$skelettBeraubt`, `$tuerEingetreten`; Kapitel 2: `$oger`, `$trollKampf`, `$fische`, `$hilfe` (Deck), `$seil`, `$frage` (Rätsel gelöst), `$daumen`, `$piraten` (`"marine"` oder `"tot"`), `$junge` (Kind auf der Insel gerettet), `$stadt` (Name der Großstadt, Vorgabe „Lanzier“); Kapitel 3: `$gilde` (Tipp des Bettlers), `$quest` (`"oger"` oder `"mord"`), `$ogertot` / `$ogerlaufen` (Anführer hingerichtet bzw. laufen gelassen), `$ogerfertig`, `$mineBonus` (Optimismus in der Mine), `$schmiedDank`, `$licht`, `$wz`, `$sz`, `$kz` (Räume der Hütte durchsucht), `$clue` (Hinweise im Mordfall), `$mordSpur`, `$kindweg`, `$mordfertig`, `$imwar` (Hinweis auf die Magierschule), `$kindgerettet`, `$schattenGefangen`; Sklavenhändler: `$lagerSpaeht` (`false`, `true` oder `"nichts"`), `$gefangeneFrei`, `$elsterBesiegt`, `$haendlerLebend`, `$haendlertot`, `$haendlerErledigt`, `$haendlerfertig`. Werte des Helden stehen in `$held` (z. B. `$held.name`, `$held.gesinnung`, `$held.taler`).
 
 ## Bekannte Grenzen
 
 - Die Musik ist synthetisch (Retro/Ambient). Für die fertige Version kann man sie behalten oder durch eingespielte Stücke ersetzen.
 - Gespeichert wird beim Betreten einer Passage. Wer mitten im Kampf lädt, beginnt den Kampf von vorn.
 - Nach einer Niederlage springt „Noch einmal versuchen“ an den Anfang des Kampfes zurück, mit den Lebenspunkten von damals.
-- Wo das Original Lücken hatte, steht „Hier geht es bald weiter“: Kapitel 4, der Auftrag mit dem Sklavenhändler, die Nebenschächte der Mine und der Mordfall mit zwei oder mehr Hinweisen (hinter der Kellertür).
+- Wo das Original Lücken hatte, steht „Hier geht es bald weiter“: Kapitel 4 und die Nebenschächte der Mine.

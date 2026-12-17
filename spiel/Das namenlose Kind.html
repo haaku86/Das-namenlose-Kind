@@ -388,6 +388,11 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	background: rgba(255, 250, 235, 0.55); border: 1px solid rgba(90, 60, 30, 0.35); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); }
 .karte .icon.gross { flex: none; width: 3.4em; height: 3.4em; }
 .karte small { color: var(--tinte-hell); }
+.laden .karte { margin: 0.5em 0; }
+.laden .karte > div { flex: 1; }
+.laden .preis { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0.3em; min-width: 6.5em; }
+.laden .preis b { white-space: nowrap; }
+.laden .geld { text-align: right; margin: 0.4em 0; }
 .ausruestung { margin-top: 0.7em; display: grid; gap: 0.2em; }
 .getragen { box-sizing: border-box; display: block; width: 100%; text-align: left; font: inherit; font-size: 0.95em; color: #e5d8bb; background: rgba(255, 255, 255, 0.04);
 	border: 1px solid #3a2e25; border-radius: 4px; padding: 0.15em 0.4em; cursor: pointer; }
@@ -2079,6 +2084,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Ein Geschenk von Mutter Unke. Krumm, aber deine Magie fließt gern hindurch. +2 Schaden für deine Zauber.' },
 		dolchpaar: { genus: 'pl', name: 'Zwei schartige Dolche', art: 'waffe', slot: 'waffe', schaden: 2, klassen: ['Krieger', 'Dieb'], icon: 'dolch',
 			text: 'Sie lagen in der Asservatenkammer, mit deinem Namen daran. Oder eben ohne. +2 Schaden.' },
+		ration: { genus: 'f', name: 'Reiseration', art: 'essen', stapel: true, icon: 'beutel',
+			text: 'Brot, Käse, ein Stück Wurst und ein Apfel, fest in Leinen gewickelt. Eine Mahlzeit. Wenn du rastest und hungrig bist, isst du sie von selbst.' },
 		moorbrot: { genus: 'n', name: 'Moorbrot', art: 'essen', stapel: true, icon: 'brot',
 			text: 'Dunkel, schwer und ein bisschen bitter. Mutter Unke schwört, es sei gesund. Eine Mahlzeit.' },
 		erz: { genus: 'n', name: 'Schimmerndes Erz', art: 'andenken', icon: 'erz',
@@ -3173,6 +3180,40 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		ziel.appendChild(box);
 	}
 
+	/* ---------- Laden ----------
+	   angebot: "ration:3 lebenstrank:15" (Gegenstand:Preis). Kaufen, solange Taler und Platz reichen. */
+	function laden(ziel, angebot) {
+		const h = held();
+		const box = el('div', 'laden');
+		const geld = el('div', 'geld');
+		box.appendChild(geld);
+		const zeilen = String(angebot).trim().split(/\s+/).map(t => {
+			const [id, preis] = t.split(':');
+			const g = GEGENSTAENDE[id];
+			if (!g) throw new Error('Unbekannter Gegenstand im Laden: ' + id);
+			const karte = el('div', 'karte', `${setup.grafik.icon(g.icon, 'gross')}<div><b>${g.name}</b><br><small>${g.text}</small></div>`);
+			const rechts = el('div', 'preis', `<b>${preis} ${setup.grafik.icon('taler')}</b>`);
+			const kauf = knopf('Kaufen', 'primaer', () => {
+				if (h.taler < Number(preis)) return;
+				if (gib(id, 1) === 'voll') return;
+				h.taler -= Number(preis);
+				setup.audio.sfx('muenze');
+				aktualisieren();
+				auffrischen();
+			});
+			rechts.appendChild(kauf);
+			karte.appendChild(rechts);
+			box.appendChild(karte);
+			return { kauf, preis: Number(preis) };
+		});
+		const auffrischen = () => {
+			geld.innerHTML = `Du hast <b>${h.taler}</b> ${setup.grafik.icon('taler')} Taler.`;
+			zeilen.forEach(z => { z.kauf.disabled = h.taler < z.preis; });
+		};
+		auffrischen();
+		ziel.appendChild(box);
+	}
+
 	/* ---------- Rätsel ----------
 	   Eingabefeld; Groß-/Kleinschreibung, Artikel und Leerzeichen sind egal. */
 	function raetsel(ziel, loesungen, richtig, falsch) {
@@ -3217,7 +3258,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		held, lpMax, abwehr, lpAendern, aktualisieren, toast, el, knopf,
 		probe, Kampf, charaktererstellung, heldenbogen, wuerfelElement, rollen,
 		anzahl, hat, gib, nimm, anlegen, ablegen, benutzen, rast, aufstiegAuswahl, gluecksspiel,
-		HELFER, leihen, zurueckgeben, wertPlus, angeln, duell, raetsel, countdown
+		HELFER, leihen, zurueckgeben, wertPlus, angeln, duell, laden, raetsel, countdown
 	};
 	setup.hat = hat;
 	setup.anzahl = anzahl;
@@ -3372,6 +3413,11 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	});
 
 	/* <<duell "Sieg" "Niederlage">> Daumenringen */
+	/* <<laden "ration:3 lebenstrank:15">> Ladentheke mit Preisen */
+	Macro.add('laden', {
+		handler() { const z = document.createElement('div'); this.output.appendChild(z); R().laden(z, this.args[0]); }
+	});
+
 	Macro.add('duell', {
 		handler() { const z = document.createElement('div'); this.output.appendChild(z); R().duell(z, this.args[0], this.args[1]); }
 	});
@@ -3649,11 +3695,11 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 &lt;&lt;set $oger to false, $trollKampf to false, $kiste to 0, $fische to 0, $fischerdorf to false, $taverneBesucht to false, $kapitaenGetroffen to false&gt;&gt;
 &lt;&lt;set $hilfe to false, $seil to false, $unterDeck to false, $frage to false, $raetselNr to 1, $daumen to false, $daumenSieg to false, $grogKotze to false, $kapitaenLob to false&gt;&gt;
 &lt;&lt;set $helferGenutzt to {}, $piraten to &quot;&quot;, $schatz to false, $junge to false, $stadt to &quot;Lanzier&quot;&gt;&gt;
-&lt;&lt;set $stadtBesucht to false, $gilde to false, $quest to &quot;&quot;, $mineBonus to false, $ogertot to false, $ogerlaufen to false, $ogerfertig to false, $schmiedDank to false&gt;&gt;
-&lt;&lt;set $licht to false, $wz to false, $sz to false, $kz to false, $clue to 0, $mordSpur to false, $kindweg to false, $mordfertig to false, $imwar to false&gt;&gt;
+&lt;&lt;set $stadtBesucht to false, $gilde to false, $quest to &quot;&quot;, $mineBonus to false, $ogertot to false, $ogerlaufen to false, $ogerfertig to false, $schmiedDank to false, $schmiedGemustert to false&gt;&gt;
+&lt;&lt;set $licht to false, $wz to false, $sz to false, $kz to false, $clue to 0, $mordSpur to false, $kindweg to false, $mordfertig to false, $vantheimHinweis to false&gt;&gt;
 &lt;&lt;set $irrlichter to false, $unke to false, $unkeBuch to false, $unkeBestohlen to false, $unkeGeholfen to false, $jost to &quot;&quot;&gt;&gt;
 &lt;&lt;set $pip to &quot;&quot;, $vorwurf to false, $nagel to false, $charmeVersucht to false, $kanalkinder to false&gt;&gt;
-&lt;&lt;set $kindgerettet to false, $gildeAngebot to false, $bettlerTipp to false, $schattenGefangen to false, $lagerSpaeht to false, $gefangeneFrei to false, $elsterBesiegt to false, $haendlerLebend to false, $haendlertot to false, $haendlerErledigt to false, $haendlerfertig to false&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="technik" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="technik" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;set $kindgerettet to false, $ladenBesucht to false, $gildeAngebot to false, $bettlerTipp to false, $schattenGefangen to false, $lagerSpaeht to false, $gefangeneFrei to false, $elsterBesiegt to false, $haendlerLebend to false, $haendlertot to false, $haendlerErledigt to false, $haendlerfertig to false&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryCaption" tags="technik" position="250,100" size="100,100">&lt;&lt;if $held&gt;&gt;&lt;&lt;heldenbogen&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="StoryMenu" tags="technik" position="400,100" size="100,100">&lt;&lt;link &quot;Kurzregeln&quot;&gt;&gt;&lt;&lt;run setup.zeigeRegeln()&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Zum Titelbild&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="StoryAuthor" tags="technik" position="550,100" size="100,100">&lt;span class=&quot;untertitel&quot;&gt;Ein Spielbuch&lt;/span&gt;</tw-passagedata><tw-passagedata pid="5" name="Kurzregeln" tags="start" position="100,800" size="100,100">&lt;div class=&quot;kurzregeln&quot;&gt;
 &#39;&#39;Entscheiden:&#39;&#39; Klicke auf eine der Möglichkeiten. Gute und böse Taten verschieben deine Gesinnung zwischen Mond und Sonne. Die Welt merkt sich das.
 
@@ -5676,6 +5722,15 @@ Er wirft eine Axt in einen großen Holzklotz, der als Rüstungsständer dient. M
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;elseif $schmiedDank&gt;&gt;\
 Der Schmied winkt dir aus dem Hinterzimmer zu, ohne mit dem Hämmern aufzuhören. Er hat alle Hände voll zu tun.
+&lt;&lt;elseif $held.klasse isnot &quot;Krieger&quot; and $schmiedGemustert&gt;&gt;\
+Der Schmied schaut kurz aus dem Hinterzimmer, erkennt dich und hebt nur den Hammer zum Gruß. Dann hämmert er weiter.
+&lt;&lt;elseif $held.klasse isnot &quot;Krieger&quot;&gt;&gt;\
+&lt;&lt;set $schmiedGemustert to true&gt;&gt;\
+Als du laut rufst, verstummt das Hämmern. Ein Mann mittleren Alters mit breiten Schultern und gewaltigen Oberarmen kommt hervor und wischt sich die Hände an der Schürze ab. Er mustert dich von Kopf bis Fuß. &lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;Sein Blick bleibt an deinen Händen hängen, an denen noch ein paar Funken knistern.&lt;&lt;else&gt;&gt;Sein Blick bleibt kurz an deinen Fingern hängen, und wie zufällig legt er die Hand auf seinen Geldbeutel.&lt;&lt;/if&gt;&gt; Dann zieht er die Augenbrauen hoch.
+
+„Nichts für ungut. Aber Ihr seht nicht so aus, als würdet Ihr meine Waren brauchen. &lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;Leute wie Ihr fuchteln mit den Fingern, und dann brennt die Scheune. Was soll ich Euch da schmieden? Einen feuerfesten Hut?&lt;&lt;else&gt;&gt;Leute wie Ihr brauchen keine Rüstung. Leute wie Ihr brauchen nur einen dunklen Winkel und ein offenes Fenster.&lt;&lt;/if&gt;&gt;“
+
+Er lacht dröhnend über seinen eigenen Witz und verschwindet wieder im Hinterzimmer. Kurz darauf hämmert es weiter.
 &lt;&lt;else&gt;&gt;\
 Auch mehrmaliges Rufen hilft nicht. Der Schmied ist zu beschäftigt.
 &lt;&lt;/if&gt;&gt;
@@ -5784,16 +5839,24 @@ Du nickst und verlässt das Freudenhaus.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="229" name="In den Gemischtwarenladen" tags="bgm-stadt kapitel-3" position="3700,650" size="100,100">Eine etwas beleibte, aber sehr freundliche Dame begrüßt dich.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="229" name="In den Gemischtwarenladen" tags="bgm-stadt kapitel-3" position="3700,650" size="100,100">&lt;&lt;if $ladenBesucht&gt;&gt;\
+Die Ladenglocke bimmelt, und Hedda winkt dir schon hinter der Theke zu.
 
-„Hallo, Schätzchen! Tut mir leid, aber ich kann dir gerade nichts verkaufen. Meine Waren sind so gut wie alle weg. Komm doch später noch mal wieder.“
+„Da bist du ja wieder, Schätzchen! Hast du auch genug gegessen? Du siehst so dünn aus.“
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;set $ladenBesucht to true&gt;&gt;\
+Die Ladenglocke bimmelt. Drinnen riecht es nach Seife, Räucherwurst und getrockneten Kräutern. Regale bis unter die Decke, vollgestopft mit Säcken, Töpfen, Seilen und Gläsern. Hinter der Theke steht eine etwas beleibte, aber sehr freundliche Dame und strahlt dich an.
 
-Mit einem mitfühlenden Blick schickt sie dich wieder hinaus.
+„Hallo, Schätzchen! Ich bin Hedda. Komm rein, komm rein. Du siehst aus, als hättest du einen weiten Weg hinter dir. Und einen noch weiteren vor dir, was?“ Sie mustert dich von oben bis unten. „Viel Gepäck hast du ja nicht. Wer reist, braucht zu essen. Und wer so aussieht wie du, braucht wohl auch den einen oder anderen Trank.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Wenn du rastest und hungrig bist, isst du von selbst eine Mahlzeit aus deinem Beutel. Ohne Essen erholst du dich nicht. Für eine lange Reise lohnt sich ein kleiner Vorrat.&lt;/div&gt;
+
+&lt;&lt;laden &quot;ration:3 zwieback:2 fleisch:4 lebenstrank:15&quot;&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="230" name="Die Stadt verlassen und weiterziehen" tags="bgm-stadt kapitel-3" position="3850,650" size="100,100">&lt;&lt;if $ogerfertig or $mordfertig or $haendlerfertig&gt;&gt;\
-Nachdem du der Gilde geholfen hast und es hier nichts mehr für dich zu tun gibt, beschließt du weiterzuziehen. Du weißt noch immer nicht, wer du bist und warum du &lt;&lt;- $erwachen&gt;&gt; aufgewacht bist. Und vor allem nicht, wie du wieder nach Hause kommst. Aber jetzt hast du eine Spur: die Magierschule Imwar, drei Tagesmärsche östlich von hier.
+Nachdem du der Gilde geholfen hast und es hier nichts mehr für dich zu tun gibt, beschließt du weiterzuziehen. Du weißt noch immer nicht, wer du bist und warum du &lt;&lt;- $erwachen&gt;&gt; aufgewacht bist. Und vor allem nicht, wie du wieder nach Hause kommst. Aber jetzt hast du eine Spur: Vantheim, die alte Königsstadt im Norden. Am Nordtor wartet schon die nächste Karawane.
 
 &lt;&lt;zier&gt;&gt;
 
@@ -5805,7 +5868,7 @@ Du hast &lt;&lt;- $stadt&gt;&gt; hinter dir gelassen, $held.name! Zur Belohnung 
 &lt;/div&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
-[[Nach Osten|Kapitel 4]]
+[[Nach Norden|Kapitel 4]]
 &lt;/div&gt;
 &lt;&lt;else&gt;&gt;\
 Du weißt nicht wohin, deine Taschen sind fast leer, und du hast das Gefühl, hier noch etwas erledigen zu müssen. Du beschließt, die Stadt vorerst nicht zu verlassen.
@@ -5815,7 +5878,7 @@ Du weißt nicht wohin, deine Taschen sind fast leer, und du hast das Gefühl, hi
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="231" name="Kapitel 4" tags="bgm-wald kapitel-4" position="4350,350" size="100,100">&lt;&lt;kapitel 4 &quot;Nach Osten&quot; &quot;morgen&quot; 44&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="231" name="Kapitel 4" tags="bgm-wald kapitel-4" position="4350,350" size="100,100">&lt;&lt;kapitel 4 &quot;Die Handelsstraße&quot; &quot;morgen&quot; 44&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
 Kapitel 4 ist noch nicht geschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
@@ -6037,12 +6100,23 @@ Er nickt dir zu.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="241" name="Ich erzähle dem Mann meine Geschichte" tags="bgm-stadt kapitel-3" position="3850,1550" size="100,100">&lt;&lt;set $imwar to true&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="241" name="Ich erzähle dem Mann meine Geschichte" tags="bgm-stadt kapitel-3" position="3850,1550" size="100,100">&lt;&lt;set $vantheimHinweis to true&gt;&gt;\
 &lt;&lt;if $erwachen is &quot;in einer Gefängniszelle&quot;&gt;&gt;Du erzählst ihm, dass du ohne jede Erinnerung aufgewacht bist. Wo genau, verschweigst du lieber, und auch von deinem bisherigen Abenteuer erzählst du nur die Teile, für die man nicht gehängt wird. Dann fragst du ihn, wie du zurückkommst.&lt;&lt;else&gt;&gt;Du erzählst ihm von deinem Erwachen &lt;&lt;- $erwachen&gt;&gt;, von deinem bisherigen Abenteuer, und fragst ihn, wie du zurückkommst.&lt;&lt;/if&gt;&gt; Er merkt dir an, wie sehr dich das alles mitnimmt. Nach einer kurzen Stille zuckt er ratlos mit den Schultern.
 
-„Es tut mir leid, $held.name. Ich habe keine Ahnung, was Euch passiert ist. Es klingt seltsam. Und zugegeben ein wenig gruselig, fast wie verhext. Davon lasse ich lieber die Finger. Aber ein paar Tage von hier gibt es eine kleine Magierschule. Wenn Euch jemand sagen kann, was mit Euch los ist, dann die Magier. Sie sind weit herumgekommen, gebildet und weise.
+„Es tut mir leid, $held.name. Ich habe keine Ahnung, was Euch passiert ist. Es klingt seltsam. Und zugegeben ein wenig gruselig, fast wie verhext. Davon lasse ich lieber die Finger.“
 
-Verlasst &lt;&lt;- $stadt&gt;&gt; und haltet Euch östlich. Die Schule heißt &#39;&#39;Imwar&#39;&#39;. Gute drei Tage werdet Ihr zu Fuß brauchen. Und nehmt genug zu essen mit, sonst hungert Ihr wie ein Bettler.“
+Er zögert und senkt die Stimme.
+
+„Aber wisst Ihr, woran mich das erinnert? Irgendwo aufwachen, ohne zu wissen, wer man ist … So fangen die alten Geschichten aus dem Norden an. Die Geschichten von &#39;&#39;Vantheim&#39;&#39;.“
+
+Er lacht kurz, aber es klingt nicht fröhlich.
+
+„Die alte Königsstadt. Seit hundert Jahren geht da keiner mehr hin. Man sagt, dort steht die Zeit still. Ammenmärchen, wenn Ihr mich fragt. Aber wenn irgendwo jemand weiß, was mit Euch los ist, dann dort. Oder unterwegs.
+
+Haltet Euch an die Handelsstraße nach Norden. Am Nordtor brechen jeden Morgen Karawanen auf, und die nehmen gern jemanden mit, der sich wehren kann. Es ist ein weiter Weg, viele Tage. Also nehmt genug zu essen mit, sonst hungert Ihr wie ein Bettler. Hedda im Gemischtwarenladen hat alles, was Ihr braucht.“
+&lt;&lt;if $erwachen is &quot;im Moor&quot; and $jost isnot &quot;feind&quot;&gt;&gt;
+Vantheim. Du denkst an Jost auf dem Kahn und an seinen Großvater. An den König, der nie alt geworden ist.
+&lt;&lt;/if&gt;&gt;
 
 Er schaut entschuldigend, aber freundlich. Du nickst, reichst ihm zum Abschied die Hand und verlässt das Gildenhaus.
 

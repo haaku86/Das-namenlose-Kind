@@ -87,7 +87,7 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 ### Akt I: Erwachen
 1. **Erwachen**, je nach Kreis Wald, Moor oder Zelle (siehe oben).
 2. **Der Weg zur Stadt**: im 1. Kreis Mine, Meer, Schiff und Piraten; in den anderen Kreisen kürzere eigene Wege.
-3. **Die Stadt**: Gilde und Klassenquest (Oger, Schattenmagier, Sklavenhändler). Steht schon.
+3. **Die Stadt**: Gilde und Klassenquest (Oger, Schattenmagier, Sklavenhändler). Steht schon. Danach schickt der Gildenmann nach **Vantheim im Norden** („So fangen die alten Geschichten aus dem Norden an“): Handelsstraße ab dem Nordtor, Karawane. Proviant gibt es bei **Hedda** im Gemischtwarenladen.
 
 ### Akt II: Die Reise nach Norden
 4. **Die Handelsstraße**: Karawane, Überfälle, Lagerfeuergespräche, Begleiter **Ibbo** tritt auf, der Goblin-„Händler“ hat seinen ersten Auftritt.

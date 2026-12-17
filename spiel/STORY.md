@@ -185,6 +185,7 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 | **Der Name** | alle drei Kreise gespielt, durchschnittlich gute Gesinnung | Du legst die Waffe nieder und sagst Fenn seinen Namen. Fenn bekommt sein Leben zurück, Aurel geht. Letzte Zeile aus Fenns Sicht: *„Du erwachst im Wald. Diesmal weißt du, wer du bist.“* |
 | **Die Krone** | alle drei Kreise gespielt, durchschnittlich böse Gesinnung | Du sagst den Namen nicht, sondern greifst zu. Du nimmst Fenns Körper endgültig. |
 | **Epilog** | zusätzlich alle Splitter gefunden | Was aus Lotte, Ibbo, Lahngbard und dem Goblin wird. |
+| **Der Apfelbaum** (geheim) | Kreis 3, Kap. 10, viele von Spinnis Äpfeln gegessen, ihr Angebot angenommen | Nebenquest-Ende, siehe Abschnitt 16. |
 
 ---
 
@@ -353,3 +354,62 @@ Ein Dorf auf Stelzen im Moor. In der Nacht vor der Ankunft verschwindet Elske, d
 - Der Lieferzettel nennt Moorbruch und Graufels (Kap. 7). Unterschrieben mit „K.“ (Kral).
 - Morrow hat ein altes Bild des Königs, das aussieht wie der Held.
 - Grabbel will „ein Schiff sehen“ (Kap. 6).
+
+---
+
+## 16. Nebenquest über alle Kreise: Spinni Immerfroh (Idee des Nutzers, Plan abgesegnet)
+
+Figur aus `spiel/NPCs.md`. **Läuft neben der Hauptgeschichte her und hat nichts mit Aurel, Fenn oder Morrow zu tun.** Sie hat ihren eigenen Twist. Der Nutzer hat diesen Plan ausdrücklich so gewollt. Bei jedem neuen Kapitel prüfen, ob Spinni dort auftritt.
+
+### Die Wahrheit (nie vor dem Ende von Kreis 3 aussprechen)
+
+Spinni ist eine Gärtnerin, die **Menschen pflanzt**. Im „Alten Land“ wird niemand mehr traurig: Die Bäume dort sind Reisende, die ihre Äpfel gegessen haben. Jetzt stehen sie in der Sonne und sind „immer froh“, daher ihr Name. Sie ist nicht böse im üblichen Sinn. Sie glaubt wirklich, dass sie den Leuten etwas Gutes tut. Genau das macht sie unheimlich.
+
+### Ton der Begegnungen: zweischneidig
+
+Immer schön **und** seltsam. Der Spieler soll nie sicher sein, was mit ihr los ist.
+
+- Sie taucht an Orten auf, wo kein Markt sein kann: Moorpfad im Nebel, Wegkreuzung um Mitternacht, an Deck der MS Nini mitten auf dem Fluss. Ihr Karren wird von keinem Tier gezogen. Sie summt immer dasselbe Lied.
+- Sie ist herzlich, lustig und schenkt bei **jeder** Begegnung einen Apfel (`<<gegenstand "spinniapfel">>`). Sie will nichts dafür.
+- Zwischendurch fallen Sätze, die hängen bleiben: „Ihr seht müde aus. Im Alten Land ist niemand müde.“ / „Mein Bruder wollte auch nicht bleiben. Jetzt trägt er die süßesten Früchte.“ / Hat der Spieler schon Äpfel gegessen (`setup.kreis.aepfel()`, über alle Kreise): „Ach, Ihr hattet schon einen. Das sieht man.“
+- Ibbo mag sie sofort, und das ist das Seltsame: Der misstrauische Kartograf wird in ihrer Nähe ganz sanft. Später erinnert er sich nicht, ihren Karren gezeichnet zu haben, aber die Zeichnung ist in seinem Buch.
+
+### Der Apfel (steht schon im Code)
+
+- Gegenstand `spinniapfel`, Art `apfel`, keine Ration. Im Beutel anklicken und „Essen“ (nicht im Kampf). Jeder Apfel löst ein Ereignis aus, gezählt über **alle** Kreise:
+  1. alle LP zurück, Bienen summen
+  2. Rotkehlchen landen auf der Schulter, als wärst du ein Ast
+  3. Schlaf, Traum vom Obstgarten: „Einer fehlt noch.“ Schuhe ausgezogen
+  4. ein Blatt in den Haaren, das sich nicht herausziehen lässt
+  5. Durst nach feuchter Erde unter nackten Füßen
+  6. und danach: „In dir raschelt es leise, wie Wind in Blättern … Du hast keine Angst davor.“
+- Mit Ibbo in der Gruppe: „Ibbo geben“. Er summt danach ihr Lied (`$ibboApfel` in diesem Durchgang, `setup.kreis.ibboAepfel()` über alle Kreise).
+- Wegwerfen geht auch.
+
+### Hinweise, damit der Twist fair ist (über die Kapitel verteilen)
+
+- Ein alter Mann erzählt, sein Bruder sei ins Alte Land gegangen und habe „bleiben wollen“.
+- Ein Baum am Wegesrand trägt einen verwitterten Hut.
+- Auf Ibbos Karte ist das Alte Land ein großer Wald. Er schwört, dass dort früher Dörfer waren.
+
+### Verteilung (pro Kreis bis zu zwei Begegnungen, jedes Mal an anderer Stelle)
+
+| Kreis | 1. Begegnung | 2. Begegnung |
+|---|---|---|
+| 1 | Kap. 6, am Flussanleger: Sie stellt sich vor | Kap. 9, Unterstadt von Vantheim |
+| 2 | Kap. 6, nachts an Deck der MS Nini | Kap. 7, im Lager vor Graufels |
+| 3 | Kap. 8, in der Bibliothek der Asche | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. |
+
+Begegnungen mit `setup.kreis.spinniTreffen($held, "ort")` merken (pro Durchgang und Ort einmal), Gesamtzahl über alle Kreise: `setup.kreis.spinniTreffenGesamt()`. Im freien Spiel taucht sie wie in Kreis 1 auf, ohne Finale.
+
+### Das Finale (Kreis 3, Kap. 10)
+
+Spinni lädt dich ein, sie ein Stück zu begleiten. Am Rand eines Obstgartens siehst du es: Gesichter in der Rinde, und alle lächeln.
+
+- **Viele Äpfel gegessen (Richtwert: 4 oder mehr über alle Kreise):** Deine Füße schlagen schon Wurzeln. Spinni bietet dir an zu bleiben, als Baum, für immer froh und ohne Kreis.
+  - **Ja:** geheimes Bonusende **„Der Apfelbaum“**, friedlich und gruselig zugleich (mit `<<kreisende>>`, Ende `"apfelbaum"`).
+  - **Nein:** Die Wurzeln ziehen sich zurück. Spinni, fröhlich: „Dann eben beim nächsten Mal.“
+- **Wenige oder keine Äpfel:** Spinni ist ehrlich gekränkt: „Ihr habt sie nicht gegessen? Dabei hab ich sie extra für Euch ausgesucht.“ Dann ist sie weg, mit Karren, Lied und Garten. Zurück bleibt ein einzelner Apfelbaum mit einem Gesicht, das deinem ähnelt.
+- **Ibbo hat Äpfel bekommen:** Er hat ein Blatt im Bart. Das bleibt unkommentiert.
+
+Das Bonusende ist ein Ausstieg neben der Hauptgeschichte, kein Ersatz für die richtigen Enden (Abschnitt 9).

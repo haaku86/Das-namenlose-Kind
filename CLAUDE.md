@@ -37,5 +37,6 @@ Der Nutzer will das nicht bei jedem Kapitel neu sagen müssen. Jedes Kapitel mus
 - **Fair bleiben:** Hinweise stehen im Kapitel, nach mehreren Fehlversuchen gibt der Spielleiter einen Tipp, Fehler kosten LP oder Zeit statt in eine Sackgasse zu führen.
 - **Geschichte:** Spannung, Wendungen, Humor als Atempause, Hinweise auf den Twist (`spiel/STORY.md`), mindestens ein Erinnerungssplitter.
 - **Wirkung:** Klasse, Kreis, Eigenschaften und Gesinnung verändern Szenen (siehe STORY.md, Abschnitte 6 und 7). Ibbo reagiert, wenn er dabei ist.
+- **Spinni Immerfroh** (Nebenquest über alle Kreise, Plan vom Nutzer abgesegnet): prüfen, ob sie im Kapitel auftritt (Tabelle in `spiel/STORY.md`, Abschnitt 16). Begegnungen immer schön und seltsam zugleich, Twist nie vorher verraten.
 - **Vorher lesen:** `spiel/STORY.md`, `spiel/NPCs.md`, `spiel/ORTE.md`.
 - **Nachher:** im Browser durchspielen (Hauptweg und Nebenwege), Bot-Läufe über alle Kreise, `STORY.md` und `README.md` ergänzen.

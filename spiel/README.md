@@ -41,7 +41,7 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<raetsel "echo" "Richtig" "Falsch">>` | Eingabefeld für ein Rätsel. Mehrere Lösungen mit `|` trennen, Artikel und Großschreibung sind egal. |
 | `<<countdown 10 "Passage">>` | Nach 10 Sekunden geht es von selbst zur Passage (nicht im Erzählmodus) |
 | `<<portrait "oger">>` | Porträt: `oger`, `troll`, `pirat`, `kapitaen`, `ogerAnfuehrer` (Wolf und Goblin: `<<wolfbild>>`, `<<goblinbild>>`) |
-| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `zwieback`, `fleisch`, `teddy`, `saebel`, `knorrenstab`, `einhandaxt`, `erz`) |
+| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `zwieback`, `beeren`, `fleisch`, `teddy`, `saebel`, `knorrenstab`, `einhandaxt`, `erz`) |
 | `<<if setup.hat("messer")>>` | Hat der Held den Gegenstand? |
 | `<<rast 50>>` | Rasten: heilt 50 % der LP, Hunger wird verrechnet |
 | `<<satt>>` | Der Held hat gegessen |

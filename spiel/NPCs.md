@@ -19,3 +19,7 @@ Ist eine Figur eingebaut, ergänzt Claude darunter eine Zeile **Im Spiel:** mit 
 
 ## Deine Figuren
 
+### Spinni Immerfroh
+**Beschreibung:** Eine junge Frau mitte 20, freundliches, fröhliches Gesicht. Verkauft Obst aus dem "Alten Land". 
+**Quest:** Wird in jedem Kreis bis zu 2 mal auftauchen. Stellen egal. Schenkt bei jedem Treffen dem Spieler einen Apfel. Dies ist aber keine Ration, sondern ein gegenstand der bei nutzung außerhalb des Kampfes ein Event aulöst. Am Ende des 3. Kreises trifft der Spieler dann zum letzten Mal auf sie. Was der Apfel bewirkt, was für ein Event auslöst und was am Ende des 3. Kreises dann passiert überlasse ich Claude Code.
+**Wo/wann:** Überlasse ich Claude Code, um sie an den passenden Stellen auftreten zu lassen.

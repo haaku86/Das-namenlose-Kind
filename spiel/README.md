@@ -69,6 +69,8 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 
 **Story-Karte:** Die Passagen sind nach Kapiteln gruppiert, ein Block pro Kapitel nebeneinander. Rechts daneben stehen die Startgebiete des 2. und 3. Kreises (Passagen „Kreis 2“ und „Kreis 3“, Tags `kreis-2`, `kreis-3`). Die farbigen Tags `start`, `kapitel-1`, `kapitel-2` … zeigen, wozu eine Passage gehört. Neue Passagen bekommen ihr Tag beim nächsten Einpacken durch Claude automatisch, du kannst es aber auch selbst setzen.
 
+**Abstände:** Leerzeilen musst du nicht zählen. Das Story-JavaScript glättet beim Anzeigen jede Passage: höchstens eine Leerzeile am Stück, keine Leerzeilen am Anfang oder Ende. Zeilen mit `<<set>>`, `<<taler>>` oder leeren `<<if>>`-Zweigen hinterlassen dadurch keine Löcher mehr.
+
 **Musik** wird über Passage-Tags gesteuert: `bgm-titel`, `bgm-wald`, `bgm-nacht`, `bgm-meer`, `bgm-stadt`, `bgm-kampf` oder `bgm-stille`. Eine Passage ohne Tag behält die laufende Musik.
 
 **Neue Gegner und Gegenstände** kommen im Story-JavaScript unter `GEGNER` und `GEGENSTAENDE` dazu. Das übernimmt am besten Claude.

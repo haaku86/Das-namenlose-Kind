@@ -3798,6 +3798,31 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			document.documentElement.classList.remove('ohne-leiste');
 		}
 	});
+	/* Einheitliche Abstände: Makros ohne Ausgabe (<<set>>, <<taler>>, leere <<if>>-Zweige)
+	   hinterlassen sonst überzählige Zeilenumbrüche. Höchstens eine Leerzeile am Stück,
+	   keine Leerzeilen am Anfang oder Ende der Passage. */
+	setup.abstaendeGlaetten = function (wurzel) {
+		const unsichtbar = n => (n.nodeType === 3 && !n.nodeValue.trim()) || n.nodeType === 8
+			|| (n.nodeType === 1 && n.nodeName === 'SPAN' && !n.childNodes.length && !n.attributes.length);
+		const istBr = n => n.nodeType === 1 && n.nodeName === 'BR';
+		(function lauf(el) {
+			let folge = 0;
+			for (const n of Array.from(el.childNodes)) {
+				if (istBr(n)) { if (++folge > 2) n.remove(); }
+				else if (!unsichtbar(n)) {
+					folge = 0;
+					if (n.nodeType === 1 && n.nodeName !== 'svg' && n.nodeName !== 'SVG') lauf(n);
+				}
+			}
+		})(wurzel);
+		const trimmen = vorn => {
+			let n;
+			while ((n = vorn ? wurzel.firstChild : wurzel.lastChild) && (istBr(n) || unsichtbar(n))) n.remove();
+		};
+		trimmen(true);
+		trimmen(false);
+	};
+	$(document).on(':passagerender', ev => setup.abstaendeGlaetten(ev.content));
 	$(document).on(':passagedisplay', () => setup.audio.sfx('seite'));
 	$(document).on(':heldaktualisiert', () => {
 		const b = document.querySelector('#story-caption .heldenbogen');
@@ -3820,7 +3845,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	Config.history.maxStates = 40;
 	Config.saves.maxSlotSaves = 8;
 	Config.passages.nobr = false;
-})();</script><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $aufgabe to 0, $met to 0, $wald to 0, $beute to &quot;&quot;, $loran to false, $loranAuftrag to false&gt;&gt;
 &lt;&lt;set $vogelGeschlagen to false, $dameBeleidigt to false, $skelettBeraubt to false, $tuerEingetreten to false, $dorfGesehen to false, $dameBesucht to false&gt;&gt;

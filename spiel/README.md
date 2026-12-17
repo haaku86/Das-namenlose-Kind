@@ -58,6 +58,8 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<stadtbild 33>>` / `<<stadtbild 33 "nacht">>` | Stadtansicht, die Zahl wählt die Variante |
 | `<<szene "nacht" 4>>` | Waldbild, die Zahl wählt die Variante |
 
+**Story-Karte:** Die Passagen sind nach Kapiteln gruppiert, ein Block pro Kapitel nebeneinander. Die farbigen Tags `start`, `kapitel-1`, `kapitel-2` … zeigen, wozu eine Passage gehört. Neue Passagen bekommen ihr Tag beim nächsten Einpacken durch Claude automatisch, du kannst es aber auch selbst setzen.
+
 **Musik** wird über Passage-Tags gesteuert: `bgm-titel`, `bgm-wald`, `bgm-nacht`, `bgm-meer`, `bgm-stadt`, `bgm-kampf` oder `bgm-stille`. Eine Passage ohne Tag behält die laufende Musik.
 
 **Neue Gegner und Gegenstände** kommen im Story-JavaScript unter `GEGNER` und `GEGENSTAENDE` dazu. Das übernimmt am besten Claude.

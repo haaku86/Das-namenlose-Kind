@@ -23,5 +23,5 @@ werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan a
 ## Inhalt
 
 - Alle Grafiken (SVG) und Töne (Web Audio) werden im Story-JavaScript per Code erzeugt. Keine fremden Assets einbauen, das Spiel soll veröffentlicht werden.
-- Die alten Ordner (`images/`, `music/`, `Charakterbögen/`, `Gegenstandskarten/`, `Zauber/`) und `DasNamenloseKind.html` enthalten fremdes Material aus dem Original von 2018–2020. Nur als inhaltliche Vorlage nutzen.
+- Das Original von 2018–2020 (`DasNamenloseKind.html` mit Bildern, Musik und Karten) wurde aus dem Repository entfernt, liegt aber noch in der Git-Historie (vor dem Aufräum-Commit). Nur als inhaltliche Vorlage nutzen, nie Dateien daraus übernehmen.
 - Regeln: `spiel/REGELN.md`. Makros: `spiel/README.md`.

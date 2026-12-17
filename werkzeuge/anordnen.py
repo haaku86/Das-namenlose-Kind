@@ -8,6 +8,8 @@ oben links mit dem Tag "technik".
 
 Ein Kapitel beginnt mit der Passage "Kapitel N". Dazu gehört alles, was von
 dort aus erreichbar ist, ohne in ein anderes Kapitel zu wechseln.
+Die Startgebiete späterer Durchgänge beginnen mit "Kreis N" und stehen als
+eigene Blöcke rechts neben den Kapiteln (Tag kreis-N).
 """
 import re, sys, json, collections
 
@@ -23,7 +25,7 @@ for i in range(1, len(teile), 2):
 namen = [x[0] for x in ps]
 namenset = set(namen)
 
-GRUPPEN_TAGS = re.compile(r'^(start|technik|kapitel-\d+)$')
+GRUPPEN_TAGS = re.compile(r'^(start|technik|kapitel-\d+|kreis-\d+)$')
 FARBEN = ['green', 'blue', 'orange', 'red', 'purple', 'yellow']
 
 
@@ -43,7 +45,8 @@ technisch = [n for n, tags, _, _ in ps
 unsichtbar = {'StoryTitle', 'StoryData', 'Story Stylesheet', 'Story JavaScript'}
 
 kapitel = sorted((int(m.group(1)), n) for n in namen for m in [re.fullmatch(r'Kapitel (\d+)', n)] if m)
-starts = [('start', 'Titel')] + [('kapitel-%d' % k, n) for k, n in kapitel]
+kreise = sorted((int(m.group(1)), n) for n in namen for m in [re.fullmatch(r'Kreis (\d+)', n)] if m)
+starts = [('start', 'Titel')] + [('kapitel-%d' % k, n) for k, n in kapitel] + [('kreis-%d' % k, n) for k, n in kreise]
 startnamen = {n for _, n in starts}
 
 gruppe, tiefe = {}, {}
@@ -80,7 +83,8 @@ for n in namen:
 BREITE, HOEHE, PRO_ZEILE, LUECKE = 150, 150, 6, 350
 pos = {}
 x0 = 100
-reihenfolge = ['start'] + ['kapitel-%d' % k for k, _ in kapitel]
+reihenfolge = ['start'] + ['kapitel-%d' % k for k, _ in kapitel] + ['kreis-%d' % k for k, _ in kreise]
+basis = 1 + len(kapitel)  # Start und Kapitel: Farben wie bisher
 # technik oben links über dem Start-Block
 tech = [n for n in namen if gruppe[n] == 'technik' and n not in unsichtbar]
 for j, n in enumerate(tech):
@@ -111,7 +115,7 @@ def storydata(t):
     m = re.search(r'\{.*\}', t, re.S)
     d = json.loads(m.group(0))
     d['tag-colors'] = {g: FARBEN[i % len(FARBEN)] for i, g in enumerate(reihenfolge)}
-    d['tag-colors']['technik'] = 'yellow' if len(reihenfolge) < 6 else 'purple'
+    d['tag-colors']['technik'] = 'yellow' if basis < 6 else 'purple'
     return t[:m.start()] + json.dumps(d, ensure_ascii=False, indent='\t') + t[m.end():]
 
 for n, tags, meta, t in ps:

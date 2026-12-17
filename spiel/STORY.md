@@ -202,7 +202,7 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 
 ## 12. Technische Notizen
 
-**Schon gebaut:** Kreiszahl, Klassensperre, Nachhall, Schwierigkeit, Splitter (`<<splitter>>`), Kreisende (`<<kreisende>>`), freies Spiel, „Alle Kreise vergessen“, Kerbe im ersten Baum. Gespeichert über `State.metadata` (Schlüssel `kreis`). Noch offen: eigene Startgebiete für Kreis 2 und 3 (bis dahin beginnen alle Kreise im Wald).
+**Schon gebaut:** Kreiszahl, Klassensperre, Nachhall, Schwierigkeit, Splitter (`<<splitter>>`), Kreisende (`<<kreisende>>`), freies Spiel, „Alle Kreise vergessen“, Kerbe im ersten Baum. Gespeichert über `State.metadata` (Schlüssel `kreis`). Die Startgebiete für Kreis 2 und 3 sind geschrieben (siehe Abschnitt 13).
 
 
 - Neue Variablen: `$kreis`, `$splitter` (Liste), `$ibbo` (Vertrauen), Zähler für Eigenschaften.
@@ -210,3 +210,52 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 - Schwierigkeit: Aufschlag in der Kampf-Engine und im Probe-Makro abhängig von `$kreis`.
 - Spiegelkampf: Gegner `fenn` kopiert die Werte des Helden, der Kampf endet immer in einer Niederlage mit eigener Folgepassage.
 - Klassenwahl in der Charaktererstellung nur im freien Spiel.
+
+---
+
+## 13. Die Startgebiete (geschrieben)
+
+Was dort passiert und welche Fäden später wieder aufgenommen werden.
+
+### Kreis 2, Magier: Moor und Fluss (Passage „Kreis 2“)
+
+- **Kapitel 1 „Das Moor“:** Erwachen in einer Pfütze, Funken an den Fingern. Kerbe in einer toten Weide.
+  - Wege: den Irrlichtern folgen, dem Bohlenweg folgen oder warten. Die Irrlichter flüstern mit deiner eigenen Stimme: „Wir kennen dich.“ Der Moorschlurfer taucht auf dem Bohlenweg auf oder beim Warten.
+  - **Mutter Unke:** kleine alte Hexe im schiefen Turm, mit der Kröte Herr Quak.
+    - „Du riechst alt, Kind. Älter als mein Turm.“
+    - „Magie klebt an dir wie Moorschlamm. Fremde Magie. Nicht deine.“
+    - Beim Handlesen: „Zu viele Linien. Das sind nicht alles deine.“
+    - Sie hat ein Buch mit eisernem Schloss („Über das Umschreiben von Seelen“). Sie weiß mehr, als sie sagt, und will die Wahrheit nicht hören.
+    - Gibt den Weidenstab. Wer ihr hilft (Hilfsbereit), bekommt einen Trank. Wer stiehlt: „Das Moor vergisst nichts.“
+- **Kapitel 2 „Der Fluss“:** Fährmann **Jost** an der Krötenfurt.
+  - Steckbrief eines Mädchens mit Zöpfen: Lotte, unbenannt.
+  - Jost erzählt die Legende vom König von Vantheim, „der nie alt wurde“.
+  - Brückenzoll der Wegelagerer. Jost hilft im Kampf, wenn er dich mag.
+  - Am Ende verrät er den Spruch fürs Gildenhaus (`$gilde`).
+- **Splitter:**
+  - `kreidekreis`: Hand malt einen Kreidekreis um ein eingewickeltes Kind.
+  - `steintisch`: „Es tut nicht weh, Majestät. Nicht Euch.“
+  - `kniender-schueler`: junger Morrow kniet und schwört, alles zu lernen, damit sein König nie gehen muss.
+
+### Kreis 3, Dieb: Zelle und Kanäle (Passage „Kreis 3“)
+
+- **Kapitel 1 „Die Zelle“:** Erwachen im Kerker unter der Stadt. Die Finger durchsuchen von selbst die Taschen. Kerbe zwischen den Strichen an der Wand.
+  - **Der Vorwurf:** Man fand dich bewusstlos im Keller der Gerbergasse 7 neben einem leeren Kinderbett. Ein Junge, etwa 10 Jahre, fehlt.
+  - **Der alte Pip:** Mitgefangener, Meisterdieb, ein einziger Zahn. Hat nie ein Kind gestohlen. Wenn man ehrlich ist („Ich weiß es nicht“), erzählt er vom Kerl mit dem roten Anker (Kral), der Kinder an „einen in Grau, der nie spricht“ weitergibt (Morrow), und zeigt den losen Stein.
+  - **Wärter Bodo:** hat drei Kinder und Rückenschmerzen.
+  - **Asservatenkammer:** zwei schartige Dolche, die sich vertraut anfühlen. Im Bericht der Wache steht in fremder Handschrift: **„Nicht anrühren. Gehört M.“** Morrow hat also schon die Hand im Spiel.
+- **Kapitel 2 „Die Kanäle“:** die **Kanalratten**, eine Bande von Straßenkindern mit Anführerin **Fiete** (rote Haare, etwa 12).
+  - Bei ihnen verschwinden Kinder: Ole, Mia, die Zwillinge.
+  - Wer ehrlich ist, wird Kanalratte ehrenhalber (`$kanalkinder`). Fiete: „Klopf dreimal an ein Gitter.“ Das ist der Anschluss an Kap. 9 (Unterstadt, die Bettlerkinder führen dich).
+  - Wer die Dolche zieht, sieht ihre Enttäuschung und ist allein.
+  - Boss: der **Rattenkönig**, drei verknotete Ratten mit Knochenkrone.
+  - Ausstieg hinter einem Fischstand am Markt.
+- **Splitter:** `krone`, eine Krone wiegen wie Diebesgut. „Gehört alles mir.“
+
+### Offene Fäden für spätere Kapitel
+
+- Wer hat die Kerben geritzt? Vorschlag: Fenn, der die Kreise zählt.
+- Was passierte in der Gerbergasse 7, und wo ist der Junge? Kral und Morrow, Auflösung in Kap. 9 oder 11.
+- Mutter Unke weiß mehr. Ein Wiedersehen ist möglich, sie will es aber nicht.
+- Jost kann auf dem Fluss (Kap. 6) wieder auftauchen.
+

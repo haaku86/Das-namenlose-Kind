@@ -56,7 +56,7 @@ Ein Kampf dauert so etwa 3–5 Runden.
 
 - **Getragen** werden Waffe, Rüstung und Schild. Waffen geben Schadensbonus (Messer +2, Einhandaxt +3; Magier: Ring +2), Rüstungen erhöhen die Abwehr (Lederwams +2, Lederschild +1). Ist der Platz frei, legt der Held Gefundenes selbst an.
 - **Beutel:** 8 Plätze, gleiche Tränke und Mahlzeiten stapeln sich.
-- **Rasten:** heilt einen Anteil der Lebenspunkte (Strohlager 50 %, gutes Bett 100 %). Wer hungrig ist, isst dabei von selbst eine Mahlzeit aus dem Beutel. Ohne Essen kostet der Hunger 1W6 LP. Wer vorher gegessen hat, ist satt.
+- **Rasten:** heilt einen Anteil der Lebenspunkte (Strohlager 50 %, gutes Bett 100 %). Wer hungrig ist, isst dabei von selbst eine Mahlzeit aus dem Beutel. Ohne Essen gibt es keine Erholung. Wer vorher gegessen hat, ist satt.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
 - **Leihwaffen:** Eine geliehene Waffe (Säbel +3, Knorrenstab +3) ersetzt die eigene, bis du sie zurückgibst.
 - **Training:** Manche Taten geben direkt +1 auf einen Wert (höchstens 6, sonst ein freier Punkt).

@@ -10,7 +10,7 @@ Die Neufassung von „Das namenlose Kind“. Er läuft weiter mit Twine und Suga
 - **Würfeln im Spiel:** Proben und Kämpfe würfelt das Spiel mit animiertem W20. Lebenspunkte, Taler und Gesinnung stehen links in der Leiste.
 - **Rundenkampf:** Angriff, Spezialfähigkeit je Klasse (mit Abklingzeit), Lebenstrank, Kampfprotokoll, Lebensbalken. Auch gegen mehrere Gegner (Ziel anklicken), mit Überraschungsangriff oder Gegner-Erstschlag.
 - **Ausrüstung und Beutel:** Waffe, Rüstung und Schild werden getragen, im Beutel sind 8 Plätze (gleiche Dinge stapeln sich). Alles links in der Leiste, per Klick benutzen, anlegen oder wegwerfen.
-- **Rasten und Hunger:** Beim Schlafen isst der Held von selbst eine Mahlzeit, ohne Essen kostet der Hunger Lebenspunkte.
+- **Rasten und Hunger:** Beim Schlafen isst der Held von selbst eine Mahlzeit, ohne Essen erholt er sich nicht.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
 - **Glücksspiel** in der Taverne: W6 gegen W6 um einen Taler.
 - **Minispiele:** Angeln, Daumenringen und Rätsel mit Eingabefeld. Bei einer Entscheidung läuft ein Countdown.
@@ -41,7 +41,7 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<raetsel "echo" "Richtig" "Falsch">>` | Eingabefeld für ein Rätsel. Mehrere Lösungen mit `|` trennen, Artikel und Großschreibung sind egal. |
 | `<<countdown 10 "Passage">>` | Nach 10 Sekunden geht es von selbst zur Passage (nicht im Erzählmodus) |
 | `<<portrait "oger">>` | Porträt: `oger`, `troll`, `pirat`, `kapitaen`, `ogerAnfuehrer` (Wolf und Goblin: `<<wolfbild>>`, `<<goblinbild>>`) |
-| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `fleisch`, `teddy`, `saebel`, `knorrenstab`, `einhandaxt`, `erz`) |
+| `<<gegenstand "messer">>` | Gegenstand geben und als Karte zeigen (`messer`, `ring`, `lederwams`, `lederschild`, `lebenstrank`, `butterbrot`, `zwieback`, `fleisch`, `teddy`, `saebel`, `knorrenstab`, `einhandaxt`, `erz`) |
 | `<<if setup.hat("messer")>>` | Hat der Held den Gegenstand? |
 | `<<rast 50>>` | Rasten: heilt 50 % der LP, Hunger wird verrechnet |
 | `<<satt>>` | Der Held hat gegessen |

@@ -17,7 +17,7 @@ werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan a
 ```
 
 - IFID und Story-Format im StoryData-Block nie ändern, sonst erkennt Twine die Story beim Import nicht als dieselbe.
-- Beim Einpacken ordnet `anordnen.py` die Story-Karte nach Kapiteln: ein Block pro Kapitel nebeneinander (Start, Kapitel 1, 2, …), darin der Ablauf von oben nach unten. Jede Passage bekommt das Tag `start`, `kapitel-N` oder `technik` (farbig in Twine, Farben im StoryData-Block). Ein Kapitel beginnt mit der Passage „Kapitel N“. Hat der Nutzer seine Karte selbst angeordnet, vorher fragen.
+- Beim Einpacken ordnet `anordnen.py` die Story-Karte nach Kapiteln: ein Block pro Kapitel nebeneinander (Start, Kapitel 1, 2, …), darin der Ablauf von oben nach unten. Jede Passage bekommt das Tag `start`, `kapitel-N` oder `technik` (farbig in Twine, Farben im StoryData-Block). Ein Kapitel beginnt mit der Passage „Kapitel N“. **Der Nutzer will genau diese Ansicht dauerhaft behalten:** Aufbau, Abstände und Farben von `anordnen.py` nicht ändern, ohne vorher zu fragen. Neue Kapitel fügen sich als weiterer Block rechts an. Hat der Nutzer seine Karte selbst angeordnet, vorher fragen.
 - Nach Änderungen im Browser testen (Playwright): Titel → Charaktererstellung → Kampf, auf Konsolenfehler achten.
 
 ## Inhalt

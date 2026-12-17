@@ -90,7 +90,7 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 3. **Die Stadt**: Gilde und Klassenquest (Oger, Schattenmagier, Sklavenhändler). Steht schon. Danach schickt der Gildenmann nach **Vantheim im Norden** („So fangen die alten Geschichten aus dem Norden an“): Handelsstraße ab dem Nordtor, Karawane. Proviant gibt es bei **Hedda** im Gemischtwarenladen.
 
 ### Akt II: Die Reise nach Norden
-4. **Die Handelsstraße**: Karawane, Überfälle, Lagerfeuergespräche, Begleiter **Ibbo** tritt auf, der Goblin-„Händler“ hat seinen ersten Auftritt.
+4. **Die Handelsstraße**: Karawane, Überfälle, Lagerfeuergespräche, Begleiter **Ibbo** tritt auf, der Goblin-„Händler“ hat seinen ersten Auftritt. Steht schon (siehe Abschnitt 14).
 5. **Das Moordorf Senkwasser**: Kinder verschwinden, das abergläubische Dorf verdächtigt *dich*. Krimi mit mehreren Verdächtigen. Erste Splitter, die wirklich Angst machen.
 6. **Der Fluss und die MS Nini**: Lahngbard, Atempause mit Humor, Würfelspiel an Bord, Flusspiraten.
 7. **Die Grenzfeste Graufels**: Belagerung; verteidigen, verraten oder fliehen. **Klassenzweig Krieger** (erinnert sich an seinen Krieg).
@@ -265,3 +265,40 @@ Was dort passiert und welche Fäden später wieder aufgenommen werden.
 - Mutter Unke weiß mehr. Ein Wiedersehen ist möglich, sie will es aber nicht.
 - Jost kann auf dem Fluss (Kap. 6) wieder auftauchen.
 
+---
+
+## 14. Kapitel 4: Die Handelsstraße (geschrieben)
+
+Vom Nordtor in Lanzier mit **Gerlinds** Karawane nach Norden, bis über die Königsbrücke. Am Ende wartet das Moordorf Senkwasser (Kapitel 5).
+
+**Figuren**
+- **Gerlind**: Karawanenführerin, Narbe, Peitsche, die sie nie benutzt. Zahlt 20 Taler Lohn, mit Brücke 30. Kämpft im Hohlweg mit (Helfer).
+- **Ibbo**: Kartograf mit Brille, will nach Vantheim, weil sein Großvater davon erzählt hat. Vertrauen `$ibbo` startet bei 3. Bei 3 oder mehr bleibt er am Ende beim Helden (`$ibboDabei`). Er bemerkt, dass der Held auf der Vantheim-Münze aussieht wie der König, und zeichnet ihn am Ende neben das Gesicht des Zöllners: dasselbe Kinn.
+- **Lene Lautenschlag**: Spielfrau am Lagerfeuer, Rätselwettstreit.
+- **Grabbel**: Goblin-„Händler“, verkauft nur Steine. „Schon WIEDER Ihr?!“ in späteren Kreisen; in Kreis 1 erkennt er den Helden aus der Goblin-Höhle. Gibt bei Erfolg den Hinweis auf die Namensfrage an der Brücke.
+- **Der Pilger**: Späher der Räuber. Wer ihn durchschaut, überrascht die Räuber im Hohlweg. Naive Helden nehmen ihn mit und werden bestohlen.
+- **Rabenbart**: Räuberhauptmann, flieht. Lauert seit einem Jahr, weil die Brücke gesperrt ist.
+- **Till**: Räuberjunge, sechzehn. Freilassen, an Gerlind übergeben oder töten (`$raeuberTill`). **Offener Faden:** Ein freigelassener Till kann in Kap. 7 (Graufels) helfen.
+- **Der steinerne Zöllner**: Gesicht mit Krone im Torbogen. Wartet seit hundert Jahren auf den König und erkennt den Helden an Stimme und Schritt.
+
+**Ablauf**
+1. Nordtor, Anheuern (Klassen- und Gesinnungsvarianten; der Dieb aus Kreis 3 sieht seinen Steckbrief).
+2. Rad gebrochen (Stärke-Probe oder Hilfsbereit). Wer hilft, entdeckt den Riss in der Achse; sonst wird Ibbo später verletzt.
+3. Pilger am Wegrand (Intelligenz-Probe, Dieb durchschaut automatisch, Naiv hilft automatisch).
+4. **Das erste Lager** als Knotenpunkt: Lenes drei Rätsel (Loch, Fluss, Atem), Grabbel und die Nebenaufgabe **Gundula** (sein Lieblingsstein, von Karawanenkindern geklaut: Geschichte erzählen, Taler zahlen oder wegnehmen), Gespräch mit Ibbo über Vantheim und den Mann in Grau, Gierig: Gerlinds Kiste.
+5. Nacht, dann **Hohlweg**: Kampf gegen Rabenbart und Räuber mit Gerlind.
+6. **Hügelgrab** (Nebenaufgabe): Wandbilder des Königs jung, alt, wieder jung. Steintür mit Rätsel (Sarg) oder Kraftprobe, Grabwächter („Ma…jes…tät?“), Splitter `heerschau`, Gardeschwert oder Runenstein.
+7. **Königsbrücke** (Hauptaufgabe, drei Rätsel):
+   - Erste Frage: Städte ohne Häuser → Karte. Ibbo hilft bei genug Vertrauen.
+   - Zollhaus: Tagebuch des letzten Zöllners in der Wachstube („Das Erste für das Volk, das Zweite für den Schutz …“), Winde mit Drehscheiben: **Ähre, Schwert, Krone**. Falsche Stellung: Gegengewicht, Geschick-Probe.
+   - Dritte Frage: gehört dir, andere benutzen es öfter → Name. Dann soll man ihn nennen; jede Antwort ist „nicht Euer Name“. Splitter `zoellner`.
+   - Falsche Antworten kosten 1W4 LP, ab drei Fehlern gibt der Spielleiter einen Tipp.
+8. Über die Brücke, Lohn (einbehalten, wenn die Kiste bestohlen wurde), Ibbo bleibt oder geht, Aufstieg.
+
+**Splitter:** `heerschau` (Soldaten sterben gern für Euch, „Damals meintest du es freundlich“), `zoellner` (der Steinmetz fragt, welche Frage der Zöllner stellen soll: „Frag sie nach ihrem Namen. Niemand kennt seinen wirklich.“).
+
+**Offene Fäden**
+- Rabenbart lebt und hat Rache geschworen.
+- Till (Kap. 7).
+- Ibbos Zeichnung vom Zöllner und dem Helden.
+- Der Mann in Grau, der Ibbo vor Jahren eine alte Karte von Vantheim abgekauft hat (Morrow).

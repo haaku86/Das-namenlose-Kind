@@ -33,7 +33,7 @@ def ziele(t):
     z = []
     for l in re.findall(r'\[\[(.*?)\]\]', t):
         z.append(re.split(r'\||->', l)[-1].strip())
-    for args in re.findall(r'<<(?:button|kampf|probe|include|goto|link|charaktererstellung|raetsel|duell|countdown)\s+(.*?)>>', t, re.S):
+    for args in re.findall(r'<<(?:button|kampf|probe|include|goto|link|charaktererstellung|raetsel|schloss|duell|countdown)\s+(.*?)>>', t, re.S):
         for a in re.findall(r'"([^"]*)"', args):
             z.append(a.split(':', 1)[1] if re.match(r'^(anfuehrertot|aufgabe):', a) else a)
     return [x for x in z if x in namenset]

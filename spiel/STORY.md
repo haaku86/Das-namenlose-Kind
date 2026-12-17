@@ -62,7 +62,7 @@ Das Spiel beginnt **immer** im 1. Kreis. Klasse und Startgebiet ergeben sich aus
 | 3 | Dieb (zwei Dolche) | eine **Gefängniszelle unter der Stadt**, angeklagt für etwas, das man nicht getan hat (oder doch?); Ausbruch durch die Kanäle in die Unterstadt | Der Dieb, der Leben gestohlen hat, kommt zum Vorschein. |
 
 - Ab dem 2. Kreis gibt es kein Tutorial mehr. Man greift im Wald nach dem Schwert, und da liegt ein Stab.
-- Alle Startgebiete münden in **die Stadt** (Kap. 3) mit ihrer Klassenquest.
+- Alle Startgebiete münden in **die Stadt** (Kap. 3) mit ihrer Klassenquest. Die Gilde bietet jeder Klasse genau eine Aufgabe an (Krieger: Oger, Magier: Mord, Dieb: Sklavenhändler). Ablehnen heißt nur „später“.
 - Die erste Passage zeigt im 2. Kreis eine Kerbe **„I“** im ersten Baum, im 3. Kreis **„II“**. Manche Figuren sagen: „Hab ich dich nicht schon mal gesehen?“
 - **Freies Spiel:** Nach dem wahren Ende kann man Klasse und Startgebiet frei wählen.
 
@@ -251,6 +251,12 @@ Was dort passiert und welche Fäden später wieder aufgenommen werden.
   - Boss: der **Rattenkönig**, drei verknotete Ratten mit Knochenkrone.
   - Ausstieg hinter einem Fischstand am Markt.
 - **Splitter:** `krone`, eine Krone wiegen wie Diebesgut. „Gehört alles mir.“
+
+### Anschlüsse in Kapitel 3
+
+- Magier: Beim Mordauftrag denkt man an den Zettel mit dem Mädchen mit Zöpfen an Josts Hütte (Lotte).
+- Dieb: Am Marktplatz hängt ein Steckbrief („Ausbrecher, Verdacht auf Kindesentführung“). In der Gilde verschweigt man Zelle und Ausbruch. War Pip ein Freund, erkennt man im Sklavenhändler Kral den Kerl mit dem roten Anker und denkt an „einen in Grau“.
+- Der Bettler in der Taverne bleibt für alle da. Wer den Spruch schon von Jost oder Pip kennt, hört ihn eben zweimal.
 
 ### Offene Fäden für spätere Kapitel
 

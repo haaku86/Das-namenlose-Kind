@@ -25,6 +25,17 @@ werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan a
 - Alle Grafiken (SVG) und Töne (Web Audio) werden im Story-JavaScript per Code erzeugt. Keine fremden Assets einbauen, das Spiel soll veröffentlicht werden.
 - Das Original von 2018–2020 (`DasNamenloseKind.html` mit Bildern, Musik und Karten) wurde aus dem Repository entfernt, liegt aber noch in der Git-Historie (vor dem Aufräum-Commit). Nur als inhaltliche Vorlage nutzen, nie Dateien daraus übernehmen.
 - Anrede: NPCs sprechen den Spieler immer mit „Ihr/Euch/Euer“ an (mittelalterlich). Spielleiter und Erzählstimme duzen den Spieler. Was der Spieler selbst sagt und was NPCs untereinander reden, darf beim Du bleiben.
-- Jedes Kapitel braucht neben der Hauptaufgabe mindestens eine Nebenaufgabe und ein oder mehrere Rätsel, die den Spieler fordern (Pen-and-Paper-Gefühl: Worträtsel, Inschriften, Mechanismen, Hinweise im Text). Spannende Geschichte und spaßige Rätsel sind der Anreiz zum Spielen. Rätsel sollen fair sein: Hinweise im Kapitel, nach mehreren Fehlversuchen ein Tipp vom Spielleiter, und eine Strafe statt einer Sackgasse.
 - Ideen des Nutzers: `spiel/NPCs.md` (Figuren mit Quests) und `spiel/ORTE.md` (Orte mit Geschichte und Quests). Vor jedem neuen Kapitel lesen und passende Einträge mit eigenen Ideen mischen, ohne die Hauptgeschichte aus `STORY.md` zu brechen. Eingebaute Einträge bekommen eine Zeile **Im Spiel:** (Kapitel, Passage). Nichts aus den Einträgen des Nutzers löschen oder umschreiben.
 - Regeln: `spiel/REGELN.md`. Makros: `spiel/README.md`. Gesamte Geschichte, Kreise, Kapitelplan: `spiel/STORY.md` (vor dem Schreiben neuer Kapitel lesen).
+
+## Checkliste für jedes neue Kapitel (Wunsch des Nutzers, immer einhalten)
+
+Der Nutzer will das nicht bei jedem Kapitel neu sagen müssen. Jedes Kapitel muss „fleischig“ sein und durch spannende Geschichte und spaßige Rätsel überzeugen, sonst fehlt der Anreiz zum Spielen.
+
+- **Hauptaufgabe mit Rätseln:** Der Weg ins nächste Kapitel führt über ein oder mehrere Rätsel, die den Spieler fordern (Pen-and-Paper-Gefühl). Abwechseln: Worträtsel, Inschriften, Mechanismen (`<<schloss>>`), Wege nach einem Spruch, Hinweise aus Text und Zetteln, Ermittlung mit Beweisen.
+- **Nebenaufgaben:** mindestens eine, besser zwei bis drei, mit Belohnung (Gegenstand, Taler, Hinweis für die Hauptaufgabe).
+- **Fair bleiben:** Hinweise stehen im Kapitel, nach mehreren Fehlversuchen gibt der Spielleiter einen Tipp, Fehler kosten LP oder Zeit statt in eine Sackgasse zu führen.
+- **Geschichte:** Spannung, Wendungen, Humor als Atempause, Hinweise auf den Twist (`spiel/STORY.md`), mindestens ein Erinnerungssplitter.
+- **Wirkung:** Klasse, Kreis, Eigenschaften und Gesinnung verändern Szenen (siehe STORY.md, Abschnitte 6 und 7). Ibbo reagiert, wenn er dabei ist.
+- **Vorher lesen:** `spiel/STORY.md`, `spiel/NPCs.md`, `spiel/ORTE.md`.
+- **Nachher:** im Browser durchspielen (Hauptweg und Nebenwege), Bot-Läufe über alle Kreise, `STORY.md` und `README.md` ergänzen.

@@ -91,7 +91,7 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 
 ### Akt II: Die Reise nach Norden
 4. **Die Handelsstraße**: Karawane, Überfälle, Lagerfeuergespräche, Begleiter **Ibbo** tritt auf, der Goblin-„Händler“ hat seinen ersten Auftritt. Steht schon (siehe Abschnitt 14).
-5. **Das Moordorf Senkwasser**: Kinder verschwinden, das abergläubische Dorf verdächtigt *dich*. Krimi mit mehreren Verdächtigen. Erste Splitter, die wirklich Angst machen.
+5. **Das Moordorf Senkwasser**: Kinder verschwinden, das abergläubische Dorf verdächtigt *dich*. Krimi mit mehreren Verdächtigen. Erste Splitter, die wirklich Angst machen. Steht schon (siehe Abschnitt 15).
 6. **Der Fluss und die MS Nini**: Lahngbard, Atempause mit Humor, Würfelspiel an Bord, Flusspiraten.
 7. **Die Grenzfeste Graufels**: Belagerung; verteidigen, verraten oder fliehen. **Klassenzweig Krieger** (erinnert sich an seinen Krieg).
 8. **Die Bibliothek der Asche**: verbrannter Gelehrtenturm, Rätsel, Morrows Briefe. **Klassenzweig Magier.**
@@ -302,3 +302,54 @@ Vom Nordtor in Lanzier mit **Gerlinds** Karawane nach Norden, bis über die Kön
 - Till (Kap. 7).
 - Ibbos Zeichnung vom Zöllner und dem Helden.
 - Der Mann in Grau, der Ibbo vor Jahren eine alte Karte von Vantheim abgekauft hat (Morrow).
+
+---
+
+## 15. Kapitel 5: Senkwasser (geschrieben)
+
+Ein Dorf auf Stelzen im Moor. In der Nacht vor der Ankunft verschwindet Elske, das dritte Kind in einem Mond. Das Dorf verdächtigt die Fremden der Karawane, die Kräuterfrau oder den Goblin. Ein Krimi mit Zeitdruck: Bis Sonnenuntergang hat der Spieler acht Stunden, jeder Ort kostet Zeit, und man schafft nicht alles.
+
+**Figuren**
+- **Mara**: Dorfälteste, klein, krumm, ein Auge milchig. Hart, aber gerecht.
+- **Jorin**: Fischer, Elskes Vater.
+- **Bruder Malwin**: der freundliche, runde Hüter des Schreins. **Der Täter.** Lockt Kinder mit dem Versprechen, den „Moorkönig“ zu sehen, betäubt sie mit Mohnsaft und verkauft sie an die Männer mit dem roten Anker (Kral). Der „Herr in Grau“ (Morrow) hat ihm ein altes Bild des Helden gezeigt: Wenn dieses Gesicht kommt, soll er niederknien.
+- **Wilma**: Kräuterfrau, gilt als Hexe, ist es nicht. Nebenaufgabe Moorlilie für Tildes kranken Bruder Pim.
+- **Hennek**: Torfstecher, grob, verdächtig, weil er nachts draußen ist (wegen der Aale). Nebenaufgabe Reusen.
+- **Tilde**: Elskes beste Freundin, sieben, rote Zöpfe, Schilfpuppe. Weiß von Malwins Versprechen. Schenkt dem Helden am Ende ihre Puppe.
+- **Ruth**: Wirtin der „Nassen Socke“, Laden und Klatsch.
+- **Grabbel**: ist der Karawane gefolgt und sitzt im Fischkäfig. Befreit, verrät er die Losung „Moorkönig“.
+
+**Empfang (Gesinnung und Eigenschaften)**
+- Böse (−20 oder weniger): Das Dorf greift an (Kampf gegen Dorfbüttel), danach Ultimatum.
+- Gut (+20 oder mehr): Gerlind bürgt, Mara lässt frei ermitteln.
+- Freundlich: Der Held tröstet Jorin, kein Pranger.
+- Sonst: Pranger. Raus per Charme-Probe, Ibbos Fürsprache (Vertrauen 5+), als Dieb selbst oder durch Warten (kostet zwei Stunden). Im 3. Kreis hängt dort der Steckbrief „Verdacht auf Kindesentführung“.
+
+**Spuren und Nebenaufgaben (je eine Stunde, Krötensenke zwei)**
+- Jorins Hütte: Fenster von innen geöffnet, Puppe fehlt (Elske ging freiwillig), Sandalenabdruck, weißer Tropfen (Intelligenz-Probe oder Dieb: Bienenwachs; sonst wird er erst am Schrein erkannt).
+- Bootssteg: Kielspur, grauer Fetzen mit rotem Anker. Henneks Reusen (Stärke-Probe): Räucheraal und die Lichter am Senkturm.
+- Schrein: weiße Kerzen aus Bienenwachs, Malwins schlammige Sandalen, Opferstock voller neuer Taler (Gierig kann plündern), Legende vom Moorkönig („ein König, der nicht sterben wollte“), Spiegelbecken mit Fenns Gesicht und Splitter `taufe`.
+- Brunnen: der Abzählreim (Lösung für den Moorpfad). Tilde (Naiv, Freundlich, Magier automatisch, sonst Charme-Probe; nach Wilmas Trank kommt sie von selbst) erzählt von Malwins Versprechen.
+- Wilma: Naiv beschuldigt sie zuerst (schwere Charme-Probe zum Entschuldigen). Nebenaufgabe Moorlilie in der Krötensenke (Moorschlurfer, schleichen oder kämpfen). Lohn: Lebenstrank und die Spur Mohnsaft.
+- Grabbel befreien (Dieb, fünf Taler oder Stärke-Probe): Losung und „dicker Mann im Kleid“.
+
+**Dorfversammlung (Rätsel: Ermittlung)**
+- Der Spieler beschuldigt Malwin, Wilma, Hennek, Grabbel oder niemanden.
+- Gegen Malwin muss er Beweise vorlegen. Starke Beweise (Bienenwachs, Mohnsaft, Tildes Aussage) zählen 3, schwache (Sandale, Wachstropfen, Fetzen, Lichter, Grabbel, Silber) zählen 1. Ab 3 ist Malwin überführt, packt Tilde als Geisel und flieht ins Moor.
+- Falsche Anklage: Der Unschuldige wird eingesperrt (Gesinnung −3), in der Nacht verschwindet Tilde trotzdem.
+- Ohne Überführung: In der Nacht verschwindet Tilde. Mutig hält Wache und sieht Malwin ohne Probe, sonst Intelligenz-Probe (bei Fehlschlag kommt der Held zu spät, die Wachen sind gewarnt).
+
+**Hauptaufgabe**
+1. **Moorpfad (Rätsel):** drei Gabelungen mit Weide, Stein und Lichtern. Lösung nach dem Reim: Weide, Weide, Stein. Fallen: an der zweiten Gabelung ein Stein, an der dritten eine Weide. Fehler kosten 1W6 LP und führen zurück an den Anfang. Ab zwei Fehlern singt eine Kinderstimme den Reim im Nebel.
+2. **Senkturm:** Wache mit Losung „Moorkönig“ (Rätselfeld) oder anschleichen (Geschick-Probe). Leise hinein bringt einen Überraschungsangriff auf zwei Bootsleute.
+3. **Splitter `auswahl`** vor dem Käfig: Morrow lässt den König zwischen Kindern wählen.
+4. **Malwin** kniet vor dem Helden („Verlangt, was Ihr wollt“): ausfragen (Herr in Grau, „Er kommt immer zurück“), sich stellen lassen, sein Gold nehmen (Gesinnung −8, er flieht) oder kämpfen.
+5. **Käfig (Rätsel):** Zahlenschloss mit drei Scheiben, Lösung aus dem Lieferzettel „von hinten nach vorn“: **7, 2, 4**. Falsch kostet 1W4 LP, nach zwei Fehlern ein Tipp.
+
+**Ende:** Rückkehr bei Tagesanbruch, Wiedersehen, 25 Taler, Tildes Schilfpuppe, Grabbel zieht mit dem Fluss. Mara schickt den Helden zur MS Nini (Kapitel 6).
+
+**Offene Fäden**
+- Malwin sitzt im Bootsschuppen für den Vogt von Graufels (oder ist mit seinem Gold geflohen).
+- Der Lieferzettel nennt Moorbruch und Graufels (Kap. 7). Unterschrieben mit „K.“ (Kral).
+- Morrow hat ein altes Bild des Königs, das aussieht wie der Held.
+- Grabbel will „ein Schiff sehen“ (Kap. 6).

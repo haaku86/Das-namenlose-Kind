@@ -803,6 +803,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		wuerfel: `<rect x="14" y="14" width="36" height="36" rx="7" fill="#efe6cf" stroke="#6b5a3e" stroke-width="2.5"/><circle cx="23" cy="23" r="3.2" fill="#2b2420"/><circle cx="41" cy="23" r="3.2" fill="#2b2420"/><circle cx="23" cy="32" r="3.2" fill="#2b2420"/><circle cx="41" cy="32" r="3.2" fill="#2b2420"/><circle cx="23" cy="41" r="3.2" fill="#2b2420"/><circle cx="41" cy="41" r="3.2" fill="#2b2420"/>`,
 		kerbholz: `<g transform="rotate(-35 32 32)"><rect x="27" y="4" width="10" height="56" rx="3" fill="#b08a5a" stroke="#5e4226" stroke-width="2"/><path d="M27,22 h5 M27,28 h5 M27,30 h5 M27,36 h8 M27,42 h5" stroke="#4a321c" stroke-width="2"/><path d="M29,8 q3,-4 6,0 l1,5 h-8 Z" fill="#d6b45a" stroke="#6a5020" stroke-width="1.2"/></g>`,
 		mantel: `<path d="M22,8 L42,8 L50,20 L56,58 L8,58 L14,20 Z" fill="#8a7458" stroke="#4a3a26" stroke-width="2"/><path d="M22,8 Q32,20 42,8" fill="#d8cdb8" stroke="#8a7a62" stroke-width="2"/><path d="M32,16 L32,58" stroke="#4a3a26" stroke-width="2"/><path d="M10,52 L54,52" stroke="#d8cdb8" stroke-width="4"/>`,
+		siegel: `<circle cx="32" cy="32" r="24" fill="#b07a3a" stroke="#5e3e18" stroke-width="2.5"/><circle cx="32" cy="32" r="18" fill="none" stroke="#e0b060" stroke-width="1.5"/><path d="M22,44 L22,30 Q32,20 42,30 L42,44 Z" fill="#6a4418" stroke="#e0b060" stroke-width="1.5"/><path d="M24,20 L27,14 L32,19 L37,14 L40,20 Z" fill="#f0c860" stroke="#6a4418" stroke-width="1"/>`,
+		schluessel: `<g transform="rotate(-40 32 32)"><circle cx="32" cy="14" r="9" fill="none" stroke="#d8dce4" stroke-width="4"/><rect x="30" y="22" width="4" height="34" fill="#d8dce4" stroke="#7a808c" stroke-width="1"/><path d="M34,44 h8 v4 h-8 M34,50 h6 v4 h-6" fill="#d8dce4" stroke="#7a808c" stroke-width="1"/></g><path d="M26,6 l3,-4 3,4 3,-4 3,4 Z" fill="#f0c860"/>`,
 		kraut: `<path d="M32,56 L32,26" stroke="#5a7a34" stroke-width="3"/><path d="M32,40 C22,38 16,30 18,22 C26,24 31,31 32,40 Z" fill="#7aa04a" stroke="#3e5a22" stroke-width="1.5"/><path d="M32,34 C42,32 48,24 46,16 C38,18 33,25 32,34 Z" fill="#7aa04a" stroke="#3e5a22" stroke-width="1.5"/><path d="M26,56 C28,50 36,50 38,56 C34,60 30,60 26,56 Z" fill="#8a6a44" stroke="#4e3a22" stroke-width="1.5"/>`,
 		feder: `<path d="M48,8 C30,14 18,30 16,54 C26,46 40,34 48,8 Z" fill="#9a5ac8" stroke="#4e2a6a" stroke-width="2"/><path d="M46,12 C34,24 24,38 14,58" stroke="#efe3c4" stroke-width="2" fill="none"/>`,
 		apfel: `<path d="M32,20 C24,12 10,14 10,30 C10,46 22,56 32,52 C42,56 54,46 54,30 C54,14 40,12 32,20 Z" fill="#c8322a" stroke="#6e1510" stroke-width="2"/><path d="M18,26 C20,21 24,19 27,19" stroke="#ef8a7a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32,20 C32,14 33,10 36,6" stroke="#4a2e18" stroke-width="2.5" fill="none"/><path d="M35,11 C40,4 50,5 52,9 C46,13 40,13 35,11 Z" fill="#5f9a3e" stroke="#2e4a22" stroke-width="1.5"/>`,
@@ -990,11 +992,21 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		burgwache: { label: 'Diener des Rats', haut: '#d6ad8a', schatten: '#b08866', hell: '#e8c4a2', augen: '#f3ecd2', ohren: 'rund', kapuze: '#6a6a6e', breit: 0 },
 		schattenwesen: { label: 'Schattenwesen', haut: '#3a3a44', schatten: '#24242c', hell: '#4c4c58', augen: '#8dff6e', maske: '#1a1a20', kapuze: '#14141a', risse: true },
 		hedwig: { label: 'Hedwig Kranich, Wirtin', haut: '#ecc8a8', schatten: '#cca484', hell: '#f8dcc0', augen: '#8aa8c8', ohren: 'rund', haare: '#8a7a6a', brille: true, breit: -8 },
-		bertolt: { label: 'Bertolt, der Fuhrmann', haut: '#e2a080', schatten: '#c07c5c', hell: '#f2b898', augen: '#f3ecd2', ohren: 'rund', hut: '#5a4632', bart: '#7a5a3a', breit: 12 },
+		bertolt: { label: 'Bertolt, der Fuhrmann', haut: '#e2a080', schatten: '#c07c5c', hell: '#f2b898', augen: '#f3ecd2', ohren: 'rund', bandana: '#5a4632', bart: '#7a5a3a', breit: 12 },
 		anselm: { label: 'Bruder Anselm', haut: '#ead8c4', schatten: '#cab8a2', hell: '#f6e8d8', augen: '#e8e8e2', ohren: 'rund', kapuze: '#5a4a3a', bart: '#f2f0ea', breit: -6 },
 		benno: { label: 'Benno, der Lehrling', haut: '#f0cca8', schatten: '#d2a884', hell: '#fbdcbc', augen: '#7aa05a', ohren: 'rund', haare: '#a8642a', breit: -10 },
 		veit: { label: 'Veit, der Aschenhüter', haut: '#b4aca4', schatten: '#8c847c', hell: '#ccc4bc', augen: '#e0584a', ohren: 'rund', kapuze: '#6a6660', narbe: true, breit: -8 },
 		aschenleser: { label: 'Grauer Leser', haut: '#9c9890', schatten: '#787470', hell: '#b4b0a8', augen: '#d8d0c0', ohren: 'rund', kapuze: '#7a7672', breit: -2 },
+		pfandmeister: { label: 'Ottokar Pfand, der Pfandmeister', haut: '#e4cfb4', schatten: '#c2ac90', hell: '#f2e0c8', augen: '#b8a46a', ohren: 'rund', haare: '#4a4038', brille: true, breit: -14 },
+		wanda: { label: 'Wanda Kiel, Wirtin', haut: '#d6a882', schatten: '#b4865e', hell: '#e8bc96', augen: '#7a9ab8', ohren: 'rund', bandana: '#2a4a6a', augenklappe: true, breit: 10 },
+		rubina: { label: 'Rubina', haut: '#f2d2bc', schatten: '#d4ae98', hell: '#fde2d2', augen: '#6a3a2a', ohren: 'rund', haare: '#1a1218', breit: -6 },
+		kralsmann: { label: 'Einer von Krals Leuten', haut: '#c8a080', schatten: '#a07a5a', hell: '#dcb494', augen: '#e8e2d0', ohren: 'rund', bandana: '#8a2a22', narbe: true, breit: 14 },
+		matthes: { label: 'Der alte Matthes', haut: '#dcb898', schatten: '#b89676', hell: '#ecccae', augen: '#c8d0d8', ohren: 'rund', kapuze: '#5a5048', bart: '#e6e2da', breit: -4 },
+		motte: { label: 'Motte', haut: '#eac4a2', schatten: '#c8a080', hell: '#f8d8bc', augen: '#5a8a4a', ohren: 'rund', bandana: '#5a4a6a', breit: -16 },
+		rudger: { label: 'Rudger Eisenhand, Hauptmann der Alten Garde', haut: '#e0b090', schatten: '#be8c6c', hell: '#f0c6a6', augen: '#6a8ab0', ohren: 'rund', helm: '#2a4a8a', bart: '#f2f0ea', breit: 12 },
+		quirin: { label: 'Meister Quirin, Uhrmacher des Königs', haut: '#c8c4cc', schatten: '#a4a0aa', hell: '#dcd8e0', augen: '#d8d4e0', ohren: 'rund', haare: '#e8e6ec', brille: true, breit: -6 },
+		ilse: { label: 'Ilse, Schreiberin', haut: '#f0d4bc', schatten: '#d0b29a', hell: '#fce4d0', augen: '#4a6a8a', ohren: 'rund', haare: '#6a4a32', brille: true, breit: -10 },
+		kaemmerer: { label: 'Der Kämmerer', haut: '#d8d0c4', schatten: '#b4ac9e', hell: '#e8e2d8', augen: '#a8b4c4', ohren: 'rund', haare: '#f0eee8', bart: '#f0eee8', breit: -10 },
 		spinni: { label: 'Spinni Immerfroh', haut: '#f3d2b6', schatten: '#d6ae90', hell: '#fde6d2', augen: '#9ad46a', ohren: 'rund', haare: '#e0a23a', blatt: true, breit: -12 },
 		tilde: { label: 'Tilde', haut: '#f1cfb2', schatten: '#d2ab8c', hell: '#fbe2cc', augen: '#f3ecd2', ohren: 'rund', haare: '#c04a26', breit: -14 },
 		bootsmann: { label: 'Bootsmann mit dem roten Anker', haut: '#c8a080', schatten: '#a37c5e', hell: '#dbb798', augen: '#f3ecd2', kapuze: '#6e6e70', bart: '#4a3a2c', narbe: true },
@@ -2086,6 +2098,18 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			verbAngriff: ['hackt mit dem Entermesser nach dir', 'schlägt dir den Knauf ins Gesicht', 'drängt dich gegen die nasse Wand'],
 			verbVerfehlt: ['hackt nur ein Stück aus einer Kiste', 'rutscht auf den nassen Steinen aus', 'flucht und weicht zurück']
 		},
+		kralsmann: {
+			name: 'Krals Mann', lp: 16, abwehr: 11, angriff: 2, wuerfel: 6, bonus: 1, angriffName: 'Knüppel',
+			bild: () => setup.grafik.portrait('kralsmann'), geraeusch: 'treffer',
+			verbAngriff: ['zieht dir den Knüppel über die Schulter', 'rammt dir den Ellbogen in die Rippen', 'tritt dir gegen das Knie und grinst'],
+			verbVerfehlt: ['rutscht auf dem nassen Holz aus', 'schlägt gegen einen Pfosten und flucht', 'ist zu langsam']
+		},
+		pfandmeister: {
+			name: 'Ottokar Pfand', lp: 20, abwehr: 12, angriff: 2, wuerfel: 6, bonus: 2, angriffName: 'Stockdegen',
+			bild: () => setup.grafik.portrait('pfandmeister'), geraeusch: 'saebel',
+			verbAngriff: ['sticht mit dem Stockdegen nach deinem Gesicht', 'schlägt dir den goldenen Daumenring gegen die Schläfe', 'täuscht links an und sticht rechts zu'],
+			verbVerfehlt: ['zielt zu genau und trifft daneben', 'lässt sich von seiner eigenen Lupe blenden', 'stolpert über ein Tau']
+		},
 		aschenleser: {
 			name: 'Grauer Leser', lp: 14, abwehr: 11, angriff: 2, wuerfel: 6, bonus: 1, angriffName: 'Langes Messer',
 			bild: () => setup.grafik.portrait('aschenleser'), geraeusch: 'treffer',
@@ -2307,6 +2331,10 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Zwei schmale Dolche mit Griffen aus schwarzem Horn, aus der Kiste der Grauen Leser. Leicht wie Federn. +4 Schaden.' },
 		morrowbriefe: { genus: 'pl', name: 'Morrows Briefe', art: 'andenken', icon: 'brief',
 			text: '„Veit. Die Auswahl fährt bei Sonnenaufgang über den Pass. Krals Leute erwarten sie am Kanaltor der Unterstadt, wie jedes Mal. Kein Kind darf verloren gehen. Ich brauche alle, um zu wählen. Den Fremden lass ziehen. Was immer er tut. M.“ Darunter ein Bündel alter Briefe, nie abgeschickt, alle „An meinen König“: „Majestät, sie sagen, Ihr seid tot. Ich weiß es besser. Ich sehe Euch manchmal, auf den Straßen, in einem fremden Gesicht. Ihr erkennt mich nie. Das macht nichts. Ich erkenne Euch.“' },
+		torsiegel: { genus: 'n', name: 'Torsiegel', art: 'andenken', icon: 'siegel',
+			text: 'Ein Siegel aus Bronze, so groß wie eine Hand: ein Tor mit einer Krone darüber. Aus dem Tresor des Pfandmeisters. Wer es am Kanaltor von Vantheim zeigt, dem öffnet man.' },
+		kaemmererschluessel: { name: 'Schlüssel des Kämmerers', art: 'andenken', icon: 'schluessel',
+			text: 'Ein Schlüssel aus Silber, kalt wie Schnee, mit dem Wappen der Vant am Bart: eine Krone über einem Tor. „Für die Galerie“, hat der Kämmerer gesagt. „Ihr wolltet sie immer sehen.“' },
 		spinniapfel: { name: 'Apfel von Spinni', art: 'apfel', stapel: true, icon: 'apfel',
 			text: 'Rot, glatt und warm, als hätte er eben noch in der Sonne gehangen. Er riecht nach Sommer. Spinni sagt, er kommt aus dem Alten Land.' },
 		schilfpuppe: { genus: 'f', name: 'Schilfpuppe', art: 'andenken', icon: 'teddy',
@@ -2332,6 +2360,10 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Der betrunkene Seebär schubst deine Gegner beiseite und flößt dir einen warmen Trank ein' },
 		benno: { name: 'Benno', schwelle: 0.4, schaden: 7,
 			text: 'Benno holt mit dem Lexikon aus und ruft: „Band drei, Buchstabe K wie Kopf!“' },
+		rudger: { name: 'Rudger Eisenhand', schwelle: 0.35, schaden: 11,
+			text: 'Rudger brüllt „Garde!“ und schlägt mit dem alten Gardeschwert zu, als wäre er wieder zwanzig' },
+		motte: { name: 'Motte', schwelle: 0.4, schaden: 6,
+			text: 'Motte springt aus einem Boot und kippt dem Kerl einen Eimer Kanalwasser über den Kopf' },
 		brack: { name: 'Hauptmann Brack', schwelle: 0.35, schaden: 12,
 			text: 'Brack wirft sich mit dem Schild dazwischen und knurrt: „Nicht auf meiner Mauer“' },
 		till: { name: 'Till', schwelle: 0.4, schaden: 8, heilen: 6,
@@ -3431,15 +3463,16 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 
 	/* ---------- Daumenringen ----------
 	   Wer zuerst drei Runden gewinnt. Du: W6 + Stärke, Marcel: W6 + 3. */
-	function duell(ziel, sieg, niederlage) {
+	function duell(ziel, sieg, niederlage, name, wert) {
 		const h = held();
+		const wer = name || 'Marcel', staerke = wert === undefined ? 3 : Number(wert);
 		const box = el('div', 'probe duell');
-		box.appendChild(el('div', 'probe-titel', `Daumenringen: Wer zuerst <b>3 Runden</b> gewinnt. Du würfelst W6 + Stärke (${h.st}), Marcel W6 + 3.`));
+		box.appendChild(el('div', 'probe-titel', `Daumenringen: Wer zuerst <b>3 Runden</b> gewinnt. Du würfelst W6 + Stärke (${h.st}), ${wer} W6 + ${staerke}.`));
 		const reihe = el('div', 'probe-reihe');
 		const du = wuerfelElement(6), er = wuerfelElement(6);
 		const spalte = (w, t) => { const s = el('div', 'spieler'); s.appendChild(w); s.appendChild(el('small', '', t)); return s; };
 		reihe.appendChild(spalte(du, 'Du'));
-		reihe.appendChild(spalte(er, 'Marcel'));
+		reihe.appendChild(spalte(er, wer));
 		const info = el('div', 'probe-info', '');
 		reihe.appendChild(info);
 		box.appendChild(reihe);
@@ -3451,10 +3484,10 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			const a = await rollen(du, 6);
 			await schlafen(200);
 			const b = await rollen(er, 6);
-			const sa = a + h.st, sb = b + 3;
+			const sa = a + h.st, sb = b + staerke;
 			let text;
 			if (sa > sb) { ich += 1; text = `${sa} gegen ${sb}: Du drückst seinen Daumen nieder!`; setup.audio.sfx('treffer'); }
-			else if (sa < sb) { marcel += 1; text = `${sa} gegen ${sb}: Marcel klemmt deinen Daumen ein.`; setup.audio.sfx('verletzt'); }
+			else if (sa < sb) { marcel += 1; text = `${sa} gegen ${sb}: ${wer} klemmt deinen Daumen ein.`; setup.audio.sfx('verletzt'); }
 			else text = `${sa} gegen ${sb}: Keiner gibt nach.`;
 			info.innerHTML = `<div class="ergebnis">${text}</div><div>Stand: <b>${ich} : ${marcel}</b></div>`;
 			if (ich >= 3) { setup.audio.sfx('sieg'); aktionen.appendChild(knopf('Weiter', 'primaer', () => Engine.play(sieg))); }
@@ -3760,7 +3793,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	});
 
 	Macro.add('duell', {
-		handler() { const z = document.createElement('div'); this.output.appendChild(z); R().duell(z, this.args[0], this.args[1]); }
+		handler() { const z = document.createElement('div'); this.output.appendChild(z); R().duell(z, this.args[0], this.args[1], this.args[2], this.args[3]); }
 	});
 
 	/* <<raetsel "echo|echos" "Richtig" "Falsch">> */
@@ -4054,7 +4087,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	Config.history.maxStates = 40;
 	Config.saves.maxSlotSaves = 8;
 	Config.passages.nobr = false;
-})();</script><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kreis-3" color="yellow"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kreis-2" color="purple"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-3" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kreis-2" color="yellow"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -4070,6 +4103,9 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 &lt;&lt;set $bennoFrei to false, $bennoHilft to false, $kartensaalK8 to false, $aschenstiege to false, $kettenbuch to false, $eidGelesen to false, $spinniK8 to false, $k8Verrat to &quot;&quot;, $k8Haupt to &quot;&quot;&gt;&gt;
 &lt;&lt;set $brueckeBeschrieben to false, $brueckeReihe to 0, $brueckeFehler to 0, $hundTot to false, $siegeltuerBeschrieben to false, $seiteKamin to false, $seiteRegal to false, $seitePult to false, $siegelFehler to 0&gt;&gt;
 &lt;&lt;set $aufzugBeschrieben to false, $aufzugFehler to 0, $korbOben to false, $archivBeschrieben to false, $briefeGelesen to false, $veitBesiegt to false, $flucht to &quot;&quot;&gt;&gt;
+&lt;&lt;set $k9Klasse to &quot;&quot;, $unterstadtBeschrieben to false, $pfandhausBesucht to false, $pfandAngebot to false, $pfandBund to false, $ratteBesucht to false, $rattenschleuse to false, $rubina to &quot;&quot;, $matthesGetroffen to false, $reimK9 to false, $kanalkinderK9 to false, $spinniK9 to false, $k9Haupt to &quot;&quot;, $k9Ende to &quot;&quot;&gt;&gt;
+&lt;&lt;set $gardeBesucht to false, $gardeLied to false, $gardeVerloren to false, $gardetorFehler to 0, $uhrturmBesucht to false, $uhrturmIbbo to false, $quirinGelesen to false, $quirinProbe to false, $quirinTipp to false, $uhrFehler to 0&gt;&gt;
+&lt;&lt;set $schreiberBeschrieben to false, $schreiberFehler to 0, $schreiberWahl to &quot;&quot;, $broscheK9 to false, $gewoelbeBeschrieben to false, $tresorFehler to 0&gt;&gt;
 &lt;&lt;set $aufgabe to 0, $met to 0, $wald to 0, $beute to &quot;&quot;, $loran to false, $loranAuftrag to false&gt;&gt;
 &lt;&lt;set $vogelGeschlagen to false, $dameBeleidigt to false, $skelettBeraubt to false, $tuerEingetreten to false, $dorfGesehen to false, $dameBesucht to false&gt;&gt;
 &lt;&lt;set $oger to false, $trollKampf to false, $kiste to 0, $fische to 0, $fischerdorf to false, $taverneBesucht to false, $kapitaenGetroffen to false&gt;&gt;
@@ -11635,7 +11671,7 @@ Er nickt dir zu.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="628" name="Kreis 2" tags="bgm-nacht kreis-2" position="11475,350" size="100,100">&lt;&lt;set $erwachen to &quot;im Moor&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="628" name="Kreis 2" tags="bgm-nacht kreis-2" position="12725,350" size="100,100">&lt;&lt;set $erwachen to &quot;im Moor&quot;&gt;&gt;\
 &lt;&lt;kapitel 1 &quot;Das Moor&quot; &quot;moor&quot; 21&gt;&gt;\
 Du erwachst, weil dir kaltes Wasser in den Kragen läuft. Du liegst auf dem Rücken, halb in einer schlammigen Pfütze, und über dir hängt ein grauer Himmel, so tief, dass du glaubst, ihn mit der Hand berühren zu können. Es riecht nach fauligem Wasser, nassem Moos und etwas, das schon sehr lange tot ist. Wie du hierhergekommen bist, weißt du nicht. Du weißt nicht einmal, wer du bist. Nur deinen Namen, $held.name, den hast du noch. Immerhin.
 
@@ -11648,7 +11684,7 @@ Deine Finger kribbeln. Erst denkst du, es ist die Kälte. Dann siehst du die kle
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich betrachte meine Hände]]
 [[Ich ziehe mich aus dem Schlamm und sehe mich um|Ich sehe mich im Moor um]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="629" name="Ich betrachte meine Hände" tags="bgm-nacht kreis-2" position="11400,500" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="629" name="Ich betrachte meine Hände" tags="bgm-nacht kreis-2" position="12650,500" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 Du hältst dir die Hände vors Gesicht. &lt;&lt;if $held.element is &quot;Feuer&quot;&gt;&gt;Zwischen deinen Fingern züngeln winzige Flammen. Sie brennen nicht, sie wärmen nur, und für einen Moment vergisst du, wie sehr du frierst.&lt;&lt;elseif $held.element is &quot;Frost&quot;&gt;&gt;Auf deinen Fingerspitzen bildet sich Reif. Feine Eisblumen wachsen über deine Handrücken und zerspringen mit einem leisen Klirren, sobald du die Hand bewegst.&lt;&lt;elseif $held.element is &quot;Gift&quot;&gt;&gt;Aus deinen Fingerspitzen perlen kleine grüne Tropfen. Wo sie ins Moos fallen, zischt es, und das Moos wird schwarz.&lt;&lt;else&gt;&gt;Ein violettes Leuchten kriecht über deine Haut, wie Licht, das unter Wasser bricht. Es summt leise. Fast so, als würde es mit dir sprechen.&lt;&lt;/if&gt;&gt;
 
 Das ist nicht normal. Das weißt du, auch ohne Erinnerung. Und trotzdem fühlt es sich nicht fremd an. Eher so, als hättest du etwas wiedergefunden, das du vor langer Zeit verloren hast. Wie einen alten Mantel, der noch immer passt.
@@ -11657,7 +11693,7 @@ Du ballst die Hände zu Fäusten, und die Funken erlöschen. Später. Erst einma
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich im Moor um]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="630" name="Ich sehe mich im Moor um" tags="bgm-nacht kreis-2" position="11550,500" size="100,100">Du stehst auf und versuchst, dir einen Überblick zu verschaffen. Viel zu sehen gibt es nicht. Der Nebel schluckt alles, was weiter als zwanzig Schritte entfernt ist. Zu deinen Füßen beginnt ein alter Weg aus Holzbohlen, halb versunken und mit Moos bewachsen. Er führt irgendwohin in den Nebel.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="630" name="Ich sehe mich im Moor um" tags="bgm-nacht kreis-2" position="12800,500" size="100,100">Du stehst auf und versuchst, dir einen Überblick zu verschaffen. Viel zu sehen gibt es nicht. Der Nebel schluckt alles, was weiter als zwanzig Schritte entfernt ist. Zu deinen Füßen beginnt ein alter Weg aus Holzbohlen, halb versunken und mit Moos bewachsen. Er führt irgendwohin in den Nebel.
 
 In der Ferne, ganz schwach, siehst du kleine Lichter. Sie tanzen über dem Wasser, flackern, verschwinden und tauchen woanders wieder auf. Und hinter ihnen, kaum mehr als ein dunkler Schatten im Grau, ragt etwas in die Höhe. Ein Turm vielleicht.
 
@@ -11667,14 +11703,14 @@ Dein Magen knurrt. Es wird nicht wärmer, und hier bleiben willst du ganz sicher
 [[Ich folge den Lichtern]]
 [[Ich folge dem alten Bohlenweg]]
 [[Ich warte, bis sich der Nebel lichtet]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="631" name="Ich folge den Lichtern" tags="bgm-nacht kreis-2" position="11325,650" size="100,100">Licht bedeutet Menschen, denkst du. Menschen bedeuten Feuer, Essen und vielleicht ein trockenes Paar Socken. Also stapfst du los, durch knietiefes Wasser und über glitschige Grasbüschel, immer auf die Lichter zu.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="631" name="Ich folge den Lichtern" tags="bgm-nacht kreis-2" position="12575,650" size="100,100">Licht bedeutet Menschen, denkst du. Menschen bedeuten Feuer, Essen und vielleicht ein trockenes Paar Socken. Also stapfst du los, durch knietiefes Wasser und über glitschige Grasbüschel, immer auf die Lichter zu.
 
 Doch die Lichter kommen nicht näher. Immer wenn du glaubst, du hättest sie fast erreicht, sind sie wieder ein Stück weiter weg. Und irgendwann bist du dir ziemlich sicher, dass du sie kichern hörst.
 
 &lt;&lt;if $held.negativ is &quot;Naiv&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Naiv&#39;&#39; macht es dir schwer, an etwas Böses zu glauben. Die Probe ist um 2 schwerer.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
 Ob du rechtzeitig merkst, was hier gespielt wird, entscheidet eine Intellekt-Probe.
 
-&lt;&lt;probe &quot;in&quot; `$held.negativ is &quot;Naiv&quot; ? 14 : 12` &quot;Ich durchschaue die Irrlichter&quot; &quot;Ich folge den Lichtern immer tiefer ins Moor&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="632" name="Ich durchschaue die Irrlichter" tags="bgm-kampf kreis-2" position="11100,800" size="100,100">Du bleibst stehen. Gerade noch rechtzeitig, denn einen Schritt vor dir glänzt das Wasser schwarz und still. Kein Gras, kein Schilf, nur ein tiefes Loch, in dem schon so mancher versunken sein muss. Irrlichter! Natürlich. Die locken Wanderer ins Moor, bis sie nicht mehr herauskommen.
+&lt;&lt;probe &quot;in&quot; `$held.negativ is &quot;Naiv&quot; ? 14 : 12` &quot;Ich durchschaue die Irrlichter&quot; &quot;Ich folge den Lichtern immer tiefer ins Moor&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="632" name="Ich durchschaue die Irrlichter" tags="bgm-kampf kreis-2" position="12350,800" size="100,100">Du bleibst stehen. Gerade noch rechtzeitig, denn einen Schritt vor dir glänzt das Wasser schwarz und still. Kein Gras, kein Schilf, nur ein tiefes Loch, in dem schon so mancher versunken sein muss. Irrlichter! Natürlich. Die locken Wanderer ins Moor, bis sie nicht mehr herauskommen.
 
 Als hätten sie gemerkt, dass du sie durchschaut hast, hören die Lichter auf zu tanzen. Zwei von ihnen schweben langsam auf dich zu. Aus der Nähe siehst du, dass sie Gesichter haben. Leere Augen, ein runder Mund. Und dann flüstern sie, mit einer Stimme, die genauso klingt wie deine eigene:
 
@@ -11682,7 +11718,7 @@ Als hätten sie gemerkt, dass du sie durchschaut hast, hören die Lichter auf zu
 
 Dir stellen sich die Nackenhaare auf. Dann greifen sie an.
 
-&lt;&lt;kampf &quot;irrlicht+irrlicht&quot; &quot;Ich habe die Irrlichter besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="633" name="Ich habe die Irrlichter besiegt" tags="bgm-nacht kreis-2" position="11325,950" size="100,100">&lt;&lt;set $irrlichter to true&gt;&gt;\
+&lt;&lt;kampf &quot;irrlicht+irrlicht&quot; &quot;Ich habe die Irrlichter besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="633" name="Ich habe die Irrlichter besiegt" tags="bgm-nacht kreis-2" position="12575,950" size="100,100">&lt;&lt;set $irrlichter to true&gt;&gt;\
 Das letzte Irrlicht zerplatzt mit einem leisen Seufzen, und es wird wieder dunkel und still. Du atmest tief durch. Was auch immer sie gemeint haben, sie können es dir nicht mehr sagen.
 
 Am Rand des tiefen Wasserlochs entdeckst du etwas: eine Umhängetasche, aus der ein abgerissener Riemen ragt. Ihr Besitzer hat wohl weniger Glück gehabt als du. In der Tasche findest du ein paar nasse Taler und eine kleine Flasche, sorgfältig verkorkt.
@@ -11699,7 +11735,7 @@ Als du die Augen öffnest, ist alles wie vorher. Nebel, Schilf, Stille. Nur dein
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe auf den Turm zu]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="634" name="Ich folge den Lichtern immer tiefer ins Moor" tags="bgm-nacht kreis-2" position="11250,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="634" name="Ich folge den Lichtern immer tiefer ins Moor" tags="bgm-nacht kreis-2" position="12500,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 Du folgst den Lichtern weiter. Und weiter. Bis der Boden unter dir plötzlich nachgibt und du bis zur Hüfte im Schlamm versinkst. Je mehr du strampelst, desto tiefer ziehst du dich hinein. Die Lichter tanzen jetzt direkt über deinem Kopf, und diesmal bist du dir ganz sicher: Sie lachen dich aus.
 
 Du bekommst eine Wurzel zu fassen und ziehst dich mit aller Kraft heraus. Es dauert eine gefühlte Ewigkeit, und als du endlich wieder auf festem Boden liegst, bist du über und über mit Schlamm bedeckt, und dir tut alles weh.
@@ -11709,26 +11745,26 @@ Als du aufschaust, sind die Lichter verschwunden. Dafür liegt direkt vor dir, k
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge dem alten Bohlenweg]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="635" name="Ich folge dem alten Bohlenweg" tags="bgm-nacht kreis-2" position="11475,650" size="100,100">Die Bohlen sind alt und morsch, und bei jedem Schritt ächzen sie unter deinem Gewicht. Manche fehlen ganz, und du musst über das schwarze Wasser springen. Gerade als du denkst, dass es eigentlich ganz gut läuft, bricht eine Bohle unter deinem Fuß weg.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="635" name="Ich folge dem alten Bohlenweg" tags="bgm-nacht kreis-2" position="12725,650" size="100,100">Die Bohlen sind alt und morsch, und bei jedem Schritt ächzen sie unter deinem Gewicht. Manche fehlen ganz, und du musst über das schwarze Wasser springen. Gerade als du denkst, dass es eigentlich ganz gut läuft, bricht eine Bohle unter deinem Fuß weg.
 
-&lt;&lt;probe &quot;ge&quot; 11 &quot;Ich kann mich gerade noch fangen&quot; &quot;Ich falle ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="636" name="Ich kann mich gerade noch fangen" tags="bgm-nacht kreis-2" position="11400,800" size="100,100">Mit einem schnellen Sprung rettest du dich auf die nächste Bohle. Hinter dir versinkt das abgebrochene Holz gurgelnd im Moor. Glück gehabt.
+&lt;&lt;probe &quot;ge&quot; 11 &quot;Ich kann mich gerade noch fangen&quot; &quot;Ich falle ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="636" name="Ich kann mich gerade noch fangen" tags="bgm-nacht kreis-2" position="12650,800" size="100,100">Mit einem schnellen Sprung rettest du dich auf die nächste Bohle. Hinter dir versinkt das abgebrochene Holz gurgelnd im Moor. Glück gehabt.
 
-&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="637" name="Ich falle ins Wasser" tags="bgm-nacht kreis-2" position="11550,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="637" name="Ich falle ins Wasser" tags="bgm-nacht kreis-2" position="12800,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 Du fällst der Länge nach ins eiskalte Wasser. Für einen schrecklichen Moment spürst du keinen Boden unter den Füßen, dann bekommst du eine Bohle zu fassen und ziehst dich prustend hinauf. Nass bis auf die Knochen und mit einem dicken blauen Fleck am Schienbein gehst du weiter.
 
 &lt;&lt;wunde 1 4&gt;&gt;\
-&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="638" name="Der Moorschlurfer taucht auf" tags="bgm-kampf kreis-2" position="11475,950" size="100,100">&lt;&lt;timed 1.5s&gt;&gt;&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;&lt;&lt;/timed&gt;&gt;\
+&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="638" name="Der Moorschlurfer taucht auf" tags="bgm-kampf kreis-2" position="12725,950" size="100,100">&lt;&lt;timed 1.5s&gt;&gt;&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;&lt;&lt;/timed&gt;&gt;\
 Ein Stück vor dir blubbert es. Erst ein paar Blasen, dann immer mehr, und dann richtet sich aus dem Schlamm etwas auf, das aussieht wie ein Haufen Moor, der beschlossen hat, Beine zu bekommen. Schilf wächst ihm aus dem Kopf, zwei gelbe Augen starren dich an, und aus seinem Maul tropft brauner Schleim. Es versperrt dir den Weg. Und es sieht hungrig aus.
 
 &lt;&lt;portrait &quot;moorschlurfer&quot;&gt;&gt;
-&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="639" name="Ich warte, bis sich der Nebel lichtet" tags="bgm-nacht kreis-2" position="11625,650" size="100,100">&lt;&lt;if $held.negativ is &quot;Stur&quot;&gt;&gt;Du hast beschlossen zu warten, also wartest du. Da kann kommen, was will. &lt;&lt;/if&gt;&gt;Du setzt dich auf einen halbwegs trockenen Baumstumpf und wartest. Und wartest. Der Nebel lichtet sich nicht. Im Gegenteil, es wird dunkler, und die Kälte kriecht dir in die Knochen.
+&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="639" name="Ich warte, bis sich der Nebel lichtet" tags="bgm-nacht kreis-2" position="12875,650" size="100,100">&lt;&lt;if $held.negativ is &quot;Stur&quot;&gt;&gt;Du hast beschlossen zu warten, also wartest du. Da kann kommen, was will. &lt;&lt;/if&gt;&gt;Du setzt dich auf einen halbwegs trockenen Baumstumpf und wartest. Und wartest. Der Nebel lichtet sich nicht. Im Gegenteil, es wird dunkler, und die Kälte kriecht dir in die Knochen.
 
 Irgendwann hörst du hinter dir ein Geräusch. Ein Schmatzen. Ein Schlurfen. Etwas Schweres zieht sich durch den Schlamm, ganz langsam, aber es kommt näher. Bevor du dich umdrehen kannst, packt dich etwas Nasses an der Schulter.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Merke: Wer im Moor herumsitzt, wird früher oder später selbst zum Moor.&lt;/div&gt;
 
 &lt;&lt;portrait &quot;moorschlurfer&quot;&gt;&gt;
-&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="640" name="Ich habe den Moorschlurfer besiegt" tags="bgm-nacht kreis-2" position="11700,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="640" name="Ich habe den Moorschlurfer besiegt" tags="bgm-nacht kreis-2" position="12950,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 Der Moorschlurfer sackt in sich zusammen, bis nur noch ein dampfender Haufen Schlamm übrig ist. Es stinkt bestialisch. Du willst schon weitergehen, als du im Schlamm etwas entdeckst: Leder. Du ziehst daran und hältst einen alten Lederwams in den Händen, schmutzig, aber noch ganz. Der Moorschlurfer muss irgendwann einen Wanderer verschluckt haben. Von dem Wanderer selbst ist nicht mehr viel übrig. Du sprichst ein kurzes Gebet, auch wenn du nicht weißt, zu wem.
 
 &lt;&lt;if not setup.hat(&quot;lederwams&quot;)&gt;&gt;&lt;&lt;gegenstand &quot;lederwams&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -11741,11 +11777,11 @@ Als du aufblickst, hat sich der Nebel ein wenig gelichtet. Der Bohlenweg führt 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe auf den Turm zu]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="641" name="Das Moor hat mich verschluckt" tags="bgm-nacht kreis-2" position="11850,800" size="100,100">Du sinkst in den kalten Schlamm. Er umschließt deine Beine, deine Brust, deinen Hals. Das Letzte, was du siehst, ist der graue Himmel. Das Letzte, was du hörst, ist ein leises Kichern.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="641" name="Das Moor hat mich verschluckt" tags="bgm-nacht kreis-2" position="13100,800" size="100,100">Du sinkst in den kalten Schlamm. Er umschließt deine Beine, deine Brust, deinen Hals. Das Letzte, was du siehst, ist der graue Himmel. Das Letzte, was du hörst, ist ein leises Kichern.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="642" name="Ich gehe auf den Turm zu" tags="bgm-nacht kreis-2" position="11625,950" size="100,100">&lt;&lt;bild &quot;moor&quot; 33&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="642" name="Ich gehe auf den Turm zu" tags="bgm-nacht kreis-2" position="12875,950" size="100,100">&lt;&lt;bild &quot;moor&quot; 33&gt;&gt;\
 Der Turm ist alt. Sehr alt. Er steht so schief, dass du dich fragst, warum er nicht längst umgefallen ist, und die Steine sind so dicht mit Moos bewachsen, dass er fast grün aussieht. Aus einem kleinen Fenster ganz oben fällt grünliches Licht in den Nebel, und aus dem Schornstein steigt Rauch. Es riecht nach Suppe. Dein Magen knurrt so laut, dass du dich fast erschrickst.
 
 Neben der Tür hängt ein krummes Holzschild. Darauf steht in krakeliger Schrift:
@@ -11757,7 +11793,7 @@ Na, wunderbar.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klopfe an]]
 [[Ich schleiche mich hinein]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="643" name="Ich klopfe an" tags="bgm-titel kreis-2" position="11400,1100" size="100,100">Du klopfst dreimal. Eine Weile passiert nichts. Dann hörst du schlurfende Schritte, ein Schloss klappert, und die Tür öffnet sich einen Spalt. Eine kleine, alte Frau schaut zu dir hoch. Sie ist kaum größer als ein Kind, hat graues, zerzaustes Haar, einen spitzen Hut, der mindestens doppelt so alt ist wie sie, und eine dicke Warze auf der Nase. Auf ihrer Schulter sitzt eine fette Kröte und starrt dich genauso misstrauisch an wie ihre Besitzerin.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="643" name="Ich klopfe an" tags="bgm-titel kreis-2" position="12650,1100" size="100,100">Du klopfst dreimal. Eine Weile passiert nichts. Dann hörst du schlurfende Schritte, ein Schloss klappert, und die Tür öffnet sich einen Spalt. Eine kleine, alte Frau schaut zu dir hoch. Sie ist kaum größer als ein Kind, hat graues, zerzaustes Haar, einen spitzen Hut, der mindestens doppelt so alt ist wie sie, und eine dicke Warze auf der Nase. Auf ihrer Schulter sitzt eine fette Kröte und starrt dich genauso misstrauisch an wie ihre Besitzerin.
 
 &lt;&lt;portrait &quot;hexe&quot;&gt;&gt;
 Die Alte schnüffelt. Einmal, zweimal. Dann kneift sie die Augen zusammen.
@@ -11770,9 +11806,9 @@ Bevor du etwas erwidern kannst, macht sie die Tür ganz auf.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich trete ein|In Mutter Unkes Turm]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="644" name="Ich schleiche mich hinein" tags="bgm-titel kreis-2" position="11550,1100" size="100,100">Die Tür ist nicht abgeschlossen. Vorsichtig drückst du sie auf und schleichst hinein. Ob du unbemerkt bleibst?
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="644" name="Ich schleiche mich hinein" tags="bgm-titel kreis-2" position="12800,1100" size="100,100">Die Tür ist nicht abgeschlossen. Vorsichtig drückst du sie auf und schleichst hinein. Ob du unbemerkt bleibst?
 
-&lt;&lt;probe &quot;ge&quot; 13 &quot;Ich bin unbemerkt im Turm&quot; &quot;Ich trete auf etwas Weiches&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="645" name="Ich bin unbemerkt im Turm" tags="bgm-titel kreis-2" position="11325,1250" size="100,100">Lautlos huschst du durch die Tür und drückst dich in einen dunklen Winkel. Vor einem großen Kessel steht eine kleine, alte Frau mit einem spitzen Hut und rührt. Auf ihrer Schulter sitzt eine fette Kröte. Du hältst den Atem an.
+&lt;&lt;probe &quot;ge&quot; 13 &quot;Ich bin unbemerkt im Turm&quot; &quot;Ich trete auf etwas Weiches&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="645" name="Ich bin unbemerkt im Turm" tags="bgm-titel kreis-2" position="12575,1250" size="100,100">Lautlos huschst du durch die Tür und drückst dich in einen dunklen Winkel. Vor einem großen Kessel steht eine kleine, alte Frau mit einem spitzen Hut und rührt. Auf ihrer Schulter sitzt eine fette Kröte. Du hältst den Atem an.
 
 „Die Tür hätte auch geklopft, wisst Ihr?“, sagt die Alte, ohne sich umzudrehen.
 
@@ -11783,7 +11819,7 @@ Du erstarrst. Sie dreht sich langsam um und mustert dich von oben bis unten. Dan
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich|In Mutter Unkes Turm]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="646" name="Ich trete auf etwas Weiches" tags="bgm-titel kreis-2" position="11475,1250" size="100,100">Es quakt. Laut. Und dann beißt es dich in den Knöchel. Du springst fluchend auf einem Bein durch den Raum, stößt gegen ein Regal, und ein Dutzend Gläser klirrt bedrohlich. Im nächsten Moment trifft dich ein Kochlöffel an der Stirn.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="646" name="Ich trete auf etwas Weiches" tags="bgm-titel kreis-2" position="12725,1250" size="100,100">Es quakt. Laut. Und dann beißt es dich in den Knöchel. Du springst fluchend auf einem Bein durch den Raum, stößt gegen ein Regal, und ein Dutzend Gläser klirrt bedrohlich. Im nächsten Moment trifft dich ein Kochlöffel an der Stirn.
 
 &lt;&lt;wunde 1 3&gt;&gt;\
 &lt;&lt;portrait &quot;hexe&quot;&gt;&gt;
@@ -11793,7 +11829,7 @@ Vor dir steht eine kleine, alte Frau mit einem spitzen Hut und hebt die Kröte v
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich kleinlaut|In Mutter Unkes Turm]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="647" name="In Mutter Unkes Turm" tags="bgm-titel kreis-2" position="11625,1250" size="100,100">&lt;&lt;set $unke to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="647" name="In Mutter Unkes Turm" tags="bgm-titel kreis-2" position="12875,1250" size="100,100">&lt;&lt;set $unke to true&gt;&gt;\
 Im Turm ist es warm und eng. An den Wänden stehen Regale bis unter die Decke, vollgestopft mit Gläsern, Kräutern, Knochen und Dingen, von denen du lieber nicht wissen willst, was sie sind. In einer Ecke liegt ein großes, dickes Buch mit einem eisernen Schloss, und unter dem Tisch steht eine kleine Truhe. In der Mitte des Raumes blubbert ein Kessel über dem Feuer.
 
 Mutter Unke drückt dir eine Schale in die Hand. Grüne Suppe. Sehr grün.
@@ -11818,14 +11854,14 @@ Sie verschwindet über eine knarrende Treppe nach unten. Herr Quak bleibt auf de
 [[Ich werfe einen Blick in die Truhe]]
 &lt;&lt;if $held.positiv is &quot;Hilfsbereit&quot;&gt;&gt;[[Ich schrubbe in der Zwischenzeit den Kessel]]&lt;&lt;/if&gt;&gt;
 [[Ich warte brav, wie sie gesagt hat|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="648" name="Ich sehe mir das Buch mit dem Eisenschloss an" tags="bgm-titel kreis-2" position="11250,1400" size="100,100">&lt;&lt;if $held.negativ is &quot;Neugierig&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Neugierig&#39;&#39; lässt dich nicht los. Du musst einfach wissen, was in diesem Buch steht.&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="648" name="Ich sehe mir das Buch mit dem Eisenschloss an" tags="bgm-titel kreis-2" position="12500,1400" size="100,100">&lt;&lt;if $held.negativ is &quot;Neugierig&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Neugierig&#39;&#39; lässt dich nicht los. Du musst einfach wissen, was in diesem Buch steht.&lt;/div&gt;
 
 &lt;&lt;/if&gt;&gt;\
 Du schleichst zu dem Buch. Der Einband ist aus dunklem Leder, rissig und warm, fast wie Haut. Das eiserne Schloss hat kein Schlüsselloch. Stattdessen ist ein Kreis eingraviert. Als du mit dem Finger darüberfährst, kribbeln deine Fingerspitzen.
 
 Vielleicht kannst du es mit Magie öffnen.
 
-&lt;&lt;probe &quot;in&quot; 12 &quot;Das Buch springt auf&quot; &quot;Das Buch wehrt sich&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="649" name="Das Buch springt auf" tags="bgm-nacht kreis-2" position="11250,1550" size="100,100">&lt;&lt;set $unkeBuch to true&gt;&gt;\
+&lt;&lt;probe &quot;in&quot; 12 &quot;Das Buch springt auf&quot; &quot;Das Buch wehrt sich&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="649" name="Das Buch springt auf" tags="bgm-nacht kreis-2" position="12500,1550" size="100,100">&lt;&lt;set $unkeBuch to true&gt;&gt;\
 &lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 Mit einem leisen Klicken springt das Schloss auf. Du schlägst das Buch auf. Die Seiten sind eng beschrieben, in einer Schrift, die du eigentlich nicht lesen können dürftest. Du kannst sie trotzdem lesen. Ein Kapitel trägt die Überschrift „Über das Umschreiben von Seelen“. Darunter eine Zeichnung: ein Kreis aus Kreide, und darin ein kleiner Körper.
 
@@ -11840,28 +11876,28 @@ Du lässt das Buch los, als hätte es Feuer gefangen, und setzt dich zurück auf
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich warte, bis Mutter Unke zurückkommt|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="650" name="Das Buch wehrt sich" tags="bgm-titel kreis-2" position="11400,1550" size="100,100">Du drückst deine Magie gegen das Schloss, aber das Buch drückt zurück. Fest. Ein Schlag fährt dir durch den Arm bis in die Schulter, und du landest unsanft auf dem Hintern. Das Buch liegt da, als wäre nichts gewesen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="650" name="Das Buch wehrt sich" tags="bgm-titel kreis-2" position="12650,1550" size="100,100">Du drückst deine Magie gegen das Schloss, aber das Buch drückt zurück. Fest. Ein Schlag fährt dir durch den Arm bis in die Schulter, und du landest unsanft auf dem Hintern. Das Buch liegt da, als wäre nichts gewesen.
 
 &lt;&lt;wunde 1 4&gt;&gt;\
 Herr Quak quakt. Es klingt verdächtig nach Lachen.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich wieder hin und warte|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="651" name="Ich werfe einen Blick in die Truhe" tags="bgm-titel kreis-2" position="11400,1400" size="100,100">Du kniest dich hin und klappst die kleine Truhe auf. Sie ist nicht abgeschlossen. Darin liegen Taler. Nicht viele, aber auch nicht wenige. Mutter Unke hat offenbar nicht oft Besuch, der klaut. Herr Quak starrt dich an.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="651" name="Ich werfe einen Blick in die Truhe" tags="bgm-titel kreis-2" position="12650,1400" size="100,100">Du kniest dich hin und klappst die kleine Truhe auf. Sie ist nicht abgeschlossen. Darin liegen Taler. Nicht viele, aber auch nicht wenige. Mutter Unke hat offenbar nicht oft Besuch, der klaut. Herr Quak starrt dich an.
 
 &lt;&lt;if $held.negativ is &quot;Gierig&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Gierig&#39;&#39; meldet sich. Die Taler glänzen so schön …&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich stecke mir ein paar Taler ein]]
 [[Ich mache die Truhe wieder zu|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="652" name="Ich stecke mir ein paar Taler ein" tags="bgm-titel kreis-2" position="11550,1550" size="100,100">&lt;&lt;set $unkeBestohlen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="652" name="Ich stecke mir ein paar Taler ein" tags="bgm-titel kreis-2" position="12800,1550" size="100,100">&lt;&lt;set $unkeBestohlen to true&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 &lt;&lt;taler 15&gt;&gt;\
 Schnell greifst du hinein und steckst dir eine Handvoll Taler in die Tasche. Dann klappst du die Truhe zu und setzt dich wieder auf deinen Hocker, als wäre nichts gewesen. Herr Quak sieht dich an. Du siehst Herrn Quak an. Er wird es ihr doch nicht erzählen, oder? Er ist eine Kröte.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich warte unschuldig|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="653" name="Ich schrubbe in der Zwischenzeit den Kessel" tags="bgm-titel kreis-2" position="11550,1400" size="100,100">&lt;&lt;set $unkeGeholfen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="653" name="Ich schrubbe in der Zwischenzeit den Kessel" tags="bgm-titel kreis-2" position="12800,1400" size="100,100">&lt;&lt;set $unkeGeholfen to true&gt;&gt;\
 &lt;&lt;gesinnung 3&gt;&gt;\
 Herumsitzen liegt dir nicht. Du nimmst dir eine Bürste und schrubbst den Kessel, in dem die Suppe war. Es ist eine eklige Arbeit, und irgendetwas Grünes hängt sich hartnäckig am Boden fest, aber am Ende glänzt der Kessel wie neu. Herr Quak sieht dir dabei zu. Du glaubst, er nickt anerkennend.
 
@@ -11869,7 +11905,7 @@ Herumsitzen liegt dir nicht. Du nimmst dir eine Bürste und schrubbst den Kessel
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich warte auf Mutter Unke|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="654" name="Mutter Unke kommt zurück" tags="bgm-titel kreis-2" position="11700,1400" size="100,100">Die Treppe knarrt, und Mutter Unke kommt zurück. In der Hand hält sie einen langen, krummen Stab aus Weidenholz. Sie drückt ihn dir in die Hand.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="654" name="Mutter Unke kommt zurück" tags="bgm-titel kreis-2" position="12950,1400" size="100,100">Die Treppe knarrt, und Mutter Unke kommt zurück. In der Hand hält sie einen langen, krummen Stab aus Weidenholz. Sie drückt ihn dir in die Hand.
 
 „Hier. Mit bloßen Händen zaubert nur, wer angeben will.“
 
@@ -11906,7 +11942,7 @@ Du willst wissen, was sie damit meint, aber sie schüttelt nur den Kopf.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lege mich ans Feuer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="655" name="Ich lege mich ans Feuer" tags="bgm-titel kreis-2" position="11700,1550" size="100,100">&lt;&lt;rast 100&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="655" name="Ich lege mich ans Feuer" tags="bgm-titel kreis-2" position="12950,1550" size="100,100">&lt;&lt;rast 100&gt;&gt;\
 Du schläfst tief und traumlos. Zum ersten Mal, seit du im Moor erwacht bist, ist dir richtig warm.
 
 Am nächsten Morgen weckt dich Mutter Unke mit einem Stück Brot, das so schwer ist, dass man damit vermutlich auch jemanden erschlagen könnte.
@@ -11928,7 +11964,7 @@ Als du dich zum Abschied umdrehst, steht Mutter Unke in der Tür und sieht dir n
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge dem Bach, der rückwärts fließt|Zur Krötenfurt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="656" name="Zur Krötenfurt" tags="bgm-wald kreis-2" position="11475,1700" size="100,100">&lt;&lt;kapitel 2 &quot;Der Fluss&quot; &quot;morgen&quot; 52&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="656" name="Zur Krötenfurt" tags="bgm-wald kreis-2" position="12725,1700" size="100,100">&lt;&lt;kapitel 2 &quot;Der Fluss&quot; &quot;morgen&quot; 52&gt;&gt;\
 Der Bach führt dich aus dem Moor hinaus. Erst wird das Wasser weniger, dann der Nebel, und irgendwann stehen da wieder richtige Bäume, mit Blättern und Vögeln und allem, was dazugehört. Gegen Mittag hörst du Wasser rauschen, und dann liegt er vor dir: ein breiter, ruhiger Fluss, der sich durch das Land windet.
 
 Die Krötenfurt ist kaum mehr als ein Holzsteg und eine schiefe Hütte. Am Steg liegt ein flacher, breiter Kahn, und auf dem Kahn sitzt ein breiter, flacher Mann mit grauem Bart und angelt. Das muss Jost sein.
@@ -11945,7 +11981,7 @@ Der Fährmann schaut nicht einmal auf, als du näher kommst.
 [[Ich biete an, für die Überfahrt zu arbeiten]]
 [[Ich versuche, ihn zu überreden]]
 [[Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="657" name="Ich bezahle die zehn Taler" tags="bgm-wald kreis-2" position="11250,1850" size="100,100">&lt;&lt;taler -10&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="657" name="Ich bezahle die zehn Taler" tags="bgm-wald kreis-2" position="12500,1850" size="100,100">&lt;&lt;taler -10&gt;&gt;\
 &lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Du zählst ihm die Taler in die schwielige Hand. Jost beißt auf einen davon, nickt zufrieden und rollt seine Angelschnur auf.
 
@@ -11953,20 +11989,20 @@ Du zählst ihm die Taler in die schwielige Hand. Jost beißt auf einen davon, ni
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="658" name="Ich biete an, für die Überfahrt zu arbeiten" tags="bgm-wald kreis-2" position="11400,1850" size="100,100">Jost mustert dich. Dann zeigt er auf eine lange Stange, die am Steg lehnt.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="658" name="Ich biete an, für die Überfahrt zu arbeiten" tags="bgm-wald kreis-2" position="12650,1850" size="100,100">Jost mustert dich. Dann zeigt er auf eine lange Stange, die am Steg lehnt.
 
 „Wer staken kann, fährt umsonst. Wer nicht staken kann, schwimmt.“
 
 Du nimmst die Stange. Sie ist schwerer, als sie aussieht.
 
-&lt;&lt;probe &quot;st&quot; 11 &quot;Ich stake wie ein alter Fährmann&quot; &quot;Ich stake mich ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Ich stake wie ein alter Fährmann" tags="bgm-wald kreis-2" position="11175,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
+&lt;&lt;probe &quot;st&quot; 11 &quot;Ich stake wie ein alter Fährmann&quot; &quot;Ich stake mich ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Ich stake wie ein alter Fährmann" tags="bgm-wald kreis-2" position="12425,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Es dauert ein paar Versuche, aber dann hast du den Dreh raus. Der Kahn gleitet ruhig vom Steg weg, hinaus auf den Fluss. Jost setzt sich gemütlich ans Heck, wirft seine Angel aus und grinst.
 
 „Na also. Das Leben ist schön, wenn andere arbeiten.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="660" name="Ich stake mich ins Wasser" tags="bgm-wald kreis-2" position="11325,2000" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="660" name="Ich stake mich ins Wasser" tags="bgm-wald kreis-2" position="12575,2000" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 &lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Du stemmst die Stange in den Flussgrund, drückst mit aller Kraft, und der Kahn bewegt sich. Du dich allerdings auch. Nur leider in die andere Richtung. Mit einem eleganten Bogen landest du im Fluss.
 
@@ -11978,17 +12014,17 @@ Als du prustend wieder auftauchst, liegt Jost im Kahn und lacht so sehr, dass ih
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klettere tropfnass in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="661" name="Ich versuche, ihn zu überreden" tags="bgm-wald kreis-2" position="11550,1850" size="100,100">Du setzt dein freundlichstes Lächeln auf und erzählst Jost, dass du kein Geld hast, kein Zuhause, keine Erinnerung und gerade erst aus dem Moor gekrochen bist.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="661" name="Ich versuche, ihn zu überreden" tags="bgm-wald kreis-2" position="12800,1850" size="100,100">Du setzt dein freundlichstes Lächeln auf und erzählst Jost, dass du kein Geld hast, kein Zuhause, keine Erinnerung und gerade erst aus dem Moor gekrochen bist.
 
 &lt;&lt;if $held.positiv is &quot;Freundlich&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Stärke &#39;&#39;Freundlich&#39;&#39; hilft dir. Die Probe ist um 2 leichter.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
-&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 10 : 12` &quot;Jost lässt sich erweichen&quot; &quot;Jost bleibt hart&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="662" name="Jost lässt sich erweichen" tags="bgm-wald kreis-2" position="11475,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
+&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 10 : 12` &quot;Jost lässt sich erweichen&quot; &quot;Jost bleibt hart&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="662" name="Jost lässt sich erweichen" tags="bgm-wald kreis-2" position="12725,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Jost brummt. Dann seufzt er. Dann brummt er noch einmal.
 
 „Aus dem Moor, sagt Ihr? Bei Mutter Unke gewesen?“ Er schüttelt den Kopf. „Wer die überlebt, hat genug gelitten. Steigt ein. Aber erzählt&#39;s keinem. Sonst kommen alle.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="663" name="Jost bleibt hart" tags="bgm-wald kreis-2" position="11625,2000" size="100,100">Jost hört dir geduldig zu. Dann zieht er die Angel aus dem Wasser.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="663" name="Jost bleibt hart" tags="bgm-wald kreis-2" position="12875,2000" size="100,100">Jost hört dir geduldig zu. Dann zieht er die Angel aus dem Wasser.
 
 „Schöne Geschichte. Zehn Taler.“
 
@@ -11996,7 +12032,7 @@ Jost brummt. Dann seufzt er. Dann brummt er noch einmal.
 &lt;&lt;if $held.taler gte 10&gt;&gt;[[Ich bezahle eben die zehn Taler]]&lt;&lt;/if&gt;&gt;
 [[Ich biete an, für die Überfahrt zu arbeiten]]
 [[Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="664" name="Ich bezahle eben die zehn Taler" tags="bgm-wald kreis-2" position="11400,2150" size="100,100">&lt;&lt;taler -10&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="664" name="Ich bezahle eben die zehn Taler" tags="bgm-wald kreis-2" position="12650,2150" size="100,100">&lt;&lt;taler -10&gt;&gt;\
 &lt;&lt;set $jost to &quot;neutral&quot;&gt;&gt;\
 Seufzend zählst du ihm die Taler in die Hand. Jost nickt, als hätte er nichts anderes erwartet.
 
@@ -12004,7 +12040,7 @@ Seufzend zählst du ihm die Taler in die Hand. Jost nickt, als hätte er nichts 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="665" name="Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen" tags="bgm-wald kreis-2" position="11700,1850" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="665" name="Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen" tags="bgm-wald kreis-2" position="12950,1850" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 &lt;&lt;set $jost to &quot;feind&quot;&gt;&gt;\
 Du hebst die Hand, und zwischen deinen Fingern knistert es. Funken springen auf den Steg und hinterlassen kleine, schwarze Brandflecken. Jost wird kreidebleich und lässt seine Angel fallen.
@@ -12015,7 +12051,7 @@ Die ganze Fahrt über wird er dich nicht mehr ansehen. Gewonnen hast du trotzdem
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="666" name="Auf dem Fluss" tags="bgm-meer kreis-2" position="11775,2000" size="100,100">&lt;&lt;bild &quot;morgen&quot; 61&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="666" name="Auf dem Fluss" tags="bgm-meer kreis-2" position="13025,2000" size="100,100">&lt;&lt;bild &quot;morgen&quot; 61&gt;&gt;\
 Der Kahn gleitet ruhig den Fluss hinunter. Links und rechts ziehen Wiesen, Wälder und kleine Dörfer vorbei, und für eine Weile ist alles so friedlich, dass du fast vergisst, wie du hierhergekommen bist.
 
 &lt;&lt;if $jost is &quot;feind&quot;&gt;&gt;\
@@ -12034,7 +12070,7 @@ Ein Ruck geht durch den Kahn, und du schreckst hoch.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Was ist los?|Die Brücke der Wegelagerer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="667" name="Die Brücke der Wegelagerer" tags="bgm-kampf kreis-2" position="11550,2150" size="100,100">Vor euch spannt sich eine alte Steinbrücke über den Fluss. Von der Brücke hängt ein dickes Tau quer übers Wasser, und der Kahn ist direkt hineingefahren. Oben auf der Brücke stehen zwei Männer mit Kapuzen und Knüppeln und grinsen auf euch herab.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="667" name="Die Brücke der Wegelagerer" tags="bgm-kampf kreis-2" position="12800,2150" size="100,100">Vor euch spannt sich eine alte Steinbrücke über den Fluss. Von der Brücke hängt ein dickes Tau quer übers Wasser, und der Kahn ist direkt hineingefahren. Oben auf der Brücke stehen zwei Männer mit Kapuzen und Knüppeln und grinsen auf euch herab.
 
 &lt;&lt;portrait &quot;wegelagerer&quot;&gt;&gt;
 „Brückenzoll!“, ruft der eine. „Fünfzehn Taler pro Kopf. Kinder zahlen das Doppelte.“
@@ -12049,7 +12085,7 @@ Jost flucht leise. „Jedes Mal dasselbe mit denen. Und jedes Mal werden&#39;s m
 &lt;&lt;if $held.taler gte 15&gt;&gt;[[Ich zahle den Zoll]]&lt;&lt;/if&gt;&gt;
 [[Ich klettere auf die Brücke und kämpfe]]
 [[Ich durchtrenne das Tau mit einem Zauber]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="668" name="Ich zahle den Zoll" tags="bgm-meer kreis-2" position="11325,2300" size="100,100">&lt;&lt;taler -15&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="668" name="Ich zahle den Zoll" tags="bgm-meer kreis-2" position="12575,2300" size="100,100">&lt;&lt;taler -15&gt;&gt;\
 Du wirfst einen Beutel mit fünfzehn Talern auf die Brücke. Die beiden Wegelagerer zählen nach, lachen und ziehen das Tau aus dem Wasser.
 
 „Gute Reise!“, ruft der eine. „Und kommt bald wieder!“
@@ -12058,7 +12094,7 @@ Jost schüttelt den Kopf, sagt aber nichts. Der Kahn gleitet unter der Brücke h
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="669" name="Ich klettere auf die Brücke und kämpfe" tags="bgm-kampf kreis-2" position="11475,2300" size="100,100">Du packst das Tau und ziehst dich daran hoch, bis du über die Brüstung klettern kannst. Die beiden Wegelagerer hören auf zu grinsen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="669" name="Ich klettere auf die Brücke und kämpfe" tags="bgm-kampf kreis-2" position="12725,2300" size="100,100">Du packst das Tau und ziehst dich daran hoch, bis du über die Brüstung klettern kannst. Die beiden Wegelagerer hören auf zu grinsen.
 
 &lt;&lt;if $jost is &quot;feind&quot;&gt;&gt;\
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot;&gt;&gt;
@@ -12068,9 +12104,9 @@ Hinter dir hörst du es poltern. Jost klettert dir nach, das Ruder in der Hand.
 „Ich lass Euch doch nicht allein!“, schnauft er. „Wer meinen Kahn bezahlt hat, wird auch beschützt.“
 
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;helfer:jost&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="670" name="Ich durchtrenne das Tau mit einem Zauber" tags="bgm-kampf kreis-2" position="11625,2300" size="100,100">Du konzentrierst dich auf das Tau. Wenn du es triffst, seid ihr durch, bevor die beiden überhaupt merken, was passiert.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="670" name="Ich durchtrenne das Tau mit einem Zauber" tags="bgm-kampf kreis-2" position="12875,2300" size="100,100">Du konzentrierst dich auf das Tau. Wenn du es triffst, seid ihr durch, bevor die beiden überhaupt merken, was passiert.
 
-&lt;&lt;probe &quot;in&quot; 13 &quot;Das Tau reißt&quot; &quot;Der Zauber verfehlt das Tau&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="671" name="Das Tau reißt" tags="bgm-meer kreis-2" position="11175,2450" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
+&lt;&lt;probe &quot;in&quot; 13 &quot;Das Tau reißt&quot; &quot;Der Zauber verfehlt das Tau&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="671" name="Das Tau reißt" tags="bgm-meer kreis-2" position="12425,2450" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 &lt;&lt;if $held.element is &quot;Feuer&quot;&gt;&gt;Eine Flamme frisst sich durch das Tau.&lt;&lt;elseif $held.element is &quot;Frost&quot;&gt;&gt;Das Tau gefriert und zerspringt wie Glas.&lt;&lt;elseif $held.element is &quot;Gift&quot;&gt;&gt;Das Tau zischt, dampft und zerfällt.&lt;&lt;else&gt;&gt;Ein violetter Blitz zerschneidet das Tau.&lt;&lt;/if&gt;&gt; Der Kahn schießt nach vorne, und bevor die Wegelagerer auch nur ihre Knüppel heben können, seid ihr schon unter der Brücke durch.
 
 Hinter euch hörst du sie fluchen. Jost lacht so laut, dass es von den Ufern widerhallt.
@@ -12081,7 +12117,7 @@ Hinter euch hörst du sie fluchen. Jost lacht so laut, dass es von den Ufern wid
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="672" name="Der Zauber verfehlt das Tau" tags="bgm-kampf kreis-2" position="11325,2450" size="100,100">Dein Zauber zischt am Tau vorbei und schlägt harmlos ins Wasser. Die beiden Wegelagerer lachen. Dann springen sie von der Brücke direkt zu euch in den Kahn, und der Kahn schaukelt so heftig, dass ihr fast kentert.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="672" name="Der Zauber verfehlt das Tau" tags="bgm-kampf kreis-2" position="12575,2450" size="100,100">Dein Zauber zischt am Tau vorbei und schlägt harmlos ins Wasser. Die beiden Wegelagerer lachen. Dann springen sie von der Brücke direkt zu euch in den Kahn, und der Kahn schaukelt so heftig, dass ihr fast kentert.
 
 „Das kostet extra!“, brüllt der eine.
 
@@ -12089,7 +12125,7 @@ Hinter euch hörst du sie fluchen. Jost lacht so laut, dass es von den Ufern wid
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;gegnerzuerst&quot; &quot;helfer:jost&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="673" name="Ich habe die Wegelagerer besiegt" tags="bgm-meer kreis-2" position="11475,2450" size="100,100">Einer der beiden Wegelagerer liegt reglos da. Der andere hält sich den Arm und kriecht rückwärts von dir weg.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="673" name="Ich habe die Wegelagerer besiegt" tags="bgm-meer kreis-2" position="12725,2450" size="100,100">Einer der beiden Wegelagerer liegt reglos da. Der andere hält sich den Arm und kriecht rückwärts von dir weg.
 
 „Gnade!“, wimmert er. „Ich hab doch nur … wir wollten doch nur … Ich hab Kinder!“
 
@@ -12104,7 +12140,7 @@ In ihren Taschen findest du ihre gesamte Beute der letzten Tage.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lasse ihn laufen]]
 [[Ich werfe ihn in den Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="674" name="Ich lasse ihn laufen" tags="bgm-meer kreis-2" position="11400,2600" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="674" name="Ich lasse ihn laufen" tags="bgm-meer kreis-2" position="12650,2600" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
 „Verschwinde“, sagst du. „Und wenn ich dich noch einmal an einer Brücke sehe …“
 
 Den Rest des Satzes hört er schon nicht mehr. Er rennt, so schnell ihn seine Beine tragen. Jost nickt dir zu. Er sagt nichts, aber er sieht zufrieden aus.
@@ -12113,7 +12149,7 @@ Den Rest des Satzes hört er schon nicht mehr. Er rennt, so schnell ihn seine Be
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="675" name="Ich werfe ihn in den Fluss" tags="bgm-meer kreis-2" position="11550,2600" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="675" name="Ich werfe ihn in den Fluss" tags="bgm-meer kreis-2" position="12800,2600" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 Du packst ihn am Kragen und wirfst ihn über die Brüstung. Er schreit, dann platscht es. Du siehst noch, wie er strampelnd von der Strömung davongetragen wird. Ob er schwimmen kann, weißt du nicht. Es interessiert dich auch nicht besonders.
 
@@ -12123,11 +12159,11 @@ Jost sieht dich lange an. Dann wendet er den Blick ab und stakt weiter, ohne ein
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="676" name="Die Wegelagerer haben mich besiegt" tags="bgm-meer kreis-2" position="11625,2450" size="100,100">Ein Knüppel trifft dich am Kopf, und die Welt kippt zur Seite. Das Letzte, was du hörst, ist das Platschen, als du ins Wasser fällst. Der Fluss ist kalt. Und tief.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="676" name="Die Wegelagerer haben mich besiegt" tags="bgm-meer kreis-2" position="12875,2450" size="100,100">Ein Knüppel trifft dich am Kopf, und die Welt kippt zur Seite. Das Letzte, was du hörst, ist das Platschen, als du ins Wasser fällst. Der Fluss ist kalt. Und tief.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="677" name="Ankunft am Flusstor" tags="bgm-stadt kreis-2" position="11775,2450" size="100,100">&lt;&lt;stadtbild 37&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="677" name="Ankunft am Flusstor" tags="bgm-stadt kreis-2" position="13025,2450" size="100,100">&lt;&lt;stadtbild 37&gt;&gt;\
 Am späten Nachmittag taucht sie vor euch auf: &lt;&lt;- $stadt&gt;&gt;. Eine riesige Stadt mit Mauern, Türmen und Dächern, so viele, dass du sie gar nicht zählen kannst. Der Fluss führt durch ein großes Tor mitten in die Stadt hinein, und auf beiden Seiten drängen sich Boote, Kähne und Flöße.
 
 Jost legt an einem kleinen Steg an.
@@ -12147,7 +12183,7 @@ Du drehst dich um und gehst durch das Flusstor in die Stadt.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In die Stadt|Kapitel 3]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="678" name="Kreis 3" tags="bgm-nacht kreis-3" position="12725,350" size="100,100">&lt;&lt;set $erwachen to &quot;in einer Gefängniszelle&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="678" name="Kreis 3" tags="bgm-nacht kreis-3" position="13975,350" size="100,100">&lt;&lt;set $erwachen to &quot;in einer Gefängniszelle&quot;&gt;&gt;\
 &lt;&lt;kapitel 1 &quot;Die Zelle&quot; &quot;zelle&quot; 13&gt;&gt;\
 Du erwachst, weil dir etwas über das Gesicht läuft. Etwas mit kleinen Füßen und einem langen Schwanz. Du schlägst danach, und die Ratte huscht quiekend in eine Ecke. Du liegst auf feuchtem Stroh, und es riecht nach Schimmel, nach Rost und nach den Hinterlassenschaften von wer weiß wie vielen Menschen vor dir.
 
@@ -12165,7 +12201,7 @@ In der anderen Ecke der Zelle liegt jemand unter einer Decke und schnarcht. Laut
 [[Ich wecke den schnarchenden Alten]]
 [[Ich rufe nach der Wache]]
 [[Ich sehe mich in der Zelle um|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="679" name="In der Zelle" tags="bgm-nacht kreis-3" position="12575,500" size="100,100">&lt;&lt;bild &quot;zelle&quot; 13&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="679" name="In der Zelle" tags="bgm-nacht kreis-3" position="13825,500" size="100,100">&lt;&lt;bild &quot;zelle&quot; 13&gt;&gt;\
 Du siehst dich in der Zelle um. Die Tür ist aus dickem Eichenholz und mit Eisen beschlagen. Das Schloss ist alt und rostig. Das Stroh am Boden ist feucht und riecht nach allem, nur nicht nach Stroh.&lt;&lt;if not $pip&gt;&gt; In der Ecke schnarcht immer noch der Alte unter seiner Decke.&lt;&lt;/if&gt;&gt;
 
 Draußen auf dem Gang hörst du ab und zu schwere Schritte und das Klappern eines Schlüsselbundes. Ein Wärter.
@@ -12178,7 +12214,7 @@ Draußen auf dem Gang hörst du ab und zu schwere Schritte und das Klappern eine
 [[Ich täusche vor, krank zu sein, und locke die Wache herein]]
 &lt;&lt;if not $charmeVersucht&gt;&gt;[[Ich wickle die Wache um den Finger]]&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $pip is &quot;freund&quot;&gt;&gt;[[Pip zeigt mir den losen Stein]]&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="680" name="Ich rufe nach der Wache" tags="bgm-nacht kreis-3" position="12725,500" size="100,100">&lt;&lt;set $vorwurf to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="680" name="Ich rufe nach der Wache" tags="bgm-nacht kreis-3" position="13975,500" size="100,100">&lt;&lt;set $vorwurf to true&gt;&gt;\
 „Hallo? Wache! Hallo!“
 
 Schritte nähern sich, und im Guckloch erscheinen zwei kleine, missmutige Augen unter einem eisernen Helm.
@@ -12198,7 +12234,7 @@ Er lacht und stapft davon. Du sitzt im Stroh und starrst auf die Tür. Ein Kind.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich muss hier raus|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="681" name="Ich wecke den schnarchenden Alten" tags="bgm-nacht kreis-3" position="12875,500" size="100,100">Du stupst die Decke an. Nichts. Du stupst fester. Die Decke grunzt, dreht sich um und schnarcht weiter. Erst als du sie wegziehst, fährt darunter ein alter Mann hoch, mit einem schneeweißen Bart, einem einzigen Zahn und den wachsten Augen, die du je gesehen hast.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="681" name="Ich wecke den schnarchenden Alten" tags="bgm-nacht kreis-3" position="14125,500" size="100,100">Du stupst die Decke an. Nichts. Du stupst fester. Die Decke grunzt, dreht sich um und schnarcht weiter. Erst als du sie wegziehst, fährt darunter ein alter Mann hoch, mit einem schneeweißen Bart, einem einzigen Zahn und den wachsten Augen, die du je gesehen hast.
 
 &lt;&lt;portrait &quot;pip&quot;&gt;&gt;
 „Hände weg von meiner Decke!“, zischt er. Dann mustert er dich. „Ach, Ihr seid das. Der Neue. Haben Euch heute Nacht hergeschleppt. Ich bin Pip. Der alte Pip, sagen sie. Fünfzig Jahre im Geschäft und erst siebenmal erwischt.“ Er grinst stolz. „Diesmal war&#39;s ein Löffel. Silber, zugegeben. Aber nur einer.“
@@ -12211,7 +12247,7 @@ Er rückt näher und senkt die Stimme.
 [[Ich weiß es nicht]]
 [[Natürlich nicht!]]
 [[Und wenn schon?]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="682" name="Ich weiß es nicht" tags="bgm-nacht kreis-3" position="12350,650" size="100,100">&lt;&lt;set $pip to &quot;freund&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="682" name="Ich weiß es nicht" tags="bgm-nacht kreis-3" position="13600,650" size="100,100">&lt;&lt;set $pip to &quot;freund&quot;&gt;&gt;\
 &lt;&lt;gesinnung 2&gt;&gt;\
 Du sagst ihm die Wahrheit. Dass du dich an nichts erinnerst. Nicht an das Haus, nicht an den Jungen, nicht einmal daran, wer du bist.
 
@@ -12231,7 +12267,7 @@ Er zuckt mit den Schultern.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich noch einmal in der Zelle um|In der Zelle]]
 [[Pip zeigt mir den losen Stein]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="683" name="Natürlich nicht!" tags="bgm-nacht kreis-3" position="12500,650" size="100,100">&lt;&lt;set $pip to &quot;neutral&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="683" name="Natürlich nicht!" tags="bgm-nacht kreis-3" position="13750,650" size="100,100">&lt;&lt;set $pip to &quot;neutral&quot;&gt;&gt;\
 „Natürlich nicht!“, sagst du, ein bisschen zu laut.
 
 Pip hebt eine Augenbraue. „Das sagen sie alle.“ Er legt sich wieder hin und zieht die Decke bis ans Kinn. „Sogar die, die&#39;s waren. Gerade die.“
@@ -12240,7 +12276,7 @@ Kurz darauf schnarcht er wieder. Irgendwie hast du das Gefühl, dass du gerade e
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich in der Zelle um|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="684" name="Und wenn schon?" tags="bgm-nacht kreis-3" position="12650,650" size="100,100">&lt;&lt;set $pip to &quot;kalt&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="684" name="Und wenn schon?" tags="bgm-nacht kreis-3" position="13900,650" size="100,100">&lt;&lt;set $pip to &quot;kalt&quot;&gt;&gt;\
 &lt;&lt;gesinnung -3&gt;&gt;\
 „Und wenn schon?“, sagst du und zuckst mit den Schultern.
 
@@ -12250,7 +12286,7 @@ Pip sieht dich an. Lange. Dann rückt er von dir weg, so weit, wie es in einer k
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich in der Zelle um|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="685" name="Ich durchsuche das Stroh" tags="bgm-nacht kreis-3" position="12800,650" size="100,100">&lt;&lt;set $nagel to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="685" name="Ich durchsuche das Stroh" tags="bgm-nacht kreis-3" position="14050,650" size="100,100">&lt;&lt;set $nagel to true&gt;&gt;\
 Du wühlst dich durch das feuchte Stroh. Es ist eklig. Sehr eklig. Du findest einen Knochen, von dem du nicht wissen willst, von wem er ist, einen alten Schuh ohne Sohle und ein Nest mit drei kleinen Ratten. Ihre Mutter ist nicht begeistert und beißt dich in den Finger.
 
 &lt;&lt;wunde 1 3&gt;&gt;\
@@ -12258,7 +12294,7 @@ Aber dann, ganz unten, ertastest du etwas Hartes. Ein langer, rostiger Nagel, ei
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="686" name="Ich untersuche das Schloss" tags="bgm-nacht kreis-3" position="12950,650" size="100,100">&lt;&lt;if not $nagel&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="686" name="Ich untersuche das Schloss" tags="bgm-nacht kreis-3" position="14200,650" size="100,100">&lt;&lt;if not $nagel&gt;&gt;\
 Du greifst durch das Gitter im Guckloch und tastest nach dem Schloss. Es ist groß, rostig und alt. Ein Kinderspiel, denkst du, und wunderst dich gleichzeitig, woher du das weißt. Nur mit bloßen Fingern wird das nichts. Du brauchst etwas Langes, Dünnes, Hartes.
 
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -12268,7 +12304,7 @@ Du greifst durch das Gitter im Guckloch und tastest nach dem Schloss. Es ist gro
 Du schiebst den krummen Nagel ins Schloss und tastest dich vor. Deine Finger wissen genau, was sie tun. Du weißt es nicht. Es ist ein seltsames Gefühl, wie wenn man einem Fremden beim Arbeiten zusieht.
 
 &lt;&lt;probe &quot;ge&quot; 13 &quot;Das Schloss springt auf&quot; &quot;Der Nagel bricht ab&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="687" name="Das Schloss springt auf" tags="bgm-nacht kreis-3" position="12350,950" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="687" name="Das Schloss springt auf" tags="bgm-nacht kreis-3" position="13600,950" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
 Mit einem leisen Klicken gibt das Schloss nach. Du drückst die Tür vorsichtig auf. Sie knarrt kaum. Vor dir liegt ein langer, dunkler Gang, nur von einer einzigen Fackel am anderen Ende erleuchtet. Darunter, an einem kleinen Tisch, sitzt der Wärter. Sein Kopf ist auf die Brust gesunken, und er schnarcht fast so laut wie Pip.
 
 Am Gürtel des Wärters hängt ein großer Schlüsselbund. Und hinter ihm siehst du eine Tür mit der Aufschrift „Asservaten“.
@@ -12276,28 +12312,28 @@ Am Gürtel des Wärters hängt ein großer Schlüsselbund. Und hinter ihm siehst
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich schleiche mich an ihm vorbei]]
 [[Ich schlage ihn nieder, solange er schläft]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="688" name="Der Nagel bricht ab" tags="bgm-nacht kreis-3" position="12500,950" size="100,100">&lt;&lt;set $nagel to false&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="688" name="Der Nagel bricht ab" tags="bgm-nacht kreis-3" position="13750,950" size="100,100">&lt;&lt;set $nagel to false&gt;&gt;\
 Knack. Der Nagel bricht ab, und die Spitze bleibt im Schloss stecken. Du fluchst leise. Jetzt brauchst du etwas Neues. Vielleicht findest du im Stroh ja noch etwas.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="689" name="Ich schleiche mich an ihm vorbei" tags="bgm-nacht kreis-3" position="12425,1250" size="100,100">Auf Zehenspitzen schleichst du den Gang entlang. Ein Schritt. Noch einer. Der Wärter schnarcht. Du bist fast an ihm vorbei …
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="689" name="Ich schleiche mich an ihm vorbei" tags="bgm-nacht kreis-3" position="13675,1250" size="100,100">Auf Zehenspitzen schleichst du den Gang entlang. Ein Schritt. Noch einer. Der Wärter schnarcht. Du bist fast an ihm vorbei …
 
-&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich bin an ihm vorbei&quot; &quot;Ich stoße gegen einen Eimer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="690" name="Ich bin an ihm vorbei" tags="bgm-nacht kreis-3" position="12575,1400" size="100,100">Du schlüpfst durch die Tür mit der Aufschrift „Asservaten“ und ziehst sie leise hinter dir zu. Draußen schnarcht der Wärter weiter. Er wird morgen eine Menge zu erklären haben.
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich bin an ihm vorbei&quot; &quot;Ich stoße gegen einen Eimer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="690" name="Ich bin an ihm vorbei" tags="bgm-nacht kreis-3" position="13825,1400" size="100,100">Du schlüpfst durch die Tür mit der Aufschrift „Asservaten“ und ziehst sie leise hinter dir zu. Draußen schnarcht der Wärter weiter. Er wird morgen eine Menge zu erklären haben.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="691" name="Ich stoße gegen einen Eimer" tags="bgm-kampf kreis-3" position="12725,1400" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="691" name="Ich stoße gegen einen Eimer" tags="bgm-kampf kreis-3" position="13975,1400" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
 Scheppernd rollt ein Eimer über den Steinboden. Der Wärter fährt hoch, sieht dich und greift nach seinem Schlagstock.
 
 „Na wartet, Ihr kleine Ratte!“
 
 &lt;&lt;portrait &quot;waerter&quot;&gt;&gt;
-&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="692" name="Ich schlage ihn nieder, solange er schläft" tags="bgm-kampf kreis-3" position="12575,1250" size="100,100">&lt;&lt;gesinnung -2&gt;&gt;\
+&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="692" name="Ich schlage ihn nieder, solange er schläft" tags="bgm-kampf kreis-3" position="13825,1250" size="100,100">&lt;&lt;gesinnung -2&gt;&gt;\
 Du schleichst dich von hinten an und holst aus. Der Wärter merkt es im letzten Moment und fährt hoch, aber da hast du schon zugeschlagen.
 
 &lt;&lt;portrait &quot;waerter&quot;&gt;&gt;
-&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="693" name="Ich täusche vor, krank zu sein, und locke die Wache herein" tags="bgm-nacht kreis-3" position="13100,650" size="100,100">Du legst dich ins Stroh, hältst dir den Bauch und stöhnst. Laut. Dann lauter. Dann so laut, dass Pip sich die Decke über den Kopf zieht.
+&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="693" name="Ich täusche vor, krank zu sein, und locke die Wache herein" tags="bgm-nacht kreis-3" position="14350,650" size="100,100">Du legst dich ins Stroh, hältst dir den Bauch und stöhnst. Laut. Dann lauter. Dann so laut, dass Pip sich die Decke über den Kopf zieht.
 
 Endlich klappern Schlüssel. Die Tür geht auf, und der Wärter kommt herein, den Schlagstock in der Hand.
 
@@ -12306,12 +12342,12 @@ Endlich klappern Schlüssel. Die Tür geht auf, und der Wärter kommt herein, de
 Als er sich über dich beugt, springst du auf.
 
 &lt;&lt;portrait &quot;waerter&quot;&gt;&gt;
-&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="694" name="Ich wickle die Wache um den Finger" tags="bgm-nacht kreis-3" position="12650,800" size="100,100">&lt;&lt;set $charmeVersucht to true&gt;&gt;\
+&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="694" name="Ich wickle die Wache um den Finger" tags="bgm-nacht kreis-3" position="13900,800" size="100,100">&lt;&lt;set $charmeVersucht to true&gt;&gt;\
 Du rufst nach dem Wärter, und als er am Guckloch erscheint, setzt du dein charmantestes Lächeln auf. Du fragst ihn nach seinem Namen, nach seiner Familie, nach seinem Tag. Du lobst seinen Helm. Du bittest um einen Schluck Wasser.
 
 &lt;&lt;if $held.negativ is &quot;Lüstling&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Lüstling&#39;&#39; lässt dich ein bisschen zu dick auftragen. Du zwinkerst ihm zu. Zweimal. Der Wärter wird rot.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $held.positiv is &quot;Freundlich&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Stärke &#39;&#39;Freundlich&#39;&#39; hilft dir. Die Probe ist um 2 leichter.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
-&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 11 : 13` &quot;Der Wärter bringt mir Wasser&quot; &quot;Der Wärter lacht mich aus&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="695" name="Der Wärter bringt mir Wasser" tags="bgm-nacht kreis-3" position="12650,950" size="100,100">Der Wärter heißt Bodo. Er hat drei Kinder, eine Frau, die ihn nicht versteht, und einen Rücken, der ihm seit Jahren Ärger macht. Das alles erzählt er dir, während er die Tür aufschließt und dir einen Becher Wasser reicht. Er ist richtig froh, dass ihm mal jemand zuhört.
+&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 11 : 13` &quot;Der Wärter bringt mir Wasser&quot; &quot;Der Wärter lacht mich aus&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="695" name="Der Wärter bringt mir Wasser" tags="bgm-nacht kreis-3" position="13900,950" size="100,100">Der Wärter heißt Bodo. Er hat drei Kinder, eine Frau, die ihn nicht versteht, und einen Rücken, der ihm seit Jahren Ärger macht. Das alles erzählt er dir, während er die Tür aufschließt und dir einen Becher Wasser reicht. Er ist richtig froh, dass ihm mal jemand zuhört.
 
 Während er von seinem Rücken erzählt, hakst du den Schlüsselbund von seinem Gürtel. Er merkt es nicht. Dann sagst du, dass du ganz dringend musst, und er dreht sich höflich zur Wand.
 
@@ -12322,7 +12358,7 @@ Als er sich wieder umdreht, ist die Tür zu. Von außen abgeschlossen. Und du bi
 &lt;&lt;gesinnung -1&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich renne zur Asservatenkammer|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="696" name="Der Wärter lacht mich aus" tags="bgm-nacht kreis-3" position="12800,950" size="100,100">Der Wärter hört dir eine Weile zu. Dann lacht er.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="696" name="Der Wärter lacht mich aus" tags="bgm-nacht kreis-3" position="14050,950" size="100,100">Der Wärter hört dir eine Weile zu. Dann lacht er.
 
 „Netter Versuch. Wisst Ihr, wie viele das schon probiert haben? Ich hab nur einen Rücken, kein Herz.“
 
@@ -12331,7 +12367,7 @@ Er schlägt mit dem Schlagstock gegen das Gitter, so fest, dass du zurückweichs
 &lt;&lt;wunde 1 3&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="697" name="Pip zeigt mir den losen Stein" tags="bgm-nacht kreis-3" position="12800,800" size="100,100">Pip schiebt seine Decke beiseite. Darunter ist ein großer Stein in der Wand, der ein wenig hervorsteht. Gemeinsam ruckelt ihr daran, bis er sich löst. Dahinter liegt ein schmaler, dunkler Gang, gerade groß genug, um hindurchzukriechen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="697" name="Pip zeigt mir den losen Stein" tags="bgm-nacht kreis-3" position="14050,800" size="100,100">Pip schiebt seine Decke beiseite. Darunter ist ein großer Stein in der Wand, der ein wenig hervorsteht. Gemeinsam ruckelt ihr daran, bis er sich löst. Dahinter liegt ein schmaler, dunkler Gang, gerade groß genug, um hindurchzukriechen.
 
 „Viel Glück, Kleines“, flüstert Pip. „Und wenn Ihr den Kerl mit dem roten Anker trefft … grüßt ihn nicht von mir.“
 
@@ -12340,17 +12376,17 @@ Er schiebt den Stein hinter dir wieder zu. Du kriechst durch Staub und Spinnwebe
 &lt;&lt;gesinnung 2&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klettere hindurch|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="698" name="Ich habe den Wärter besiegt" tags="bgm-nacht kreis-3" position="12950,950" size="100,100">Der Wärter liegt bewusstlos am Boden. Du nimmst ihm den Schlüsselbund ab und schleifst ihn in deine Zelle. Dort schließt du ab. Soll er doch mal sehen, wie gemütlich das Stroh ist.&lt;&lt;if $pip is &quot;freund&quot;&gt;&gt; Pip winkt dir durch das Guckloch zu und grinst seinen Zahn an.&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="698" name="Ich habe den Wärter besiegt" tags="bgm-nacht kreis-3" position="14200,950" size="100,100">Der Wärter liegt bewusstlos am Boden. Du nimmst ihm den Schlüsselbund ab und schleifst ihn in deine Zelle. Dort schließt du ab. Soll er doch mal sehen, wie gemütlich das Stroh ist.&lt;&lt;if $pip is &quot;freund&quot;&gt;&gt; Pip winkt dir durch das Guckloch zu und grinst seinen Zahn an.&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;aufstieg&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zur Asservatenkammer|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="699" name="Die Wache hat mich niedergeschlagen" tags="bgm-nacht kreis-3" position="13100,950" size="100,100">Der Schlagstock trifft dich an der Schläfe, und alles wird schwarz. Als du wieder zu dir kommst, liegst du in Ketten. Draußen wird es gerade hell, und irgendwo auf dem Hof hämmert jemand. Es klingt, als würde etwas aus Holz gebaut. Etwas Hohes.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="699" name="Die Wache hat mich niedergeschlagen" tags="bgm-nacht kreis-3" position="14350,950" size="100,100">Der Schlagstock trifft dich an der Schläfe, und alles wird schwarz. Als du wieder zu dir kommst, liegst du in Ketten. Draußen wird es gerade hell, und irgendwo auf dem Hof hämmert jemand. Es klingt, als würde etwas aus Holz gebaut. Etwas Hohes.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="700" name="In der Asservatenkammer" tags="bgm-nacht kreis-3" position="12725,1100" size="100,100">Die Asservatenkammer ist ein langer, niedriger Raum voller Regale. Darin liegen Bündel, Kisten und Säcke, jedes mit einem kleinen Zettel versehen. Alles, was man den Gefangenen abgenommen hat. Messer, Geldbeutel, Stiefel, ein Huhn aus Holz, eine Kirchenglocke. Pip hat nicht gelogen.
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="700" name="In der Asservatenkammer" tags="bgm-nacht kreis-3" position="13975,1100" size="100,100">Die Asservatenkammer ist ein langer, niedriger Raum voller Regale. Darin liegen Bündel, Kisten und Säcke, jedes mit einem kleinen Zettel versehen. Alles, was man den Gefangenen abgenommen hat. Messer, Geldbeutel, Stiefel, ein Huhn aus Holz, eine Kirchenglocke. Pip hat nicht gelogen.
 
 Ganz vorne liegt ein Bündel, das noch ganz neu aussieht. Auf dem Zettel steht nur ein Wort: „Kinderdieb“.
 
@@ -12376,22 +12412,22 @@ In den anderen Regalen liegt noch so einiges. Geldbeutel. Ringe. Eine kleine Fla
 [[Ich stecke ein, was nicht niet- und nagelfest ist]]
 [[Ich nehme nur den Trank und verschwinde]]
 [[Ich nehme nichts, was mir nicht gehört]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="701" name="Ich stecke ein, was nicht niet- und nagelfest ist" tags="bgm-nacht kreis-3" position="12725,1250" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="701" name="Ich stecke ein, was nicht niet- und nagelfest ist" tags="bgm-nacht kreis-3" position="13975,1250" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;\
 &lt;&lt;taler 20&gt;&gt;\
 &lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
 Deine Finger fliegen über die Regale. Ein Geldbeutel hier, ein Ring da, und der Trank sowieso. Als du fertig bist, sind deine Taschen schwer und die Regale ein gutes Stück leerer.
 
 Und da ist es wieder, dieses Gefühl. Du hältst einen goldenen Ring in der Hand und wiegst ihn ab, wie man Beute abwiegt, und plötzlich …
 
-&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="702" name="Ich nehme nur den Trank und verschwinde" tags="bgm-nacht kreis-3" position="12875,1250" size="100,100">&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
+&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="702" name="Ich nehme nur den Trank und verschwinde" tags="bgm-nacht kreis-3" position="14125,1250" size="100,100">&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
 Den Trank kannst du gebrauchen. Den Rest lässt du liegen. Als du nach der Flasche greifst, streifen deine Finger einen goldenen Ring, der daneben liegt. Du hältst inne. Und plötzlich …
 
-&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="703" name="Ich nehme nichts, was mir nicht gehört" tags="bgm-nacht kreis-3" position="13025,1250" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="703" name="Ich nehme nichts, was mir nicht gehört" tags="bgm-nacht kreis-3" position="14275,1250" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
 Du lässt alles liegen. Es gehört dir nicht. Und irgendwie willst du jetzt, gerade jetzt, kein Dieb sein. Nicht nach diesem Zettel.
 
 Als du dich zum Gehen wendest, fällt dein Blick auf einen goldenen Ring im Regal. Nur ein kurzer Blick. Und plötzlich …
 
-&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="704" name="Splitter der Krone" tags="bgm-nacht kreis-3" position="12875,1400" size="100,100">&lt;&lt;splitter &quot;krone&quot;&gt;&gt;Du hältst eine Krone in den Händen. Sie ist schwer und kalt, und du wiegst sie ab, wie man Diebesgut abwiegt. „Gehört alles mir“, sagst du in einen großen, leeren Saal hinein. Niemand widerspricht. Es ist niemand mehr da, der widersprechen könnte.&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="704" name="Splitter der Krone" tags="bgm-nacht kreis-3" position="14125,1400" size="100,100">&lt;&lt;splitter &quot;krone&quot;&gt;&gt;Du hältst eine Krone in den Händen. Sie ist schwer und kalt, und du wiegst sie ab, wie man Diebesgut abwiegt. „Gehört alles mir“, sagst du in einen großen, leeren Saal hinein. Niemand widerspricht. Es ist niemand mehr da, der widersprechen könnte.&lt;&lt;/splitter&gt;&gt;
 
 Du blinzelst. Der Ring liegt im Regal, und du bist in einer Asservatenkammer. Keine Krone, kein Saal. Dein Herz rast.
 
@@ -12401,7 +12437,7 @@ Ganz hinten im Raum entdeckst du ein Gitter im Boden. Darunter rauscht Wasser, u
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige hinab in die Kanäle|In die Kanäle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="705" name="In die Kanäle" tags="bgm-nacht kreis-3" position="12725,1550" size="100,100">&lt;&lt;kapitel 2 &quot;Die Kanäle&quot; &quot;kanal&quot; 7&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="705" name="In die Kanäle" tags="bgm-nacht kreis-3" position="13975,1550" size="100,100">&lt;&lt;kapitel 2 &quot;Die Kanäle&quot; &quot;kanal&quot; 7&gt;&gt;\
 Du kletterst eine rostige Leiter hinunter und landest knöcheltief in etwas, über das du lieber nicht nachdenkst. Die Kanäle unter der Stadt sind ein Gewirr aus gemauerten Gängen, Rinnen und Gewölben. Wasser rauscht, irgendwo tropft es, und der Gestank ist so dicht, dass du ihn fast anfassen kannst. In der Ferne flackert eine einzelne Fackel.
 
 Du musst irgendwie nach oben. Ein Ausgang, ein Gitter, irgendetwas.
@@ -12411,11 +12447,11 @@ Du stehst an einer Gabelung. Von links weht ein schwacher, frischer Luftzug. Von
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge dem Luftzug]]
 [[Ich folge den Kinderstimmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="706" name="Ich folge dem Luftzug" tags="bgm-kampf kreis-3" position="12650,1700" size="100,100">Frische Luft bedeutet einen Ausgang. Du gehst nach links, immer dem Luftzug nach. Der Gang wird enger, und plötzlich hörst du es überall um dich herum. Ein Tappen. Ein Kratzen. Ein Fiepen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="706" name="Ich folge dem Luftzug" tags="bgm-kampf kreis-3" position="13900,1700" size="100,100">Frische Luft bedeutet einen Ausgang. Du gehst nach links, immer dem Luftzug nach. Der Gang wird enger, und plötzlich hörst du es überall um dich herum. Ein Tappen. Ein Kratzen. Ein Fiepen.
 
 Zwei Ratten springen dich aus der Dunkelheit an. Nicht die kleinen aus deiner Zelle. Große. Sehr große.
 
-&lt;&lt;kampf &quot;ratte+ratte&quot; &quot;Ich habe die Ratten verjagt&quot; &quot;Die Ratten haben mich erwischt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="707" name="Ich habe die Ratten verjagt" tags="bgm-nacht kreis-3" position="12500,1850" size="100,100">Die Ratten fliehen quiekend in die Dunkelheit. Du gehst weiter, und tatsächlich: Am Ende des Ganges fällt Licht durch ein Gitter in der Decke. Du hörst Schritte darüber, Stimmen, das Rattern von Karrenrädern. Die Stadt!
+&lt;&lt;kampf &quot;ratte+ratte&quot; &quot;Ich habe die Ratten verjagt&quot; &quot;Die Ratten haben mich erwischt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="707" name="Ich habe die Ratten verjagt" tags="bgm-nacht kreis-3" position="13750,1850" size="100,100">Die Ratten fliehen quiekend in die Dunkelheit. Du gehst weiter, und tatsächlich: Am Ende des Ganges fällt Licht durch ein Gitter in der Decke. Du hörst Schritte darüber, Stimmen, das Rattern von Karrenrädern. Die Stadt!
 
 Doch das Gitter ist verrostet und mit einer dicken Kette verschlossen. Du rüttelst daran. Nichts zu machen.
 
@@ -12423,7 +12459,7 @@ Enttäuscht drehst du um. Bleibt nur der andere Weg.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge den Kinderstimmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="708" name="Ich folge den Kinderstimmen" tags="bgm-nacht kreis-3" position="12800,1700" size="100,100">Die Stimmen werden lauter. Du schleichst um eine Ecke und stehst plötzlich in einem großen, trockenen Gewölbe. Ein kleines Feuer brennt, und um das Feuer sitzen Kinder. Sechs, sieben, vielleicht mehr. Dünn, schmutzig, in Lumpen. Als sie dich sehen, springen sie auf.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="708" name="Ich folge den Kinderstimmen" tags="bgm-nacht kreis-3" position="14050,1700" size="100,100">Die Stimmen werden lauter. Du schleichst um eine Ecke und stehst plötzlich in einem großen, trockenen Gewölbe. Ein kleines Feuer brennt, und um das Feuer sitzen Kinder. Sechs, sieben, vielleicht mehr. Dünn, schmutzig, in Lumpen. Als sie dich sehen, springen sie auf.
 
 Ein Mädchen tritt vor. Es ist vielleicht zwölf, hat rote, wirre Haare und hält einen angespitzten Stock in der Hand, als wäre es ein Schwert.
 
@@ -12433,7 +12469,7 @@ Ein Mädchen tritt vor. Es ist vielleicht zwölf, hat rote, wirre Haare und häl
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich hebe die Hände und erkläre mich]]
 [[Ich ziehe die Dolche]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="709" name="Ich hebe die Hände und erkläre mich" tags="bgm-nacht kreis-3" position="12650,1850" size="100,100">&lt;&lt;set $kanalkinder to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="709" name="Ich hebe die Hände und erkläre mich" tags="bgm-nacht kreis-3" position="13900,1850" size="100,100">&lt;&lt;set $kanalkinder to true&gt;&gt;\
 &lt;&lt;gesinnung 3&gt;&gt;\
 Du hebst langsam die Hände und erzählst ihnen, dass du gerade aus dem Kerker geflohen bist. Dass du nicht von der Wache bist. Dass du nur hier raus willst.
 
@@ -12459,7 +12495,7 @@ Die Kinder sehen sich an. Keines will es sagen. Schließlich flüstert der klein
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zeigt mir den Weg]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="710" name="Ich ziehe die Dolche" tags="bgm-nacht kreis-3" position="12800,1850" size="100,100">&lt;&lt;set $kanalkinder to false&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="710" name="Ich ziehe die Dolche" tags="bgm-nacht kreis-3" position="14050,1850" size="100,100">&lt;&lt;set $kanalkinder to false&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 Du ziehst die beiden Dolche und machst einen Schritt auf sie zu. Mehr braucht es nicht. Die Kinder kreischen und rennen in alle Richtungen davon, in Gänge und Löcher, die du nicht einmal gesehen hast. Das Mädchen mit den roten Haaren ist die Letzte. Bevor sie verschwindet, dreht sie sich noch einmal um und sieht dich an. Nicht ängstlich. Enttäuscht.
 
@@ -12470,7 +12506,7 @@ Ohne die Kinder musst du den Weg allein finden. Du nimmst dir eine Fackel und ge
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe weiter|Das Nest des Rattenkönigs]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="711" name="Zeigt mir den Weg" tags="bgm-nacht kreis-3" position="12650,2000" size="100,100">Fiete führt dich durch die Kanäle, durch Gänge, die so schmal sind, dass ihr euch seitwärts hindurchschieben müsst, über Rinnen und unter tropfenden Bögen hindurch. Die anderen Kinder bleiben zurück. Nur Fiete kommt mit.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="711" name="Zeigt mir den Weg" tags="bgm-nacht kreis-3" position="13900,2000" size="100,100">Fiete führt dich durch die Kanäle, durch Gänge, die so schmal sind, dass ihr euch seitwärts hindurchschieben müsst, über Rinnen und unter tropfenden Bögen hindurch. Die anderen Kinder bleiben zurück. Nur Fiete kommt mit.
 
 „Ich lass doch keinen allein zum Rattenkönig“, sagt sie und reckt das Kinn. „Und außerdem kenn ich seine schwache Stelle. Er hasst Feuer.“
 
@@ -12478,7 +12514,7 @@ Sie hat einen alten Lumpen um ihren Stock gewickelt und in Lampenöl getränkt. 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Das Nest des Rattenkönigs]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="712" name="Das Nest des Rattenkönigs" tags="bgm-kampf kreis-3" position="12800,2000" size="100,100">Der Gang öffnet sich zu einem runden Gewölbe. Der Boden ist bedeckt mit Knochen, Lumpen und glänzendem Kram, den die Ratten aus der ganzen Stadt zusammengetragen haben. Und in der Mitte, auf einem Haufen aus Abfall, sitzt er.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="712" name="Das Nest des Rattenkönigs" tags="bgm-kampf kreis-3" position="14050,2000" size="100,100">Der Gang öffnet sich zu einem runden Gewölbe. Der Boden ist bedeckt mit Knochen, Lumpen und glänzendem Kram, den die Ratten aus der ganzen Stadt zusammengetragen haben. Und in der Mitte, auf einem Haufen aus Abfall, sitzt er.
 
 Der Rattenkönig ist kein König. Es sind drei Ratten, jede so groß wie ein Hund, deren Schwänze sich zu einem einzigen, schrecklichen Knoten verflochten haben. Sie können nicht voneinander weg. Sie müssen zusammen fressen, zusammen schlafen, zusammen kämpfen. Die mittlere trägt eine Krone aus Knochen.
 
@@ -12491,7 +12527,7 @@ Alle drei Köpfe drehen sich gleichzeitig zu dir um. Sechs rote Augen. Drei Mäu
 &lt;&lt;kampf &quot;rattenkoenig&quot; &quot;Ich habe den Rattenkönig besiegt&quot; &quot;Die Ratten haben mich erwischt&quot; &quot;helfer:fiete&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;kampf &quot;rattenkoenig&quot; &quot;Ich habe den Rattenkönig besiegt&quot; &quot;Die Ratten haben mich erwischt&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="713" name="Ich habe den Rattenkönig besiegt" tags="bgm-nacht kreis-3" position="12725,2150" size="100,100">Der Rattenkönig bricht zusammen, alle drei Köpfe auf einmal. Seine Untertanen, Hunderte kleiner Ratten, die die ganze Zeit an den Wänden gelauert haben, fliehen quiekend in alle Richtungen. Dann ist es still.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="713" name="Ich habe den Rattenkönig besiegt" tags="bgm-nacht kreis-3" position="13975,2150" size="100,100">Der Rattenkönig bricht zusammen, alle drei Köpfe auf einmal. Seine Untertanen, Hunderte kleiner Ratten, die die ganze Zeit an den Wänden gelauert haben, fliehen quiekend in alle Richtungen. Dann ist es still.
 
 Im glänzenden Kram auf dem Nest findest du Taler, viele Taler. Die Ratten haben jahrelang alles gesammelt, was in der Stadt in die Gullys gefallen ist.
 
@@ -12514,11 +12550,11 @@ Als du die Leiter hinaufsteigst, glaubst du hinter dir in der Dunkelheit ein Paa
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klettere nach oben|Unter dem Fischmarkt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="714" name="Die Ratten haben mich erwischt" tags="bgm-nacht kreis-3" position="12950,1850" size="100,100">Die Zähne sind überall. An deinen Armen, an deinen Beinen, an deinem Hals. Du gehst zu Boden, und die Dunkelheit kommt, mit vielen kleinen Füßen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="714" name="Die Ratten haben mich erwischt" tags="bgm-nacht kreis-3" position="14200,1850" size="100,100">Die Zähne sind überall. An deinen Armen, an deinen Beinen, an deinem Hals. Du gehst zu Boden, und die Dunkelheit kommt, mit vielen kleinen Füßen.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="715" name="Unter dem Fischmarkt" tags="bgm-stadt kreis-3" position="12725,2300" size="100,100">&lt;&lt;stadtbild 41&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="715" name="Unter dem Fischmarkt" tags="bgm-stadt kreis-3" position="13975,2300" size="100,100">&lt;&lt;stadtbild 41&gt;&gt;\
 Du drückst das Gitter auf und kletterst hinaus. Du stehst in einer schmalen Gasse hinter einem Fischstand, und das Tageslicht ist so hell, dass du die Augen zusammenkneifen musst. Ein Fischhändler starrt dich an. Du starrst zurück. Du bist von oben bis unten mit Kanalschlamm bedeckt und riechst schlimmer als sein ganzer Stand.
 
 „Morgen“, sagst du.
@@ -13472,10 +13508,845 @@ Du hast die Nacht in der Bibliothek der Asche überstanden, $held.name! Zur Belo
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Nach Vantheim, in die Unterstadt|Kapitel 9]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="781" name="Kapitel 9" tags="bgm-nacht kapitel-9" position="10600,350" size="100,100">&lt;&lt;kapitel 9 &quot;Die Unterstadt von Vantheim&quot; &quot;nacht&quot; 102&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="781" name="Kapitel 9" tags="bgm-nacht kapitel-9" position="10975,350" size="100,100">&lt;&lt;kapitel 9 &quot;Die Unterstadt von Vantheim&quot; &quot;nacht&quot; 102&gt;&gt;\
+&lt;&lt;set $k9Klasse to $held.klasse&gt;&gt;\
+&lt;&lt;if $k8Verrat is &quot;mit&quot;&gt;&gt;\
+Der Schlitten fährt drei Tage nach Norden, durch Schnee und dann durch einen langen, dunklen Tunnel im Berg. Als ihr wieder herauskommt, liegt Vantheim vor euch.
+
+Sigwin hält am Ufer eines Kanals. Ein Kahn wartet, mit einem roten Anker am Bug. Zwei Männer heben die Kinder hinein, eins nach dem anderen, wie Säcke. Lina sieht dich dabei an. Sie sagt nichts.
+
+„Hier trennen sich unsere Wege, Majestät.“ Sigwin verneigt sich. „Der Herr sagt, Ihr müsst den letzten Weg selbst finden. Ihr habt ihn immer selbst gefunden.“ Er steigt in den Kahn. Der Kahn gleitet davon, auf ein großes eisernes Tor in einer alten Mauer zu. „Das Kanaltor geht erst um Mitternacht auf“, ruft dir einer der Männer zu und lacht. „Bis dahin wartet die Fracht im Torbecken. Gute Nacht, Herr.“ Dann ist der Kahn hinter einem Gitter verschwunden.
+&lt;&lt;else&gt;&gt;\
+Drei Tage geht es nach Norden, durch Schnee und Wind, dann durch einen langen Tunnel, den irgendein König vor Jahrhunderten in den Berg schlagen ließ. Als ihr herauskommt, liegt Vantheim vor euch.
+&lt;&lt;/if&gt;&gt;
+
+Die Stadt liegt in einem weiten Tal, auf einem Hügel inmitten eines Sees. Weiße Türme, goldene Dächer, ein Palast, so groß wie ein Berg. Und sie ist still. Nicht ruhig. Still. Kein Rauch steigt auf. Über den Dächern hängt ein Schwarm Tauben mitten im Flug, die Flügel ausgebreitet, und rührt sich nicht. Die Fahnen auf den Türmen stehen im Wind, aber es gibt keinen Wind.
+
+Um den Hügel herum flirrt die Luft wie über einem heißen Stein. Eine Mauer, die man nicht sieht, nur ahnt.
+
+Und darunter, am Fuß der stehenden Stadt, zwischen Kanälen, Brücken und Bootsstegen, brennen Laternen. Rauch steigt aus Schornsteinen. Jemand singt. Die Unterstadt lebt.
+
+&lt;&lt;if $ibboDabei&gt;&gt;\
+Ibbo hat aufgehört zu zeichnen. Er steht nur da, die Feder in der Hand, und die Tinte tropft in den Schnee. „Mein Großvater hatte recht“, flüstert er. „Die Zeit steht still. Sie steht wirklich still.“ Er wischt sich über die Augen, unter der Brille. „Und ich dachte immer, er hat das nur so gesagt.“
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;\
+Du siehst zum Palast hinauf, und für einen Atemzug weißt du, welches Fenster zu welchem Zimmer gehört. Das dritte von links, ganz oben, das war … Dann ist das Wissen weg, und es bleibt nur ein Ziehen in der Brust, wie Heimweh.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Hinunter in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="782" name="Die Unterstadt von Vantheim" tags="bgm-stadt kapitel-9" position="10975,500" size="100,100">&lt;&lt;if not $unterstadtBeschrieben&gt;&gt;\
+&lt;&lt;set $unterstadtBeschrieben to true&gt;&gt;\
+&lt;&lt;szene &quot;nacht&quot; 103&gt;&gt;\
+Die Unterstadt ist auf Pfählen gebaut, auf Booten, auf den Resten alter Mauern. Häuser kleben aneinander wie Schwalbennester, Brücken aus Brettern führen kreuz und quer über die Kanäle, und überall hängen Laternen. Es riecht nach Fisch, Rauch und nassem Holz. Schmuggler laden Kisten aus, Kinder fischen mit Stöcken nach Münzen, und niemand sieht nach oben.
+
+Das ist das Seltsamste: Niemand sieht nach oben. Über ihnen steht eine ganze Stadt still, und sie tun, als wäre sie nicht da.
+
+Ein Bootsmann erklärt es dir, als du fragst. „Was da oben ist, gehört dem König. Und was dem König gehört, fasst man nicht an.“ Er spuckt ins Wasser. „Wer die Königstreppe hinaufgeht, kommt nicht wieder. Und wer am Kanaltor zu neugierig ist, schwimmt am nächsten Morgen mit dem Gesicht nach unten.“
+&lt;&lt;else&gt;&gt;\
+Laternen, Kanäle, Brücken. Über allem die stehende Stadt.
+&lt;&lt;/if&gt;&gt;
+Heute flüstern alle dasselbe: &lt;i&gt;Heute Nacht ist Neumond. Um Mitternacht fährt der Kahn des Pfandmeisters durchs Kanaltor.&lt;/i&gt; Was er hinbringt, sagt keiner. Aber alle wissen es.
+&lt;&lt;if $held.gesinnung lte -20&gt;&gt;\
+
+Die Leute machen dir Platz, wenn du vorbeigehst. Hier unten erkennt man seinesgleichen.
+&lt;&lt;elseif $held.gesinnung gte 20 and not $kanalkinderK9&gt;&gt;\
+
+In einer Gasse winkt dir ein Kind zu, ein kleines Mädchen mit einer viel zu großen Mütze. Dann verschwindet es zwischen zwei Häusern.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Pfandhaus zum Goldenen Daumen|Das Pfandhaus zum Goldenen Daumen]]
+[[In die Schmugglerkneipe „Zur ersoffenen Ratte“|Zur ersoffenen Ratte]]
+[[Zur Königstreppe|Der Bettler an der Königstreppe]]
+&lt;&lt;if $held.gesinnung gte 20 and not $kanalkinderK9&gt;&gt;[[Dem Mädchen mit der Mütze nach|Die Kanalkinder von Vantheim]]
+&lt;&lt;elseif $kanalkinder and not $kanalkinderK9&gt;&gt;[[Dreimal an ein Kanalgitter klopfen, wie Fiete es dir gezeigt hat|Die Kanalkinder von Vantheim]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if ($held.kreis is 1 or $held.freiesSpiel) and not $spinniK9&gt;&gt;[[Unter der Brücke leuchtet etwas Rotes|Äpfel unter der Brücke]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $held.klasse is &quot;Krieger&quot; and not $k9Haupt&gt;&gt;[[Zur Kneipe der Alten Garde|Zur Alten Garde]]
+&lt;&lt;elseif $held.klasse is &quot;Magier&quot; and not $k9Haupt&gt;&gt;[[Zum stehenden Uhrturm|Der stehende Uhrturm]]
+&lt;&lt;elseif $held.klasse is &quot;Dieb&quot; and not $k9Haupt&gt;&gt;[[Das Gewölbe des Pfandmeisters ausspähen|Die drei Schreiber]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $k9Haupt or $pfandBund&gt;&gt;[[Es ist fast Mitternacht. Zum Kanaltor|Mitternacht am Kanaltor]]
+&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="783" name="Das Pfandhaus zum Goldenen Daumen" tags="bgm-stadt kapitel-9" position="10600,650" size="100,100">&lt;&lt;portrait &quot;pfandmeister&quot;&gt;&gt;\
+&lt;&lt;if not $pfandhausBesucht&gt;&gt;\
+&lt;&lt;set $pfandhausBesucht to true&gt;&gt;\
+Das Pfandhaus ist das einzige Haus in der Unterstadt aus Stein. Hinter einem Gitter aus Messing stapeln sich Dinge, die Leute einmal geliebt haben: Eheringe, Spieluhren, ein Brautkleid, eine Geige ohne Saiten. Über der Tür hängt ein goldener Daumen.
+
+Hinter dem Tresen sitzt ein dürrer Mann mit einer Lupe im Auge und einem Ring aus Gold am Daumen. Ottokar Pfand. Der Pfandmeister. Drei Schreiber kratzen hinter ihm mit Federn in dicken Büchern.
+
+„Kral?“, sagt er, als du nach dem Namen fragst. Er lächelt dünn. „Kral lässt sich hier nicht mehr blicken. Ob er tot ist oder im Kerker sitzt, weiß keiner, und es kümmert auch keinen. Seine Geschäfte führe jetzt ich.“ Er tippt auf den Tresen. „Ich führe alle Geschäfte hier unten.“
+
+Dann nimmt er eine Münze aus einer Schale. Alt, schwer, aus Gold. Ein Königskopf darauf, mit hoher Stirn und einem schmalen Kinn. Er hält sie neben dein Gesicht und schiebt die Lupe hin und her.
+
+„Hm“, macht er. „Ihr habt ein Gesicht wie Kleingeld, wisst Ihr das? Man hat es schon tausendmal gesehen und weiß nicht mehr, wo.“
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo starrt auf die Münze. Dann auf dich. Dann sehr schnell auf seine Schuhe.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $held.kreis is 3 and not $held.freiesSpiel&gt;&gt;\
+
+Er lässt die Münze sinken und sieht auf deine Hände. „Ihr habt hier schon einmal etwas verpfändet“, sagt er langsam. „Ich vergesse keine Hand. Aber das ist lange her. Sehr lange.“ Er runzelt die Stirn, als hätte er sich verrechnet.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+Ottokar Pfand sieht durch seine Lupe auf. „Ihr schon wieder. Wollt Ihr etwas verpfänden? Euer Gesicht vielleicht? Da hätte ich Verwendung.“
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $held.gesinnung lte -20 and not $pfandAngebot&gt;&gt;\
+&lt;&lt;set $pfandAngebot to true&gt;&gt;\
+
+Er schließt das Gitter und lehnt sich vor. „Ich höre, Ihr seid jemand, der nicht so viele Fragen stellt. Heute Nacht fährt mein Kahn durchs Kanaltor. Die Fracht ist wertvoll, und ich brauche eine Hand, die nicht zittert. Vierzig Taler. Und danach einen Platz an meinem Tisch. Kral hatte auch so einen wie Euch.“
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Ich bin dabei.“|Ein Platz am Tisch des Pfandmeisters]]
+[[„Such dir einen anderen.“|Die Unterstadt von Vantheim]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if $held.klasse is &quot;Dieb&quot; and not $k9Haupt&gt;&gt;[[Die drei Schreiber genauer ansehen|Die drei Schreiber]]
+&lt;&lt;/if&gt;&gt;[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="784" name="Ein Platz am Tisch des Pfandmeisters" tags="bgm-nacht kapitel-9" position="10600,950" size="100,100">&lt;&lt;portrait &quot;pfandmeister&quot;&gt;&gt;\
+&lt;&lt;set $pfandBund to true&gt;&gt;\
+Ottokar Pfand schüttelt dir die Hand. Seine Finger sind kalt und trocken wie Pergament.
+
+„Kurz vor Mitternacht am Steg hinter dem Haus“, sagt er. „Der Kahn kommt aus dem Westen, drei Stück Fracht. Ihr sitzt vorn und seht böse aus. Mehr ist es nicht.“ Er lacht. „Am Kanaltor wartet der Kämmerer. Er nimmt die Fracht, er zahlt, wir fahren zurück. Und dann trinken wir.“
+
+&lt;&lt;if $ibboDabei&gt;&gt;\
+Ibbo hat alles gehört. Er sagt nichts. Aber als ihr hinausgeht, bleibt er einen Schritt weiter hinter dir als sonst.
+&lt;&lt;ibbo -2&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;gesinnung -3&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="785" name="Zur ersoffenen Ratte" tags="bgm-stadt kapitel-9" position="10750,650" size="100,100">&lt;&lt;portrait &quot;wanda&quot;&gt;&gt;\
+&lt;&lt;if not $ratteBesucht&gt;&gt;\
+&lt;&lt;set $ratteBesucht to true&gt;&gt;\
+Die Kneipe ist ein alter Lastkahn, der irgendwann vergessen hat, dass er schwimmen soll. Er liegt schief im Schlamm, und man muss bergauf zum Tresen gehen. Über dem Eingang hängt eine ausgestopfte Ratte mit Taucherhelm.
+
+Hinter dem Tresen steht eine Frau mit Augenklappe und Unterarmen wie ein Schmied. Wanda Kiel. Die Königin der Schmuggler, sagen die Leute. Sie sagt, sie verkauft nur Bier.
+
+„Fremde“, sagt sie, und es klingt wie ein Urteil. „Fremde wollen immer zum Kanaltor. Fragt mich nicht danach. Trinkt was oder geht.“
+&lt;&lt;else&gt;&gt;\
+Wanda wischt mit einem Lappen über den Tresen, der schmutziger ist als der Tresen.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $held.positiv is &quot;Freundlich&quot; and not $rattenschleuse&gt;&gt;\
+&lt;&lt;set $rattenschleuse to true&gt;&gt;\
+
+Du fragst sie nach ihrem Auge, und nach dem Kahn, und nach ihren Kindern, und irgendwann merkt sie, dass du wirklich zuhörst. Sie stellt dir ein Bier hin, das du nicht bestellt hast.
+
+„Ihr seid ein seltsamer Vogel“, sagt sie. „Hier unten fragt keiner, wie&#39;s einem geht.“ Sie beugt sich vor. „Hört zu. Es gibt einen Kanal, den keiner mehr benutzt. Die Rattenschleuse. Sie führt unter der Mauer durch, bis an den inneren Kai hinter dem Kanaltor. Man kommt raus, bevor der Kahn anlegt. Und keiner sieht einen.“ Sie zwinkert mit dem einen Auge. „Hab ich nicht gesagt.“
+&lt;div class=&quot;spielleiter&quot;&gt;Wanda hat dir einen Schleichweg zum Kanaltor verraten. Im Finale bist du vor dem Kahn dort.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;laden &quot;ration:3 fleisch:4 lebenstrank:15&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not $rattenschleuse&gt;&gt;[[Wanda nach einem Weg zum Kanaltor fragen (15 Taler)|Wanda verkauft ein Geheimnis]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $held.negativ is &quot;Lüstling&quot; and not $rubina&gt;&gt;[[In der Ecke lächelt dir eine Dame zu|Eine Dame mit roter Laterne]]
+&lt;&lt;/if&gt;&gt;[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="786" name="Wanda verkauft ein Geheimnis" tags="bgm-stadt kapitel-9" position="10750,950" size="100,100">&lt;&lt;portrait &quot;wanda&quot;&gt;&gt;\
+&lt;&lt;if $held.taler lt 15&gt;&gt;\
+Wanda sieht auf deine Münzen und lacht. „Dafür erzähl ich Euch nicht mal, wie spät es ist.“
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;set _t to -15&gt;&gt;&lt;&lt;taler _t&gt;&gt;\
+&lt;&lt;set $rattenschleuse to true&gt;&gt;\
+Wanda zählt die Münzen zweimal und beißt auf eine. Dann beugt sie sich vor.
+
+„Die Rattenschleuse. Ein alter Kanal, nordöstlich vom Fischmarkt, hinter dem Gitter mit der Ratte drauf. Er führt unter der Mauer durch bis an den inneren Kai. Man kommt raus, bevor der Kahn anlegt.“ Sie lehnt sich zurück. „Und wenn Euch einer fragt: Ihr habt das von einem Fisch.“
+&lt;div class=&quot;spielleiter&quot;&gt;Wanda hat dir einen Schleichweg zum Kanaltor verraten. Im Finale bist du vor dem Kahn dort.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück an den Tresen|Zur ersoffenen Ratte]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="787" name="Eine Dame mit roter Laterne" tags="bgm-nacht kapitel-9" position="10900,950" size="100,100">&lt;&lt;portrait &quot;rubina&quot;&gt;&gt;\
+&lt;&lt;set $rubina to &quot;getroffen&quot;&gt;&gt;\
+In der Ecke sitzt eine Frau in einem Kleid in der Farbe von Kirschen, mit einer kleinen roten Laterne auf dem Tisch. Sie hat schwarze Locken und ein Lächeln, das sie wahrscheinlich vor dem Spiegel geübt hat. Es funktioniert trotzdem.
+
+„Rubina“, sagt sie, als du dich setzt, obwohl du dich gar nicht setzen wolltest. „Ihr seid neu hier. Neue Leute sind so selten. Und so … unverbraucht.“ Sie dreht ein Glas zwischen den Fingern. „Ich wohne gleich über dem Kanal. Mit Blick auf die stehende Stadt. Wollt Ihr sie sehen? Bei Nacht ist sie am schönsten.“
+
+Wanda hinter dem Tresen poliert ein Glas und sieht sehr angestrengt nicht hin.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Mit Rubina gehen|Rubinas Zimmer über dem Kanal]]
+[[Höflich ablehnen|Zur ersoffenen Ratte]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="788" name="Rubinas Zimmer über dem Kanal" tags="bgm-nacht kapitel-9" position="10600,1250" size="100,100">&lt;&lt;portrait &quot;kralsmann&quot;&gt;&gt;\
+&lt;&lt;set $rubina to &quot;falle&quot;&gt;&gt;\
+Das Zimmer ist klein, mit einem großen Fenster, und die stehende Stadt füllt es aus wie ein Gemälde. Rubina zieht dich ans Fenster. „Seht nur.“
+
+Du siehst. Und im Fenster spiegeln sich zwei Männer, die hinter dir aus dem Schrank steigen. Breit, mit Knüppeln, und auf ihren Handrücken ist ein kleiner Anker tätowiert. Krals Leute.
+
+„Es tut mir leid, Süßer“, sagt Rubina und klingt kein bisschen so. „Neue Leute haben immer so volle Taschen.“ Sie setzt sich aufs Bett und schlägt die Beine übereinander. „Dreißig Taler, und die Herren gehen wieder. Sonst gehen sie mit Euch spazieren. In den Kanal.“
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if $held.taler gte 30&gt;&gt;[[Zahlen (30 Taler)|Lösegeld für Rubina]]
+&lt;&lt;/if&gt;&gt;[[Kämpfen|Krals Leute in Rubinas Zimmer]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="789" name="Lösegeld für Rubina" tags="bgm-nacht kapitel-9" position="10600,1700" size="100,100">&lt;&lt;set _t to -30&gt;&gt;&lt;&lt;taler _t&gt;&gt;\
+Du zählst Rubina dreißig Taler in die Hand. Sie gibt einen davon jedem der Männer und steckt den Rest in den Ausschnitt.
+
+„Ihr seid ein Schatz“, sagt sie und gibt dir einen Kuss auf die Wange. „Kommt bald wieder. Mit mehr Geld.“
+
+Die Männer bringen dich höflich zur Tür. Draußen, auf der Brücke, ist dir, als würde die stehende Stadt über dich lachen. Sie lacht nicht. Sie kann nicht. Sie steht ja.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="790" name="Krals Leute in Rubinas Zimmer" tags="bgm-kampf kapitel-9" position="10750,1700" size="100,100">&lt;&lt;set _h to ($ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;)&gt;&gt;\
+Du drehst dich um, bevor der erste Knüppel herunterkommt. Rubina seufzt, als hätte sie das schon zu oft gesehen, und zieht die Füße aufs Bett.
+&lt;&lt;kampf &quot;kralsmann+kralsmann&quot; &quot;Rubinas Männer liegen am Boden&quot; &quot;In den Kanal geworfen&quot; _h &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="791" name="In den Kanal geworfen" tags="bgm-titel kapitel-9" position="10900,1700" size="100,100">Ein Knüppel trifft deinen Hinterkopf. Dann ist da kaltes, schwarzes Wasser, und über dir, verzerrt durch die Wellen, die Laternen der Unterstadt.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="792" name="Rubinas Männer liegen am Boden" tags="bgm-nacht kapitel-9" position="10825,2000" size="100,100">&lt;&lt;set $rubina to &quot;besiegt&quot;&gt;&gt;\
+Der zweite Mann geht durch das Fenster und landet mit einem Platschen im Kanal. Der erste bleibt auf dem Teppich liegen und stöhnt.
+
+Rubina sitzt noch immer auf dem Bett. Sie klatscht dreimal, langsam. „Das hat noch keiner geschafft.“ Sie greift unter das Kissen und wirft dir einen Beutel zu. „Euer Anteil an meinem letzten Fang. Und jetzt raus, bevor ich mich in Euch verliebe. Das wäre schlecht fürs Geschäft.“
+&lt;&lt;taler 12&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+Ibbo steht in der Tür, den Zeichenstift wie einen Dolch erhoben. „Ich habe gar nichts gesehen“, sagt er. „Und ich werde das auch nicht zeichnen.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="793" name="Der Bettler an der Königstreppe" tags="bgm-stille kapitel-9" position="10900,650" size="100,100">&lt;&lt;portrait &quot;matthes&quot;&gt;&gt;\
+&lt;&lt;set $matthesGetroffen to true&gt;&gt;\
+Am Ende der Unterstadt, wo die Häuser aufhören, beginnt eine breite weiße Treppe. Sie führt den Hügel hinauf zur stehenden Stadt. Nach zwanzig Stufen flirrt die Luft. Dahinter liegt Schnee auf den Stufen, der nicht schmilzt und nicht fällt, sondern einfach in der Luft hängt.
+
+Auf der untersten Stufe sitzt ein alter Mann in einer Decke, einen Hut vor sich. Matthes, sagt er, als du ihm eine Münze gibst. Er sitzt hier, seit er denken kann.
+
+„Hinauf wollt Ihr?“ Er schüttelt den Kopf. „Die gehen alle hinauf, die Fremden. Und keiner kommt wieder.“ Er denkt nach. „Einer schon. Vor vielen Jahren, da war ich noch ein Junge. Ein junger Mann kam die Treppe herunter, ganz allein, und hat geweint. Er sah aus wie …“ Matthes sieht dich an, lange. Dann sieht er weg. „Ach, ich bin alt. Ich sehe Gesichter, wo keine sind.“
+
+Er wickelt sich fester in die Decke. „Mein Bruder ist auch fortgegangen. Nicht da hinauf, nach Osten. Ins Alte Land. Er hat geschrieben, es sei wunderschön dort, und er wolle bleiben. Für immer.“ Er lächelt. „Das war der letzte Brief. Ich hoffe, er ist glücklich. Er klang so glücklich.“
+
+Unten am Kanal spielen Kinder. Sie hüpfen auf einem Bein über Pflastersteine und singen dazu einen Abzählreim, so alt, dass keiner mehr weiß, woher er kommt. Matthes summt mit.
+
+&lt;div class=&quot;inschrift&quot;&gt;Zwölf schlug die Uhr in der Königsnacht,
+der König hat gelacht, der König hat gewacht.
+Dreizehn schlug sie, da stand sie still,
+da stand die Stadt, wie der König will.
+Kein Mond am Himmel, kein Hund, der bellt,
+so steht sie noch heut, die stehende Welt.&lt;/div&gt;
+
+„Den singen sie hier, seit es die Unterstadt gibt“, sagt Matthes. „Komisch, nicht? Eine Uhr, die dreizehn schlägt.“
+&lt;&lt;set $reimK9 to true&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo schreibt den Reim in sein Buch. Dann sieht er die Treppe hinauf und sagt leise: „Ein junger Mann, der weinend herunterkommt.“ Er klappt das Buch zu.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;\
+
+Dein Fuß steht schon auf der zweiten Stufe. Du hast nicht gemerkt, dass du losgegangen bist.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="794" name="Die Kanalkinder von Vantheim" tags="bgm-stadt kapitel-9" position="11050,650" size="100,100">&lt;&lt;portrait &quot;motte&quot;&gt;&gt;\
+&lt;&lt;set $kanalkinderK9 to true&gt;&gt;\
+&lt;&lt;if $kanalkinder and $held.gesinnung lt 20&gt;&gt;\
+Du klopfst dreimal an das rostige Gitter über einem Kanal. Eine Weile passiert nichts. Dann hebt sich das Gitter, und ein Mädchen mit einer viel zu großen Mütze sieht dich an. „Wer hat Euch das Klopfen beigebracht?“ Du sagst: Fiete. Das Mädchen grinst. „Dann seid Ihr eine Kanalratte. Kommt rein.“
+
+Unten, auf einem halb versunkenen Boot, sitzen sieben Kinder um eine Kerze. Das Mädchen ist vielleicht elf.
+&lt;&lt;else&gt;&gt;\
+Die Gasse endet an einem Kanal, und auf einem halb versunkenen Boot sitzen sieben Kinder um eine Kerze. Das Mädchen mit der viel zu großen Mütze steht auf. Sie ist vielleicht elf.
+&lt;&lt;/if&gt;&gt;
+„Ich bin Motte“, sagt sie. „Wir haben Euch beobachtet. &lt;&lt;if $pfandBund&gt;&gt;Ihr wart beim Pfandmeister, das hab ich gesehen. Aber Fiete sagt, eine Kanalratte verrät keine Kanalratte. Also verratet uns nicht.“&lt;&lt;else&gt;&gt;Und Ihr seht nicht aus wie einer vom Pfandmeister.“&lt;&lt;/if&gt;&gt; Sie verschränkt die Arme. „Heute Nacht bringt er wieder Kinder ans Tor. Aus dem Westen. Letzten Neumond war&#39;s Kalle, der hat hier mit uns gewohnt. Der ist nicht wiedergekommen.“
+
+Ein Junge mit Sommersprossen schnieft. Motte stößt ihn an, ohne hinzusehen.
+
+„Wir kennen jeden Kanal. Auch die, die unter der Mauer durchgehen. Wenn Ihr den Kahn aufhaltet, sind wir da. Mit Booten. Wir bringen die Kinder weg, bevor einer merkt, dass sie fehlen.“ Sie streckt dir die Hand hin, wie ein Erwachsener. „Abgemacht?“
+
+Du schlägst ein.
+
+&lt;&lt;if $held.klasse is &quot;Magier&quot; and not $reimK9&gt;&gt;\
+Als du gehst, singen sie dir den Abzählreim nach, den hier jedes Kind kennt. Von einer Uhr, die zwölf schlug und dann dreizehn, in einer Nacht ohne Mond.
+&lt;&lt;set $reimK9 to true&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Die Kanalkinder helfen dir im Finale.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="795" name="Äpfel unter der Brücke" tags="bgm-stille kapitel-9" position="11200,650" size="100,100">&lt;&lt;portrait &quot;spinni&quot;&gt;&gt;\
+&lt;&lt;set $spinniK9 to true&gt;&gt;\
+&lt;&lt;run setup.kreis.spinniTreffen($held, &quot;k9-unterstadt&quot;)&gt;&gt;\
+Unter der größten Brücke der Unterstadt ist es so dunkel, dass die Laternen nichts ausrichten. Und mitten in diesem Dunkel steht ein grüner Karren mit roten Rädern, und die Äpfel darauf leuchten. Nicht wie Laternen. Wie Äpfel in der Sonne. Nur dass hier unten nie Sonne war.
+
+„Da seid Ihr ja!“ Spinni sitzt auf einem Fass und baumelt mit den Beinen. „Ich wusste, dass Ihr kommt. Alle kommen irgendwann hierher. Hier ist die Mitte von allem.“
+
+Sie zeigt nach oben, wo zwischen den Brückenbalken ein Stück der stehenden Stadt zu sehen ist. „Da oben stehen sie alle still. Die ganze Stadt. Wie Bäume.“ Sie seufzt. „Nur ohne Äpfel. Und ohne Sonne. Und ohne Vögel, die singen. Das ist kein schönes Stillstehen. Das ist ein trauriges.“ Sie schüttelt den Kopf. „Wer so still steht, sollte wenigstens blühen dürfen.“
+
+&lt;&lt;if setup.kreis.aepfel() gt 0&gt;&gt;\
+Sie mustert dich und lächelt zufrieden. „Ihr habt meinen Apfel gegessen. Man sieht es an den Augen. Sie werden ganz ruhig. Wie ein Teich.“
+&lt;&lt;else&gt;&gt;\
+„Ihr habt ihn noch gar nicht gegessen, oder?“ Sie legt den Kopf schief. „Macht nichts. Manche brauchen länger. Mein Bruder hat auch lange gebraucht.“
+&lt;&lt;/if&gt;&gt;
+Sie legt dir einen Apfel in die Hand. Er ist warm, hier im Dunkel unter der Brücke, und er riecht nach Sommer.
+
+&lt;&lt;gegenstand &quot;spinniapfel&quot;&gt;&gt;
+&lt;&lt;if $ibboDabei&gt;&gt;\
+Ibbo schlägt sein Buch auf, um den Karren zu zeichnen, und hält inne. Auf einer der vorderen Seiten ist er schon. Derselbe Karren, dieselben roten Räder. „Wann hab ich den …“, murmelt er. Spinni lacht leise.
+&lt;&lt;/if&gt;&gt;
+Ein Boot fährt unter der Brücke durch, mit einer Laterne am Bug. Das Licht streift den Karren, und für einen Herzschlag sieht es aus, als wären die Räder in den Schlamm eingewachsen, mit Wurzeln, dick wie Arme. Dann ist das Boot vorbei. Und der Karren auch.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="796" name="Zur Alten Garde" tags="bgm-stadt kapitel-9" position="11350,650" size="100,100">&lt;&lt;portrait &quot;rudger&quot;&gt;&gt;\
+&lt;&lt;if not $gardeBesucht&gt;&gt;\
+&lt;&lt;set $gardeBesucht to true&gt;&gt;\
+&lt;&lt;szene &quot;nacht&quot; 104&gt;&gt;\
+Die Kneipe heißt „Zum Letzten Posten“ und steht dicht an der flirrenden Mauer, so dicht, dass die hintere Wand im Schimmer verschwindet. Drinnen sitzen alte Männer in Röcken aus verblichenem Blau und Gold. Die Knöpfe sind blank geputzt. Die Röcke sind über hundert Jahre alt.
+
+„Die Alte Garde“, sagt der Wirt, als du dich wunderst. „Als die Stadt stehen blieb, war die Torwache draußen. Sie hat gewartet, dass jemand das Tor wieder aufmacht. Dann haben ihre Söhne gewartet. Und deren Söhne.“ Er zuckt mit den Schultern. „Wir warten immer noch.“
+
+Am Kopf des längsten Tisches sitzt ein Mann mit einem weißen Schnurrbart und einer Hand, die aussieht, als könnte sie Hufeisen biegen. Rudger Eisenhand. Hauptmann der Alten Garde, wie sein Vater und dessen Vater.
+
+Er mustert dich: wie du stehst, wo deine Hand liegt, wie du die Tür im Rücken behältst. „Ihr seid ein Soldat“, sagt er. „Setzt Euch.“
+
+Du erzählst ihm vom Kahn, vom Kanaltor, von den Kindern. Sein Gesicht wird hart.
+
+„Krals Leute haben das Torbecken besetzt“, sagt er. „Unser Torbecken. Und wir alten Säcke sitzen hier und trinken.“ Er schlägt auf den Tisch. „Neben dem Kanaltor gibt es das Gardetor. Eine kleine Pforte, nur für die Garde. Sie öffnet sich auf die Parole. Die Parole steht im Regimentslied, so haben es die Alten gemacht, damit sie keiner vergisst.“ Er hebt die Hand. „Aber das Lied singen wir nur für einen von uns. Und einer von uns wird man nur auf eine Art.“
+
+Er stellt den Ellbogen auf den Tisch und streckt dir die Hand hin, den Daumen nach oben.
+
+„Daumenringen. Wie bei der Garde.“
+&lt;&lt;else&gt;&gt;\
+Rudger Eisenhand nickt dir zu. &lt;&lt;if $gardeLied&gt;&gt;„Na, Kamerad? Das Tor wartet.“&lt;&lt;else&gt;&gt;„Noch eine Runde, Fremder?“&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $ibboDabei and not $gardeLied&gt;&gt;\
+Ibbo flüstert: „Ich habe gesehen, wie er eine Walnuss zwischen zwei Fingern geknackt hat. Nur so als Hinweis.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not $gardeLied&gt;&gt;[[Daumenringen mit Rudger|Daumenringen mit Rudger]]
+&lt;&lt;if $gardeVerloren&gt;&gt;[[Eine Runde für die ganze Garde ausgeben (10 Taler)|Eine Runde für die Alte Garde]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;else&gt;&gt;[[Das Regimentslied noch einmal hören|Das Regimentslied der Alten Garde]]
+[[Zum Gardetor|Das Gardetor]]
+&lt;&lt;/if&gt;&gt;[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="797" name="Daumenringen mit Rudger" tags="bgm-stadt kapitel-9" position="11050,950" size="100,100">&lt;&lt;portrait &quot;rudger&quot;&gt;&gt;\
+Die Alte Garde rückt die Stühle zusammen. Jemand schlägt einen Takt auf den Tisch. Rudgers Hand ist trocken und rau wie Baumrinde, und als sich eure Daumen berühren, ist es, als würde man gegen einen Türpfosten drücken.
+
+„Wer den anderen drei Herzschläge lang unten hält“, sagt er. „Los.“
+&lt;&lt;duell &quot;Ich gewinne gegen Rudger&quot; &quot;Ich verliere gegen Rudger&quot; &quot;Rudger&quot; 4&gt;&gt;</tw-passagedata><tw-passagedata pid="798" name="Ich verliere gegen Rudger" tags="bgm-stadt kapitel-9" position="10750,1250" size="100,100">&lt;&lt;portrait &quot;rudger&quot;&gt;&gt;\
+&lt;&lt;set $gardeVerloren to true&gt;&gt;\
+Rudgers Daumen drückt deinen auf den Tisch, als wäre er aus Butter. Die Alte Garde johlt.
+
+„Nicht schlecht“, sagt Rudger und reibt sich das Handgelenk, was nur höflich ist. „Für einen, der nicht bei der Garde war.“ Er sieht dich an. „Versucht es noch mal, wenn Ihr wollt. Oder gebt eine Runde aus. Die Garde ist bestechlich, wenn es um Bier geht.“
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal|Daumenringen mit Rudger]]
+&lt;&lt;if $held.taler gte 10&gt;&gt;[[Eine Runde für die ganze Garde ausgeben (10 Taler)|Eine Runde für die Alte Garde]]
+&lt;&lt;/if&gt;&gt;[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="799" name="Eine Runde für die Alte Garde" tags="bgm-stadt kapitel-9" position="11200,950" size="100,100">&lt;&lt;portrait &quot;rudger&quot;&gt;&gt;\
+&lt;&lt;if $held.taler lt 10&gt;&gt;\
+Du zählst deine Münzen. Es reicht nicht für so viele alte Männer.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Zur Alten Garde]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;set _t to -10&gt;&gt;&lt;&lt;taler _t&gt;&gt;\
+Zwölf Krüge, und zwölf alte Männer, die sie heben. „Auf den Fremden!“, ruft einer, und ein anderer: „Auf das Tor!“, und Rudger sagt nichts, aber er stellt seinen Krug ab und steht auf.
+
+„Wer der Garde einen ausgibt, gehört zur Garde“, sagt er. „So stand es früher in den Regeln. Glaube ich.“ Er räuspert sich.
+&lt;&lt;set $gardeLied to true&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Das Lied hören|Das Regimentslied der Alten Garde]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="800" name="Ich gewinne gegen Rudger" tags="bgm-stadt kapitel-9" position="10900,1250" size="100,100">&lt;&lt;portrait &quot;rudger&quot;&gt;&gt;\
+&lt;&lt;set $gardeLied to true&gt;&gt;\
+Rudgers Daumen liegt unter deinem. Eins. Zwei. Drei. In der Kneipe ist es so still, dass man das Bier schäumen hört.
+
+Dann lacht er, ein Lachen wie ein Fass, das eine Treppe hinunterrollt. „Das hat seit meinem Vater keiner geschafft!“ Er steht auf, und mit ihm stehen alle auf, zwölf alte Männer in blauen Röcken. „Kamerad“, sagt Rudger. „Hört gut zu.“
+&lt;&lt;gesinnung 1&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Das Lied hören|Das Regimentslied der Alten Garde]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="801" name="Das Regimentslied der Alten Garde" tags="bgm-stille kapitel-9" position="11350,950" size="100,100">&lt;&lt;portrait &quot;rudger&quot;&gt;&gt;\
+Sie singen mit brüchigen Stimmen, falsch und laut und mit Tränen in den Augen, und Rudger schlägt mit der Faust den Takt.
+
+&lt;div class=&quot;inschrift&quot;&gt;Treu stand die Garde am Tor in der Nacht,
+Ruhig war die Hand und das Auge auf Wacht,
+Eisern der Schwur, den der König uns gab,
+Unser das Tor, bis zum Tor in das Grab.
+Ewig der König, der Tod ist besiegt!&lt;/div&gt;
+„Das Lied hat die Parole“, sagt Rudger, als sie fertig sind. „Mein Großvater sagte immer: Bei der Garde steht der Beste vorn. In der Schlacht und im Lied.“ Er zwinkert. „Mehr darf ich nicht sagen. Sonst wäre es ja keine Parole.“
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo hat mitgeschrieben. „Ewig der König“, liest er leise vor. „Der Tod ist besiegt.“ Er sieht zu dir. „Ein seltsamer Satz für ein Soldatenlied. Soldaten wissen doch am besten, dass der Tod nicht besiegt wird.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Gardetor|Das Gardetor]]
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="802" name="Das Gardetor" tags="bgm-nacht kapitel-9" position="10600,1100" size="100,100">&lt;&lt;if $gardetorFehler is 0&gt;&gt;\
+&lt;&lt;szene &quot;duester&quot; 105&gt;&gt;\
+&lt;&lt;/if&gt;&gt;\
+Das Gardetor ist eine schmale Pforte aus Eisen in der alten Stadtmauer, gleich neben dem großen Kanaltor. Moos wächst auf den Nieten. In Kopfhöhe ist eine Klappe mit einem Gitter, und darüber, im Stein, sind drei Schießscharten.
+
+Du klopfst. Die Klappe öffnet sich mit einem Quietschen, aber dahinter ist kein Gesicht, nur ein bronzener Trichter, wie das Ohr eines Riesen. Irgendein Mechanismus aus der alten Zeit.
+
+Eine Stimme, die nach Blech klingt, fragt: „Parole?“
+
+&lt;&lt;if $gardetorFehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: „Der Beste steht vorn.“ Lies von jeder Zeile des Regimentslieds nur den Anfang. Nur den allerersten Buchstaben.&lt;/div&gt;
+&lt;&lt;elseif $gardetorFehler is 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Die Parole steckt im Lied, aber nicht in einem seiner Wörter. Denk an das, was Rudger über den Besten gesagt hat.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;raetsel &quot;treue|treu|dietreue&quot; &quot;Das Gardetor öffnet sich&quot; &quot;Falsche Parole am Gardetor&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not $gardeLied&gt;&gt;[[Erst zur Alten Garde|Zur Alten Garde]]
+&lt;&lt;else&gt;&gt;[[Das Lied noch einmal hören|Das Regimentslied der Alten Garde]]
+&lt;&lt;/if&gt;&gt;[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="803" name="Falsche Parole am Gardetor" tags="bgm-nacht kapitel-9" position="11050,1250" size="100,100">&lt;&lt;set $gardetorFehler += 1&gt;&gt;\
+„Falsch“, sagt die Blechstimme, und aus einer der Schießscharten zischt ein Bolzen. Er schrammt dir über die Schulter.
+&lt;&lt;wunde 1 4&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;In den Kanal geworfen&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+Die Klappe schließt sich. Nach einer Weile geht sie wieder auf. Wer immer das gebaut hat, rechnete mit vergesslichen Wachen.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal|Das Gardetor]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="804" name="Das Gardetor öffnet sich" tags="bgm-nacht kapitel-9" position="11200,1250" size="100,100">&lt;&lt;portrait &quot;kralsmann&quot;&gt;&gt;\
+„Treue“, sagt die Blechstimme. Etwas klackt, rasselt, und die Pforte schwingt nach innen auf, als hätte sie hundert Jahre nur auf dieses Wort gewartet.
+
+Hinter dir hörst du Stiefel. Rudger Eisenhand kommt die Gasse herunter, in seinem blauen Rock, ein altes Gardeschwert an der Seite. „Dachte nicht, dass ich das noch erlebe“, sagt er. „Das Tor ist offen. Die Garde geht hinein.“
+
+Hinter der Pforte führt ein Wehrgang an der Innenseite der Mauer entlang, hinunter zum Torbecken. Und auf dem Wehrgang stehen zwei Männer mit Knüppeln und einer Laterne, auf dem Handrücken einen roten Anker. Krals Leute. Sie sehen ziemlich überrascht aus.
+&lt;&lt;set _h to &quot;helfer:rudger&quot; + ($ibboDabei ? &quot;+ibbo&quot; : &quot;&quot;)&gt;&gt;\
+&lt;&lt;kampf &quot;kralsmann+kralsmann&quot; &quot;Der Wehrgang ist frei&quot; &quot;In den Kanal geworfen&quot; _h&gt;&gt;</tw-passagedata><tw-passagedata pid="805" name="Der Wehrgang ist frei" tags="bgm-stille kapitel-9" position="11050,1700" size="100,100">&lt;&lt;set $k9Haupt to &quot;krieger&quot;&gt;&gt;\
+Der zweite Mann fällt über die Brüstung ins Torbecken. Der erste rennt, so schnell er kann, und Rudger sieht ihm nach und streicht sich den Schnurrbart.
+
+Unten im Torbecken liegt das Wasser schwarz und still. Ein Kai aus weißem Stein, ein paar Fässer, Laternen. Dahinter, in der Mauer, ein Bogen, durch den eine Treppe nach oben führt, hinein in den Schimmer. Bis Mitternacht ist noch Zeit.
+
+Rudger lehnt sich an die Brüstung. Er zeigt auf eine verwitterte Tafel in der Mauer, auf der Namen stehen, Reihe um Reihe. „Die Wache aus der Königsnacht“, sagt er. „Jeder Name ein Mann, der nicht hineinkam.“
+
+Ganz unten auf der Tafel ist ein Wappen eingemeißelt. Eine Krone über einem Tor. Du legst die Hand darauf.
+
+&lt;&lt;splitter &quot;garde&quot;&gt;&gt;\
+Ein Hof voller Soldaten in Blau und Gold. Sie stehen in Reihen, so gerade, dass es wehtut, und du gehst an ihnen vorbei, langsam, Mann für Mann. Du bist jung. Du trägst etwas Schweres auf dem Kopf. Vor dem letzten Mann bleibst du stehen, einem Jungen mit einem weißen Flaum auf der Lippe, und du sagst: „Ihr haltet das Tor. Was auch geschieht.“
+
+„Bis zum Tod, Majestät“, sagt der Junge.
+
+Und du lächelst und sagst: „Den Tod lass meine Sorge sein.“
+&lt;&lt;/splitter&gt;&gt;
+
+Rudger sieht dich von der Seite an. „Ihr habt da so eine Art, die Hand auf Steine zu legen“, sagt er. „Mein Großvater hat das auch gemacht. Bei dieser Tafel. Er sagte, er hat den König einmal so gesehen.“
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo hat den Jungen auf der Tafel gefunden, ganz unten. Der Name ist kaum zu lesen. „Eisenhand“, flüstert er. „Wilm Eisenhand.“ Rudger nickt. „Mein Urgroßvater.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Rudger hält den Wehrgang. Wenn der Kahn kommt, steht die Alte Garde hinter dir.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Auf dem Wehrgang auf Mitternacht warten|Mitternacht am Kanaltor]]
+[[Noch einmal zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="806" name="Der stehende Uhrturm" tags="bgm-stille kapitel-9" position="10825,800" size="100,100">&lt;&lt;portrait &quot;quirin&quot;&gt;&gt;\
+&lt;&lt;if not $uhrturmBesucht&gt;&gt;\
+&lt;&lt;set $uhrturmBesucht to true&gt;&gt;\
+&lt;&lt;szene &quot;nacht&quot; 106&gt;&gt;\
+Der Uhrturm steht auf der Mauer selbst, genau dort, wo der Schimmer beginnt. Die untere Hälfte ist in der Unterstadt, mit Moos und Möwendreck. Die obere Hälfte ist in der stehenden Stadt. Das Zifferblatt glänzt, als wäre es gestern poliert worden, und der Hammer des Schlagwerks schwebt in der Luft, mitten im Schlag.
+
+Du spürst es, noch bevor du die Tür aufstößt. Der Turm summt. Nicht in den Ohren, sondern in den Zähnen. Hier ist der Zauber, der die Stadt festhält, dicker als anderswo. Wie ein Knoten in einem Seil.
+
+Drinnen, im Erdgeschoss, ist die Wand zur Mauer hin nicht aus Stein, sondern aus Schimmer. Und aus diesem Schimmer ragt ein Arm. Ein alter Arm in einem Ärmel mit Messingknöpfen, die Hand hält ein Stück Kreide. Der Rest des Mannes steht dahinter, verschwommen, ein Gesicht mit einer Lupe vor dem Auge und offenem Mund, als wollte er etwas rufen.
+
+Die Hand bewegt sich. Ganz, ganz langsam. Die Kreide kratzt über den Stein.
+
+Die ganze Wand ist vollgeschrieben. Hundert Jahre Kreide, ein Buchstabe vielleicht in jeder Stunde. Unter dem Arm hängt ein Schild aus Messing: &lt;i&gt;Meister Quirin, Uhrmacher des Königs.&lt;/i&gt;
+&lt;&lt;else&gt;&gt;\
+Meister Quirins Hand kratzt weiter über den Stein. Seit deinem letzten Besuch ist ein halber Buchstabe dazugekommen.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $ibboDabei and not $uhrturmIbbo&gt;&gt;\
+&lt;&lt;set $uhrturmIbbo to true&gt;&gt;\
+Ibbo hält die Laterne an die Wand und liest. Seine Lippen bewegen sich. „Er schreibt seit hundert Jahren denselben Brief“, sagt er heiser. „Immer wieder von vorn. Damit ihn jemand findet.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Quirins Kreideschrift lesen|Quirins Kreideschrift]]
+[[Zum Gegenwerk unter der Treppe|Das Gegenwerk des Uhrturms]]
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="807" name="Quirins Kreideschrift" tags="bgm-stille kapitel-9" position="10750,1100" size="100,100">&lt;&lt;set $quirinGelesen to true&gt;&gt;\
+Das meiste ist verwischt, übermalt, von Möwen und Feuchtigkeit zerfressen. Aber ein Teil wiederholt sich, immer wieder, in derselben sorgfältigen Uhrmacherschrift:
+
+&lt;div class=&quot;inschrift&quot;&gt;An den, der dies findet.
+Ich habe dem König ein Gegenwerk gebaut, unten im Turm. Wer es auf die Königsnacht stellt, dem erinnert sich die Mauer und lässt ihn ein, für die Dauer eines Atems.
+Vier Scheiben: die Stunde, den Schlag, den Mond, und wer wacht.
+Ich habe die Nacht nicht aufgeschrieben. Man hat es mir verboten.
+Aber die Kinder singen sie noch.&lt;/div&gt;
+&lt;&lt;if $reimK9&gt;&gt;\
+Die Kinder singen sie noch. Der Abzählreim, &lt;&lt;if $matthesGetroffen&gt;&gt;den der alte Matthes an der Königstreppe mitgesummt hat&lt;&lt;else&gt;&gt;den dir die Kanalkinder nachgesungen haben&lt;&lt;/if&gt;&gt;: &lt;i&gt;Zwölf schlug die Uhr in der Königsnacht …&lt;/i&gt;
+&lt;&lt;else&gt;&gt;\
+Die Kinder singen sie noch? Du hast in der Unterstadt Kinder gesehen, die auf einem Bein über Pflastersteine hüpfen und dabei singen. Vielleicht weiß jemand, der lange genug an einem Fleck sitzt, welches Lied das ist.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $held.klasse is &quot;Magier&quot; and not $quirinProbe&gt;&gt;\
+&lt;&lt;set $quirinProbe to true&gt;&gt;\
+
+Du legst die Hand an den Schimmer, ganz nah neben Quirins Arm, und versuchst, den Zauber zu lesen.
+&lt;&lt;probe &quot;in&quot; 12 &quot;Der Zauber im Uhrturm&quot; &quot;Der Zauber bleibt stumm&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Gegenwerk|Das Gegenwerk des Uhrturms]]
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="808" name="Der Zauber im Uhrturm" tags="bgm-stille kapitel-9" position="11350,1250" size="100,100">Der Schimmer fühlt sich an wie Wasser, das zu kalt ist, um zu fließen. Und darin, in den Fäden des Zaubers, findest du eine Spur: einen Abdruck, tausendfach berührt, abgegriffen wie ein Türgriff. Eine kleine Gestalt mit einer Krone. Wer immer das Gegenwerk einst benutzt hat, hat die letzte Scheibe immer auf den König gestellt.
+&lt;&lt;set $quirinTipp to true&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Die vierte Scheibe zeigt „wer wacht“. Der Zauber verrät dir: der König.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Gegenwerk|Das Gegenwerk des Uhrturms]]
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="809" name="Der Zauber bleibt stumm" tags="bgm-stille kapitel-9" position="10600,1400" size="100,100">Der Schimmer ist zu dicht. Deine Finger werden taub, und für einen Augenblick sind deine Fingernägel lang und gelb wie die eines Greises. Du ziehst die Hand schnell zurück. Die Nägel sind wieder deine.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Gegenwerk|Das Gegenwerk des Uhrturms]]
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="810" name="Das Gegenwerk des Uhrturms" tags="bgm-stille kapitel-9" position="10900,1100" size="100,100">Unter der Wendeltreppe steht ein Kasten aus Messing, so groß wie ein Schrank. Zahnräder, Federn, Pendel, alles still. Vorn sind vier Scheiben nebeneinander eingelassen, und jede trägt dieselben sechs Bilder: eine Zwölf, eine Dreizehn, einen vollen Mond, einen leeren Mond, einen Hund und einen kleinen König mit Krone. Über den Scheiben ist eingraviert: &lt;i&gt;STUNDE · SCHLAG · MOND · WER WACHT&lt;/i&gt;.
+
+&lt;&lt;if $uhrFehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: Der Reim erzählt die Königsnacht der Reihe nach. Die Uhr stand auf Zwölf. Was schlug sie, als sie stillstand? Welcher Mond war am Himmel, wenn keiner war? Und wer hat in dieser Nacht gewacht, wenn kein Hund gebellt hat?&lt;/div&gt;
+&lt;&lt;elseif $uhrFehler is 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Jede Scheibe gehört zu einer Zeile im Reim der Kinder. Lies ihn noch einmal.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $reimK9&gt;&gt;\
+&lt;div class=&quot;inschrift&quot;&gt;Zwölf schlug die Uhr in der Königsnacht,
+der König hat gelacht, der König hat gewacht.
+Dreizehn schlug sie, da stand sie still,
+da stand die Stadt, wie der König will.
+Kein Mond am Himmel, kein Hund, der bellt,
+so steht sie noch heut, die stehende Welt.&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+Ohne zu wissen, was in der Königsnacht geschah, kannst du hier nur raten.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;schloss &quot;Zwölf,Dreizehn,Vollmond,Neumond,Hund,König&quot; &quot;Zwölf,Dreizehn,Neumond,König&quot; &quot;Das Gegenwerk läuft an&quot; &quot;Das Gegenwerk schlägt zurück&quot;&gt;&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not $quirinGelesen&gt;&gt;[[Erst die Kreideschrift an der Wand lesen|Quirins Kreideschrift]]
+&lt;&lt;/if&gt;&gt;[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="811" name="Das Gegenwerk schlägt zurück" tags="bgm-stille kapitel-9" position="10750,1400" size="100,100">&lt;&lt;set $uhrFehler += 1&gt;&gt;\
+Die Zahnräder rucken, einmal, und die Zeit schlägt zurück. Für einen Herzschlag bist du alt. Deine Knie knacken, dein Rücken krümmt sich, deine Hände sind fleckig und dünn. Dann ist es vorbei, aber etwas davon bleibt in den Knochen.
+&lt;&lt;wunde 1 4&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Zu Stein geworden&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+Die Scheiben springen zurück auf die Zwölf.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal|Das Gegenwerk des Uhrturms]]
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="812" name="Zu Stein geworden" tags="bgm-titel kapitel-9" position="11200,1700" size="100,100">Die Zeit schlägt noch einmal zurück, und diesmal hört sie nicht auf. Du siehst deine Hände grau werden. Dann siehst du nichts mehr. Irgendwann wird ein Kind vorbeikommen und sich wundern über den Mann aus Stein im Uhrturm.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="813" name="Das Gegenwerk läuft an" tags="bgm-nacht kapitel-9" position="10900,1400" size="100,100">&lt;&lt;portrait &quot;aschenleser&quot;&gt;&gt;\
+Die vierte Scheibe rastet ein, und tief im Kasten beginnt etwas zu ticken. Einmal. Zweimal. Über dir, im stehenden Teil des Turms, fällt der Hammer, den hundert Jahre nichts bewegt hat, und die Glocke schlägt.
+
+Dreizehn.
+
+Der Schimmer in der Wand zieht sich zurück wie ein Vorhang. Meister Quirins Arm sinkt herab, und für einen Augenblick dreht der alte Mann den Kopf und sieht dich an. Sein Mund formt ein Wort. Du hörst es nicht. Dann ist er wieder still, aber er lächelt jetzt.
+
+Hinter ihm führt ein Gang an der Innenseite der Mauer entlang. Du gehst hinein.
+&lt;&lt;set $k9Haupt to &quot;magier&quot;&gt;&gt;\
+
+&lt;&lt;splitter &quot;uhr&quot;&gt;&gt;\
+Ein Balkon, hoch über der Stadt. Unten auf dem Platz stehen tausend Menschen mit Fackeln, und sie sind still. Ein alter Mann in einem grauen Mantel liest vor, aus einer Rolle, und seine Stimme zittert: „… auf dass er jeden Namen trage, den er nahm, und keinen behalte …“
+
+Hinter dir schlägt die Uhr zwölf. Du lachst. Du weißt nicht mehr, warum, aber du lachst, weil du keine Angst hast, du hattest nie Angst, nur vor einer Sache, und die hast du besiegt.
+
+Dann schlägt die Uhr dreizehn. Und dein Lachen bleibt dir im Hals stecken. Für hundert Jahre.
+&lt;&lt;/splitter&gt;&gt;
+
+Am Ende des Ganges, wo er auf das Torbecken hinausführt, steht eine graue Gestalt mit einer Maske ohne Gesicht. Ein Grauer Leser, wie in der Bibliothek der Asche. Einer von Morrows Leuten. Er hat die Glocke gehört. Er hat gewartet.
+&lt;&lt;set _h to ($ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;)&gt;&gt;\
+&lt;&lt;kampf &quot;aschenleser&quot; &quot;Der Gang am Torbecken ist frei&quot; &quot;In den Kanal geworfen&quot; _h &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="814" name="Der Gang am Torbecken ist frei" tags="bgm-stille kapitel-9" position="11350,1700" size="100,100">Der Leser sinkt zusammen, und seine Kutte ist leer, als hätte nie jemand darin gesteckt. Nur die Maske liegt auf dem Stein.
+
+Unten im Torbecken liegt das Wasser schwarz und still. Ein Kai aus weißem Stein, ein paar Fässer, Laternen. Dahinter, in der Mauer, ein Bogen, durch den eine Treppe nach oben führt, hinein in den Schimmer. Bis Mitternacht ist noch Zeit.
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo hält die Maske in der Hand und dreht sie um. Innen ist ein Wort eingebrannt: &lt;i&gt;Diener&lt;/i&gt;. „Diener von wem?“, fragt er. Keiner antwortet.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;\
+
+Du weißt, dass die Uhr gleich wieder still steht. Du weißt nicht, woher du das weißt. Hinter dir hörst du sie: tick. Und dann nichts mehr.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Im Gang auf Mitternacht warten|Mitternacht am Kanaltor]]
+[[Noch einmal zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="815" name="Die drei Schreiber" tags="bgm-stadt kapitel-9" position="10975,800" size="100,100">&lt;&lt;portrait &quot;ilse&quot;&gt;&gt;\
+&lt;&lt;if not $schreiberBeschrieben&gt;&gt;\
+&lt;&lt;set $schreiberBeschrieben to true&gt;&gt;\
+&lt;&lt;szene &quot;nacht&quot; 107&gt;&gt;\
+Vom Dach gegenüber kannst du durch das große Fenster ins Pfandhaus sehen. Ottokar Pfand ist hinten im Gewölbe, aber die Tür dorthin ist aus Eisen und hat kein Schlüsselloch, nur eine kleine runde Mulde. Ein Schlüssel, den man nicht steckt, sondern auflegt.
+
+Und den trägt nicht Pfand selbst. Das hörst du, als er mit einem Schreiber schimpft: „… einer von euch dreien hat ihn, und keiner weiß, wer, nicht mal die anderen beiden! So bestiehlt man mich nicht. Und wer ihn trägt, rührt keinen Tropfen an und stellt sich nicht ans Fenster, wo man ihn sehen kann. Das ist die Regel!“
+
+Drei Schreiber sitzen an drei Pulten. Du siehst ihnen eine Weile zu.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;inschrift&quot;&gt;Gotthelf, der Älteste: Glatze, Halbbrille, eine Feder hinter jedem Ohr. Alle paar Zeilen zieht er eine kleine Flasche aus dem Ärmel und nimmt einen Schluck. Er glaubt, keiner sieht es.
+
+Lupold, der Jüngste: hustet, wird rot, fasst sich alle paar Atemzüge an die Brust, wo etwas unter dem Hemd knistert. Als Gotthelf ihm die Flasche anbietet, schüttelt er den Kopf. Später stellt er sich ans Fenster und sieht seufzend zum Kanal hinunter.
+
+Ilse, die Frau mit dem Dutt: schreibt schneller als die anderen beiden zusammen. Auf ihrem Kleid, über dem Herzen, trägt sie eine große runde Brosche aus Messing. Als Gotthelf ihr die Flasche anbietet, schiebt sie sie weg, ohne aufzusehen. Sie sitzt mit dem Rücken zur Wand.&lt;/div&gt;
+&lt;&lt;if $ratteBesucht&gt;&gt;\
+Wanda in der Kneipe hat dir von Lupold erzählt, als du nach dem Pfandhaus gefragt hast: „Der arme Junge. Trägt seit Wochen einen Brief für meine Tochter mit sich herum und traut sich nicht.“
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $schreiberFehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: Pfands Regel hat zwei Teile: kein Tropfen und nicht ans Fenster. Prüfe jeden Schreiber gegen beide.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+Spät am Abend, lange vor Mitternacht, machen die Schreiber Feierabend und gehen über die Fischbrücke nach Hause. Dort ist es eng. Dort könnte man jemanden anrempeln.
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Gotthelf bestehlen|Ich bestehle den falschen Schreiber][$schreiberWahl to &quot;gotthelf&quot;]]
+[[Lupold bestehlen|Ich bestehle den falschen Schreiber][$schreiberWahl to &quot;lupold&quot;]]
+[[Ilse bestehlen|Auf der Fischbrücke]]
+[[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="816" name="Ich bestehle den falschen Schreiber" tags="bgm-kampf kapitel-9" position="10975,2300" size="100,100">&lt;&lt;portrait &quot;kralsmann&quot;&gt;&gt;\
+&lt;&lt;set $schreiberFehler += 1&gt;&gt;\
+&lt;&lt;if $schreiberWahl is &quot;gotthelf&quot;&gt;&gt;\
+Auf der Fischbrücke rempelst du Gotthelf an, und deine Finger sind schneller als sein Atem. Du ziehst etwas aus seinem Mantel, rund und kalt. Es ist die Flasche. Leer. In der anderen Tasche ist eine zweite Flasche. Auch leer.
+&lt;&lt;else&gt;&gt;\
+Auf der Fischbrücke rempelst du Lupold an, und deine Finger finden das Knistern unter seinem Hemd. Du ziehst es heraus. Es ist ein Brief. &lt;i&gt;An Fräulein Greta Kiel, von einem, der sich nicht traut.&lt;/i&gt; Du hast einen Liebesbrief gestohlen.
+&lt;&lt;/if&gt;&gt;
+Und hinter dir sagt jemand: „Na, was haben wir denn da?“ Ein Mann mit einem roten Anker auf dem Handrücken. Pfand lässt seine Schreiber nach Hause begleiten.
+&lt;&lt;kampf &quot;kralsmann&quot; &quot;Den falschen Schreiber erwischt&quot; &quot;In den Kanal geworfen&quot; &quot;&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="817" name="Den falschen Schreiber erwischt" tags="bgm-stadt kapitel-9" position="10975,2450" size="100,100">Der Mann landet im Kanal, und während er strampelt, verschwindest du in einer Gasse.
+&lt;&lt;if $schreiberWahl is &quot;lupold&quot;&gt;&gt;\
+Den Brief legst du Lupold heimlich auf die Türschwelle. Und weil du gerade dabei bist, schreibst du mit Kreide daneben: &lt;i&gt;Trau dich.&lt;/i&gt;
+&lt;&lt;gesinnung 1&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+Die anderen beiden Schreiber sind noch nicht über die Brücke. Sie haben nichts gemerkt. Noch ist es nicht zu spät.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Die Schreiber noch einmal beobachten|Die drei Schreiber]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="818" name="Auf der Fischbrücke" tags="bgm-nacht kapitel-9" position="11050,1100" size="100,100">&lt;&lt;portrait &quot;ilse&quot;&gt;&gt;\
+Ilse geht als Letzte, mit schnellen, kleinen Schritten, die Hand an der Brosche. Auf der Mitte der Fischbrücke kommt dir ein Karren mit Aalen entgegen, und du lässt dich von ihm gegen sie schieben.
+
+„Verzeihung, gute Frau“, sagst du.
+&lt;&lt;probe &quot;ge&quot; 13 &quot;Die Brosche der Schreiberin&quot; &quot;Ilse schreit&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="819" name="Ilse schreit" tags="bgm-kampf kapitel-9" position="11050,1400" size="100,100">&lt;&lt;portrait &quot;kralsmann&quot;&gt;&gt;\
+Deine Finger sind an der Brosche, als Ilse dein Handgelenk packt, mit einem Griff wie ein Schraubstock. „DIEB!“, schreit sie. Sie hat eine Stimme wie eine Schiffsglocke.
+
+Zwei Männer mit rotem Anker kommen über die Brücke gerannt.
+&lt;&lt;kampf &quot;kralsmann+kralsmann&quot; &quot;Die Brosche liegt auf der Brücke&quot; &quot;In den Kanal geworfen&quot; &quot;&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="820" name="Die Brosche liegt auf der Brücke" tags="bgm-stadt kapitel-9" position="10675,1850" size="100,100">Als der zweite Mann im Kanal landet, ist Ilse fort. Aber auf den Brettern der Brücke, im Licht einer Laterne, liegt ihre Brosche. Abgerissen im Gerangel. Du hebst sie auf.
+&lt;&lt;include &quot;Der Schlüssel in der Brosche&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="821" name="Die Brosche der Schreiberin" tags="bgm-nacht kapitel-9" position="11200,1400" size="100,100">Ilse murmelt etwas über Leute, die nicht geradeaus gehen können, und eilt weiter. Sie merkt nichts. Die Brosche liegt warm in deiner Hand.
+&lt;&lt;include &quot;Der Schlüssel in der Brosche&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="822" name="Der Schlüssel in der Brosche" tags="bgm-nacht kapitel-9" position="10825,1850" size="100,100">&lt;&lt;set $broscheK9 to true&gt;&gt;\
+Sie ist schwerer, als sie aussieht. Auf der Rückseite ist kein Nadelhaken, sondern ein Muster aus Kerben und Buckeln, genau so groß wie die Mulde in der Eisentür.
+&lt;&lt;if $held.klasse is &quot;Dieb&quot;&gt;&gt;\
+Deine Hände kennen so etwas. Sie wissen es, bevor dein Kopf es weiß.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Ins Gewölbe des Pfandmeisters|Das Gewölbe des Pfandmeisters]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="823" name="Das Gewölbe des Pfandmeisters" tags="bgm-stille kapitel-9" position="10975,2000" size="100,100">&lt;&lt;if not $gewoelbeBeschrieben&gt;&gt;\
+&lt;&lt;set $gewoelbeBeschrieben to true&gt;&gt;\
+&lt;&lt;szene &quot;duester&quot; 108&gt;&gt;\
+Pfand schläft über dem Laden. Du hörst ihn schnarchen, als du durch das Fenster im Hof einsteigst. Die Brosche passt in die Mulde, und die Eisentür seufzt und lässt dich ein.
+
+Das Gewölbe ist voller Regale, und in den Regalen liegen die Dinge, die nie jemand abgeholt hat. Hunderte. Ein Holzpferd. Eine Brille. Ein Paar Kinderschuhe. Hinten steht ein Tresor aus schwarzem Eisen, und davor ein Pult mit einem uralten Buch, dick wie ein Brotlaib: das erste Pfandbuch des Goldenen Daumens.
+&lt;&lt;/if&gt;&gt;
+Der Tresor hat vier Scheiben mit kleinen Bildern: eine Krone, ein Ring, eine Geige, eine Spieluhr, ein Brautkleid. Darüber steht in Messing: &lt;i&gt;WAS ZUERST KAM, SCHLIESST ZUERST.&lt;/i&gt;
+
+&lt;div class=&quot;inschrift&quot;&gt;Das Pfandbuch, erste Seite, in einer verblassten, sehr ordentlichen Schrift:
+Im ersten Jahr des Goldenen Daumens.
+Eins: eine Spieluhr, spielt ein Wiegenlied. Ausgelöst.
+Zwei: ein Ring aus Silber, mit einem Kratzer. Ausgelöst.
+Drei: ein Brautkleid, nie getragen. Verfallen.
+Vier: eine Geige ohne Saiten. Verfallen.
+Fünf: eine Krone, ohne Steine. Verpfändet von einem jungen Mann, der weinte. Er sagte, er komme wieder. Nicht ausgelöst.&lt;/div&gt;
+&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;\
+Unter Nummer fünf steht eine Unterschrift. Nur ein Buchstabe: A. Deine Finger zucken, als wüssten sie, wie man ihn schreibt.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $tresorFehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: Nummer eins auf die erste Scheibe, Nummer zwei auf die zweite, und so weiter. Was zuerst ins Pfandbuch kam, schließt zuerst.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;schloss &quot;Krone,Ring,Geige,Spieluhr,Brautkleid&quot; &quot;Spieluhr,Ring,Brautkleid,Geige&quot; &quot;Der Tresor des Pfandmeisters&quot; &quot;Die Nadel im Tresor&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="824" name="Die Nadel im Tresor" tags="bgm-stille kapitel-9" position="10900,2150" size="100,100">&lt;&lt;set $tresorFehler += 1&gt;&gt;\
+Eine Nadel springt aus dem Griff und sticht dir in den Daumen. Natürlich. Ein Goldener Daumen. Der Mann hat Humor.
+&lt;&lt;wunde 1 3&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;In den Kanal geworfen&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+Über dir hört das Schnarchen kurz auf. Dann geht es weiter.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal|Das Gewölbe des Pfandmeisters]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="825" name="Der Tresor des Pfandmeisters" tags="bgm-stille kapitel-9" position="11050,2150" size="100,100">&lt;&lt;set $k9Haupt to &quot;dieb&quot;&gt;&gt;\
+Die Tür des Tresors schwingt lautlos auf. Drinnen liegen Geldsäcke, ein Stapel Schuldscheine, und auf einem Samtkissen ein Siegel aus Bronze, so groß wie eine Hand: ein Tor mit einer Krone darüber. Das Torsiegel. Wer es am Kanaltor zeigt, dem öffnet man.
+&lt;&lt;gegenstand &quot;torsiegel&quot;&gt;&gt;\
+&lt;&lt;taler 20&gt;&gt;\
+Und ganz hinten, in Leinen gewickelt, liegt eine Krone. Schlicht, aus Gold, die Fassungen leer, wo einmal Steine waren. Nummer fünf. Nie ausgelöst.
+
+Du berührst sie nur mit einem Finger.
+
+&lt;&lt;splitter &quot;pfand&quot;&gt;&gt;\
+Ein Tresen, ein Mann mit einer Lupe, jünger als Pfand, aber mit demselben dünnen Lächeln. Du legst die Krone vor ihn hin. Deine Hände zittern, und dein Gesicht ist nass.
+
+„Ich will sie nicht mehr“, sagst du. „Behaltet sie. Bis ich zurückkomme.“
+
+„Und wann kommt Ihr zurück?“, fragt der Mann.
+
+Du drehst dich zur Treppe um, zu der weißen Treppe, die in die stehende Stadt führt. „Immer wieder“, sagst du.
+&lt;&lt;/splitter&gt;&gt;
+
+Die Krone lässt du liegen. Sie ist zu schwer. Sie war immer zu schwer.
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo steht in der Tür und hat alles gesehen. Er sagt nichts. Er nimmt nur den Hut ab, und du weißt nicht, ob vor dir oder vor der Krone.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Mit dem Torsiegel öffnet man dir das Wassertor zum Torbecken.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Mit dem Torsiegel zum Kanaltor|Mitternacht am Kanaltor]]
+[[Noch einmal zurück in die Unterstadt|Die Unterstadt von Vantheim]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="826" name="Mitternacht am Kanaltor" tags="bgm-nacht kapitel-9" position="11125,800" size="100,100">&lt;&lt;if $pfandBund&gt;&gt;\
+&lt;&lt;portrait &quot;pfandmeister&quot;&gt;&gt;\
+Kurz vor Mitternacht. Hinter dem Pfandhaus, am Steg, liegt ein langer, flacher Kahn mit einem roten Anker am Bug. Über der Ladung ist eine Plane gespannt. Ottokar Pfand steht am Ruder und winkt dir.
+
+„Pünktlich“, sagt er. „Das mag ich.“
+&lt;div class=&quot;auswahl&quot;&gt;
+[[In den Kahn steigen|Im Kahn des Pfandmeisters]]
+&lt;&lt;if $k9Haupt&gt;&gt;[[Pfand stehen lassen und auf meinem eigenen Weg zum Torbecken|Der Kahn kommt]]
+&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;goto &quot;Der Kahn kommt&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="827" name="Der Kahn kommt" tags="bgm-nacht kapitel-9" position="11200,1100" size="100,100">&lt;&lt;portrait &quot;kaemmerer&quot;&gt;&gt;\
+&lt;&lt;set $pfandBund to false&gt;&gt;\
+&lt;&lt;if $rattenschleuse&gt;&gt;\
+Die Rattenschleuse ist eng, nass und voller Ratten, die dich mit gelangweilten Augen ansehen. Du watest eine halbe Ewigkeit durch knietiefes Wasser, und dann bist du da: im Torbecken, hinter einem Stapel Fässer, direkt am Kai. Lange vor dem Kahn.&lt;&lt;if $k9Haupt is &quot;krieger&quot;&gt;&gt; Oben auf dem Wehrgang, das weißt du, warten Rudger und die Alte Garde.&lt;&lt;/if&gt;&gt;
+&lt;&lt;elseif $k9Haupt is &quot;krieger&quot;&gt;&gt;\
+Du stehst mit Rudger auf dem Wehrgang über dem Torbecken. Hinter dir, die Treppe hinauf, warten zwölf alte Männer in blauen Röcken, die Schwerter blank geputzt.
+&lt;&lt;elseif $k9Haupt is &quot;magier&quot;&gt;&gt;\
+Du stehst im Dunkel des Ganges, wo er auf das Torbecken hinausführt. Hinter dir tickt nichts mehr.
+&lt;&lt;else&gt;&gt;\
+Am Wassertor zeigst du dem Wächter das Torsiegel. Er wird blass, verneigt sich und lässt dich ein. „Pfands neuer Mann“, murmelt er. Du nickst und gehst an den Kai, als gehöre er dir.
+&lt;&lt;/if&gt;&gt;
+Um Mitternacht hörst du das Ruder. Ein Kahn mit einem roten Anker am Bug gleitet aus der Unterstadt heran, und das große Kanaltor öffnet sich von selbst, ohne Kette, ohne Laut. Ottokar Pfand steht am Ruder, zwei Männer mit Knüppeln sitzen vorn, und unter einer Plane in der Mitte bewegt sich etwas.
+&lt;&lt;if $k8Verrat is &quot;mit&quot;&gt;&gt;\
+Neben dem Kai liegt schon ein zweites Boot. Sigwin steht darin, in seinem grauen Mantel. Die Kinder aus der Bibliothek sitzen zusammengedrängt im Heck. Lina, Mats, Wim und Hanne.
+&lt;&lt;/if&gt;&gt;
+Und aus dem Bogen in der Mauer, die Treppe herunter, kommt ein alter Mann. Er trägt einen Rock aus Samt, wie man ihn vor hundert Jahren bei Hof trug, mit einer Kette aus Silber, und er geht so langsam, als müsse er sich bei jedem Schritt erst daran erinnern, wie man geht. Staub rieselt von seinen Schultern. Der Kämmerer.
+
+Pfand macht den Kahn fest und schlägt die Plane zurück. Darunter sitzen drei Kinder, gefesselt, mit verweinten Gesichtern. Ein Mädchen mit Zöpfen, ein Junge mit einer Mütze, ein ganz Kleines, das am Daumen lutscht.
+
+„Ebba, Lorenz und Fritzi, so heißen sie, glaube ich“, sagt Pfand. „Aus dem Westen, wie bestellt. Gesund, kräftig, alle Zähne.“
+
+„Der Herr wird zufrieden sein“, sagt der Kämmerer. Seine Stimme ist dünn wie Papier.
+&lt;&lt;if $kanalkinderK9&gt;&gt;\
+
+Im Dunkel am anderen Ende des Torbeckens siehst du etwas, das niemand sonst sieht: eine viel zu große Mütze, über den Rand eines Bootes gespäht. Motte hält Wort.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo hockt neben dir und drückt sein Buch an die Brust. „Wenn Ihr kämpft“, flüstert er, „dann kämpft schnell.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Hervortreten|Ich trete aus dem Schatten]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="828" name="Ich trete aus dem Schatten" tags="bgm-kampf kapitel-9" position="11350,1400" size="100,100">&lt;&lt;portrait &quot;pfandmeister&quot;&gt;&gt;\
+„Das wird er nicht“, sagst du.
+
+Pfand fährt herum. Er sieht dich, und dann sieht er, wie der Kämmerer dich ansieht, und er versteht nicht, warum der alte Mann plötzlich die Hand vor den Mund schlägt. Pfand versteht überhaupt sehr wenig. Aber er zieht einen dünnen Degen aus seinem Spazierstock.
+
+„Kein Zeuge verlässt das Torbecken“, sagt er. „Kral hat das so gehalten. Ich halte es auch so.“
+&lt;&lt;if $k8Verrat is &quot;mit&quot;&gt;&gt;\
+
+Sigwin springt aus seinem Boot auf den Kai. „Majestät“, sagt er, und es klingt traurig. „Ihr solltet den Weg selbst finden. Nicht diesen.“ Er zieht sein Messer.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $k9Haupt is &quot;krieger&quot;&gt;&gt;\
+
+Hinter dir dröhnen Stiefel auf der Treppe. „Garde!“, brüllt Rudger. „Zum Tor!“
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $kanalkinderK9&gt;&gt;\
+
+Und vom anderen Ende des Beckens schießen drei Boote heran, voller Kinder mit Stangen und Eimern.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;set _g to &quot;pfandmeister+kralsmann&quot; + ($k8Verrat is &quot;mit&quot; ? &quot;+grauer&quot; : &quot;+kralsmann&quot;)&gt;&gt;\
+&lt;&lt;set _h to &quot;&quot;&gt;&gt;\
+&lt;&lt;if $k9Haupt is &quot;krieger&quot;&gt;&gt;&lt;&lt;set _h to &quot;rudger&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $kanalkinderK9&gt;&gt;&lt;&lt;set _h to (_h ? _h + &quot;+motte&quot; : &quot;motte&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;&lt;&lt;set _h to (_h ? _h + &quot;+ibbo&quot; : &quot;ibbo&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if _h&gt;&gt;&lt;&lt;set _h to &quot;helfer:&quot; + _h&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $rattenschleuse or $k9Haupt is &quot;dieb&quot;&gt;&gt;\
+&lt;&lt;kampf _g &quot;Der Pfandmeister ergibt sich&quot; &quot;Im Torbecken versenkt&quot; _h &quot;anfuehrer:pfandmeister&quot; &quot;anfuehrertot:Der Pfandmeister ergibt sich&quot; &quot;ueberraschung&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;kampf _g &quot;Der Pfandmeister ergibt sich&quot; &quot;Im Torbecken versenkt&quot; _h &quot;anfuehrer:pfandmeister&quot; &quot;anfuehrertot:Der Pfandmeister ergibt sich&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="829" name="Im Torbecken versenkt" tags="bgm-titel kapitel-9" position="10975,1850" size="100,100">Pfands Degen findet seinen Weg zwischen deine Rippen. Du fällst ins Torbecken, und das Wasser ist so kalt, dass es nicht wehtut. Über dir, verschwommen, sieht der Kämmerer zu. Er sieht traurig aus.
+
+„Schon wieder“, sagt er leise. „Schon wieder.“
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="830" name="Im Kahn des Pfandmeisters" tags="bgm-nacht kapitel-9" position="11350,1100" size="100,100">&lt;&lt;portrait &quot;pfandmeister&quot;&gt;&gt;\
+Du sitzt vorn im Kahn, zwischen den beiden Männern mit dem roten Anker, und siehst böse aus. Das ist nicht schwer. Unter der Plane hinter dir weint leise ein Kind.
+
+Das Kanaltor öffnet sich von selbst. Der Kahn gleitet ins Torbecken, an einen Kai aus weißem Stein, und aus einem Bogen in der Mauer kommt ein alter Mann die Treppe herunter, in einem Rock aus Samt, wie man ihn vor hundert Jahren bei Hof trug. Staub rieselt von seinen Schultern. Der Kämmerer.
+
+Pfand schlägt die Plane zurück. Drei Kinder, gefesselt. Ein Mädchen mit Zöpfen, ein Junge mit einer Mütze, ein ganz Kleines, das am Daumen lutscht. „Ebba, Lorenz und Fritzi“, sagt Pfand. „Wie bestellt.“
+&lt;&lt;if $k8Verrat is &quot;mit&quot;&gt;&gt;\
+Neben dem Kai liegt Sigwins Boot. Lina sitzt darin und sieht dich an. Sie sagt wieder nichts.
+&lt;&lt;/if&gt;&gt;
+Der Kämmerer will antworten. Dann sieht er dich. Und er bleibt stehen, als hätte die Zeit ihn wieder eingeholt.
+
+„Majestät“, flüstert er.
+
+Pfand sieht von ihm zu dir und zurück. Sein Lächeln verrutscht.
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo steht am Ufer und hält sich an einem Pfosten fest. Er sieht dich an, und er wartet.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Pfand verraten und die Kinder befreien|Ich wende mich gegen Pfand]]
+[[Die Fracht übergeben|Ich übergebe die Fracht]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="831" name="Ich wende mich gegen Pfand" tags="bgm-kampf kapitel-9" position="10900,1550" size="100,100">&lt;&lt;portrait &quot;pfandmeister&quot;&gt;&gt;\
+Du ziehst deine Waffe, und der erste Mann mit dem roten Anker ist im Wasser, bevor er weiß, was geschieht.
+
+„Ihr …“, sagt Pfand. „Ich habe Euch einen Platz an meinem Tisch gegeben!“
+
+„Ich hatte schon einmal einen Tisch“, sagst du. Du weißt nicht, warum du das sagst.
+&lt;&lt;gesinnung 5&gt;&gt;\
+&lt;&lt;set _h to ($ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;)&gt;&gt;\
+&lt;&lt;kampf &quot;pfandmeister+kralsmann&quot; &quot;Der Pfandmeister ergibt sich&quot; &quot;Im Torbecken versenkt&quot; _h &quot;anfuehrer:pfandmeister&quot; &quot;anfuehrertot:Der Pfandmeister ergibt sich&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="832" name="Ich übergebe die Fracht" tags="bgm-stille kapitel-9" position="11050,1550" size="100,100">&lt;&lt;portrait &quot;kaemmerer&quot;&gt;&gt;\
+&lt;&lt;set $k9Ende to &quot;uebergabe&quot;&gt;&gt;\
+Du hebst das Mädchen mit den Zöpfen aus dem Kahn und stellst es vor den Kämmerer hin. Dann den Jungen. Dann das Kleine, das nicht aufhört, am Daumen zu lutschen. Keins von ihnen weint mehr. Sie sehen dich nur an.
+
+Der Kämmerer verneigt sich, so tief, dass Staub von seinem Rücken rieselt. „Ihr bringt sie selbst“, sagt er. „Wie früher. Wie in den alten Tagen.“
+
+Pfand zählt dir vierzig Taler in die Hand und klopft dir auf die Schulter. „Ich wusste, dass Ihr einer von uns seid.“
+&lt;&lt;taler 40&gt;&gt;\
+&lt;&lt;gesinnung -10&gt;&gt;\
+&lt;&lt;if $k8Verrat is &quot;mit&quot;&gt;&gt;\
+Sigwin führt Lina und die anderen die Treppe hinauf. Lina dreht sich nicht mehr um.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+&lt;&lt;set $ibboDabei to false&gt;&gt;\
+&lt;&lt;ibbo -5&gt;&gt;\
+
+Ibbo steht noch am Ufer. Er schlägt sein Buch auf, reißt eine Seite heraus und legt sie auf den Pfosten. Dann geht er, zurück in die Unterstadt, und sieht sich nicht um.
+
+Auf der Seite bist du. Gezeichnet, wie du am Bug des Kahns sitzt. Darunter steht, in seiner kleinen, krakeligen Schrift: &lt;i&gt;So seid Ihr. Ich zeichne Euch nicht mehr.&lt;/i&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Dem Kämmerer folgen|Der Kämmerer verneigt sich]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="833" name="Der Pfandmeister ergibt sich" tags="bgm-stille kapitel-9" position="11125,1850" size="100,100">&lt;&lt;portrait &quot;pfandmeister&quot;&gt;&gt;\
+&lt;&lt;set $k9Ende to &quot;befreit&quot;&gt;&gt;\
+Pfand liegt auf dem Kai, der Degen im Wasser, die Hände erhoben. Seine Männer sind fort, geschwommen oder gerannt.
+
+„Nehmt alles“, keucht er. Er zieht sich den goldenen Ring vom Daumen und hält ihn dir hin. „Nehmt das Pfandhaus. Nehmt die Unterstadt. Kral wollte sie auch nicht, am Ende. Er hat immer gesagt, wer zu lange hier unten lebt, wird wie die da oben. Er steht still und weiß es nicht.“
+&lt;&lt;taler 25&gt;&gt;\
+&lt;&lt;if $kanalkinderK9&gt;&gt;\
+Mottes Boote liegen schon längsseits. Die Kanalkinder schneiden die Fesseln durch, heben Ebba, Lorenz und Fritzi in ihre Boote und sind fort, bevor einer bis drei zählen kann. Nur Motte bleibt kurz stehen, tippt sich an die viel zu große Mütze und ruft: „Abgemacht ist abgemacht!“
+&lt;&lt;elseif $k9Haupt is &quot;krieger&quot;&gt;&gt;\
+Rudger schneidet die Fesseln durch und nimmt das Kleine auf den Arm, so vorsichtig, als hielte er eine Taube. „Die Garde bringt sie heim“, sagt er. „Das ist das Erste, was die Garde seit hundert Jahren zu tun hat.“
+&lt;&lt;else&gt;&gt;\
+Du schneidest die Fesseln durch. Ebba nimmt die Kleine an die Hand und Lorenz die andere, und du schickst sie mit einer Laterne durch das Wassertor hinaus, zu Wanda in die ersoffene Ratte. Wanda wird schimpfen. Und dann wird sie ihnen Suppe machen.
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $k8Verrat is &quot;mit&quot;&gt;&gt;\
+Sigwin liegt auf dem Kai, und seine Kutte ist leer. Lina klettert aus dem Boot und bleibt vor dir stehen. „Ihr seid doch zurückgekommen“, sagt sie. Dann umarmt sie dich, ganz kurz, und läuft den anderen nach.
+&lt;&lt;gesinnung 5&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zum Kämmerer|Der Kämmerer verneigt sich]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="834" name="Der Kämmerer verneigt sich" tags="bgm-stille kapitel-9" position="11275,1850" size="100,100">&lt;&lt;portrait &quot;kaemmerer&quot;&gt;&gt;\
+&lt;&lt;szene &quot;nacht&quot; 109&gt;&gt;\
+Der Kämmerer hat sich nicht vom Fleck gerührt. Er steht auf der untersten Stufe, die Hände gefaltet, und sieht dich an, wie man jemanden ansieht, auf den man sehr lange gewartet hat.
+
+„Majestät“, sagt er. „Ihr seid zurück.“
+
+Er nimmt die Kette von seinem Hals. Daran hängt ein Schlüssel aus Silber, kalt wie Schnee, mit einem Wappen am Bart: eine Krone über einem Tor.
+
+„Für die Galerie“, sagt er. „Ihr werdet sie sehen wollen. Ihr wolltet sie immer sehen.“
+&lt;&lt;gegenstand &quot;kaemmererschluessel&quot;&gt;&gt;\
+„Der Herr erwartet Euch oben“, sagt er. „Er hat lange gewartet. Wir alle haben lange gewartet.“ Er dreht sich um und steigt die Treppe hinauf, in den Schimmer hinein, und mit jeder Stufe wird er langsamer. Auf der siebten bleibt er stehen, mitten im Schritt, und rührt sich nicht mehr.
+&lt;&lt;if $held.kreis is 3 and not $held.freiesSpiel&gt;&gt;\
+
+Du weißt, wie viele Stufen es sind. Dreihundertdreizehn. Du hast sie gezählt. Nicht in diesem Leben.
+&lt;&lt;elseif $held.kreis is 2 and not $held.freiesSpiel&gt;&gt;\
+
+Die Treppe kommt dir bekannt vor. Nicht wie ein Ort, an dem man war. Wie ein Ort, an den man zurückkehrt.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo tritt neben dich. Er hat sein Buch aufgeschlagen, auf der Seite mit der Münze aus Vantheim, und daneben hat er dich gezeichnet, im Licht der Laternen am Kai. Er hält die Seite hoch, sodass du beides siehst. Dasselbe Kinn. Dieselbe Stirn.
+
+„Ich frage nicht“, sagt er. „Ich komme nur mit. Irgendwer muss doch aufschreiben, wie es ausgeht.“
+&lt;&lt;ibbo 1&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $k9Ende is &quot;uebergabe&quot;&gt;&gt;\
+Oben, hinter dem Schimmer, hörst du die Kinder die Treppe hinaufgehen. Dann hörst du sie nicht mehr.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Die Treppe hinauf, in die stehende Stadt|Ende von Kapitel 9]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="835" name="Ende von Kapitel 9" tags="kapitel-9" position="11125,2000" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;h3&gt;Ende von Kapitel 9&lt;/h3&gt;
+Du hast die Unterstadt von Vantheim hinter dir gelassen, $held.name! Zur Belohnung bekommst du einen Attributpunkt.
+
+&lt;&lt;aufstieg&gt;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;auswahl&quot;&gt;
+[[In die stehende Stadt|Kapitel 10]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="836" name="Kapitel 10" tags="bgm-stille kapitel-10" position="11850,350" size="100,100">&lt;&lt;kapitel 10 &quot;Die stehende Stadt&quot; &quot;morgen&quot; 110&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
-Kapitel 9 ist noch nicht geschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
+Kapitel 10 ist noch nicht geschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
 
 &lt;div class=&quot;aktionen&quot;&gt;
 &lt;&lt;button &quot;Spielstand speichern&quot;&gt;&gt;&lt;&lt;run setup.zeigeSpielstaende()&gt;&gt;&lt;&lt;/button&gt;&gt;

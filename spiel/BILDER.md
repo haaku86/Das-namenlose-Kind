@@ -71,6 +71,17 @@ painted storybook illustration for a dark fairy-tale gamebook, muted earthy pale
 | Graue Leser | scholars in grey cowls with masks of ash and wax, long knives, ink-stained fingers |
 | Wim und Hanne | a shepherd boy of eight with a woollen cap, a miller's daughter of ten with flour on her apron; both scared and tired |
 | Der blasse Junge | a pale, quiet boy of about seven with dark hair falling into his forehead, arms around his knees, calm eyes that seem to have waited for a long time; always half in shadow |
+| Ottokar Pfand, der Pfandmeister | thin dry pawnbroker in his sixties, jeweller's loupe in one eye, thin smile, thinning dark hair combed flat, a heavy gold ring on his thumb, black waistcoat with a watch chain |
+| Wanda Kiel | broad smuggler innkeeper in her forties, black eye patch, forearms like a blacksmith, blue headscarf, dirty rag over her shoulder |
+| Rubina | courtesan in a cherry-red dress, black curls, practised charming smile, a small red lantern beside her |
+| Krals Leute | broad thugs with clubs, red headscarves, a small red anchor tattooed on the back of the hand |
+| Der alte Matthes | very old beggar wrapped in a blanket on the bottom step of a white staircase, grey hood, white beard, gentle cloudy eyes, a hat in front of him |
+| Motte | street girl of about eleven, oversized purple cap falling over her eyes, patched coat, arms crossed like an adult |
+| Rudger Eisenhand | old guard captain with a big white moustache, faded blue-and-gold uniform coat with polished buttons, blue helmet, hands that could bend horseshoes |
+| Meister Quirin | old royal clockmaker frozen halfway inside a shimmering wall, only one arm with brass buttons sticking out, holding chalk; the face behind blurred, a loupe in front of one eye, mouth open as if calling |
+| Ilse | quick scribe in her forties, hair in a tight bun, spectacles, dark dress with a large round brass brooch over the heart |
+| Der Kämmerer | ancient courtier in a dusty velvet coat a hundred years out of fashion, silver chain with a key, white hair and beard, moving very slowly, dust trickling from his shoulders |
+| Ebba, Lorenz und Fritzi | a girl with braids, a boy with a cap, a tiny child sucking its thumb; tied up, frightened |
 
 ---
 
@@ -248,13 +259,32 @@ Porträts: `portrait-brack`, `portrait-grauer`, `portrait-vogt` (alle siehe Figu
 
 Porträts: `portrait-hedwig`, `portrait-bertolt`, `portrait-anselm`, `portrait-benno`, `portrait-veit`, `portrait-aschenleser` (alle siehe Figurenbögen), `portrait-aschenhund` (a huge hound made of moving grey ash like fur, glowing ember eyes, sparks when it breathes, cracks with orange light). Gegner `aschenleser`, `aschenhund` und `veit` nutzen dieselben Porträts. Sigwin und Spinni haben schon Porträts.
 
+
+---
+
+## Kapitel 9: Die Unterstadt von Vantheim
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-die-unterstadt-von-vantheim.webp` | Kapitel 9 | siehe Tabelle Kapitel 8. Dazu im Text: a white city on a hill in a lake, frozen in time, pigeons hanging motionless mid-flight, flags blowing without wind, the air shimmering around the hill like over hot stone |
+| `szene-nacht-103.webp` | „Die Unterstadt von Vantheim“ | a town on stilts and boats at the foot of a frozen white city at night, plank bridges criss-crossing canals, countless lanterns, smugglers unloading crates, children fishing for coins, nobody looking up |
+| `szene-nacht-104.webp` | „Zur Alten Garde“ | a tavern built against a shimmering invisible wall, the back wall fading into the shimmer, old men in faded blue-and-gold uniforms with polished buttons at a long table, one big man with a white moustache offering his thumb for thumb wrestling |
+| `szene-duester-105.webp` | „Das Gardetor“ | a narrow iron postern with moss on its rivets in an old city wall next to a huge canal gate, a small hatch with a bronze speaking trumpet, three arrow slits above |
+| `szene-nacht-106.webp` | „Der stehende Uhrturm“ | a clock tower standing half inside a shimmering wall, the lower half mossy and dirty, the upper half gleaming as if polished yesterday, the bell hammer frozen mid-strike; inside an old arm sticking out of the shimmer, writing with chalk on a wall full of writing |
+| `szene-nacht-107.webp` | „Die drei Schreiber“ | view from a rooftop through a large window into a stone pawnshop at night, three scribes at three desks, a thin man with a loupe in the background before an iron door |
+| `szene-duester-108.webp` | „Das Gewölbe des Pfandmeisters“ | a vault full of shelves with unclaimed pawned things, a wooden horse, spectacles, children's shoes, a black iron safe with four picture dials, an ancient ledger thick as a loaf of bread on a lectern |
+| `szene-nacht-109.webp` | „Der Kämmerer verneigt sich“ | a white stone quay in a dark canal basin at midnight, a flat barge with a red anchor, an ancient courtier in dusty velvet bowing deeply on the lowest step of a staircase leading up into a shimmering wall, a hooded figure seen from behind |
+| `kopf-die-stehende-stadt.webp` | Kapitel 10 (Kopf steht schon) | an empty white palace city frozen in time in morning light, people standing still in the streets mid-step, pigeons hanging in the air, dust in a sunbeam that does not move |
+
+Porträts: `portrait-pfandmeister`, `portrait-wanda`, `portrait-rubina`, `portrait-kralsmann`, `portrait-matthes`, `portrait-motte`, `portrait-rudger`, `portrait-quirin`, `portrait-ilse`, `portrait-kaemmerer` (alle siehe Figurenbögen). Gegner `kralsmann` und `pfandmeister` nutzen dieselben Porträts. Im Uhrturm kämpft ein Grauer Leser (`portrait-aschenleser`), im Verrat-Zweig Sigwin (`portrait-grauer`).
+
 ---
 
 ## Nebenquest Spinni Immerfroh (alle Kreise)
 
 | Datei | Wo | Prompt |
 |---|---|---|
-| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“; Kap. 7 „Der Apfelbaum im Lager“; Kap. 8 „Ein Apfelbaum im Schnee“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
+| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“; Kap. 7 „Der Apfelbaum im Lager“; Kap. 8 „Ein Apfelbaum im Schnee“; Kap. 9 „Äpfel unter der Brücke“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
 | `gegenstand-spinniapfel.webp` (optional, 1:1) | Apfel-Ereignis | a single perfect glossy red apple on dark cloth, warm light, a tiny green leaf on the stem, almost too perfect |
 
 Weitere Bilder (Alter Land, Obstgarten mit Gesichtern in der Rinde, Bonusende „Der Apfelbaum“) kommen mit den Kapiteln dazu.

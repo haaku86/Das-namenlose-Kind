@@ -95,7 +95,7 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 6. **Der Fluss und die MS Nini**: Lahngbard, Atempause mit Humor, Würfelspiel an Bord, Flusspiraten. Steht schon (siehe Abschnitt 17).
 7. **Die Grenzfeste Graufels**: Belagerung; verteidigen oder verraten. **Drei gleichwertige Hauptaufgaben, eine pro Klasse** (Wunsch des Nutzers, mehr Wiederspielwert). Steht schon (siehe Abschnitt 18).
 8. **Die Bibliothek der Asche**: verbrannter Gelehrtenturm, Rätsel, Morrows Briefe. Schwerpunkt Magier, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe. Steht schon (siehe Abschnitt 19).
-9. **Die Unterstadt von Vantheim**: Schmuggler, Diebe, Krals Netz. Schwerpunkt Dieb, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe.
+9. **Die Unterstadt von Vantheim**: Schmuggler, Diebe, Krals Netz. Schwerpunkt Dieb, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe. Steht schon (siehe Abschnitt 20).
 
 Ab Kapitel 7 gilt: gemeinsamer Rahmen (Ankunft, Nebenaufgaben, Finale), dazwischen je eine eigene Hauptaufgabe für Krieger, Magier und Dieb. Da jeder Kreis die Klasse festlegt, erlebt man pro Kreis einen anderen Weg.
 
@@ -396,7 +396,7 @@ Immer schön **und** seltsam. Der Spieler soll nie sicher sein, was mit ihr los 
 
 | Kreis | 1. Begegnung | 2. Begegnung |
 |---|---|---|
-| 1 | Kap. 6, am Flussanleger: Sie stellt sich vor (**eingebaut:** „Ein Karren ohne Pferd“) | Kap. 9, Unterstadt von Vantheim |
+| 1 | Kap. 6, am Flussanleger: Sie stellt sich vor (**eingebaut:** „Ein Karren ohne Pferd“) | Kap. 9, Unterstadt von Vantheim (**eingebaut:** „Äpfel unter der Brücke“, auch im freien Spiel) |
 | 2 | Kap. 6, nachts an Deck der MS Nini (**eingebaut:** „Eine Frau an der Reling“) | Kap. 7, im Lager vor Graufels (**eingebaut:** „Der Apfelbaum im Lager“) |
 | 3 | Kap. 8, in der Bibliothek der Asche (**eingebaut:** „Ein Apfelbaum im Schnee“) | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. |
 
@@ -597,3 +597,75 @@ Zwei Tagesreisen nördlich von Graufels, über einen verschneiten Pass. Unter ei
 - Morrow lässt den Helden ausdrücklich ziehen, „was immer er tut“.
 - Der blasse Junge ist aufgetaucht und wieder verschwunden.
 - Benno und Anselm bauen die Bibliothek neu auf, Hedwigs Bücher als Grundstock.
+
+
+## 20. Kapitel 9: Die Unterstadt von Vantheim (geschrieben)
+
+Vantheim liegt auf einem Hügel in einem See und **steht still**: Tauben hängen mitten im Flug, Fahnen wehen ohne Wind, um den Hügel flirrt eine unsichtbare Mauer. Am Fuß der stehenden Stadt lebt die **Unterstadt** auf Pfählen und Booten, und niemand sieht nach oben. Heute Nacht ist Neumond: Um Mitternacht fährt der Kahn des Pfandmeisters mit Kindern aus dem Westen durchs **Kanaltor** ins Torbecken, wo der Kämmerer sie übernimmt.
+
+**Aufbau:** gemeinsamer Rahmen (Unterstadt als Hub, Pfandhaus, Kneipe, Königstreppe), drei Klassenwege ins Torbecken, gemeinsames Finale am inneren Kai.
+
+**Figuren**
+- **Ottokar Pfand, der Pfandmeister**: Krals Nachfolger, Lupe im Auge, goldener Ring am Daumen. Hält eine alte Vantheim-Münze neben das Gesicht des Helden („Ein Gesicht wie Kleingeld“). Kreis 3: „Ihr habt hier schon einmal etwas verpfändet.“ Kral selbst „lässt sich nicht mehr blicken“ (bewusst offen, er kann in Kap. 3 sterben).
+- **Wanda Kiel**: Wirtin der „Ersoffenen Ratte“ (ein schiefer Lastkahn), Augenklappe, Königin der Schmuggler. Ihre Tochter heißt Greta.
+- **Rubina**: Kurtisane mit roter Laterne, lockt Lüstlinge in eine Falle von Krals Leuten.
+- **Der alte Matthes**: Bettler an der Königstreppe. Sah als Junge einen jungen Mann weinend die Treppe herunterkommen, „er sah aus wie …“. Sein Bruder ging ins Alte Land und „wollte bleiben, für immer“ (Spinni-Hinweis). Kennt den Abzählreim.
+- **Motte**: Anführerin der Kanalkinder, etwa 11, viel zu große Mütze. Ein Junge namens Kalle ist letzten Neumond verschwunden.
+- **Rudger Eisenhand**: Hauptmann der Alten Garde. Die Torwache stand in der Königsnacht draußen und wartet seitdem, Vater für Sohn. Sein Urgroßvater Wilm steht auf der Tafel der Wache.
+- **Meister Quirin**: Uhrmacher des Königs, halb in der Zeitmauer erstarrt. Sein Arm ragt heraus und schreibt seit hundert Jahren mit Kreide denselben Brief.
+- **Die drei Schreiber** des Pfandmeisters: Gotthelf (trinkt heimlich), Lupold (trägt einen Liebesbrief an Wandas Tochter), Ilse (Brosche über dem Herzen, trinkt nie).
+- **Der Kämmerer**: alter Höfling in hundert Jahre altem Samt, bewegt sich, als müsse er sich ans Gehen erinnern. Morrows Mann am Kai. Erkennt den Helden: „Majestät. Ihr seid zurück.“
+- **Ebba, Lorenz und Fritzi**: die Kinder aus dem Westen im Kahn.
+
+**Rahmen**
+1. **Ankunft:** Blick auf die stehende Stadt. Kreis 2+: Der Held weiß kurz, welches Fenster zu welchem Zimmer gehört. Ibbo: „Mein Großvater hatte recht.“
+2. **Unterstadt (Hub):** Pfandhaus, Kneipe, Königstreppe, Klassenweg; Böse (≤ −20) bekommen Platz gemacht, Gute (≥ 20) sehen Motte winken.
+3. **Pfandhaus zum Goldenen Daumen:** Münzvergleich (Twist), Böse bekommen Pfands Angebot.
+4. **Zur ersoffenen Ratte:** Laden, Freundlich erfährt die **Rattenschleuse** umsonst, sonst für 15 Taler.
+5. **Königstreppe:** Matthes, sein Bruder im Alten Land, der Abzählreim:
+   „Zwölf schlug die Uhr in der Königsnacht, / der König hat gelacht, der König hat gewacht. / Dreizehn schlug sie, da stand sie still, / da stand die Stadt, wie der König will. / Kein Mond am Himmel, kein Hund, der bellt, / so steht sie noch heut, die stehende Welt.“
+
+**Krieger: Die Alte Garde und das Gardetor**
+- In der Kneipe „Zum Letzten Posten“ muss man Rudger beim **Daumenringen** schlagen (`<<duell>>`, jetzt mit Name und Stärke: Rudger W6+4). Wer verliert, kann es nochmal versuchen oder der Garde eine Runde ausgeben (10 Taler).
+- **Regimentslied** mit Akrostichon: „**T**reu stand die Garde … / **R**uhig war die Hand … / **E**isern der Schwur … / **U**nser das Tor … / **E**wig der König, der Tod ist besiegt!“ Rudgers Hinweis: „Bei der Garde steht der Beste vorn. In der Schlacht und im Lied.“
+- Am Gardetor fragt ein bronzener Trichter nach der Parole: **Treue** (Rätselfeld). Falsch: Bolzen, 1W4 LP, Tipps nach einem und zwei Fehlern.
+- Dahinter zwei von Krals Leuten auf dem Wehrgang (Kampf, Helfer Rudger). Splitter `garde`. Im Finale steht die Alte Garde hinter dem Helden.
+
+**Magier: Der stehende Uhrturm**
+- Der Turm steht halb in der Zeitmauer. Quirins Kreideschrift: Ein **Gegenwerk** öffnet die Mauer für einen Atemzug, wenn man es auf die Königsnacht stellt. „Vier Scheiben: die Stunde, den Schlag, den Mond, und wer wacht … Die Kinder singen sie noch.“
+- Den Reim gibt es bei Matthes oder (für Magier) bei den Kanalkindern. Intellekt 12 am Schimmer verrät die vierte Scheibe.
+- **Rätsel (`<<schloss>>`):** Symbole Zwölf, Dreizehn, Vollmond, Neumond, Hund, König. Lösung **Zwölf, Dreizehn, Neumond, König**. Falsch: Die Zeit schlägt zurück, 1W4 LP, Tipps nach einem und zwei Fehlern.
+- Die Glocke schlägt dreizehn, Quirin dreht den Kopf und lächelt. Splitter `uhr`. Im Gang wartet ein Grauer Leser (Kampf).
+
+**Dieb: Die drei Schreiber und der Tresor**
+- Pfands Gewölbe öffnet ein Auflegeschlüssel, den einer der drei Schreiber trägt. Pfands Regel: „Wer ihn trägt, rührt keinen Tropfen an und stellt sich nicht ans Fenster.“ Gotthelf trinkt, Lupold steht am Fenster (und knistert verdächtig: ein Liebesbrief, Wanda bestätigt es), also **Ilse**.
+- Falscher Schreiber: Kampf gegen einen von Krals Leuten, danach neuer Versuch (Lupolds Brief bringt man zurück, „Trau dich“, Gesinnung +1). Tipp nach zwei Fehlern.
+- Ilse auf der Fischbrücke bestehlen: Geschick 13, sonst schreit sie und es gibt einen Kampf, die Brosche fällt trotzdem ab.
+- **Rätsel (`<<schloss>>`):** Tresor „Was zuerst kam, schließt zuerst“, das erste Pfandbuch listet Spieluhr, Ring, Brautkleid, Geige und als fünftes eine **Krone ohne Steine**, „verpfändet von einem jungen Mann, der weinte … Nicht ausgelöst“. Lösung **Spieluhr, Ring, Brautkleid, Geige**. Falsch: Nadel, 1W3 LP. Kreis 2+: Unterschrift „A.“
+- Belohnung: **Torsiegel** (öffnet das Wassertor, Überraschung im Finale), 20 Taler, Splitter `pfand`. Die Krone bleibt liegen: „Sie war immer zu schwer.“
+
+**Nebenaufgaben und Eigenschaften**
+- **Rattenschleuse** (Wanda, Freundlich umsonst): Der Held ist vor dem Kahn am Kai, Überraschung im Endkampf.
+- **Kanalkinder** (Gesinnung ≥ 20, oder Kreis 3 mit `$kanalkinder` aus Kap. 2 des Kreises: dreimal ans Gitter klopfen, „wie Fiete es dir gezeigt hat“): Motte hilft im Endkampf und bringt die Kinder in Sicherheit.
+- **Lüstling: Rubina.** Zimmer über dem Kanal, zwei von Krals Leuten im Schrank: 30 Taler Lösegeld oder Kampf (Sieg: +12 Taler).
+- **Böse (≤ −20): Pfands Angebot.** Vierzig Taler und ein Platz an seinem Tisch (Gesinnung −3, Ibbo −2). Danach führt der Weg auch ohne Klassenaufgabe ins Finale, im Kahn des Pfandmeisters.
+- **Spinni** (Kreis 1 und freies Spiel): leuchtender Karren unter der großen Brücke. „Wer so still steht, sollte wenigstens blühen dürfen.“ Im Laternenlicht scheinen die Räder eingewachsen, mit Wurzeln. Ibbo findet den Karren schon in seinem Buch.
+
+**Finale (für alle)**
+- Um Mitternacht öffnet sich das Kanaltor von selbst. Pfand bringt drei Kinder, der Kämmerer kommt die Treppe herunter.
+- Kampf gegen Pfand und zwei von Krals Leuten (Anführer Pfand). Überraschung mit Rattenschleuse oder Torsiegel. Helfer: Rudger (Krieger), Motte (Kanalkinder), Ibbo.
+- **Verrat „mit“ aus Kap. 8:** Sigwin wartet mit Lina, Mats, Wim und Hanne im Torbecken und kämpft auf Pfands Seite. Lina danach: „Ihr seid doch zurückgekommen.“ (Gesinnung +5)
+- **Im Kahn des Pfandmeisters** (Pfands Angebot angenommen): Pfand verraten (Gesinnung +5, Kampf mit Überraschung) oder **die Fracht übergeben** (Gesinnung −10, +40 Taler, `$k9Ende` = „uebergabe“). Ibbo legt eine Zeichnung auf den Pfosten, „So seid Ihr. Ich zeichne Euch nicht mehr“, und geht (`$ibboDabei` false, Ibbo −5).
+- Sieg: Pfand ergibt sich (+25 Taler, Gesinnung +3), die Kinder gehen zu Motte, mit Rudgers Garde oder zu Wanda (`$k9Ende` = „befreit“).
+- **Der Kämmerer verneigt sich:** „Majestät. Ihr seid zurück.“ Er gibt dem Helden den **Schlüssel des Kämmerers** („Für die Galerie. Ihr wolltet sie immer sehen.“), steigt in den Schimmer und erstarrt auf der siebten Stufe. Kreis 3: „Dreihundertdreizehn Stufen. Du hast sie gezählt.“ Ibbo hält seine Zeichnung neben die Münze: dasselbe Kinn.
+
+**Splitter:** `garde` (Krieger: Aurel nimmt der Torwache den Schwur ab, „Den Tod lass meine Sorge sein“), `uhr` (Magier: Urteilsverkündung auf dem Balkon, Aurel lacht beim zwölften Schlag, beim dreizehnten bleibt ihm das Lachen im Hals stecken), `pfand` (Dieb: Aurel verpfändet weinend seine Krone, „Und wann kommt Ihr zurück?“ – „Immer wieder.“).
+
+**Hinweise auf den Twist:** die Münze neben dem Gesicht, Matthes' weinender junger Mann, „Ewig der König, der Tod ist besiegt“, das Urteil („auf dass er jeden Namen trage, den er nahm, und keinen behalte“), die verpfändete Krone mit dem „A.“, der Kämmerer.
+
+**Offene Fäden für Kapitel 10**
+- Der Held steigt die Treppe in die stehende Stadt hinauf. Der Kämmerer steht erstarrt auf der siebten Stufe. „Der Herr erwartet Euch oben“ (Morrow).
+- **Schlüssel des Kämmerers** (`kaemmererschluessel`): öffnet die Porträtgalerie.
+- `$k9Ende`: „befreit“ oder „uebergabe“ (dann sind die Kinder oben in der Stadt und Ibbo ist fort).
+- Spinni Kreis 3: letzte Begegnung in der stehenden Stadt.
+

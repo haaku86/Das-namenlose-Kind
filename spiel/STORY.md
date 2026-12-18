@@ -94,7 +94,7 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 5. **Das Moordorf Senkwasser**: Kinder verschwinden, das abergläubische Dorf verdächtigt *dich*. Krimi mit mehreren Verdächtigen. Erste Splitter, die wirklich Angst machen. Steht schon (siehe Abschnitt 15).
 6. **Der Fluss und die MS Nini**: Lahngbard, Atempause mit Humor, Würfelspiel an Bord, Flusspiraten. Steht schon (siehe Abschnitt 17).
 7. **Die Grenzfeste Graufels**: Belagerung; verteidigen oder verraten. **Drei gleichwertige Hauptaufgaben, eine pro Klasse** (Wunsch des Nutzers, mehr Wiederspielwert). Steht schon (siehe Abschnitt 18).
-8. **Die Bibliothek der Asche**: verbrannter Gelehrtenturm, Rätsel, Morrows Briefe. Schwerpunkt Magier, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe.
+8. **Die Bibliothek der Asche**: verbrannter Gelehrtenturm, Rätsel, Morrows Briefe. Schwerpunkt Magier, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe. Steht schon (siehe Abschnitt 19).
 9. **Die Unterstadt von Vantheim**: Schmuggler, Diebe, Krals Netz. Schwerpunkt Dieb, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe.
 
 Ab Kapitel 7 gilt: gemeinsamer Rahmen (Ankunft, Nebenaufgaben, Finale), dazwischen je eine eigene Hauptaufgabe für Krieger, Magier und Dieb. Da jeder Kreis die Klasse festlegt, erlebt man pro Kreis einen anderen Weg.
@@ -398,7 +398,7 @@ Immer schön **und** seltsam. Der Spieler soll nie sicher sein, was mit ihr los 
 |---|---|---|
 | 1 | Kap. 6, am Flussanleger: Sie stellt sich vor (**eingebaut:** „Ein Karren ohne Pferd“) | Kap. 9, Unterstadt von Vantheim |
 | 2 | Kap. 6, nachts an Deck der MS Nini (**eingebaut:** „Eine Frau an der Reling“) | Kap. 7, im Lager vor Graufels (**eingebaut:** „Der Apfelbaum im Lager“) |
-| 3 | Kap. 8, in der Bibliothek der Asche | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. |
+| 3 | Kap. 8, in der Bibliothek der Asche (**eingebaut:** „Ein Apfelbaum im Schnee“) | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. |
 
 Begegnungen mit `setup.kreis.spinniTreffen($held, "ort")` merken (pro Durchgang und Ort einmal), Gesamtzahl über alle Kreise: `setup.kreis.spinniTreffenGesamt()`. Im freien Spiel taucht sie wie in Kreis 1 auf, ohne Finale.
 
@@ -534,3 +534,66 @@ Graufels wird seit drei Wochen von den **Dornauern** belagert (Söldnerheer des 
 - Ibbo hat den Plan mit dem Weg zur Bibliothek.
 - Rabenbart lebt (geflohen).
 
+---
+
+## 19. Kapitel 8: Die Bibliothek der Asche (geschrieben)
+
+Zwei Tagesreisen nördlich von Graufels, über einen verschneiten Pass. Unter einer Felswand liegt das Dorf **Kaltbrunn**, oben steht der schwarze Turm der Bibliothek. Vor gut hundert Jahren hat ihn König Aurel in der **Nacht der Asche** niederbrennen lassen: Die Gelehrten hatten herausgefunden, was er mit den Kindern tat. Seit einem Monat sitzen Morrows **Graue Leser** im versiegelten Obergeschoss. Dort warten die Kinder der „Auswahl“ auf den Schlitten nach Norden, der bei Sonnenaufgang fährt.
+
+**Aufbau:** gemeinsamer Rahmen (Kaltbrunn, Hof, Lesesaal), drei Klassenwege nach oben, gemeinsames Finale im Siegelarchiv.
+
+**Figuren**
+- **Bruder Anselm**: 108 Jahre alt, blind, der letzte Bibliothekar. Stand als Novize in der Nacht der Asche auf der Treppe und hat die Stimme des Königs gehört. Erkennt sie in der Stimme des Helden wieder und tut es als Gespensterhören ab.
+- **Benno**: Anselms Lehrling, etwa 16, liegt unter einem Regal im Kartensaal. (Der Name Jorin war schon vergeben, Kapitel 5.)
+- **Hedwig Kranich**: Wirtin von „Zur letzten Seite“, Brille, ein Bleistift hinter jedem Ohr. Ihr Urgroßvater hat in der Nacht der Asche Bücher aus dem Fenster geworfen.
+- **Bertolt**: Fuhrmann, fährt den Grauen jeden Morgen Brot hinauf („Was da oben nachts weint, ist der Wind“). Trägt das Kerbholz mit dem Läutzeichen.
+- **Veit, der Aschenhüter**: Anführer der Grauen Leser, ein Gelehrter, der „nur wissen wollte, wie es geht“. Sucht das Buch der Einschreibung.
+- **Die Kinder:** **Wim** (Hirtenjunge aus Weidenau) und **Hanne** (Müllerstochter aus Brückhof); im Umkehr-Zweig auch Mats und Lina. Dazu ein **blasser Junge** in der Ecke des Käfigs: „Ihr seid spät.“ Danach ist er verschwunden, die anderen Kinder sagen, er war nie da. Nur Ibbo hat ihn gezeichnet. (Fenn, nie beim Namen genannt.)
+- **Spinni** (Kreis 3, nicht im freien Spiel): blühender Apfelbaum zwischen den Gräbern.
+
+**Rahmen**
+1. **Kaltbrunn, Gasthaus „Zur letzten Seite“ (Hub):** Gerücht (Brot für fünfzehn Mäuler, aber nur zwölf Leser), Laden, Bett (5 Taler, heilt 10), Rätselwette, Bertolt.
+2. **Hof der Bibliothek:** offenes Tor zum Lesesaal, Gräber der Gelehrten mit dem Eid, Korb am Abgrund, Brücke hinter dem Turm. Die Klassenwege öffnen sich, sobald man Anselm getroffen hat.
+3. **Lesesaal:** Anselm erzählt von den Grauen, der Nacht der Asche und den drei Wegen nach oben. Kartensaal (Benno), das Buch an der Kette.
+
+**Krieger: Die Aschenbrücke**
+- Prüfbrücke der Gelehrten über die Schlucht: vier Reihen mit je drei Platten. Der **Eid der Gelehrten** auf dem großen Grabstein zeigt den Weg: „Ich nehme die Feder, nicht das Schwert. / Ich hüte das Buch vor Feuer und Flut. / Ich trage die Lampe dorthin, wo es dunkel ist. / Ich beuge mich vor keiner Krone. Nur vor dem Wort.“
+- Lösung: **Feder, Buch, Lampe, Schriftrolle**. Falsche Platte: 1W6 LP, zurück auf die letzte sichere Platte. Tipp nach zwei Fehlern, Hinweis auf die Gräber, wenn man den Eid noch nicht kennt. Ohne Fehler Gesinnung +1. Kreis 2+: Der Fuß kennt die erste Platte.
+- Am Brückentor wacht der **Aschenhund** (Kampf, Mutig: Überraschung). Belohnung: **Schild des Brückenwächters** (+2), Splitter `fackel`.
+
+**Magier: Die Siegeltür**
+- Eisentür mit grauem Siegel, Aschenschrift: „Sprich, was der König fürchtete, und ich lasse dich ein.“
+- Drei verbrannte Seiten im Lesesaal mit Magie lesen: Kamin („kein Heer, keine Seuche … nur sein Arzt wusste es besser“), Regale („Wie lange noch?“), Pult (nach einem Kampf gegen einen Grauen Leser: „was den Bettler holt wie den König …“). Auch Hedwigs Erzählung nach der Rätselwette hilft.
+- Antwort im Rätselfeld: **der Tod** (auch „sterben“, „das Ende“ usw.). Falsch: 1W4 LP, Tipp nach zwei Fehlern.
+- Belohnung: **Stab des Bibliothekars** (+4, Magier), Splitter `tinte`.
+
+**Dieb: Der Lastenaufzug**
+- Der Korb am Abgrund wird nur hochgezogen, wenn man richtig läutet. Falsch läuten: Stein von oben, 1W6 LP.
+- Das Zeichen steht auf **Bertolts Kerbholz**. Stehlen: Geschick 11 (Mutig ohne Probe; Patzer kostet 5 Taler, man kann es nochmal versuchen; Gierig nimmt noch den Geldbeutel, +6 Taler, Gesinnung −1). Frohnatur singt mit Bertolt und bekommt es geschenkt.
+- **Rätsel (`<<schloss>>`):** Die Kerben sind von der Spitze zur Glocke beschrieben (flach, tief, zwei dicht, flach), auf der Rückseite steht „Immer von der Glocke aus lesen. Flach = kurz, tief = lang, zwei dicht = doppelt“. Lösung rückwärts: **Kurz, Doppelt, Lang, Kurz**. Tipp nach zwei Fehlern.
+- Oben: Geschick 11 (Mutig ohne Probe), sonst Kampf gegen einen Grauen Leser. Registratur mit den Geburtenregistern der Grenzdörfer, Splitter `register`, **Rabendolche** (+4, Dieb).
+
+**Nebenaufgaben (für alle)**
+- **Rätselwette mit Hedwig:** Loch, Buch, Name. Je 5 Taler, falsch kostet 2 Taler, Tipp nach zwei Fehlern. Wer alle drei schafft, bekommt den **Wolfspelzmantel** (+3 Abwehr) und Hedwigs Hinweis „Vor dem, was jeden holt“. Das Namensrätsel hat ihr „ein Fremder“ beigebracht, der aussah wie der Held.
+- **Benno im Kartensaal** befreien: Hilfsbereit ohne Probe, sonst Stärke 11 (Fehlschlag 1W6 LP, klappt dann trotzdem). Gesinnung +2. Belohnung: der Grundriss mit der **Aschenstiege** (sicherer Fluchtweg im Finale), die Karte des Alten Landes mit zwölf Dörfern (Spinni-Hinweis, Ibbo +1). Hilfsbereit: Benno löst das Klassenrätsel selbst („Feder, Buch, Lampe, Schriftrolle“, „Den Tod“, „Kurz, doppelt, lang, kurz“). Benno hilft im Endkampf.
+- **Das Buch an der Kette** („Chronik der jungen Könige“): sieben junge Könige mit demselben Blick, die letzte Seite herausgerissen. Öffnen kostet 1W6 LP. Neugierig öffnet es von selbst und bekommt den seltenen Splitter `bildnis`.
+
+**Finale (für alle)**
+- **Siegelarchiv:** Käfig mit den Kindern, Morrows Briefe auf dem Pult (Gegenstand `morrowbriefe`): Brief an Veit („Krals Leute erwarten sie am Kanaltor der Unterstadt … Den Fremden lass ziehen. Was immer er tut.“) und ein Bündel nie abgeschickter Briefe „An meinen König“.
+- Käfig öffnen je nach Klasse (aufreißen, schmelzen, knacken). Der blasse Junge: „Ihr seid spät.“ Veit kommt mit zwei Grauen Lesern (im Umkehr-Zweig mit Sigwin). Naiv glaubt Veits Ausrede und wird überrascht, Mutig schlägt zuerst. Helfer: Ibbo, Benno.
+- Veit stirbt und reißt die Laterne mit: **Die Bibliothek brennt zum zweiten Mal.** Flucht über die Aschenstiege (sicher, mit Grundriss), den Korb (Dieb, sicher), die Brücke (Krieger, 1W4) oder die Haupttreppe (mit Benno 1W4, sonst Geschick 12: 1W4 oder 2W6).
+- **Asche im Schnee:** Der blasse Junge ist fort. Anselm hört die Stimme noch einmal („Alles. Jedes Blatt.“) und schiebt es auf sein Alter. Benno will die Bibliothek mit Hedwigs Büchern neu gründen. Bertolt fährt die Kinder umsonst heim („War nicht der Wind“). +20 Taler, Gesinnung +5, Ibbo +1.
+
+**Böser Zweig (`$verrat` aus Kapitel 7):** Sigwin erwartet den Helden vor dem Turm, kniet und bietet ihm an, mit der Auswahl nach Norden zu fahren.
+- **„Ich komme mit“:** Nacht als Gast der Grauen, am Morgen auf dem Kutschbock neben Sigwin. Lina fragt: „Seid Ihr der König?“ Anselm ruft ihm nach: „Ich kenne diese Stimme!“ Gesinnung −5, +20 Taler, direkt zum Ende des Kapitels. Die Kinder sind auf dem Weg in die Unterstadt.
+- **„Nein. Die Kinder gehen nach Hause.“:** Gesinnung +10, danach der normale Weg. Im Finale kämpft Sigwin an Veits Seite und zerfällt im Feuer („Ihr hättet mitkommen sollen, Majestät. Aber Ihr kommt ja trotzdem.“). Mats und Lina werden mitgerettet.
+
+**Splitter:** `fackel` (Krieger: Aurel gibt auf der Brücke den Befehl, „Alles. Jedes Blatt.“; ein alter Gelehrter ruft „Aurel! Sie werden es wissen!“, an seinem Ärmel der kleine Anselm), `tinte` (Magier: der Hofmagier schreibt Zeichen auf die Stirn eines schlafenden Jungen, der junge Morrow hält die Lampe), `register` (Dieb: Aurel reißt die Seite mit dem Namen eines Jungen aus einem Geburtenregister und verbrennt sie, damit niemand nach ihm sucht), `bildnis` (Neugierig: Aurel als Kind sitzt Modell, „Ihr seht genau aus wie Euer Vater … und wie dessen Vater“).
+
+**Hinweise auf den Twist:** Anselm erkennt die Stimme. Hedwig erinnert sich an einen Fremden, der „aussah wie Ihr“. Die Chronik der jungen Könige. Morrows Briefe an seinen König („Ich sehe Euch manchmal, in einem fremden Gesicht“). Der blasse Junge im Käfig.
+
+**Offene Fäden für Kapitel 9**
+- Morrows Brief: Die Auswahl sollte am **Kanaltor der Unterstadt** von Krals Leuten übernommen werden. Im Zweig „Ich komme mit“ kommt der Held mit Sigwin und vier Kindern dort an.
+- Morrow lässt den Helden ausdrücklich ziehen, „was immer er tut“.
+- Der blasse Junge ist aufgetaucht und wieder verschwunden.
+- Benno und Anselm bauen die Bibliothek neu auf, Hedwigs Bücher als Grundstock.

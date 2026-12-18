@@ -24,7 +24,7 @@ werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan a
 
 - Alle Grafiken (SVG) und Töne (Web Audio) werden im Story-JavaScript per Code erzeugt. Keine fremden Assets einbauen, das Spiel soll veröffentlicht werden.
 - Das Original von 2018–2020 (`DasNamenloseKind.html` mit Bildern, Musik und Karten) wurde aus dem Repository entfernt, liegt aber noch in der Git-Historie (vor dem Aufräum-Commit). Nur als inhaltliche Vorlage nutzen, nie Dateien daraus übernehmen.
-- Anrede: NPCs sprechen den Spieler immer mit „Ihr/Euch/Euer“ an (mittelalterlich). Spielleiter und Erzählstimme duzen den Spieler. Was der Spieler selbst sagt und was NPCs untereinander reden, darf beim Du bleiben.
+- Anrede: NPCs sprechen den Spieler immer mit „Ihr/Euch/Euer“ an (mittelalterlich). Spielleiter und Erzählstimme duzen den Spieler. Was der Spieler selbst sagt und was NPCs untereinander reden, darf beim Du bleiben. Ausnahme: Kapitän Lahngbard duzt den Spieler mit Absicht (ein rauer Seebär ohne Höflichkeiten, Wunsch des Nutzers). Nicht ändern.
 - Ideen des Nutzers: `spiel/NPCs.md` (Figuren mit Quests) und `spiel/ORTE.md` (Orte mit Geschichte und Quests). Vor jedem neuen Kapitel lesen und passende Einträge mit eigenen Ideen mischen, ohne die Hauptgeschichte aus `STORY.md` zu brechen. Eingebaute Einträge bekommen eine Zeile **Im Spiel:** (Kapitel, Passage). Nichts aus den Einträgen des Nutzers löschen oder umschreiben.
 - Regeln: `spiel/REGELN.md`. Makros: `spiel/README.md`. Gesamte Geschichte, Kreise, Kapitelplan: `spiel/STORY.md` (vor dem Schreiben neuer Kapitel lesen).
 

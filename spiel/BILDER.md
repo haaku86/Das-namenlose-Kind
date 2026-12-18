@@ -63,6 +63,14 @@ painted storybook illustration for a dark fairy-tale gamebook, muted earthy pale
 | Vogt Ottmar | frail old lord asleep in a big bed with faded curtains, white hair and beard, thin hands on the blanket |
 | Till | lanky stable boy of sixteen, limping, proud wisp of a beard, pitchfork, honest eyes |
 | Lina und Mats | a girl of seven with crooked self-made braids and a red ribbon, a serious fisher boy of nine; both pale and drowsy |
+| Bruder Anselm | ancient blind librarian of 108, skin like parchment, milky white eyes, long thin white beard, brown monk's habit with a hood, fingers resting on a book with raised letters |
+| Benno | lanky librarian's apprentice of sixteen, messy copper-brown hair, ink on his fingers, oversized grey scholar's smock, a huge dictionary in his arms |
+| Hedwig Kranich | lean innkeeper in her fifties, round spectacles, a pencil behind each ear, grey-brown hair in a bun, apron over a dark dress, sharp but kind eyes |
+| Bertolt | fat carter with a red nose and a battered felt hat, brown beard, sheepskin coat, a notched tally stick hanging from his belt |
+| Veit, der Aschenhüter | tall gaunt scholar in a grey cowl with a silver border, a mask of ash and wax covering his face, only the eyes free, red-rimmed from reading |
+| Graue Leser | scholars in grey cowls with masks of ash and wax, long knives, ink-stained fingers |
+| Wim und Hanne | a shepherd boy of eight with a woollen cap, a miller's daughter of ten with flour on her apron; both scared and tired |
+| Der blasse Junge | a pale, quiet boy of about seven with dark hair falling into his forehead, arms around his knees, calm eyes that seem to have waited for a long time; always half in shadow |
 
 ---
 
@@ -222,11 +230,23 @@ Porträts: `portrait-brack`, `portrait-grauer`, `portrait-vogt` (alle siehe Figu
 
 ---
 
-## Kapitel 8: Die Bibliothek der Asche (Kopf steht schon)
+## Kapitel 8: Die Bibliothek der Asche
 
 | Datei | Wo | Prompt |
 |---|---|---|
 | `kopf-die-bibliothek-der-asche.webp` | Kapitel 8 | a burnt tower of scholars in the snowy mountains, black window holes, pages drifting in the wind like ash |
+| `szene-nacht-93.webp` | „Zur letzten Seite“ | a cosy mountain inn at night that looks like a library, charred books on every wall, an open atlas on the counter used as a beer mat, woodcutters at tables, a fire |
+| `szene-duester-94.webp` | „Vor der Bibliothek der Asche“ | a black burnt tower of seven storeys on a cliff above a snowy village, snow falling into empty windows, graves with crooked stones in the courtyard, a basket on a rope over the abyss, a green light in the top window |
+| `szene-nacht-95.webp` | „Die Aschenbrücke“ | a narrow stone bridge over a deep foggy gorge at night, the floor made of carved stone plates three abreast, many plates missing, at the far end something like a heap of ash breathing with glowing embers |
+| `szene-duester-96.webp` | „Die Siegeltür“ | a spiral staircase ending at a door of black iron with a large grey wax seal, ash on the iron forming old curly letters, a magician's hand glowing faintly |
+| `szene-nacht-97.webp` | „Der Lastenaufzug“ | a wooden beam over an abyss at night, a big bread basket hanging on a rope that reaches up to a hatch in a burnt tower, a bell rope with a wooden handle, a lone cap lying in the snow |
+| `szene-nacht-98.webp` | „Im Siegelarchiv“ | a round archive at the top of a burnt tower, no roof, stars and falling snow, full shelves of grey leather books, a lantern with a green flame on a lectern, an iron book cage with children under a blanket, one pale boy apart in the shadow |
+| `szene-nacht-99.webp` | „Mit der Auswahl nach Norden“ (böser Zweig) | a sled on a snowy mountain pass at dawn, a grey-robed man on the driver's seat next to a hooded figure seen from behind, children under furs in the back, a little girl with crooked braids looking back |
+| `szene-nacht-100.webp` | „Die Bibliothek brennt“ | a burning library at night, green and orange flames eating the shelves, smoke rising through an open roof, sparks flying into the dark sky |
+| `szene-morgen-101.webp` | „Asche im Schnee“ | dawn in the snow before a tower burning like a torch, villagers with useless buckets, an old blind monk wrapped in a blanket sitting on a gravestone, two children and a carter's sled |
+| `kopf-die-unterstadt-von-vantheim.webp` | Kapitel 9 (Kopf steht schon) | the lower town of a great old city at night, canals and arches below towering palace walls, lanterns reflected in black water |
+
+Porträts: `portrait-hedwig`, `portrait-bertolt`, `portrait-anselm`, `portrait-benno`, `portrait-veit`, `portrait-aschenleser` (alle siehe Figurenbögen), `portrait-aschenhund` (a huge hound made of moving grey ash like fur, glowing ember eyes, sparks when it breathes, cracks with orange light). Gegner `aschenleser`, `aschenhund` und `veit` nutzen dieselben Porträts. Sigwin und Spinni haben schon Porträts.
 
 ---
 
@@ -234,7 +254,7 @@ Porträts: `portrait-brack`, `portrait-grauer`, `portrait-vogt` (alle siehe Figu
 
 | Datei | Wo | Prompt |
 |---|---|---|
-| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“; Kap. 7 „Der Apfelbaum im Lager“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
+| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“; Kap. 7 „Der Apfelbaum im Lager“; Kap. 8 „Ein Apfelbaum im Schnee“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
 | `gegenstand-spinniapfel.webp` (optional, 1:1) | Apfel-Ereignis | a single perfect glossy red apple on dark cloth, warm light, a tiny green leaf on the stem, almost too perfect |
 
 Weitere Bilder (Alter Land, Obstgarten mit Gesichtern in der Rinde, Bonusende „Der Apfelbaum“) kommen mit den Kapiteln dazu.

@@ -1013,6 +1013,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		seneschall: { label: 'Der Eiserne Seneschall', haut: '#3a3c44', schatten: '#26282e', hell: '#50525c', augen: '#8dff6e', helm: '#2a2c32', risse: true, breit: 14 },
 		kalle: { label: 'Kalle', haut: '#f0c8a6', schatten: '#d0a482', hell: '#fcdcbe', augen: '#6a9ad0', ohren: 'rund', haare: '#c8501e', breit: -16 },
 		mathilde: { label: 'Die Hofdame Mathilde', haut: '#f6d8c4', schatten: '#d8b6a2', hell: '#fee8da', augen: '#7a5a9a', ohren: 'rund', haare: '#e0b85a', breit: -8 },
+		fenn: { label: 'Der Junge im Spiegel', haut: '#ece8e4', schatten: '#c8c4c0', hell: '#f8f6f4', augen: '#9fb8d0', ohren: 'rund', haare: '#6a6058', breit: -16 },
 		spinni: { label: 'Spinni Immerfroh', haut: '#f3d2b6', schatten: '#d6ae90', hell: '#fde6d2', augen: '#9ad46a', ohren: 'rund', haare: '#e0a23a', blatt: true, breit: -12 },
 		tilde: { label: 'Tilde', haut: '#f1cfb2', schatten: '#d2ab8c', hell: '#fbe2cc', augen: '#f3ecd2', ohren: 'rund', haare: '#c04a26', breit: -14 },
 		bootsmann: { label: 'Bootsmann mit dem roten Anker', haut: '#c8a080', schatten: '#a37c5e', hell: '#dbb798', augen: '#f3ecd2', kapuze: '#6e6e70', bart: '#4a3a2c', narbe: true },
@@ -1967,6 +1968,20 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		hatSplitter: id => daten().splitter.includes(id),
 		anzahlSplitter: () => daten().splitter.length,
 		/* Durchschnitt der Gesinnung über alle abgeschlossenen Kreise */
+		/* Schnitt aller abgeschlossenen Kreise und des laufenden Durchgangs (im freien Spiel nur der laufende) */
+		schnittMit(h) {
+			if (!h) return 0;
+			if (h.freiesSpiel) return h.gesinnung;
+			const g = daten().gesinnungen;
+			return (g.reduce((a, b) => a + b, 0) + h.gesinnung) / (g.length + 1);
+		},
+		/* Zahl aller Erinnerungssplitter, die es im Spiel gibt */
+		splitterGesamt() {
+			const ids = new Set();
+			const alle = Story.filter ? Story.filter(() => true) : Story.lookupWith(() => true);
+			alle.forEach(p => { const re = /<<splitter "([^"]+)"/g; let m; while ((m = re.exec(p.text))) ids.add(m[1]); });
+			return ids.size;
+		},
 		gesinnungSchnitt() {
 			const g = daten().gesinnungen;
 			return g.length ? g.reduce((a, b) => a + b, 0) / g.length : 0;
@@ -2121,6 +2136,13 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			bild: () => setup.grafik.portrait('morrow'), geraeusch: 'zauber',
 			verbAngriff: ['wirft dir mit zitternder Hand grünes Feuer entgegen', 'packt dich mit Fingern dünn wie Zweige', 'flüstert ein altes Wort, und es tut weh'],
 			verbVerfehlt: ['hustet Staub und verfehlt dich', 'greift ins Leere, seine Augen sehen nicht mehr gut', 'muss sich am Tisch festhalten']
+		},
+		fenn: {
+			name: 'Der Junge im Spiegel', lp: 1, abwehr: 10, angriff: 0, wuerfel: 6, bonus: 0, angriffName: 'Deine eigene Waffe', spiegel: true,
+			bild: () => setup.grafik.portrait('fenn'), geraeusch: 'zauber',
+			saetze: ['„Ihr schlagt wie ich. Weil Ihr ich seid. Weil Ihr mich tragt.“', '„Wisst Ihr, wie es hier drin ist? Kalt. Man sieht alles und kann nichts anfassen.“', '„Jedes Mal fragt Ihr nicht nach meinem Namen. Jedes Mal.“', '„Ihr steht immer noch. Das ist neu.“', '„Warum hört Ihr nicht auf? Ihr wisst doch, wie es ausgeht.“', '„Bitte. Hört auf.“'],
+			verbAngriff: ['macht genau deine Bewegung, einen Herzschlag früher', 'trifft dich dort, wo du ihn treffen wolltest', 'benutzt deinen eigenen Lieblingsschlag'],
+			verbVerfehlt: ['macht dieselbe Bewegung wie du, und eure Klingen prallen aneinander', 'weicht genau so aus, wie du ausweichen würdest', 'zögert, als hätte er Mitleid']
 		},
 		kralsmann: {
 			name: 'Krals Mann', lp: 16, abwehr: 11, angriff: 2, wuerfel: 6, bonus: 1, angriffName: 'Knüppel',
@@ -2363,6 +2385,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Zwei schlanke Dolche mit silbernen Griffen, aus der Truhe der Pagen hinter dem Kinderzimmer. So leicht, als wären sie aus Mondlicht. +5 Schaden.' },
 		koenigskuchen: { name: 'Königskuchen', art: 'essen', stapel: true, icon: 'brot',
 			text: 'Ein Stück vom Kuchen der Königsnacht, hundert Jahre alt und frisch wie am ersten Tag. Eine Mahlzeit.' },
+		ibbozeichnung: { genus: 'f', name: 'Ibbos Zeichnung', art: 'andenken', icon: 'brief',
+			text: 'Eine Seite aus Ibbos Buch: der blasse Junge aus dem Käfig in der Bibliothek der Asche. Große Augen, schmale Schultern, ein zu großes Hemd. Ibbo hat ihn gesehen, als niemand sonst ihn sah.' },
 		ibbokarte: { genus: 'f', name: 'Ibbos Karte vom Palast', art: 'andenken', icon: 'brief',
 			text: 'Eine Seite aus Ibbos Buch: der Palast von Vantheim, mit Gängen und Treppen. Hinter dem Thronsaal ein schmaler Gang, den der alte Meister eingezeichnet und wieder durchgestrichen hat. „Falls Ihr ihn braucht.“' },
 		torsiegel: { genus: 'n', name: 'Torsiegel', art: 'andenken', icon: 'siegel',
@@ -2785,11 +2809,32 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			this.trankGenutzt = false;
 			this.ersterAngriff = true;
 			this.ziel = ziel;
+			/* Spiegelkampf (Kapitel 12): der Gegner hat jede Runde deine Werte und den letzten Treffer */
+			this.spiegel = this.gegner.find(g => g.spiegel) || null;
+			this.spiegelRunden = Number(this.opt.spiegel) || 3;
+			if (this.spiegel) { this.opt.helfer = []; this.helferBereit = []; this.spiegelKopieren(); }
 			this.aufbauen();
+			if (this.spiegel) this.spiegelSatz();
 			setTimeout(() => setup.audio.sfx(this.gegner[0].geraeusch), 300);
 		}
 
 		lebende() { return this.gegner.filter(g => g.lp > 0); }
+
+		spiegelKopieren() {
+			const h = held(), g = this.spiegel, k = KLASSEN[h.klasse];
+			g.lpMax = lpMax(h);
+			g.lp = Math.max(1, h.lp);
+			g.abwehr = abwehr(h);
+			g.angriff = kampfwert(h);
+			g.wuerfel = k.angriff.wuerfel;
+			g.bonus = kampfwert(h) + waffenBonus(h);
+		}
+
+		spiegelSatz() {
+			const s = this.spiegel.saetze || [];
+			const satz = s[Math.min(this.runde, s.length) - 1];
+			if (satz) this.log(`<i>${this.spiegel.name}:</i> ${satz}`);
+		}
 		gegnerNr(nr) { return this.gegner.find(g => g.nr === nr); }
 
 		karteHtml(g) {
@@ -2949,7 +2994,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				a.appendChild(t);
 			}
 			if (this.opt.flucht) a.appendChild(knopf('Fliehen', 'leise', () => this.fliehen()));
-			if (h.erzaehlmodus) a.appendChild(knopf('Kampf überspringen', 'leise', () => this.ende(true, true)));
+			if (h.erzaehlmodus) a.appendChild(knopf('Kampf überspringen', 'leise', () => this.ende(!this.spiegel, true)));
 		}
 
 		sperren() { this.box.querySelectorAll('.aktionen button').forEach(b => { b.disabled = true; }); }
@@ -2993,6 +3038,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 					g.gift -= 1; g.lp -= 3;
 					this.log(`Das Gift brennt in ${g.name}: <b>3</b> Schaden.`, 'gut');
 				}
+				if (g.spiegel && g.lp < 1) g.lp = 1;
 				if (g.lp <= 0) this.log(`<b>${g.name} ist besiegt!</b>`, 'gut');
 			}
 			this.anzeigen();
@@ -3006,6 +3052,12 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			if (af3) return this.ende(true, false, af3);
 			if (!this.lebende().length) return this.ende(true);
 			if (h.lp <= 0) return this.ende(false);
+			if (this.spiegel && this.runde >= this.spiegelRunden) {
+				await schlafen(500);
+				setup.audio.sfx('verletzt');
+				this.log(`${this.spiegel.name} macht deine Bewegung, einen Herzschlag früher als du. <b>Der letzte Treffer gehört ihm.</b>`, 'schlecht');
+				return this.ende(false);
+			}
 			if (this.reserve.length && this.runde >= this.verstaerkungRunde) {
 				await this.verstaerkungKommt();
 				await this.helferPruefen();
@@ -3013,6 +3065,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			}
 			if (this.abklingen > 0) this.abklingen -= 1;
 			this.runde += 1;
+			if (this.spiegel) { this.spiegelKopieren(); this.spiegelSatz(); }
 			this.anzeigen();
 			this.knoepfe();
 		}
@@ -3055,6 +3108,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				if (krit) schaden *= 2;
 				if (halb) schaden = Math.ceil(schaden / 2);
 				g.lp -= schaden;
+				if (g.spiegel && g.lp < 1) { g.lp = 1; this.log('Er wankt. Aber er fällt nicht. Er fällt nie.'); }
 				setup.audio.sfx(krit ? 'kritisch' : 'treffer');
 				this.wackeln(this.bildVon(g));
 				const ziel = this.gegner.length > 1 ? ` ${g.name}:` : '';
@@ -3695,6 +3749,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				else if (String(a).indexOf('anfuehrer:') === 0) opt.anfuehrer = String(a).slice(10);
 				else if (String(a).indexOf('anfuehrertot:') === 0) wegeExtra.anfuehrertot = String(a).slice(13);
 				else if (String(a).indexOf('aufgabe:') === 0) wegeExtra.aufgabe = String(a).slice(8);
+				else if (String(a).indexOf('spiegel:') === 0) opt.spiegel = Number(String(a).slice(8)) || 3;
 				else if (String(a).indexOf('verstaerkung:') === 0) {
 					const [, runde, ids] = String(a).split(':');
 					opt.verstaerkung = { runde: Number(runde) || 3, ids: ids.split('+').map(x => x.trim()) };
@@ -4121,7 +4176,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	Config.history.maxStates = 40;
 	Config.saves.maxSlotSaves = 8;
 	Config.passages.nobr = false;
-})();</script><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -4147,6 +4202,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 &lt;&lt;set $balkonBesucht to false, $urteilGelesen to false, $lueckeBetreten to false, $bankettBesucht to false, $vorkosterK11 to false, $mathildeK11 to false&gt;&gt;
 &lt;&lt;set $halleBeschrieben to false, $fechtbuch to false, $fechtSchritt to 0, $fechtWahl to &quot;&quot;, $fechtFehler to 0, $schreibstubeBeschrieben to false, $chiffreZettel to false, $runenFehler to 0, $kinderzimmerBeschrieben to false, $wiegenlied to false, $kurbel to false, $ammeHinweis to false, $spieluhrFehler to 0&gt;&gt;
 &lt;&lt;set $saalWeg to &quot;&quot;, $saalBetreten to false, $zuSpaetK11 to false, $naivGeglaubt to false, $mutigSprung to false&gt;&gt;
+&lt;&lt;set $morrowWarnung to false, $k12Klasse to &quot;&quot;, $k12Haupt to &quot;&quot;, $ibboZeichnung to false, $zeichnungGezeigt to false, $glaspalastBeschrieben to false, $grabbelK12 to false, $kinderK12 to false, $herzBeschrieben to false, $nameFehler to 0, $epilogSchwelle to 22&gt;&gt;
+&lt;&lt;set $wacheK12Beschrieben to false, $wacheK12Fehler to 0, $wortK12Beschrieben to false, $wortK12Fehler to 0, $spiegelK12Beschrieben to false, $spiegelK12Fehler to 0, $spiegelK12Wahl to &quot;&quot;&gt;&gt;
 &lt;&lt;set $aufgabe to 0, $met to 0, $wald to 0, $beute to &quot;&quot;, $loran to false, $loranAuftrag to false&gt;&gt;
 &lt;&lt;set $vogelGeschlagen to false, $dameBeleidigt to false, $skelettBeraubt to false, $tuerEingetreten to false, $dorfGesehen to false, $dameBesucht to false&gt;&gt;
 &lt;&lt;set $oger to false, $trollKampf to false, $kiste to 0, $fische to 0, $fischerdorf to false, $taverneBesucht to false, $kapitaenGetroffen to false&gt;&gt;
@@ -11712,7 +11769,7 @@ Er nickt dir zu.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Marktplatz|Stadtmitte]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="628" name="Kreis 2" tags="bgm-nacht kreis-2" position="15225,350" size="100,100">&lt;&lt;set $erwachen to &quot;im Moor&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="628" name="Kreis 2" tags="bgm-nacht kreis-2" position="15975,350" size="100,100">&lt;&lt;set $erwachen to &quot;im Moor&quot;&gt;&gt;\
 &lt;&lt;kapitel 1 &quot;Das Moor&quot; &quot;moor&quot; 21&gt;&gt;\
 Du erwachst, weil dir kaltes Wasser in den Kragen läuft. Du liegst auf dem Rücken, halb in einer schlammigen Pfütze, und über dir hängt ein grauer Himmel, so tief, dass du glaubst, ihn mit der Hand berühren zu können. Es riecht nach fauligem Wasser, nassem Moos und etwas, das schon sehr lange tot ist. Wie du hierhergekommen bist, weißt du nicht. Du weißt nicht einmal, wer du bist. Nur deinen Namen, $held.name, den hast du noch. Immerhin.
 
@@ -11725,7 +11782,7 @@ Deine Finger kribbeln. Erst denkst du, es ist die Kälte. Dann siehst du die kle
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich betrachte meine Hände]]
 [[Ich ziehe mich aus dem Schlamm und sehe mich um|Ich sehe mich im Moor um]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="629" name="Ich betrachte meine Hände" tags="bgm-nacht kreis-2" position="15150,500" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="629" name="Ich betrachte meine Hände" tags="bgm-nacht kreis-2" position="15900,500" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 Du hältst dir die Hände vors Gesicht. &lt;&lt;if $held.element is &quot;Feuer&quot;&gt;&gt;Zwischen deinen Fingern züngeln winzige Flammen. Sie brennen nicht, sie wärmen nur, und für einen Moment vergisst du, wie sehr du frierst.&lt;&lt;elseif $held.element is &quot;Frost&quot;&gt;&gt;Auf deinen Fingerspitzen bildet sich Reif. Feine Eisblumen wachsen über deine Handrücken und zerspringen mit einem leisen Klirren, sobald du die Hand bewegst.&lt;&lt;elseif $held.element is &quot;Gift&quot;&gt;&gt;Aus deinen Fingerspitzen perlen kleine grüne Tropfen. Wo sie ins Moos fallen, zischt es, und das Moos wird schwarz.&lt;&lt;else&gt;&gt;Ein violettes Leuchten kriecht über deine Haut, wie Licht, das unter Wasser bricht. Es summt leise. Fast so, als würde es mit dir sprechen.&lt;&lt;/if&gt;&gt;
 
 Das ist nicht normal. Das weißt du, auch ohne Erinnerung. Und trotzdem fühlt es sich nicht fremd an. Eher so, als hättest du etwas wiedergefunden, das du vor langer Zeit verloren hast. Wie einen alten Mantel, der noch immer passt.
@@ -11734,7 +11791,7 @@ Du ballst die Hände zu Fäusten, und die Funken erlöschen. Später. Erst einma
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich im Moor um]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="630" name="Ich sehe mich im Moor um" tags="bgm-nacht kreis-2" position="15300,500" size="100,100">Du stehst auf und versuchst, dir einen Überblick zu verschaffen. Viel zu sehen gibt es nicht. Der Nebel schluckt alles, was weiter als zwanzig Schritte entfernt ist. Zu deinen Füßen beginnt ein alter Weg aus Holzbohlen, halb versunken und mit Moos bewachsen. Er führt irgendwohin in den Nebel.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="630" name="Ich sehe mich im Moor um" tags="bgm-nacht kreis-2" position="16050,500" size="100,100">Du stehst auf und versuchst, dir einen Überblick zu verschaffen. Viel zu sehen gibt es nicht. Der Nebel schluckt alles, was weiter als zwanzig Schritte entfernt ist. Zu deinen Füßen beginnt ein alter Weg aus Holzbohlen, halb versunken und mit Moos bewachsen. Er führt irgendwohin in den Nebel.
 
 In der Ferne, ganz schwach, siehst du kleine Lichter. Sie tanzen über dem Wasser, flackern, verschwinden und tauchen woanders wieder auf. Und hinter ihnen, kaum mehr als ein dunkler Schatten im Grau, ragt etwas in die Höhe. Ein Turm vielleicht.
 
@@ -11744,14 +11801,14 @@ Dein Magen knurrt. Es wird nicht wärmer, und hier bleiben willst du ganz sicher
 [[Ich folge den Lichtern]]
 [[Ich folge dem alten Bohlenweg]]
 [[Ich warte, bis sich der Nebel lichtet]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="631" name="Ich folge den Lichtern" tags="bgm-nacht kreis-2" position="15075,650" size="100,100">Licht bedeutet Menschen, denkst du. Menschen bedeuten Feuer, Essen und vielleicht ein trockenes Paar Socken. Also stapfst du los, durch knietiefes Wasser und über glitschige Grasbüschel, immer auf die Lichter zu.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="631" name="Ich folge den Lichtern" tags="bgm-nacht kreis-2" position="15825,650" size="100,100">Licht bedeutet Menschen, denkst du. Menschen bedeuten Feuer, Essen und vielleicht ein trockenes Paar Socken. Also stapfst du los, durch knietiefes Wasser und über glitschige Grasbüschel, immer auf die Lichter zu.
 
 Doch die Lichter kommen nicht näher. Immer wenn du glaubst, du hättest sie fast erreicht, sind sie wieder ein Stück weiter weg. Und irgendwann bist du dir ziemlich sicher, dass du sie kichern hörst.
 
 &lt;&lt;if $held.negativ is &quot;Naiv&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Naiv&#39;&#39; macht es dir schwer, an etwas Böses zu glauben. Die Probe ist um 2 schwerer.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
 Ob du rechtzeitig merkst, was hier gespielt wird, entscheidet eine Intellekt-Probe.
 
-&lt;&lt;probe &quot;in&quot; `$held.negativ is &quot;Naiv&quot; ? 14 : 12` &quot;Ich durchschaue die Irrlichter&quot; &quot;Ich folge den Lichtern immer tiefer ins Moor&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="632" name="Ich durchschaue die Irrlichter" tags="bgm-kampf kreis-2" position="14850,800" size="100,100">Du bleibst stehen. Gerade noch rechtzeitig, denn einen Schritt vor dir glänzt das Wasser schwarz und still. Kein Gras, kein Schilf, nur ein tiefes Loch, in dem schon so mancher versunken sein muss. Irrlichter! Natürlich. Die locken Wanderer ins Moor, bis sie nicht mehr herauskommen.
+&lt;&lt;probe &quot;in&quot; `$held.negativ is &quot;Naiv&quot; ? 14 : 12` &quot;Ich durchschaue die Irrlichter&quot; &quot;Ich folge den Lichtern immer tiefer ins Moor&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="632" name="Ich durchschaue die Irrlichter" tags="bgm-kampf kreis-2" position="15600,800" size="100,100">Du bleibst stehen. Gerade noch rechtzeitig, denn einen Schritt vor dir glänzt das Wasser schwarz und still. Kein Gras, kein Schilf, nur ein tiefes Loch, in dem schon so mancher versunken sein muss. Irrlichter! Natürlich. Die locken Wanderer ins Moor, bis sie nicht mehr herauskommen.
 
 Als hätten sie gemerkt, dass du sie durchschaut hast, hören die Lichter auf zu tanzen. Zwei von ihnen schweben langsam auf dich zu. Aus der Nähe siehst du, dass sie Gesichter haben. Leere Augen, ein runder Mund. Und dann flüstern sie, mit einer Stimme, die genauso klingt wie deine eigene:
 
@@ -11759,7 +11816,7 @@ Als hätten sie gemerkt, dass du sie durchschaut hast, hören die Lichter auf zu
 
 Dir stellen sich die Nackenhaare auf. Dann greifen sie an.
 
-&lt;&lt;kampf &quot;irrlicht+irrlicht&quot; &quot;Ich habe die Irrlichter besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="633" name="Ich habe die Irrlichter besiegt" tags="bgm-nacht kreis-2" position="15075,950" size="100,100">&lt;&lt;set $irrlichter to true&gt;&gt;\
+&lt;&lt;kampf &quot;irrlicht+irrlicht&quot; &quot;Ich habe die Irrlichter besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="633" name="Ich habe die Irrlichter besiegt" tags="bgm-nacht kreis-2" position="15825,950" size="100,100">&lt;&lt;set $irrlichter to true&gt;&gt;\
 Das letzte Irrlicht zerplatzt mit einem leisen Seufzen, und es wird wieder dunkel und still. Du atmest tief durch. Was auch immer sie gemeint haben, sie können es dir nicht mehr sagen.
 
 Am Rand des tiefen Wasserlochs entdeckst du etwas: eine Umhängetasche, aus der ein abgerissener Riemen ragt. Ihr Besitzer hat wohl weniger Glück gehabt als du. In der Tasche findest du ein paar nasse Taler und eine kleine Flasche, sorgfältig verkorkt.
@@ -11776,7 +11833,7 @@ Als du die Augen öffnest, ist alles wie vorher. Nebel, Schilf, Stille. Nur dein
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe auf den Turm zu]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="634" name="Ich folge den Lichtern immer tiefer ins Moor" tags="bgm-nacht kreis-2" position="15000,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="634" name="Ich folge den Lichtern immer tiefer ins Moor" tags="bgm-nacht kreis-2" position="15750,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 Du folgst den Lichtern weiter. Und weiter. Bis der Boden unter dir plötzlich nachgibt und du bis zur Hüfte im Schlamm versinkst. Je mehr du strampelst, desto tiefer ziehst du dich hinein. Die Lichter tanzen jetzt direkt über deinem Kopf, und diesmal bist du dir ganz sicher: Sie lachen dich aus.
 
 Du bekommst eine Wurzel zu fassen und ziehst dich mit aller Kraft heraus. Es dauert eine gefühlte Ewigkeit, und als du endlich wieder auf festem Boden liegst, bist du über und über mit Schlamm bedeckt, und dir tut alles weh.
@@ -11786,26 +11843,26 @@ Als du aufschaust, sind die Lichter verschwunden. Dafür liegt direkt vor dir, k
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge dem alten Bohlenweg]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="635" name="Ich folge dem alten Bohlenweg" tags="bgm-nacht kreis-2" position="15225,650" size="100,100">Die Bohlen sind alt und morsch, und bei jedem Schritt ächzen sie unter deinem Gewicht. Manche fehlen ganz, und du musst über das schwarze Wasser springen. Gerade als du denkst, dass es eigentlich ganz gut läuft, bricht eine Bohle unter deinem Fuß weg.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="635" name="Ich folge dem alten Bohlenweg" tags="bgm-nacht kreis-2" position="15975,650" size="100,100">Die Bohlen sind alt und morsch, und bei jedem Schritt ächzen sie unter deinem Gewicht. Manche fehlen ganz, und du musst über das schwarze Wasser springen. Gerade als du denkst, dass es eigentlich ganz gut läuft, bricht eine Bohle unter deinem Fuß weg.
 
-&lt;&lt;probe &quot;ge&quot; 11 &quot;Ich kann mich gerade noch fangen&quot; &quot;Ich falle ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="636" name="Ich kann mich gerade noch fangen" tags="bgm-nacht kreis-2" position="15150,800" size="100,100">Mit einem schnellen Sprung rettest du dich auf die nächste Bohle. Hinter dir versinkt das abgebrochene Holz gurgelnd im Moor. Glück gehabt.
+&lt;&lt;probe &quot;ge&quot; 11 &quot;Ich kann mich gerade noch fangen&quot; &quot;Ich falle ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="636" name="Ich kann mich gerade noch fangen" tags="bgm-nacht kreis-2" position="15900,800" size="100,100">Mit einem schnellen Sprung rettest du dich auf die nächste Bohle. Hinter dir versinkt das abgebrochene Holz gurgelnd im Moor. Glück gehabt.
 
-&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="637" name="Ich falle ins Wasser" tags="bgm-nacht kreis-2" position="15300,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="637" name="Ich falle ins Wasser" tags="bgm-nacht kreis-2" position="16050,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 Du fällst der Länge nach ins eiskalte Wasser. Für einen schrecklichen Moment spürst du keinen Boden unter den Füßen, dann bekommst du eine Bohle zu fassen und ziehst dich prustend hinauf. Nass bis auf die Knochen und mit einem dicken blauen Fleck am Schienbein gehst du weiter.
 
 &lt;&lt;wunde 1 4&gt;&gt;\
-&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="638" name="Der Moorschlurfer taucht auf" tags="bgm-kampf kreis-2" position="15225,950" size="100,100">&lt;&lt;timed 1.5s&gt;&gt;&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;&lt;&lt;/timed&gt;&gt;\
+&lt;&lt;include &quot;Der Moorschlurfer taucht auf&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="638" name="Der Moorschlurfer taucht auf" tags="bgm-kampf kreis-2" position="15975,950" size="100,100">&lt;&lt;timed 1.5s&gt;&gt;&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;&lt;&lt;/timed&gt;&gt;\
 Ein Stück vor dir blubbert es. Erst ein paar Blasen, dann immer mehr, und dann richtet sich aus dem Schlamm etwas auf, das aussieht wie ein Haufen Moor, der beschlossen hat, Beine zu bekommen. Schilf wächst ihm aus dem Kopf, zwei gelbe Augen starren dich an, und aus seinem Maul tropft brauner Schleim. Es versperrt dir den Weg. Und es sieht hungrig aus.
 
 &lt;&lt;portrait &quot;moorschlurfer&quot;&gt;&gt;
-&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="639" name="Ich warte, bis sich der Nebel lichtet" tags="bgm-nacht kreis-2" position="15375,650" size="100,100">&lt;&lt;if $held.negativ is &quot;Stur&quot;&gt;&gt;Du hast beschlossen zu warten, also wartest du. Da kann kommen, was will. &lt;&lt;/if&gt;&gt;Du setzt dich auf einen halbwegs trockenen Baumstumpf und wartest. Und wartest. Der Nebel lichtet sich nicht. Im Gegenteil, es wird dunkler, und die Kälte kriecht dir in die Knochen.
+&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="639" name="Ich warte, bis sich der Nebel lichtet" tags="bgm-nacht kreis-2" position="16125,650" size="100,100">&lt;&lt;if $held.negativ is &quot;Stur&quot;&gt;&gt;Du hast beschlossen zu warten, also wartest du. Da kann kommen, was will. &lt;&lt;/if&gt;&gt;Du setzt dich auf einen halbwegs trockenen Baumstumpf und wartest. Und wartest. Der Nebel lichtet sich nicht. Im Gegenteil, es wird dunkler, und die Kälte kriecht dir in die Knochen.
 
 Irgendwann hörst du hinter dir ein Geräusch. Ein Schmatzen. Ein Schlurfen. Etwas Schweres zieht sich durch den Schlamm, ganz langsam, aber es kommt näher. Bevor du dich umdrehen kannst, packt dich etwas Nasses an der Schulter.
 
 &lt;div class=&quot;spielleiter&quot;&gt;Merke: Wer im Moor herumsitzt, wird früher oder später selbst zum Moor.&lt;/div&gt;
 
 &lt;&lt;portrait &quot;moorschlurfer&quot;&gt;&gt;
-&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="640" name="Ich habe den Moorschlurfer besiegt" tags="bgm-nacht kreis-2" position="15450,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;&lt;kampf &quot;moorschlurfer&quot; &quot;Ich habe den Moorschlurfer besiegt&quot; &quot;Das Moor hat mich verschluckt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="640" name="Ich habe den Moorschlurfer besiegt" tags="bgm-nacht kreis-2" position="16200,800" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 Der Moorschlurfer sackt in sich zusammen, bis nur noch ein dampfender Haufen Schlamm übrig ist. Es stinkt bestialisch. Du willst schon weitergehen, als du im Schlamm etwas entdeckst: Leder. Du ziehst daran und hältst einen alten Lederwams in den Händen, schmutzig, aber noch ganz. Der Moorschlurfer muss irgendwann einen Wanderer verschluckt haben. Von dem Wanderer selbst ist nicht mehr viel übrig. Du sprichst ein kurzes Gebet, auch wenn du nicht weißt, zu wem.
 
 &lt;&lt;if not setup.hat(&quot;lederwams&quot;)&gt;&gt;&lt;&lt;gegenstand &quot;lederwams&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -11818,11 +11875,11 @@ Als du aufblickst, hat sich der Nebel ein wenig gelichtet. Der Bohlenweg führt 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe auf den Turm zu]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="641" name="Das Moor hat mich verschluckt" tags="bgm-nacht kreis-2" position="15600,800" size="100,100">Du sinkst in den kalten Schlamm. Er umschließt deine Beine, deine Brust, deinen Hals. Das Letzte, was du siehst, ist der graue Himmel. Das Letzte, was du hörst, ist ein leises Kichern.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="641" name="Das Moor hat mich verschluckt" tags="bgm-nacht kreis-2" position="16350,800" size="100,100">Du sinkst in den kalten Schlamm. Er umschließt deine Beine, deine Brust, deinen Hals. Das Letzte, was du siehst, ist der graue Himmel. Das Letzte, was du hörst, ist ein leises Kichern.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="642" name="Ich gehe auf den Turm zu" tags="bgm-nacht kreis-2" position="15375,950" size="100,100">&lt;&lt;bild &quot;moor&quot; 33&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="642" name="Ich gehe auf den Turm zu" tags="bgm-nacht kreis-2" position="16125,950" size="100,100">&lt;&lt;bild &quot;moor&quot; 33&gt;&gt;\
 Der Turm ist alt. Sehr alt. Er steht so schief, dass du dich fragst, warum er nicht längst umgefallen ist, und die Steine sind so dicht mit Moos bewachsen, dass er fast grün aussieht. Aus einem kleinen Fenster ganz oben fällt grünliches Licht in den Nebel, und aus dem Schornstein steigt Rauch. Es riecht nach Suppe. Dein Magen knurrt so laut, dass du dich fast erschrickst.
 
 Neben der Tür hängt ein krummes Holzschild. Darauf steht in krakeliger Schrift:
@@ -11834,7 +11891,7 @@ Na, wunderbar.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klopfe an]]
 [[Ich schleiche mich hinein]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="643" name="Ich klopfe an" tags="bgm-titel kreis-2" position="15150,1100" size="100,100">Du klopfst dreimal. Eine Weile passiert nichts. Dann hörst du schlurfende Schritte, ein Schloss klappert, und die Tür öffnet sich einen Spalt. Eine kleine, alte Frau schaut zu dir hoch. Sie ist kaum größer als ein Kind, hat graues, zerzaustes Haar, einen spitzen Hut, der mindestens doppelt so alt ist wie sie, und eine dicke Warze auf der Nase. Auf ihrer Schulter sitzt eine fette Kröte und starrt dich genauso misstrauisch an wie ihre Besitzerin.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="643" name="Ich klopfe an" tags="bgm-titel kreis-2" position="15900,1100" size="100,100">Du klopfst dreimal. Eine Weile passiert nichts. Dann hörst du schlurfende Schritte, ein Schloss klappert, und die Tür öffnet sich einen Spalt. Eine kleine, alte Frau schaut zu dir hoch. Sie ist kaum größer als ein Kind, hat graues, zerzaustes Haar, einen spitzen Hut, der mindestens doppelt so alt ist wie sie, und eine dicke Warze auf der Nase. Auf ihrer Schulter sitzt eine fette Kröte und starrt dich genauso misstrauisch an wie ihre Besitzerin.
 
 &lt;&lt;portrait &quot;hexe&quot;&gt;&gt;
 Die Alte schnüffelt. Einmal, zweimal. Dann kneift sie die Augen zusammen.
@@ -11847,9 +11904,9 @@ Bevor du etwas erwidern kannst, macht sie die Tür ganz auf.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich trete ein|In Mutter Unkes Turm]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="644" name="Ich schleiche mich hinein" tags="bgm-titel kreis-2" position="15300,1100" size="100,100">Die Tür ist nicht abgeschlossen. Vorsichtig drückst du sie auf und schleichst hinein. Ob du unbemerkt bleibst?
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="644" name="Ich schleiche mich hinein" tags="bgm-titel kreis-2" position="16050,1100" size="100,100">Die Tür ist nicht abgeschlossen. Vorsichtig drückst du sie auf und schleichst hinein. Ob du unbemerkt bleibst?
 
-&lt;&lt;probe &quot;ge&quot; 13 &quot;Ich bin unbemerkt im Turm&quot; &quot;Ich trete auf etwas Weiches&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="645" name="Ich bin unbemerkt im Turm" tags="bgm-titel kreis-2" position="15075,1250" size="100,100">Lautlos huschst du durch die Tür und drückst dich in einen dunklen Winkel. Vor einem großen Kessel steht eine kleine, alte Frau mit einem spitzen Hut und rührt. Auf ihrer Schulter sitzt eine fette Kröte. Du hältst den Atem an.
+&lt;&lt;probe &quot;ge&quot; 13 &quot;Ich bin unbemerkt im Turm&quot; &quot;Ich trete auf etwas Weiches&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="645" name="Ich bin unbemerkt im Turm" tags="bgm-titel kreis-2" position="15825,1250" size="100,100">Lautlos huschst du durch die Tür und drückst dich in einen dunklen Winkel. Vor einem großen Kessel steht eine kleine, alte Frau mit einem spitzen Hut und rührt. Auf ihrer Schulter sitzt eine fette Kröte. Du hältst den Atem an.
 
 „Die Tür hätte auch geklopft, wisst Ihr?“, sagt die Alte, ohne sich umzudrehen.
 
@@ -11860,7 +11917,7 @@ Du erstarrst. Sie dreht sich langsam um und mustert dich von oben bis unten. Dan
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich|In Mutter Unkes Turm]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="646" name="Ich trete auf etwas Weiches" tags="bgm-titel kreis-2" position="15225,1250" size="100,100">Es quakt. Laut. Und dann beißt es dich in den Knöchel. Du springst fluchend auf einem Bein durch den Raum, stößt gegen ein Regal, und ein Dutzend Gläser klirrt bedrohlich. Im nächsten Moment trifft dich ein Kochlöffel an der Stirn.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="646" name="Ich trete auf etwas Weiches" tags="bgm-titel kreis-2" position="15975,1250" size="100,100">Es quakt. Laut. Und dann beißt es dich in den Knöchel. Du springst fluchend auf einem Bein durch den Raum, stößt gegen ein Regal, und ein Dutzend Gläser klirrt bedrohlich. Im nächsten Moment trifft dich ein Kochlöffel an der Stirn.
 
 &lt;&lt;wunde 1 3&gt;&gt;\
 &lt;&lt;portrait &quot;hexe&quot;&gt;&gt;
@@ -11870,7 +11927,7 @@ Vor dir steht eine kleine, alte Frau mit einem spitzen Hut und hebt die Kröte v
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich kleinlaut|In Mutter Unkes Turm]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="647" name="In Mutter Unkes Turm" tags="bgm-titel kreis-2" position="15375,1250" size="100,100">&lt;&lt;set $unke to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="647" name="In Mutter Unkes Turm" tags="bgm-titel kreis-2" position="16125,1250" size="100,100">&lt;&lt;set $unke to true&gt;&gt;\
 Im Turm ist es warm und eng. An den Wänden stehen Regale bis unter die Decke, vollgestopft mit Gläsern, Kräutern, Knochen und Dingen, von denen du lieber nicht wissen willst, was sie sind. In einer Ecke liegt ein großes, dickes Buch mit einem eisernen Schloss, und unter dem Tisch steht eine kleine Truhe. In der Mitte des Raumes blubbert ein Kessel über dem Feuer.
 
 Mutter Unke drückt dir eine Schale in die Hand. Grüne Suppe. Sehr grün.
@@ -11895,14 +11952,14 @@ Sie verschwindet über eine knarrende Treppe nach unten. Herr Quak bleibt auf de
 [[Ich werfe einen Blick in die Truhe]]
 &lt;&lt;if $held.positiv is &quot;Hilfsbereit&quot;&gt;&gt;[[Ich schrubbe in der Zwischenzeit den Kessel]]&lt;&lt;/if&gt;&gt;
 [[Ich warte brav, wie sie gesagt hat|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="648" name="Ich sehe mir das Buch mit dem Eisenschloss an" tags="bgm-titel kreis-2" position="15000,1400" size="100,100">&lt;&lt;if $held.negativ is &quot;Neugierig&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Neugierig&#39;&#39; lässt dich nicht los. Du musst einfach wissen, was in diesem Buch steht.&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="648" name="Ich sehe mir das Buch mit dem Eisenschloss an" tags="bgm-titel kreis-2" position="15750,1400" size="100,100">&lt;&lt;if $held.negativ is &quot;Neugierig&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Neugierig&#39;&#39; lässt dich nicht los. Du musst einfach wissen, was in diesem Buch steht.&lt;/div&gt;
 
 &lt;&lt;/if&gt;&gt;\
 Du schleichst zu dem Buch. Der Einband ist aus dunklem Leder, rissig und warm, fast wie Haut. Das eiserne Schloss hat kein Schlüsselloch. Stattdessen ist ein Kreis eingraviert. Als du mit dem Finger darüberfährst, kribbeln deine Fingerspitzen.
 
 Vielleicht kannst du es mit Magie öffnen.
 
-&lt;&lt;probe &quot;in&quot; 12 &quot;Das Buch springt auf&quot; &quot;Das Buch wehrt sich&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="649" name="Das Buch springt auf" tags="bgm-nacht kreis-2" position="15000,1550" size="100,100">&lt;&lt;set $unkeBuch to true&gt;&gt;\
+&lt;&lt;probe &quot;in&quot; 12 &quot;Das Buch springt auf&quot; &quot;Das Buch wehrt sich&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="649" name="Das Buch springt auf" tags="bgm-nacht kreis-2" position="15750,1550" size="100,100">&lt;&lt;set $unkeBuch to true&gt;&gt;\
 &lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 Mit einem leisen Klicken springt das Schloss auf. Du schlägst das Buch auf. Die Seiten sind eng beschrieben, in einer Schrift, die du eigentlich nicht lesen können dürftest. Du kannst sie trotzdem lesen. Ein Kapitel trägt die Überschrift „Über das Umschreiben von Seelen“. Darunter eine Zeichnung: ein Kreis aus Kreide, und darin ein kleiner Körper.
 
@@ -11917,28 +11974,28 @@ Du lässt das Buch los, als hätte es Feuer gefangen, und setzt dich zurück auf
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich warte, bis Mutter Unke zurückkommt|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="650" name="Das Buch wehrt sich" tags="bgm-titel kreis-2" position="15150,1550" size="100,100">Du drückst deine Magie gegen das Schloss, aber das Buch drückt zurück. Fest. Ein Schlag fährt dir durch den Arm bis in die Schulter, und du landest unsanft auf dem Hintern. Das Buch liegt da, als wäre nichts gewesen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="650" name="Das Buch wehrt sich" tags="bgm-titel kreis-2" position="15900,1550" size="100,100">Du drückst deine Magie gegen das Schloss, aber das Buch drückt zurück. Fest. Ein Schlag fährt dir durch den Arm bis in die Schulter, und du landest unsanft auf dem Hintern. Das Buch liegt da, als wäre nichts gewesen.
 
 &lt;&lt;wunde 1 4&gt;&gt;\
 Herr Quak quakt. Es klingt verdächtig nach Lachen.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich setze mich wieder hin und warte|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="651" name="Ich werfe einen Blick in die Truhe" tags="bgm-titel kreis-2" position="15150,1400" size="100,100">Du kniest dich hin und klappst die kleine Truhe auf. Sie ist nicht abgeschlossen. Darin liegen Taler. Nicht viele, aber auch nicht wenige. Mutter Unke hat offenbar nicht oft Besuch, der klaut. Herr Quak starrt dich an.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="651" name="Ich werfe einen Blick in die Truhe" tags="bgm-titel kreis-2" position="15900,1400" size="100,100">Du kniest dich hin und klappst die kleine Truhe auf. Sie ist nicht abgeschlossen. Darin liegen Taler. Nicht viele, aber auch nicht wenige. Mutter Unke hat offenbar nicht oft Besuch, der klaut. Herr Quak starrt dich an.
 
 &lt;&lt;if $held.negativ is &quot;Gierig&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Gierig&#39;&#39; meldet sich. Die Taler glänzen so schön …&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich stecke mir ein paar Taler ein]]
 [[Ich mache die Truhe wieder zu|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="652" name="Ich stecke mir ein paar Taler ein" tags="bgm-titel kreis-2" position="15300,1550" size="100,100">&lt;&lt;set $unkeBestohlen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="652" name="Ich stecke mir ein paar Taler ein" tags="bgm-titel kreis-2" position="16050,1550" size="100,100">&lt;&lt;set $unkeBestohlen to true&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 &lt;&lt;taler 15&gt;&gt;\
 Schnell greifst du hinein und steckst dir eine Handvoll Taler in die Tasche. Dann klappst du die Truhe zu und setzt dich wieder auf deinen Hocker, als wäre nichts gewesen. Herr Quak sieht dich an. Du siehst Herrn Quak an. Er wird es ihr doch nicht erzählen, oder? Er ist eine Kröte.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich warte unschuldig|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="653" name="Ich schrubbe in der Zwischenzeit den Kessel" tags="bgm-titel kreis-2" position="15300,1400" size="100,100">&lt;&lt;set $unkeGeholfen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="653" name="Ich schrubbe in der Zwischenzeit den Kessel" tags="bgm-titel kreis-2" position="16050,1400" size="100,100">&lt;&lt;set $unkeGeholfen to true&gt;&gt;\
 &lt;&lt;gesinnung 3&gt;&gt;\
 Herumsitzen liegt dir nicht. Du nimmst dir eine Bürste und schrubbst den Kessel, in dem die Suppe war. Es ist eine eklige Arbeit, und irgendetwas Grünes hängt sich hartnäckig am Boden fest, aber am Ende glänzt der Kessel wie neu. Herr Quak sieht dir dabei zu. Du glaubst, er nickt anerkennend.
 
@@ -11946,7 +12003,7 @@ Herumsitzen liegt dir nicht. Du nimmst dir eine Bürste und schrubbst den Kessel
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich warte auf Mutter Unke|Mutter Unke kommt zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="654" name="Mutter Unke kommt zurück" tags="bgm-titel kreis-2" position="15450,1400" size="100,100">Die Treppe knarrt, und Mutter Unke kommt zurück. In der Hand hält sie einen langen, krummen Stab aus Weidenholz. Sie drückt ihn dir in die Hand.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="654" name="Mutter Unke kommt zurück" tags="bgm-titel kreis-2" position="16200,1400" size="100,100">Die Treppe knarrt, und Mutter Unke kommt zurück. In der Hand hält sie einen langen, krummen Stab aus Weidenholz. Sie drückt ihn dir in die Hand.
 
 „Hier. Mit bloßen Händen zaubert nur, wer angeben will.“
 
@@ -11983,7 +12040,7 @@ Du willst wissen, was sie damit meint, aber sie schüttelt nur den Kopf.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lege mich ans Feuer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="655" name="Ich lege mich ans Feuer" tags="bgm-titel kreis-2" position="15450,1550" size="100,100">&lt;&lt;rast 100&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="655" name="Ich lege mich ans Feuer" tags="bgm-titel kreis-2" position="16200,1550" size="100,100">&lt;&lt;rast 100&gt;&gt;\
 Du schläfst tief und traumlos. Zum ersten Mal, seit du im Moor erwacht bist, ist dir richtig warm.
 
 Am nächsten Morgen weckt dich Mutter Unke mit einem Stück Brot, das so schwer ist, dass man damit vermutlich auch jemanden erschlagen könnte.
@@ -12005,7 +12062,7 @@ Als du dich zum Abschied umdrehst, steht Mutter Unke in der Tür und sieht dir n
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge dem Bach, der rückwärts fließt|Zur Krötenfurt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="656" name="Zur Krötenfurt" tags="bgm-wald kreis-2" position="15225,1700" size="100,100">&lt;&lt;kapitel 2 &quot;Der Fluss&quot; &quot;morgen&quot; 52&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="656" name="Zur Krötenfurt" tags="bgm-wald kreis-2" position="15975,1700" size="100,100">&lt;&lt;kapitel 2 &quot;Der Fluss&quot; &quot;morgen&quot; 52&gt;&gt;\
 Der Bach führt dich aus dem Moor hinaus. Erst wird das Wasser weniger, dann der Nebel, und irgendwann stehen da wieder richtige Bäume, mit Blättern und Vögeln und allem, was dazugehört. Gegen Mittag hörst du Wasser rauschen, und dann liegt er vor dir: ein breiter, ruhiger Fluss, der sich durch das Land windet.
 
 Die Krötenfurt ist kaum mehr als ein Holzsteg und eine schiefe Hütte. Am Steg liegt ein flacher, breiter Kahn, und auf dem Kahn sitzt ein breiter, flacher Mann mit grauem Bart und angelt. Das muss Jost sein.
@@ -12022,7 +12079,7 @@ Der Fährmann schaut nicht einmal auf, als du näher kommst.
 [[Ich biete an, für die Überfahrt zu arbeiten]]
 [[Ich versuche, ihn zu überreden]]
 [[Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="657" name="Ich bezahle die zehn Taler" tags="bgm-wald kreis-2" position="15000,1850" size="100,100">&lt;&lt;taler -10&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="657" name="Ich bezahle die zehn Taler" tags="bgm-wald kreis-2" position="15750,1850" size="100,100">&lt;&lt;taler -10&gt;&gt;\
 &lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Du zählst ihm die Taler in die schwielige Hand. Jost beißt auf einen davon, nickt zufrieden und rollt seine Angelschnur auf.
 
@@ -12030,20 +12087,20 @@ Du zählst ihm die Taler in die schwielige Hand. Jost beißt auf einen davon, ni
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="658" name="Ich biete an, für die Überfahrt zu arbeiten" tags="bgm-wald kreis-2" position="15150,1850" size="100,100">Jost mustert dich. Dann zeigt er auf eine lange Stange, die am Steg lehnt.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="658" name="Ich biete an, für die Überfahrt zu arbeiten" tags="bgm-wald kreis-2" position="15900,1850" size="100,100">Jost mustert dich. Dann zeigt er auf eine lange Stange, die am Steg lehnt.
 
 „Wer staken kann, fährt umsonst. Wer nicht staken kann, schwimmt.“
 
 Du nimmst die Stange. Sie ist schwerer, als sie aussieht.
 
-&lt;&lt;probe &quot;st&quot; 11 &quot;Ich stake wie ein alter Fährmann&quot; &quot;Ich stake mich ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Ich stake wie ein alter Fährmann" tags="bgm-wald kreis-2" position="14925,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
+&lt;&lt;probe &quot;st&quot; 11 &quot;Ich stake wie ein alter Fährmann&quot; &quot;Ich stake mich ins Wasser&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="659" name="Ich stake wie ein alter Fährmann" tags="bgm-wald kreis-2" position="15675,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Es dauert ein paar Versuche, aber dann hast du den Dreh raus. Der Kahn gleitet ruhig vom Steg weg, hinaus auf den Fluss. Jost setzt sich gemütlich ans Heck, wirft seine Angel aus und grinst.
 
 „Na also. Das Leben ist schön, wenn andere arbeiten.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="660" name="Ich stake mich ins Wasser" tags="bgm-wald kreis-2" position="15075,2000" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="660" name="Ich stake mich ins Wasser" tags="bgm-wald kreis-2" position="15825,2000" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 &lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Du stemmst die Stange in den Flussgrund, drückst mit aller Kraft, und der Kahn bewegt sich. Du dich allerdings auch. Nur leider in die andere Richtung. Mit einem eleganten Bogen landest du im Fluss.
 
@@ -12055,17 +12112,17 @@ Als du prustend wieder auftauchst, liegt Jost im Kahn und lacht so sehr, dass ih
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klettere tropfnass in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="661" name="Ich versuche, ihn zu überreden" tags="bgm-wald kreis-2" position="15300,1850" size="100,100">Du setzt dein freundlichstes Lächeln auf und erzählst Jost, dass du kein Geld hast, kein Zuhause, keine Erinnerung und gerade erst aus dem Moor gekrochen bist.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="661" name="Ich versuche, ihn zu überreden" tags="bgm-wald kreis-2" position="16050,1850" size="100,100">Du setzt dein freundlichstes Lächeln auf und erzählst Jost, dass du kein Geld hast, kein Zuhause, keine Erinnerung und gerade erst aus dem Moor gekrochen bist.
 
 &lt;&lt;if $held.positiv is &quot;Freundlich&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Stärke &#39;&#39;Freundlich&#39;&#39; hilft dir. Die Probe ist um 2 leichter.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
-&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 10 : 12` &quot;Jost lässt sich erweichen&quot; &quot;Jost bleibt hart&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="662" name="Jost lässt sich erweichen" tags="bgm-wald kreis-2" position="15225,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
+&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 10 : 12` &quot;Jost lässt sich erweichen&quot; &quot;Jost bleibt hart&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="662" name="Jost lässt sich erweichen" tags="bgm-wald kreis-2" position="15975,2000" size="100,100">&lt;&lt;set $jost to &quot;freund&quot;&gt;&gt;\
 Jost brummt. Dann seufzt er. Dann brummt er noch einmal.
 
 „Aus dem Moor, sagt Ihr? Bei Mutter Unke gewesen?“ Er schüttelt den Kopf. „Wer die überlebt, hat genug gelitten. Steigt ein. Aber erzählt&#39;s keinem. Sonst kommen alle.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="663" name="Jost bleibt hart" tags="bgm-wald kreis-2" position="15375,2000" size="100,100">Jost hört dir geduldig zu. Dann zieht er die Angel aus dem Wasser.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="663" name="Jost bleibt hart" tags="bgm-wald kreis-2" position="16125,2000" size="100,100">Jost hört dir geduldig zu. Dann zieht er die Angel aus dem Wasser.
 
 „Schöne Geschichte. Zehn Taler.“
 
@@ -12073,7 +12130,7 @@ Jost brummt. Dann seufzt er. Dann brummt er noch einmal.
 &lt;&lt;if $held.taler gte 10&gt;&gt;[[Ich bezahle eben die zehn Taler]]&lt;&lt;/if&gt;&gt;
 [[Ich biete an, für die Überfahrt zu arbeiten]]
 [[Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="664" name="Ich bezahle eben die zehn Taler" tags="bgm-wald kreis-2" position="15150,2150" size="100,100">&lt;&lt;taler -10&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="664" name="Ich bezahle eben die zehn Taler" tags="bgm-wald kreis-2" position="15900,2150" size="100,100">&lt;&lt;taler -10&gt;&gt;\
 &lt;&lt;set $jost to &quot;neutral&quot;&gt;&gt;\
 Seufzend zählst du ihm die Taler in die Hand. Jost nickt, als hätte er nichts anderes erwartet.
 
@@ -12081,7 +12138,7 @@ Seufzend zählst du ihm die Taler in die Hand. Jost nickt, als hätte er nichts 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="665" name="Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen" tags="bgm-wald kreis-2" position="15450,1850" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="665" name="Ich lasse ein paar Funken sprühen. Er wird mich schon mitnehmen" tags="bgm-wald kreis-2" position="16200,1850" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 &lt;&lt;set $jost to &quot;feind&quot;&gt;&gt;\
 Du hebst die Hand, und zwischen deinen Fingern knistert es. Funken springen auf den Steg und hinterlassen kleine, schwarze Brandflecken. Jost wird kreidebleich und lässt seine Angel fallen.
@@ -12092,7 +12149,7 @@ Die ganze Fahrt über wird er dich nicht mehr ansehen. Gewonnen hast du trotzdem
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige in den Kahn|Auf dem Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="666" name="Auf dem Fluss" tags="bgm-meer kreis-2" position="15525,2000" size="100,100">&lt;&lt;bild &quot;morgen&quot; 61&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="666" name="Auf dem Fluss" tags="bgm-meer kreis-2" position="16275,2000" size="100,100">&lt;&lt;bild &quot;morgen&quot; 61&gt;&gt;\
 Der Kahn gleitet ruhig den Fluss hinunter. Links und rechts ziehen Wiesen, Wälder und kleine Dörfer vorbei, und für eine Weile ist alles so friedlich, dass du fast vergisst, wie du hierhergekommen bist.
 
 &lt;&lt;if $jost is &quot;feind&quot;&gt;&gt;\
@@ -12111,7 +12168,7 @@ Ein Ruck geht durch den Kahn, und du schreckst hoch.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Was ist los?|Die Brücke der Wegelagerer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="667" name="Die Brücke der Wegelagerer" tags="bgm-kampf kreis-2" position="15300,2150" size="100,100">Vor euch spannt sich eine alte Steinbrücke über den Fluss. Von der Brücke hängt ein dickes Tau quer übers Wasser, und der Kahn ist direkt hineingefahren. Oben auf der Brücke stehen zwei Männer mit Kapuzen und Knüppeln und grinsen auf euch herab.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="667" name="Die Brücke der Wegelagerer" tags="bgm-kampf kreis-2" position="16050,2150" size="100,100">Vor euch spannt sich eine alte Steinbrücke über den Fluss. Von der Brücke hängt ein dickes Tau quer übers Wasser, und der Kahn ist direkt hineingefahren. Oben auf der Brücke stehen zwei Männer mit Kapuzen und Knüppeln und grinsen auf euch herab.
 
 &lt;&lt;portrait &quot;wegelagerer&quot;&gt;&gt;
 „Brückenzoll!“, ruft der eine. „Fünfzehn Taler pro Kopf. Kinder zahlen das Doppelte.“
@@ -12126,7 +12183,7 @@ Jost flucht leise. „Jedes Mal dasselbe mit denen. Und jedes Mal werden&#39;s m
 &lt;&lt;if $held.taler gte 15&gt;&gt;[[Ich zahle den Zoll]]&lt;&lt;/if&gt;&gt;
 [[Ich klettere auf die Brücke und kämpfe]]
 [[Ich durchtrenne das Tau mit einem Zauber]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="668" name="Ich zahle den Zoll" tags="bgm-meer kreis-2" position="15075,2300" size="100,100">&lt;&lt;taler -15&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="668" name="Ich zahle den Zoll" tags="bgm-meer kreis-2" position="15825,2300" size="100,100">&lt;&lt;taler -15&gt;&gt;\
 Du wirfst einen Beutel mit fünfzehn Talern auf die Brücke. Die beiden Wegelagerer zählen nach, lachen und ziehen das Tau aus dem Wasser.
 
 „Gute Reise!“, ruft der eine. „Und kommt bald wieder!“
@@ -12135,7 +12192,7 @@ Jost schüttelt den Kopf, sagt aber nichts. Der Kahn gleitet unter der Brücke h
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="669" name="Ich klettere auf die Brücke und kämpfe" tags="bgm-kampf kreis-2" position="15225,2300" size="100,100">Du packst das Tau und ziehst dich daran hoch, bis du über die Brüstung klettern kannst. Die beiden Wegelagerer hören auf zu grinsen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="669" name="Ich klettere auf die Brücke und kämpfe" tags="bgm-kampf kreis-2" position="15975,2300" size="100,100">Du packst das Tau und ziehst dich daran hoch, bis du über die Brüstung klettern kannst. Die beiden Wegelagerer hören auf zu grinsen.
 
 &lt;&lt;if $jost is &quot;feind&quot;&gt;&gt;\
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot;&gt;&gt;
@@ -12145,9 +12202,9 @@ Hinter dir hörst du es poltern. Jost klettert dir nach, das Ruder in der Hand.
 „Ich lass Euch doch nicht allein!“, schnauft er. „Wer meinen Kahn bezahlt hat, wird auch beschützt.“
 
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;helfer:jost&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="670" name="Ich durchtrenne das Tau mit einem Zauber" tags="bgm-kampf kreis-2" position="15375,2300" size="100,100">Du konzentrierst dich auf das Tau. Wenn du es triffst, seid ihr durch, bevor die beiden überhaupt merken, was passiert.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="670" name="Ich durchtrenne das Tau mit einem Zauber" tags="bgm-kampf kreis-2" position="16125,2300" size="100,100">Du konzentrierst dich auf das Tau. Wenn du es triffst, seid ihr durch, bevor die beiden überhaupt merken, was passiert.
 
-&lt;&lt;probe &quot;in&quot; 13 &quot;Das Tau reißt&quot; &quot;Der Zauber verfehlt das Tau&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="671" name="Das Tau reißt" tags="bgm-meer kreis-2" position="14925,2450" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
+&lt;&lt;probe &quot;in&quot; 13 &quot;Das Tau reißt&quot; &quot;Der Zauber verfehlt das Tau&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="671" name="Das Tau reißt" tags="bgm-meer kreis-2" position="15675,2450" size="100,100">&lt;&lt;sfx &quot;zauber&quot;&gt;&gt;\
 &lt;&lt;if $held.element is &quot;Feuer&quot;&gt;&gt;Eine Flamme frisst sich durch das Tau.&lt;&lt;elseif $held.element is &quot;Frost&quot;&gt;&gt;Das Tau gefriert und zerspringt wie Glas.&lt;&lt;elseif $held.element is &quot;Gift&quot;&gt;&gt;Das Tau zischt, dampft und zerfällt.&lt;&lt;else&gt;&gt;Ein violetter Blitz zerschneidet das Tau.&lt;&lt;/if&gt;&gt; Der Kahn schießt nach vorne, und bevor die Wegelagerer auch nur ihre Knüppel heben können, seid ihr schon unter der Brücke durch.
 
 Hinter euch hörst du sie fluchen. Jost lacht so laut, dass es von den Ufern widerhallt.
@@ -12158,7 +12215,7 @@ Hinter euch hörst du sie fluchen. Jost lacht so laut, dass es von den Ufern wid
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="672" name="Der Zauber verfehlt das Tau" tags="bgm-kampf kreis-2" position="15075,2450" size="100,100">Dein Zauber zischt am Tau vorbei und schlägt harmlos ins Wasser. Die beiden Wegelagerer lachen. Dann springen sie von der Brücke direkt zu euch in den Kahn, und der Kahn schaukelt so heftig, dass ihr fast kentert.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="672" name="Der Zauber verfehlt das Tau" tags="bgm-kampf kreis-2" position="15825,2450" size="100,100">Dein Zauber zischt am Tau vorbei und schlägt harmlos ins Wasser. Die beiden Wegelagerer lachen. Dann springen sie von der Brücke direkt zu euch in den Kahn, und der Kahn schaukelt so heftig, dass ihr fast kentert.
 
 „Das kostet extra!“, brüllt der eine.
 
@@ -12166,7 +12223,7 @@ Hinter euch hörst du sie fluchen. Jost lacht so laut, dass es von den Ufern wid
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;gegnerzuerst&quot; &quot;helfer:jost&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="673" name="Ich habe die Wegelagerer besiegt" tags="bgm-meer kreis-2" position="15225,2450" size="100,100">Einer der beiden Wegelagerer liegt reglos da. Der andere hält sich den Arm und kriecht rückwärts von dir weg.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="673" name="Ich habe die Wegelagerer besiegt" tags="bgm-meer kreis-2" position="15975,2450" size="100,100">Einer der beiden Wegelagerer liegt reglos da. Der andere hält sich den Arm und kriecht rückwärts von dir weg.
 
 „Gnade!“, wimmert er. „Ich hab doch nur … wir wollten doch nur … Ich hab Kinder!“
 
@@ -12181,7 +12238,7 @@ In ihren Taschen findest du ihre gesamte Beute der letzten Tage.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich lasse ihn laufen]]
 [[Ich werfe ihn in den Fluss]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="674" name="Ich lasse ihn laufen" tags="bgm-meer kreis-2" position="15150,2600" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="674" name="Ich lasse ihn laufen" tags="bgm-meer kreis-2" position="15900,2600" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
 „Verschwinde“, sagst du. „Und wenn ich dich noch einmal an einer Brücke sehe …“
 
 Den Rest des Satzes hört er schon nicht mehr. Er rennt, so schnell ihn seine Beine tragen. Jost nickt dir zu. Er sagt nichts, aber er sieht zufrieden aus.
@@ -12190,7 +12247,7 @@ Den Rest des Satzes hört er schon nicht mehr. Er rennt, so schnell ihn seine Be
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="675" name="Ich werfe ihn in den Fluss" tags="bgm-meer kreis-2" position="15300,2600" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="675" name="Ich werfe ihn in den Fluss" tags="bgm-meer kreis-2" position="16050,2600" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 Du packst ihn am Kragen und wirfst ihn über die Brüstung. Er schreit, dann platscht es. Du siehst noch, wie er strampelnd von der Strömung davongetragen wird. Ob er schwimmen kann, weißt du nicht. Es interessiert dich auch nicht besonders.
 
@@ -12200,11 +12257,11 @@ Jost sieht dich lange an. Dann wendet er den Blick ab und stakt weiter, ohne ein
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter flussabwärts|Ankunft am Flusstor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="676" name="Die Wegelagerer haben mich besiegt" tags="bgm-meer kreis-2" position="15375,2450" size="100,100">Ein Knüppel trifft dich am Kopf, und die Welt kippt zur Seite. Das Letzte, was du hörst, ist das Platschen, als du ins Wasser fällst. Der Fluss ist kalt. Und tief.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="676" name="Die Wegelagerer haben mich besiegt" tags="bgm-meer kreis-2" position="16125,2450" size="100,100">Ein Knüppel trifft dich am Kopf, und die Welt kippt zur Seite. Das Letzte, was du hörst, ist das Platschen, als du ins Wasser fällst. Der Fluss ist kalt. Und tief.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="677" name="Ankunft am Flusstor" tags="bgm-stadt kreis-2" position="15525,2450" size="100,100">&lt;&lt;stadtbild 37&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="677" name="Ankunft am Flusstor" tags="bgm-stadt kreis-2" position="16275,2450" size="100,100">&lt;&lt;stadtbild 37&gt;&gt;\
 Am späten Nachmittag taucht sie vor euch auf: &lt;&lt;- $stadt&gt;&gt;. Eine riesige Stadt mit Mauern, Türmen und Dächern, so viele, dass du sie gar nicht zählen kannst. Der Fluss führt durch ein großes Tor mitten in die Stadt hinein, und auf beiden Seiten drängen sich Boote, Kähne und Flöße.
 
 Jost legt an einem kleinen Steg an.
@@ -12224,7 +12281,7 @@ Du drehst dich um und gehst durch das Flusstor in die Stadt.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In die Stadt|Kapitel 3]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="678" name="Kreis 3" tags="bgm-nacht kreis-3" position="16475,350" size="100,100">&lt;&lt;set $erwachen to &quot;in einer Gefängniszelle&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="678" name="Kreis 3" tags="bgm-nacht kreis-3" position="17225,350" size="100,100">&lt;&lt;set $erwachen to &quot;in einer Gefängniszelle&quot;&gt;&gt;\
 &lt;&lt;kapitel 1 &quot;Die Zelle&quot; &quot;zelle&quot; 13&gt;&gt;\
 Du erwachst, weil dir etwas über das Gesicht läuft. Etwas mit kleinen Füßen und einem langen Schwanz. Du schlägst danach, und die Ratte huscht quiekend in eine Ecke. Du liegst auf feuchtem Stroh, und es riecht nach Schimmel, nach Rost und nach den Hinterlassenschaften von wer weiß wie vielen Menschen vor dir.
 
@@ -12242,7 +12299,7 @@ In der anderen Ecke der Zelle liegt jemand unter einer Decke und schnarcht. Laut
 [[Ich wecke den schnarchenden Alten]]
 [[Ich rufe nach der Wache]]
 [[Ich sehe mich in der Zelle um|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="679" name="In der Zelle" tags="bgm-nacht kreis-3" position="16325,500" size="100,100">&lt;&lt;bild &quot;zelle&quot; 13&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="679" name="In der Zelle" tags="bgm-nacht kreis-3" position="17075,500" size="100,100">&lt;&lt;bild &quot;zelle&quot; 13&gt;&gt;\
 Du siehst dich in der Zelle um. Die Tür ist aus dickem Eichenholz und mit Eisen beschlagen. Das Schloss ist alt und rostig. Das Stroh am Boden ist feucht und riecht nach allem, nur nicht nach Stroh.&lt;&lt;if not $pip&gt;&gt; In der Ecke schnarcht immer noch der Alte unter seiner Decke.&lt;&lt;/if&gt;&gt;
 
 Draußen auf dem Gang hörst du ab und zu schwere Schritte und das Klappern eines Schlüsselbundes. Ein Wärter.
@@ -12255,7 +12312,7 @@ Draußen auf dem Gang hörst du ab und zu schwere Schritte und das Klappern eine
 [[Ich täusche vor, krank zu sein, und locke die Wache herein]]
 &lt;&lt;if not $charmeVersucht&gt;&gt;[[Ich wickle die Wache um den Finger]]&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $pip is &quot;freund&quot;&gt;&gt;[[Pip zeigt mir den losen Stein]]&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="680" name="Ich rufe nach der Wache" tags="bgm-nacht kreis-3" position="16475,500" size="100,100">&lt;&lt;set $vorwurf to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="680" name="Ich rufe nach der Wache" tags="bgm-nacht kreis-3" position="17225,500" size="100,100">&lt;&lt;set $vorwurf to true&gt;&gt;\
 „Hallo? Wache! Hallo!“
 
 Schritte nähern sich, und im Guckloch erscheinen zwei kleine, missmutige Augen unter einem eisernen Helm.
@@ -12275,7 +12332,7 @@ Er lacht und stapft davon. Du sitzt im Stroh und starrst auf die Tür. Ein Kind.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich muss hier raus|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="681" name="Ich wecke den schnarchenden Alten" tags="bgm-nacht kreis-3" position="16625,500" size="100,100">Du stupst die Decke an. Nichts. Du stupst fester. Die Decke grunzt, dreht sich um und schnarcht weiter. Erst als du sie wegziehst, fährt darunter ein alter Mann hoch, mit einem schneeweißen Bart, einem einzigen Zahn und den wachsten Augen, die du je gesehen hast.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="681" name="Ich wecke den schnarchenden Alten" tags="bgm-nacht kreis-3" position="17375,500" size="100,100">Du stupst die Decke an. Nichts. Du stupst fester. Die Decke grunzt, dreht sich um und schnarcht weiter. Erst als du sie wegziehst, fährt darunter ein alter Mann hoch, mit einem schneeweißen Bart, einem einzigen Zahn und den wachsten Augen, die du je gesehen hast.
 
 &lt;&lt;portrait &quot;pip&quot;&gt;&gt;
 „Hände weg von meiner Decke!“, zischt er. Dann mustert er dich. „Ach, Ihr seid das. Der Neue. Haben Euch heute Nacht hergeschleppt. Ich bin Pip. Der alte Pip, sagen sie. Fünfzig Jahre im Geschäft und erst siebenmal erwischt.“ Er grinst stolz. „Diesmal war&#39;s ein Löffel. Silber, zugegeben. Aber nur einer.“
@@ -12288,7 +12345,7 @@ Er rückt näher und senkt die Stimme.
 [[Ich weiß es nicht]]
 [[Natürlich nicht!]]
 [[Und wenn schon?]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="682" name="Ich weiß es nicht" tags="bgm-nacht kreis-3" position="16100,650" size="100,100">&lt;&lt;set $pip to &quot;freund&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="682" name="Ich weiß es nicht" tags="bgm-nacht kreis-3" position="16850,650" size="100,100">&lt;&lt;set $pip to &quot;freund&quot;&gt;&gt;\
 &lt;&lt;gesinnung 2&gt;&gt;\
 Du sagst ihm die Wahrheit. Dass du dich an nichts erinnerst. Nicht an das Haus, nicht an den Jungen, nicht einmal daran, wer du bist.
 
@@ -12308,7 +12365,7 @@ Er zuckt mit den Schultern.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich noch einmal in der Zelle um|In der Zelle]]
 [[Pip zeigt mir den losen Stein]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="683" name="Natürlich nicht!" tags="bgm-nacht kreis-3" position="16250,650" size="100,100">&lt;&lt;set $pip to &quot;neutral&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="683" name="Natürlich nicht!" tags="bgm-nacht kreis-3" position="17000,650" size="100,100">&lt;&lt;set $pip to &quot;neutral&quot;&gt;&gt;\
 „Natürlich nicht!“, sagst du, ein bisschen zu laut.
 
 Pip hebt eine Augenbraue. „Das sagen sie alle.“ Er legt sich wieder hin und zieht die Decke bis ans Kinn. „Sogar die, die&#39;s waren. Gerade die.“
@@ -12317,7 +12374,7 @@ Kurz darauf schnarcht er wieder. Irgendwie hast du das Gefühl, dass du gerade e
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich in der Zelle um|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="684" name="Und wenn schon?" tags="bgm-nacht kreis-3" position="16400,650" size="100,100">&lt;&lt;set $pip to &quot;kalt&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="684" name="Und wenn schon?" tags="bgm-nacht kreis-3" position="17150,650" size="100,100">&lt;&lt;set $pip to &quot;kalt&quot;&gt;&gt;\
 &lt;&lt;gesinnung -3&gt;&gt;\
 „Und wenn schon?“, sagst du und zuckst mit den Schultern.
 
@@ -12327,7 +12384,7 @@ Pip sieht dich an. Lange. Dann rückt er von dir weg, so weit, wie es in einer k
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich in der Zelle um|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="685" name="Ich durchsuche das Stroh" tags="bgm-nacht kreis-3" position="16550,650" size="100,100">&lt;&lt;set $nagel to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="685" name="Ich durchsuche das Stroh" tags="bgm-nacht kreis-3" position="17300,650" size="100,100">&lt;&lt;set $nagel to true&gt;&gt;\
 Du wühlst dich durch das feuchte Stroh. Es ist eklig. Sehr eklig. Du findest einen Knochen, von dem du nicht wissen willst, von wem er ist, einen alten Schuh ohne Sohle und ein Nest mit drei kleinen Ratten. Ihre Mutter ist nicht begeistert und beißt dich in den Finger.
 
 &lt;&lt;wunde 1 3&gt;&gt;\
@@ -12335,7 +12392,7 @@ Aber dann, ganz unten, ertastest du etwas Hartes. Ein langer, rostiger Nagel, ei
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="686" name="Ich untersuche das Schloss" tags="bgm-nacht kreis-3" position="16700,650" size="100,100">&lt;&lt;if not $nagel&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="686" name="Ich untersuche das Schloss" tags="bgm-nacht kreis-3" position="17450,650" size="100,100">&lt;&lt;if not $nagel&gt;&gt;\
 Du greifst durch das Gitter im Guckloch und tastest nach dem Schloss. Es ist groß, rostig und alt. Ein Kinderspiel, denkst du, und wunderst dich gleichzeitig, woher du das weißt. Nur mit bloßen Fingern wird das nichts. Du brauchst etwas Langes, Dünnes, Hartes.
 
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -12345,7 +12402,7 @@ Du greifst durch das Gitter im Guckloch und tastest nach dem Schloss. Es ist gro
 Du schiebst den krummen Nagel ins Schloss und tastest dich vor. Deine Finger wissen genau, was sie tun. Du weißt es nicht. Es ist ein seltsames Gefühl, wie wenn man einem Fremden beim Arbeiten zusieht.
 
 &lt;&lt;probe &quot;ge&quot; 13 &quot;Das Schloss springt auf&quot; &quot;Der Nagel bricht ab&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="687" name="Das Schloss springt auf" tags="bgm-nacht kreis-3" position="16100,950" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="687" name="Das Schloss springt auf" tags="bgm-nacht kreis-3" position="16850,950" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
 Mit einem leisen Klicken gibt das Schloss nach. Du drückst die Tür vorsichtig auf. Sie knarrt kaum. Vor dir liegt ein langer, dunkler Gang, nur von einer einzigen Fackel am anderen Ende erleuchtet. Darunter, an einem kleinen Tisch, sitzt der Wärter. Sein Kopf ist auf die Brust gesunken, und er schnarcht fast so laut wie Pip.
 
 Am Gürtel des Wärters hängt ein großer Schlüsselbund. Und hinter ihm siehst du eine Tür mit der Aufschrift „Asservaten“.
@@ -12353,28 +12410,28 @@ Am Gürtel des Wärters hängt ein großer Schlüsselbund. Und hinter ihm siehst
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich schleiche mich an ihm vorbei]]
 [[Ich schlage ihn nieder, solange er schläft]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="688" name="Der Nagel bricht ab" tags="bgm-nacht kreis-3" position="16250,950" size="100,100">&lt;&lt;set $nagel to false&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="688" name="Der Nagel bricht ab" tags="bgm-nacht kreis-3" position="17000,950" size="100,100">&lt;&lt;set $nagel to false&gt;&gt;\
 Knack. Der Nagel bricht ab, und die Spitze bleibt im Schloss stecken. Du fluchst leise. Jetzt brauchst du etwas Neues. Vielleicht findest du im Stroh ja noch etwas.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="689" name="Ich schleiche mich an ihm vorbei" tags="bgm-nacht kreis-3" position="16175,1250" size="100,100">Auf Zehenspitzen schleichst du den Gang entlang. Ein Schritt. Noch einer. Der Wärter schnarcht. Du bist fast an ihm vorbei …
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="689" name="Ich schleiche mich an ihm vorbei" tags="bgm-nacht kreis-3" position="16925,1250" size="100,100">Auf Zehenspitzen schleichst du den Gang entlang. Ein Schritt. Noch einer. Der Wärter schnarcht. Du bist fast an ihm vorbei …
 
-&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich bin an ihm vorbei&quot; &quot;Ich stoße gegen einen Eimer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="690" name="Ich bin an ihm vorbei" tags="bgm-nacht kreis-3" position="16325,1400" size="100,100">Du schlüpfst durch die Tür mit der Aufschrift „Asservaten“ und ziehst sie leise hinter dir zu. Draußen schnarcht der Wärter weiter. Er wird morgen eine Menge zu erklären haben.
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Ich bin an ihm vorbei&quot; &quot;Ich stoße gegen einen Eimer&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="690" name="Ich bin an ihm vorbei" tags="bgm-nacht kreis-3" position="17075,1400" size="100,100">Du schlüpfst durch die Tür mit der Aufschrift „Asservaten“ und ziehst sie leise hinter dir zu. Draußen schnarcht der Wärter weiter. Er wird morgen eine Menge zu erklären haben.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="691" name="Ich stoße gegen einen Eimer" tags="bgm-kampf kreis-3" position="16475,1400" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="691" name="Ich stoße gegen einen Eimer" tags="bgm-kampf kreis-3" position="17225,1400" size="100,100">&lt;&lt;sfx &quot;klick&quot;&gt;&gt;\
 Scheppernd rollt ein Eimer über den Steinboden. Der Wärter fährt hoch, sieht dich und greift nach seinem Schlagstock.
 
 „Na wartet, Ihr kleine Ratte!“
 
 &lt;&lt;portrait &quot;waerter&quot;&gt;&gt;
-&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="692" name="Ich schlage ihn nieder, solange er schläft" tags="bgm-kampf kreis-3" position="16325,1250" size="100,100">&lt;&lt;gesinnung -2&gt;&gt;\
+&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="692" name="Ich schlage ihn nieder, solange er schläft" tags="bgm-kampf kreis-3" position="17075,1250" size="100,100">&lt;&lt;gesinnung -2&gt;&gt;\
 Du schleichst dich von hinten an und holst aus. Der Wärter merkt es im letzten Moment und fährt hoch, aber da hast du schon zugeschlagen.
 
 &lt;&lt;portrait &quot;waerter&quot;&gt;&gt;
-&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="693" name="Ich täusche vor, krank zu sein, und locke die Wache herein" tags="bgm-nacht kreis-3" position="16850,650" size="100,100">Du legst dich ins Stroh, hältst dir den Bauch und stöhnst. Laut. Dann lauter. Dann so laut, dass Pip sich die Decke über den Kopf zieht.
+&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="693" name="Ich täusche vor, krank zu sein, und locke die Wache herein" tags="bgm-nacht kreis-3" position="17600,650" size="100,100">Du legst dich ins Stroh, hältst dir den Bauch und stöhnst. Laut. Dann lauter. Dann so laut, dass Pip sich die Decke über den Kopf zieht.
 
 Endlich klappern Schlüssel. Die Tür geht auf, und der Wärter kommt herein, den Schlagstock in der Hand.
 
@@ -12383,12 +12440,12 @@ Endlich klappern Schlüssel. Die Tür geht auf, und der Wärter kommt herein, de
 Als er sich über dich beugt, springst du auf.
 
 &lt;&lt;portrait &quot;waerter&quot;&gt;&gt;
-&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="694" name="Ich wickle die Wache um den Finger" tags="bgm-nacht kreis-3" position="16400,800" size="100,100">&lt;&lt;set $charmeVersucht to true&gt;&gt;\
+&lt;&lt;kampf &quot;waerter&quot; &quot;Ich habe den Wärter besiegt&quot; &quot;Die Wache hat mich niedergeschlagen&quot; &quot;ueberraschung&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="694" name="Ich wickle die Wache um den Finger" tags="bgm-nacht kreis-3" position="17150,800" size="100,100">&lt;&lt;set $charmeVersucht to true&gt;&gt;\
 Du rufst nach dem Wärter, und als er am Guckloch erscheint, setzt du dein charmantestes Lächeln auf. Du fragst ihn nach seinem Namen, nach seiner Familie, nach seinem Tag. Du lobst seinen Helm. Du bittest um einen Schluck Wasser.
 
 &lt;&lt;if $held.negativ is &quot;Lüstling&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Lüstling&#39;&#39; lässt dich ein bisschen zu dick auftragen. Du zwinkerst ihm zu. Zweimal. Der Wärter wird rot.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $held.positiv is &quot;Freundlich&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Stärke &#39;&#39;Freundlich&#39;&#39; hilft dir. Die Probe ist um 2 leichter.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
-&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 11 : 13` &quot;Der Wärter bringt mir Wasser&quot; &quot;Der Wärter lacht mich aus&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="695" name="Der Wärter bringt mir Wasser" tags="bgm-nacht kreis-3" position="16400,950" size="100,100">Der Wärter heißt Bodo. Er hat drei Kinder, eine Frau, die ihn nicht versteht, und einen Rücken, der ihm seit Jahren Ärger macht. Das alles erzählt er dir, während er die Tür aufschließt und dir einen Becher Wasser reicht. Er ist richtig froh, dass ihm mal jemand zuhört.
+&lt;&lt;probe &quot;ch&quot; `$held.positiv is &quot;Freundlich&quot; ? 11 : 13` &quot;Der Wärter bringt mir Wasser&quot; &quot;Der Wärter lacht mich aus&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="695" name="Der Wärter bringt mir Wasser" tags="bgm-nacht kreis-3" position="17150,950" size="100,100">Der Wärter heißt Bodo. Er hat drei Kinder, eine Frau, die ihn nicht versteht, und einen Rücken, der ihm seit Jahren Ärger macht. Das alles erzählt er dir, während er die Tür aufschließt und dir einen Becher Wasser reicht. Er ist richtig froh, dass ihm mal jemand zuhört.
 
 Während er von seinem Rücken erzählt, hakst du den Schlüsselbund von seinem Gürtel. Er merkt es nicht. Dann sagst du, dass du ganz dringend musst, und er dreht sich höflich zur Wand.
 
@@ -12399,7 +12456,7 @@ Als er sich wieder umdreht, ist die Tür zu. Von außen abgeschlossen. Und du bi
 &lt;&lt;gesinnung -1&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich renne zur Asservatenkammer|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="696" name="Der Wärter lacht mich aus" tags="bgm-nacht kreis-3" position="16550,950" size="100,100">Der Wärter hört dir eine Weile zu. Dann lacht er.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="696" name="Der Wärter lacht mich aus" tags="bgm-nacht kreis-3" position="17300,950" size="100,100">Der Wärter hört dir eine Weile zu. Dann lacht er.
 
 „Netter Versuch. Wisst Ihr, wie viele das schon probiert haben? Ich hab nur einen Rücken, kein Herz.“
 
@@ -12408,7 +12465,7 @@ Er schlägt mit dem Schlagstock gegen das Gitter, so fest, dass du zurückweichs
 &lt;&lt;wunde 1 3&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|In der Zelle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="697" name="Pip zeigt mir den losen Stein" tags="bgm-nacht kreis-3" position="16550,800" size="100,100">Pip schiebt seine Decke beiseite. Darunter ist ein großer Stein in der Wand, der ein wenig hervorsteht. Gemeinsam ruckelt ihr daran, bis er sich löst. Dahinter liegt ein schmaler, dunkler Gang, gerade groß genug, um hindurchzukriechen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="697" name="Pip zeigt mir den losen Stein" tags="bgm-nacht kreis-3" position="17300,800" size="100,100">Pip schiebt seine Decke beiseite. Darunter ist ein großer Stein in der Wand, der ein wenig hervorsteht. Gemeinsam ruckelt ihr daran, bis er sich löst. Dahinter liegt ein schmaler, dunkler Gang, gerade groß genug, um hindurchzukriechen.
 
 „Viel Glück, Kleines“, flüstert Pip. „Und wenn Ihr den Kerl mit dem roten Anker trefft … grüßt ihn nicht von mir.“
 
@@ -12417,17 +12474,17 @@ Er schiebt den Stein hinter dir wieder zu. Du kriechst durch Staub und Spinnwebe
 &lt;&lt;gesinnung 2&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klettere hindurch|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="698" name="Ich habe den Wärter besiegt" tags="bgm-nacht kreis-3" position="16700,950" size="100,100">Der Wärter liegt bewusstlos am Boden. Du nimmst ihm den Schlüsselbund ab und schleifst ihn in deine Zelle. Dort schließt du ab. Soll er doch mal sehen, wie gemütlich das Stroh ist.&lt;&lt;if $pip is &quot;freund&quot;&gt;&gt; Pip winkt dir durch das Guckloch zu und grinst seinen Zahn an.&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="698" name="Ich habe den Wärter besiegt" tags="bgm-nacht kreis-3" position="17450,950" size="100,100">Der Wärter liegt bewusstlos am Boden. Du nimmst ihm den Schlüsselbund ab und schleifst ihn in deine Zelle. Dort schließt du ab. Soll er doch mal sehen, wie gemütlich das Stroh ist.&lt;&lt;if $pip is &quot;freund&quot;&gt;&gt; Pip winkt dir durch das Guckloch zu und grinst seinen Zahn an.&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;aufstieg&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zur Asservatenkammer|In der Asservatenkammer]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="699" name="Die Wache hat mich niedergeschlagen" tags="bgm-nacht kreis-3" position="16850,950" size="100,100">Der Schlagstock trifft dich an der Schläfe, und alles wird schwarz. Als du wieder zu dir kommst, liegst du in Ketten. Draußen wird es gerade hell, und irgendwo auf dem Hof hämmert jemand. Es klingt, als würde etwas aus Holz gebaut. Etwas Hohes.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="699" name="Die Wache hat mich niedergeschlagen" tags="bgm-nacht kreis-3" position="17600,950" size="100,100">Der Schlagstock trifft dich an der Schläfe, und alles wird schwarz. Als du wieder zu dir kommst, liegst du in Ketten. Draußen wird es gerade hell, und irgendwo auf dem Hof hämmert jemand. Es klingt, als würde etwas aus Holz gebaut. Etwas Hohes.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="700" name="In der Asservatenkammer" tags="bgm-nacht kreis-3" position="16475,1100" size="100,100">Die Asservatenkammer ist ein langer, niedriger Raum voller Regale. Darin liegen Bündel, Kisten und Säcke, jedes mit einem kleinen Zettel versehen. Alles, was man den Gefangenen abgenommen hat. Messer, Geldbeutel, Stiefel, ein Huhn aus Holz, eine Kirchenglocke. Pip hat nicht gelogen.
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="700" name="In der Asservatenkammer" tags="bgm-nacht kreis-3" position="17225,1100" size="100,100">Die Asservatenkammer ist ein langer, niedriger Raum voller Regale. Darin liegen Bündel, Kisten und Säcke, jedes mit einem kleinen Zettel versehen. Alles, was man den Gefangenen abgenommen hat. Messer, Geldbeutel, Stiefel, ein Huhn aus Holz, eine Kirchenglocke. Pip hat nicht gelogen.
 
 Ganz vorne liegt ein Bündel, das noch ganz neu aussieht. Auf dem Zettel steht nur ein Wort: „Kinderdieb“.
 
@@ -12453,22 +12510,22 @@ In den anderen Regalen liegt noch so einiges. Geldbeutel. Ringe. Eine kleine Fla
 [[Ich stecke ein, was nicht niet- und nagelfest ist]]
 [[Ich nehme nur den Trank und verschwinde]]
 [[Ich nehme nichts, was mir nicht gehört]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="701" name="Ich stecke ein, was nicht niet- und nagelfest ist" tags="bgm-nacht kreis-3" position="16475,1250" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="701" name="Ich stecke ein, was nicht niet- und nagelfest ist" tags="bgm-nacht kreis-3" position="17225,1250" size="100,100">&lt;&lt;gesinnung -3&gt;&gt;\
 &lt;&lt;taler 20&gt;&gt;\
 &lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
 Deine Finger fliegen über die Regale. Ein Geldbeutel hier, ein Ring da, und der Trank sowieso. Als du fertig bist, sind deine Taschen schwer und die Regale ein gutes Stück leerer.
 
 Und da ist es wieder, dieses Gefühl. Du hältst einen goldenen Ring in der Hand und wiegst ihn ab, wie man Beute abwiegt, und plötzlich …
 
-&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="702" name="Ich nehme nur den Trank und verschwinde" tags="bgm-nacht kreis-3" position="16625,1250" size="100,100">&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
+&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="702" name="Ich nehme nur den Trank und verschwinde" tags="bgm-nacht kreis-3" position="17375,1250" size="100,100">&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;\
 Den Trank kannst du gebrauchen. Den Rest lässt du liegen. Als du nach der Flasche greifst, streifen deine Finger einen goldenen Ring, der daneben liegt. Du hältst inne. Und plötzlich …
 
-&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="703" name="Ich nehme nichts, was mir nicht gehört" tags="bgm-nacht kreis-3" position="16775,1250" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="703" name="Ich nehme nichts, was mir nicht gehört" tags="bgm-nacht kreis-3" position="17525,1250" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
 Du lässt alles liegen. Es gehört dir nicht. Und irgendwie willst du jetzt, gerade jetzt, kein Dieb sein. Nicht nach diesem Zettel.
 
 Als du dich zum Gehen wendest, fällt dein Blick auf einen goldenen Ring im Regal. Nur ein kurzer Blick. Und plötzlich …
 
-&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="704" name="Splitter der Krone" tags="bgm-nacht kreis-3" position="16625,1400" size="100,100">&lt;&lt;splitter &quot;krone&quot;&gt;&gt;Du hältst eine Krone in den Händen. Sie ist schwer und kalt, und du wiegst sie ab, wie man Diebesgut abwiegt. „Gehört alles mir“, sagst du in einen großen, leeren Saal hinein. Niemand widerspricht. Es ist niemand mehr da, der widersprechen könnte.&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;include &quot;Splitter der Krone&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="704" name="Splitter der Krone" tags="bgm-nacht kreis-3" position="17375,1400" size="100,100">&lt;&lt;splitter &quot;krone&quot;&gt;&gt;Du hältst eine Krone in den Händen. Sie ist schwer und kalt, und du wiegst sie ab, wie man Diebesgut abwiegt. „Gehört alles mir“, sagst du in einen großen, leeren Saal hinein. Niemand widerspricht. Es ist niemand mehr da, der widersprechen könnte.&lt;&lt;/splitter&gt;&gt;
 
 Du blinzelst. Der Ring liegt im Regal, und du bist in einer Asservatenkammer. Keine Krone, kein Saal. Dein Herz rast.
 
@@ -12478,7 +12535,7 @@ Ganz hinten im Raum entdeckst du ein Gitter im Boden. Darunter rauscht Wasser, u
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich steige hinab in die Kanäle|In die Kanäle]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="705" name="In die Kanäle" tags="bgm-nacht kreis-3" position="16475,1550" size="100,100">&lt;&lt;kapitel 2 &quot;Die Kanäle&quot; &quot;kanal&quot; 7&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="705" name="In die Kanäle" tags="bgm-nacht kreis-3" position="17225,1550" size="100,100">&lt;&lt;kapitel 2 &quot;Die Kanäle&quot; &quot;kanal&quot; 7&gt;&gt;\
 Du kletterst eine rostige Leiter hinunter und landest knöcheltief in etwas, über das du lieber nicht nachdenkst. Die Kanäle unter der Stadt sind ein Gewirr aus gemauerten Gängen, Rinnen und Gewölben. Wasser rauscht, irgendwo tropft es, und der Gestank ist so dicht, dass du ihn fast anfassen kannst. In der Ferne flackert eine einzelne Fackel.
 
 Du musst irgendwie nach oben. Ein Ausgang, ein Gitter, irgendetwas.
@@ -12488,11 +12545,11 @@ Du stehst an einer Gabelung. Von links weht ein schwacher, frischer Luftzug. Von
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge dem Luftzug]]
 [[Ich folge den Kinderstimmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="706" name="Ich folge dem Luftzug" tags="bgm-kampf kreis-3" position="16400,1700" size="100,100">Frische Luft bedeutet einen Ausgang. Du gehst nach links, immer dem Luftzug nach. Der Gang wird enger, und plötzlich hörst du es überall um dich herum. Ein Tappen. Ein Kratzen. Ein Fiepen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="706" name="Ich folge dem Luftzug" tags="bgm-kampf kreis-3" position="17150,1700" size="100,100">Frische Luft bedeutet einen Ausgang. Du gehst nach links, immer dem Luftzug nach. Der Gang wird enger, und plötzlich hörst du es überall um dich herum. Ein Tappen. Ein Kratzen. Ein Fiepen.
 
 Zwei Ratten springen dich aus der Dunkelheit an. Nicht die kleinen aus deiner Zelle. Große. Sehr große.
 
-&lt;&lt;kampf &quot;ratte+ratte&quot; &quot;Ich habe die Ratten verjagt&quot; &quot;Die Ratten haben mich erwischt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="707" name="Ich habe die Ratten verjagt" tags="bgm-nacht kreis-3" position="16250,1850" size="100,100">Die Ratten fliehen quiekend in die Dunkelheit. Du gehst weiter, und tatsächlich: Am Ende des Ganges fällt Licht durch ein Gitter in der Decke. Du hörst Schritte darüber, Stimmen, das Rattern von Karrenrädern. Die Stadt!
+&lt;&lt;kampf &quot;ratte+ratte&quot; &quot;Ich habe die Ratten verjagt&quot; &quot;Die Ratten haben mich erwischt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="707" name="Ich habe die Ratten verjagt" tags="bgm-nacht kreis-3" position="17000,1850" size="100,100">Die Ratten fliehen quiekend in die Dunkelheit. Du gehst weiter, und tatsächlich: Am Ende des Ganges fällt Licht durch ein Gitter in der Decke. Du hörst Schritte darüber, Stimmen, das Rattern von Karrenrädern. Die Stadt!
 
 Doch das Gitter ist verrostet und mit einer dicken Kette verschlossen. Du rüttelst daran. Nichts zu machen.
 
@@ -12500,7 +12557,7 @@ Enttäuscht drehst du um. Bleibt nur der andere Weg.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich folge den Kinderstimmen]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="708" name="Ich folge den Kinderstimmen" tags="bgm-nacht kreis-3" position="16550,1700" size="100,100">Die Stimmen werden lauter. Du schleichst um eine Ecke und stehst plötzlich in einem großen, trockenen Gewölbe. Ein kleines Feuer brennt, und um das Feuer sitzen Kinder. Sechs, sieben, vielleicht mehr. Dünn, schmutzig, in Lumpen. Als sie dich sehen, springen sie auf.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="708" name="Ich folge den Kinderstimmen" tags="bgm-nacht kreis-3" position="17300,1700" size="100,100">Die Stimmen werden lauter. Du schleichst um eine Ecke und stehst plötzlich in einem großen, trockenen Gewölbe. Ein kleines Feuer brennt, und um das Feuer sitzen Kinder. Sechs, sieben, vielleicht mehr. Dünn, schmutzig, in Lumpen. Als sie dich sehen, springen sie auf.
 
 Ein Mädchen tritt vor. Es ist vielleicht zwölf, hat rote, wirre Haare und hält einen angespitzten Stock in der Hand, als wäre es ein Schwert.
 
@@ -12510,7 +12567,7 @@ Ein Mädchen tritt vor. Es ist vielleicht zwölf, hat rote, wirre Haare und häl
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich hebe die Hände und erkläre mich]]
 [[Ich ziehe die Dolche]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="709" name="Ich hebe die Hände und erkläre mich" tags="bgm-nacht kreis-3" position="16400,1850" size="100,100">&lt;&lt;set $kanalkinder to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="709" name="Ich hebe die Hände und erkläre mich" tags="bgm-nacht kreis-3" position="17150,1850" size="100,100">&lt;&lt;set $kanalkinder to true&gt;&gt;\
 &lt;&lt;gesinnung 3&gt;&gt;\
 Du hebst langsam die Hände und erzählst ihnen, dass du gerade aus dem Kerker geflohen bist. Dass du nicht von der Wache bist. Dass du nur hier raus willst.
 
@@ -12536,7 +12593,7 @@ Die Kinder sehen sich an. Keines will es sagen. Schließlich flüstert der klein
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zeigt mir den Weg]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="710" name="Ich ziehe die Dolche" tags="bgm-nacht kreis-3" position="16550,1850" size="100,100">&lt;&lt;set $kanalkinder to false&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="710" name="Ich ziehe die Dolche" tags="bgm-nacht kreis-3" position="17300,1850" size="100,100">&lt;&lt;set $kanalkinder to false&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
 Du ziehst die beiden Dolche und machst einen Schritt auf sie zu. Mehr braucht es nicht. Die Kinder kreischen und rennen in alle Richtungen davon, in Gänge und Löcher, die du nicht einmal gesehen hast. Das Mädchen mit den roten Haaren ist die Letzte. Bevor sie verschwindet, dreht sie sich noch einmal um und sieht dich an. Nicht ängstlich. Enttäuscht.
 
@@ -12547,7 +12604,7 @@ Ohne die Kinder musst du den Weg allein finden. Du nimmst dir eine Fackel und ge
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe weiter|Das Nest des Rattenkönigs]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="711" name="Zeigt mir den Weg" tags="bgm-nacht kreis-3" position="16400,2000" size="100,100">Fiete führt dich durch die Kanäle, durch Gänge, die so schmal sind, dass ihr euch seitwärts hindurchschieben müsst, über Rinnen und unter tropfenden Bögen hindurch. Die anderen Kinder bleiben zurück. Nur Fiete kommt mit.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="711" name="Zeigt mir den Weg" tags="bgm-nacht kreis-3" position="17150,2000" size="100,100">Fiete führt dich durch die Kanäle, durch Gänge, die so schmal sind, dass ihr euch seitwärts hindurchschieben müsst, über Rinnen und unter tropfenden Bögen hindurch. Die anderen Kinder bleiben zurück. Nur Fiete kommt mit.
 
 „Ich lass doch keinen allein zum Rattenkönig“, sagt sie und reckt das Kinn. „Und außerdem kenn ich seine schwache Stelle. Er hasst Feuer.“
 
@@ -12555,7 +12612,7 @@ Sie hat einen alten Lumpen um ihren Stock gewickelt und in Lampenöl getränkt. 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Das Nest des Rattenkönigs]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="712" name="Das Nest des Rattenkönigs" tags="bgm-kampf kreis-3" position="16550,2000" size="100,100">Der Gang öffnet sich zu einem runden Gewölbe. Der Boden ist bedeckt mit Knochen, Lumpen und glänzendem Kram, den die Ratten aus der ganzen Stadt zusammengetragen haben. Und in der Mitte, auf einem Haufen aus Abfall, sitzt er.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="712" name="Das Nest des Rattenkönigs" tags="bgm-kampf kreis-3" position="17300,2000" size="100,100">Der Gang öffnet sich zu einem runden Gewölbe. Der Boden ist bedeckt mit Knochen, Lumpen und glänzendem Kram, den die Ratten aus der ganzen Stadt zusammengetragen haben. Und in der Mitte, auf einem Haufen aus Abfall, sitzt er.
 
 Der Rattenkönig ist kein König. Es sind drei Ratten, jede so groß wie ein Hund, deren Schwänze sich zu einem einzigen, schrecklichen Knoten verflochten haben. Sie können nicht voneinander weg. Sie müssen zusammen fressen, zusammen schlafen, zusammen kämpfen. Die mittlere trägt eine Krone aus Knochen.
 
@@ -12568,7 +12625,7 @@ Alle drei Köpfe drehen sich gleichzeitig zu dir um. Sechs rote Augen. Drei Mäu
 &lt;&lt;kampf &quot;rattenkoenig&quot; &quot;Ich habe den Rattenkönig besiegt&quot; &quot;Die Ratten haben mich erwischt&quot; &quot;helfer:fiete&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;kampf &quot;rattenkoenig&quot; &quot;Ich habe den Rattenkönig besiegt&quot; &quot;Die Ratten haben mich erwischt&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="713" name="Ich habe den Rattenkönig besiegt" tags="bgm-nacht kreis-3" position="16475,2150" size="100,100">Der Rattenkönig bricht zusammen, alle drei Köpfe auf einmal. Seine Untertanen, Hunderte kleiner Ratten, die die ganze Zeit an den Wänden gelauert haben, fliehen quiekend in alle Richtungen. Dann ist es still.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="713" name="Ich habe den Rattenkönig besiegt" tags="bgm-nacht kreis-3" position="17225,2150" size="100,100">Der Rattenkönig bricht zusammen, alle drei Köpfe auf einmal. Seine Untertanen, Hunderte kleiner Ratten, die die ganze Zeit an den Wänden gelauert haben, fliehen quiekend in alle Richtungen. Dann ist es still.
 
 Im glänzenden Kram auf dem Nest findest du Taler, viele Taler. Die Ratten haben jahrelang alles gesammelt, was in der Stadt in die Gullys gefallen ist.
 
@@ -12591,11 +12648,11 @@ Als du die Leiter hinaufsteigst, glaubst du hinter dir in der Dunkelheit ein Paa
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich klettere nach oben|Unter dem Fischmarkt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="714" name="Die Ratten haben mich erwischt" tags="bgm-nacht kreis-3" position="16700,1850" size="100,100">Die Zähne sind überall. An deinen Armen, an deinen Beinen, an deinem Hals. Du gehst zu Boden, und die Dunkelheit kommt, mit vielen kleinen Füßen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="714" name="Die Ratten haben mich erwischt" tags="bgm-nacht kreis-3" position="17450,1850" size="100,100">Die Zähne sind überall. An deinen Armen, an deinen Beinen, an deinem Hals. Du gehst zu Boden, und die Dunkelheit kommt, mit vielen kleinen Füßen.
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="715" name="Unter dem Fischmarkt" tags="bgm-stadt kreis-3" position="16475,2300" size="100,100">&lt;&lt;stadtbild 41&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="715" name="Unter dem Fischmarkt" tags="bgm-stadt kreis-3" position="17225,2300" size="100,100">&lt;&lt;stadtbild 41&gt;&gt;\
 Du drückst das Gitter auf und kletterst hinaus. Du stehst in einer schmalen Gasse hinter einem Fischstand, und das Tageslicht ist so hell, dass du die Augen zusammenkneifen musst. Ein Fischhändler starrt dich an. Du starrst zurück. Du bist von oben bis unten mit Kanalschlamm bedeckt und riechst schlimmer als sein ganzer Stand.
 
 „Morgen“, sagst du.
@@ -15881,6 +15938,7 @@ Er hebt mühsam die Hand und berührt dein Gesicht. „Ihr seid freundlich gewor
 „Ihr seid immer noch Ihr“, flüstert er, beinahe stolz. „Das ist gut. Das wird ihm nicht gefallen.“
 &lt;&lt;/if&gt;&gt;
 
+&lt;&lt;set $morrowWarnung to true&gt;&gt;\
 Seine Finger krallen sich in deinen Ärmel. „Eins noch. Hört mir zu, wenigstens dieses eine Mal. Gebt ihm nicht seinen Namen. Wenn Ihr ihm seinen Namen gebt, seid Ihr fort.“
 
 Dann zerfällt er. Nicht zu Asche, sondern zu Sand, feinem grauem Sand, der in einem kleinen Haufen auf dem Boden liegen bleibt. Auf dem Haufen liegt die zerbrochene Sanduhr.
@@ -16060,14 +16118,552 @@ Irgendwo tief unten im Palast zerspringt ein Spiegel. Niemand hört es, weil all
 &lt;p class=&quot;kreis-hinweis&quot;&gt;Ein dunkles Ende. Du hast gewonnen. Der Kreis hat dich nicht mehr, und der Junge im Spiegel bekommt nie, was ihm gehört. Es gibt andere Enden.&lt;/p&gt;
 
 &lt;&lt;kreisende &quot;koenig&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="928" name="Kapitel 12" tags="bgm-nacht kapitel-12" position="14350,350" size="100,100">&lt;&lt;kapitel 12 &quot;Der Spiegel&quot; &quot;nacht&quot; 130&gt;&gt;\
-&lt;div class=&quot;ende-box&quot;&gt;
-&lt;h3&gt;Hier geht es bald weiter&lt;/h3&gt;
-Kapitel 12 ist noch nicht geschrieben. Speichere dein Spiel, dann kannst du später genau hier weitermachen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="928" name="Kapitel 12" tags="bgm-stille kapitel-12" position="14725,350" size="100,100">&lt;&lt;kapitel 12 &quot;Der Spiegel&quot; &quot;nacht&quot; 130&gt;&gt;\
+&lt;&lt;set $k12Klasse to $held.klasse&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+Bevor du das Glas berührst, hält Ibbo dich am Ärmel fest. Ganz fest, mit beiden Händen.
 
-&lt;div class=&quot;aktionen&quot;&gt;
-&lt;&lt;button &quot;Spielstand speichern&quot;&gt;&gt;&lt;&lt;run setup.zeigeSpielstaende()&gt;&gt;&lt;&lt;/button&gt;&gt;
+„Ich kann nicht mit“, sagt er. „Ich weiß nicht, woher ich das weiß. Aber in Spiegeln bin ich nicht. Ich habe mich nie in einem gesehen, wenn ich gezeichnet habe, nur das Blatt.“ Er lacht, und es klingt nicht gut. „Ich halte Kalle fest. Und Ihr kommt wieder. Ja?“
+
+Er wartet nicht auf eine Antwort. Er blättert in seinem Buch zurück, weit zurück, bis zur Bibliothek der Asche, und reißt eine Seite heraus.
+
+Es ist der blasse Junge aus dem Käfig. Ibbo hat ihn gezeichnet, als niemand sonst ihn gesehen hat: die großen Augen, die schmalen Schultern, das zu große Hemd.
+
+„Nehmt das mit“, sagt er. „Vielleicht will er wissen, dass ihn jemand gesehen hat.“
+&lt;&lt;gegenstand &quot;ibbozeichnung&quot;&gt;&gt;
+&lt;&lt;set $ibboZeichnung to true&gt;&gt;\
+&lt;&lt;/if&gt;&gt;\
+
+Du legst die Hand auf das Glas. Es ist nicht kalt. Es ist warm, so warm wie eine Hand, die von der anderen Seite dagegen drückt.
+
+Dann gibt es nach, und du gehst hindurch.
+
+Auf der anderen Seite ist der Palast. Derselbe Saal, dieselben Hemden an denselben Haken, nur ist alles verkehrt herum: Die Tür ist links, wo sie rechts war, die Schrift auf den Wänden läuft rückwärts, und die Kerzen brennen nach unten. Hier gibt es keinen Ton. Nicht einmal die Stille klingt.
+
+Der Junge ist fort. Aber irgendwo vor dir, tief im Glas, hörst du ihn atmen.
+&lt;&lt;if $held.kreis gte 2 and not $held.freiesSpiel&gt;&gt;\
+
+Du warst schon hier. Deine Füße wissen, wohin. &lt;&lt;if $held.kreis gte 3&gt;&gt;Zweimal bist du diesen Weg gegangen, und zweimal bist du danach im Wald aufgewacht.&lt;&lt;else&gt;&gt;Einmal bist du diesen Weg gegangen, und danach bist du im Wald aufgewacht.&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Du bist im Spiegel. Hier gehört nichts dir. Am Ende dieses Weges liegt das Herz des Palasts, und dort wartet der, dem dein Körper gehört.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Weiter|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="929" name="Der Palast hinter dem Glas" tags="bgm-stille kapitel-12" position="14725,500" size="100,100">&lt;&lt;if not $glaspalastBeschrieben&gt;&gt;\
+&lt;&lt;set $glaspalastBeschrieben to true&gt;&gt;\
+&lt;&lt;szene &quot;nacht&quot; 131&gt;&gt;\
+Der Palast hinter dem Glas ist größer als der echte. Die Gänge hören nicht auf, wo sie aufhören sollten, und jede Wand ist ein Spiegel, in dem du dich nicht siehst. Du siehst nur Räume, die es nicht gibt, und in manchen bewegt sich etwas.
+
+Aus einem Seitengang dringt ein Geräusch, das hier nicht hingehört: jemand, der Steine zählt. Laut.
+
+Und an einer anderen Stelle hängen sechs Spiegel in einer Reihe, und in jedem steht ein Kind.
+
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $k12Klasse is &quot;Krieger&quot;&gt;&gt;\
+Geradeaus versperrt eine gläserne Tür den Weg zum Herzen des Palasts. Dahinter steht eine Wache in Rüstung, reglos, und wartet auf dich.
+&lt;&lt;elseif $k12Klasse is &quot;Magier&quot;&gt;&gt;\
+Geradeaus endet der Gang an einer Wand aus Glas, in die Schrift eingeritzt ist. Dahinter, das spürst du, liegt das Herz des Palasts.
+&lt;&lt;else&gt;&gt;\
+Geradeaus öffnet sich ein runder Raum mit drei hohen Spiegeln, einem goldenen, einem silbernen und einem schwarzen. Nur einer führt weiter.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if $k12Klasse is &quot;Krieger&quot;&gt;&gt;[[Zu der gläsernen Tür|Die gläserne Wache]]
+&lt;&lt;elseif $k12Klasse is &quot;Magier&quot;&gt;&gt;[[Zu der Wand mit der Schrift|Das Wort im Glas]]
+&lt;&lt;else&gt;&gt;[[In den Raum mit den drei Spiegeln|Die drei Spiegel]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if not $grabbelK12&gt;&gt;[[Dem Steinezählen nach|Grabbel im Glas]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if not $kinderK12&gt;&gt;[[Zu den sechs Spiegeln mit den Kindern|Die sechs Kinder im Glas]]
+&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="930" name="Grabbel im Glas" tags="bgm-stadt kapitel-12" position="14425,650" size="100,100">&lt;&lt;set $grabbelK12 to true&gt;&gt;\
+&lt;&lt;goblinbild&gt;&gt;\
+In einer Nische zwischen zwei Spiegeln sitzt ein Goblin auf einem umgedrehten Eimer. Er hat einen Bauchladen vor dem Bauch und einen schiefen Hut auf dem Kopf, und er sortiert Steine.
+
+„… siebenundvierzig, achtundvierzig, neunundvierzig …“ Er sieht hoch. Er erstarrt. Er lässt einen Stein fallen.
+
+„Schon WIEDER Ihr?! Sogar HIER?“
+
+Es ist Grabbel. Oder Grabbels Spiegelbild. Oder etwas dazwischen, du kannst es nicht sagen, und Grabbel offenbar auch nicht.
+
+„Grabbel ist immer hier“, sagt er beleidigt, als hättest du gefragt. „Jedes Mal am Ende. Grabbel weiß nicht, warum. Grabbel sitzt hier und zählt Steine, und dann kommt Ihr vorbei, und dann geht Ihr zu dem Jungen, und dann ist alles wieder von vorn, und Grabbel sitzt wieder in der Höhle unter einer Kiste.“ Er schnieft. „Grabbel hat es satt.“
+&lt;&lt;if $held.kreis gte 3 and not $held.freiesSpiel&gt;&gt;\
+
+Er sieht dich lange an, mit seinen großen gelben Augen. „Aber diesmal seht Ihr anders aus. Diesmal seht Ihr aus, als wüsstet Ihr was.“ Er schiebt dir einen Stein zu. „Grabbel wettet auf Euch. Zum ersten Mal.“
+&lt;&lt;/if&gt;&gt;
+
+Dann wühlt er unter seinem Bauchladen und holt eine kleine Flasche hervor.
+
+„Kein Stein“, sagt er. „Besser. Für den Jungen. Der Junge haut fest.“
+&lt;&lt;if $grabbel is &quot;erledigt&quot;&gt;&gt;\
+„Umsonst. Weil Ihr Grabbel Gundula zurückgebracht habt. Grabbel vergisst das nicht. Nicht mal hier.“
+&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+„Fünf Taler. Grabbel ist Händler.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if not ($grabbel is &quot;erledigt&quot;)&gt;&gt;&lt;&lt;if $held.taler gte 5&gt;&gt;[[Fünf Taler für den Trank geben|Grabbels Trank]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="931" name="Grabbels Trank" tags="bgm-stadt kapitel-12" position="14350,800" size="100,100">&lt;&lt;set _t to -5&gt;&gt;&lt;&lt;taler _t&gt;&gt;\
+Grabbel beißt auf jede Münze, einzeln, und nickt zufrieden.
+
+„Erster Kunde, der was kauft“, sagt er. „In allen Malen. Grabbel merkt sich das.“
+&lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="932" name="Die sechs Kinder im Glas" tags="bgm-stille kapitel-12" position="14575,650" size="100,100">&lt;&lt;set $kinderK12 to true&gt;&gt;\
+Sechs Spiegel in schweren Rahmen, so wie in der Galerie der jungen Könige. Aber in diesen Spiegeln stehen keine Könige. In jedem steht ein Kind, in einem weißen Hemd, und sieht dich an.
+
+Ein Mädchen mit Zahnlücke. Ein dicker kleiner Junge mit einer Schleuder im Gürtel. Zwillinge, die sich an der Hand halten, als wären sie eins. Ein Junge mit einem Hund auf dem Arm, der Hund auch im Hemd. Ein großer, ernster Junge, fast schon ein Mann.
+
+Alwin. Arno. Ansgar. Adrian. Albrecht. So stand es unter den Bildern. Aber das waren nicht ihre Namen.
+
+Das Mädchen mit der Zahnlücke legt die Hand an das Glas. „Ich heiße Mira“, sagt sie. „Ich hab es nicht vergessen.“
+
+„Jakob“, sagt der Junge mit der Schleuder.
+
+„Ella und Ilka“, sagen die Zwillinge gleichzeitig.
+
+„Tobi. Und das ist Wurst.“ Der Hund wedelt.
+
+„Konrad“, sagt der Große. „Wie der Fechtmeister. Er war mein Onkel.“
+
+Der sechste Spiegel ist leer.
+
+„Wir haben unsere Namen noch“, sagt Mira. „Die hat uns keiner genommen. Nur ihm.“ Sie sieht dich an, ohne Wut, nur traurig. „Ihr habt seinen verbrannt. Damit ihn keiner sucht.“
+&lt;&lt;if $held.gesinnung gte 20&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Es tut mir leid.“|Die Kinder im Glas hören zu]]
+[[Weitergehen|Der Palast hinter dem Glas]]
 &lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Es tut mir leid.“|Die Kinder im Glas hören zu]]
+[[„Was vorbei ist, ist vorbei.“|Die Kinder im Glas wenden sich ab]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="933" name="Die Kinder im Glas hören zu" tags="bgm-stille kapitel-12" position="14500,800" size="100,100">Du sagst es. Und dann sagst du es noch einmal, zu jedem Spiegel einzeln, und du nennst sie bei ihren Namen. Mira. Jakob. Ella und Ilka. Tobi. Konrad.
+
+Es ist nicht genug. Das weißt du. Es wird nie genug sein.
+
+Aber Mira nickt. Und Tobis Hund leckt das Glas ab, genau dort, wo deine Hand ist, und durch das Glas hindurch fühlt es sich warm an.
+
+„Er wartet im Herzen“, sagt Konrad. „Er ist nicht böse. Er will nur, was ihm gehört. Wenn Ihr ihm das gebt …“ Er bricht ab. „Wir sind nur Erinnerungen. Wir wissen nicht, was dann passiert.“
+&lt;&lt;gesinnung 3&gt;&gt;\
+&lt;&lt;heilen 100&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Du bist vollständig geheilt. Und du hast fünf Namen gehört, die dir nicht gehören.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="934" name="Die Kinder im Glas wenden sich ab" tags="bgm-stille kapitel-12" position="14650,800" size="100,100">Die Kinder sehen dich an. Dann drehen sie sich um, eines nach dem anderen, und gehen tiefer in ihre Spiegel hinein, bis sie nur noch kleine weiße Flecken sind.
+
+Nur Mira bleibt noch einen Augenblick stehen. „Das hat er auch immer gesagt“, sagt sie. „Der König.“
+
+Dann ist auch sie fort.
+&lt;&lt;gesinnung -2&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="935" name="Die gläserne Wache" tags="bgm-stille kapitel-12" position="14725,650" size="100,100">&lt;&lt;if not $wacheK12Beschrieben&gt;&gt;\
+&lt;&lt;set $wacheK12Beschrieben to true, $k12Haupt to &quot;krieger&quot;&gt;&gt;\
+&lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
+Die Tür ist aus dickem, grünlichem Glas, und hinter ihr steht eine Wache in voller Rüstung. Das Visier ist geschlossen. Sie steht dir genau gegenüber, so nah, dass nur das Glas zwischen euch ist.
+
+Als du die Hand hebst, hebt sie ihre. Die andere Hand.
+
+Auf deiner Seite ragen vier Hebel aus dem Boden, nebeneinander, und jeder kann oben, in der Mitte oder unten einrasten. Auf ihrer Seite stehen genau solche vier Hebel. Die Wache hat ihre schon gestellt.
+
+In den Rahmen der Tür ist eine Inschrift geritzt, und sie ist die einzige Schrift hier, die vorwärts läuft:
+&lt;&lt;/if&gt;&gt;\
+&lt;div class=&quot;inschrift&quot;&gt;&#39;&#39;Ich öffne mich, wenn beide Seiten gleich stehen. Stell deine Hebel so, wie er die seinen sieht. Vergiss nicht: Er steht dir gegenüber.&#39;&#39;&lt;/div&gt;
+
+Du siehst durch das Glas auf die Hebel der Wache. Von dir aus gesehen, von links nach rechts, stehen sie so: &#39;&#39;Oben, Mitte, Unten, Unten.&#39;&#39;
+&lt;&lt;if $wacheK12Fehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: Die Wache sieht ihre Hebel von der anderen Seite. Ihr ganz linker Hebel ist der, den du ganz rechts siehst. Lies ihre Hebel also von rechts nach links.&lt;/div&gt;
+&lt;&lt;elseif $wacheK12Fehler is 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Heb einmal die rechte Hand und sieh, welche Hand die Wache hebt.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;schloss &quot;Oben,Mitte,Unten&quot; &quot;Unten,Unten,Mitte,Oben&quot; &quot;Die gläserne Tür öffnet sich&quot; &quot;Die Wache schlägt durch das Glas&quot;&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="936" name="Die Wache schlägt durch das Glas" tags="bgm-kampf kapitel-12" position="14800,800" size="100,100">&lt;&lt;set $wacheK12Fehler += 1&gt;&gt;\
+Die Wache rührt sich. Sie hebt ihr Schwert und stößt zu, und die Klinge fährt durch das Glas, als wäre es Wasser, und trifft dich. Dann zieht sie sie zurück, und das Glas ist wieder glatt.
+&lt;&lt;wunde 1 6&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Im Glas verloren&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+Die Hebel springen in ihre alte Stellung zurück.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal|Die gläserne Wache]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="937" name="Die gläserne Tür öffnet sich" tags="bgm-stille kapitel-12" position="14950,800" size="100,100">Die Hebel rasten ein, deine und ihre, mit einem einzigen Klick. Die Wache nimmt Haltung an. Dann hebt sie langsam das Visier.
+
+Darunter ist ein Gesicht. Ein altes Gesicht mit grauem Bart, mit Falten um die Augen und einem Blick, den du kennst, weil du ihn in der Galerie gesehen hast, sechsmal.
+
+Es ist dein Gesicht. Dein erstes.
+
+„Majestät“, sagt die Wache, mit deiner alten Stimme, und tritt zur Seite.
+&lt;&lt;splitter &quot;thronrede&quot;&gt;&gt;\
+Ein Feld voller Männer in Rüstung, im Morgennebel. Du sitzt auf einem weißen Pferd, und du bist alt, und deine Stimme trägt bis in die letzte Reihe.
+
+„Viele von euch werden heute sterben“, rufst du. „Und ich werde mich an jeden von euch erinnern. An jedes Gesicht. Ich vergesse nie.“
+
+Sie jubeln. Sie glauben dir. Du glaubst es selbst.
+&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;if $wacheK12Fehler is 0&gt;&gt;&lt;&lt;gesinnung 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Durch die Tür|Das Dorf hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="938" name="Das Wort im Glas" tags="bgm-stille kapitel-12" position="14875,650" size="100,100">&lt;&lt;if not $wortK12Beschrieben&gt;&gt;\
+&lt;&lt;set $wortK12Beschrieben to true, $k12Haupt to &quot;magier&quot;&gt;&gt;\
+&lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
+Die Wand am Ende des Ganges ist aus Glas, und dahinter wirbelt Nebel. In das Glas ist Schrift geritzt, aber die Buchstaben laufen verkehrt herum, und du musst den Kopf schief legen, um sie zu lesen:
+&lt;&lt;/if&gt;&gt;\
+&lt;div class=&quot;inschrift&quot;&gt;&lt;span class=&quot;spiegelschrift&quot;&gt;&#39;&#39;Nur ein Wort, das sich im Spiegel nicht verliert, kommt durch mich hindurch. Es ruft in der Nacht. Und von vorn ist es, wie es von hinten ist.&#39;&#39;&lt;/span&gt;&lt;/div&gt;
+
+Darunter hat jemand mit einer Nadel etwas dazugekratzt, in richtiger Schrift, klein und eilig: &#39;&#39;ANNA. OTTO. So einer muss es sein.&#39;&#39;
+&lt;&lt;if $wortK12Fehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: Gesucht ist ein Tier, das nachts ruft, eine kleine Eule. Ihr Name hat drei Buchstaben und liest sich rückwärts genauso.&lt;/div&gt;
+&lt;&lt;elseif $wortK12Fehler is 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;ANNA und OTTO kann man von vorn und von hinten lesen. Welches Tier ruft in der Nacht und heißt so ähnlich?&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;raetsel &quot;uhu|uhus&quot; &quot;Das Glas lässt dich durch&quot; &quot;Das Glas schneidet&quot;&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="939" name="Das Glas schneidet" tags="bgm-stille kapitel-12" position="15100,800" size="100,100">&lt;&lt;set $wortK12Fehler += 1&gt;&gt;\
+Das Wort prallt vom Glas ab und kommt verkehrt herum zurück. Es klingt fremd und scharf, und es schneidet dir über die Wange wie eine Scherbe.
+&lt;&lt;wunde 1 4&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Im Glas verloren&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal|Das Wort im Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="940" name="Das Glas lässt dich durch" tags="bgm-stille kapitel-12" position="14725,950" size="100,100">„Uhu“, sagst du.
+
+Das Wort geht ins Glas hinein und kommt auf der anderen Seite genauso wieder heraus. Irgendwo im Nebel ruft eine kleine Eule, zweimal. Dann wird das Glas weich wie ein Vorhang, und du gehst hindurch.
+&lt;&lt;splitter &quot;einschreibung&quot;&gt;&gt;\
+Ein Steintisch, grüne Kerzen. Auf dem Tisch liegt ein Junge in einem weißen Hemd und zittert. Neben ihm, auf einem zweiten Tisch, liegst du, sehr alt, und atmest schwer.
+
+Der Hofmagier beugt sich über den Jungen. „Sag mir deinen Namen, Kind.“
+
+„F…“, sagt der Junge.
+
+Der Hofmagier legt ihm schnell die Hand auf den Mund. „Nein“, sagt er. „Doch nicht. Namen machen es nur schwer.“ Er sieht zu dir herüber. „Für alle.“
+&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;if $wortK12Fehler is 0&gt;&gt;&lt;&lt;gesinnung 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Weiter|Das Dorf hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="941" name="Die drei Spiegel" tags="bgm-stille kapitel-12" position="15025,650" size="100,100">&lt;&lt;if not $spiegelK12Beschrieben&gt;&gt;\
+&lt;&lt;set $spiegelK12Beschrieben to true, $k12Haupt to &quot;dieb&quot;&gt;&gt;\
+&lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
+Drei hohe Spiegel stehen im Kreis, einer im goldenen Rahmen, einer im silbernen, einer im schwarzen. In jedem steht dein Spiegelbild. Es sind drei verschiedene: eins lächelt, eins sieht ernst aus, eins hat die Arme verschränkt.
+
+Als du in die Mitte trittst, sprechen sie. Alle mit deiner Stimme.
+
+„Nur durch einen von uns geht es weiter“, sagt das goldene. „Durch die anderen beiden geht es nur in Scherben.“
+
+„Und einer von uns lügt“, sagt das silberne. „Nur einer. Die anderen beiden sagen die Wahrheit.“
+
+„So ist das Spiel“, sagt das schwarze. „Du kennst es. Du hast es erfunden.“
+&lt;&lt;/if&gt;&gt;\
+Dann sagt jedes Spiegelbild seinen Satz:
+
+&lt;div class=&quot;inschrift&quot;&gt;&#39;&#39;Gold:&#39;&#39; „Der Weg führt nicht durch mich.“
+&#39;&#39;Silber:&#39;&#39; „Der Weg führt durch den schwarzen Spiegel.“
+&#39;&#39;Schwarz:&#39;&#39; „Der goldene Spiegel lügt.“&lt;/div&gt;
+&lt;&lt;if $spiegelK12Fehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: Nimm an, der goldene lügt. Dann führt der Weg durch ihn, und der silberne lügt auch. Das sind zwei Lügner, also falsch. Prüf genauso den silbernen. Am Ende bleibt nur einer übrig, der lügen kann, ohne dass ein zweiter lügen muss.&lt;/div&gt;
+&lt;&lt;elseif $spiegelK12Fehler is 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Geh die drei Spiegel einzeln durch: Wenn genau dieser lügt und die anderen beiden die Wahrheit sagen, passt dann alles zusammen?&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Durch den goldenen Spiegel|Ein Schritt durch den Spiegel][$spiegelK12Wahl to &quot;gold&quot;]]
+[[Durch den silbernen Spiegel|Ein Schritt durch den Spiegel][$spiegelK12Wahl to &quot;silber&quot;]]
+[[Durch den schwarzen Spiegel|Ein Schritt durch den Spiegel][$spiegelK12Wahl to &quot;schwarz&quot;]]
+[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="942" name="Ein Schritt durch den Spiegel" tags="bgm-stille kapitel-12" position="14725,2000" size="100,100">&lt;&lt;if $spiegelK12Wahl is &quot;schwarz&quot;&gt;&gt;\
+Du gehst auf den schwarzen Spiegel zu. Dein Spiegelbild darin verschränkt die Arme fester. Dann grinst es, schief und ertappt.
+
+„Erwischt“, sagt es. „Natürlich führt der Weg durch den Lügner. Wohin denn sonst? Du hast immer gelogen, und du bist immer weitergekommen.“
+
+Es tritt zur Seite, und du gehst hindurch.
+&lt;&lt;splitter &quot;haselbruch&quot;&gt;&gt;\
+Ein Fenster in einem kleinen Haus, mitten in der Nacht. Du kletterst hinein, leise, wie nur einer klettert, der es oft getan hat. Im Bett schläft ein Junge, und am Herd schläft seine Mutter im Stuhl, das Strickzeug im Schoß.
+
+Du hebst den Jungen auf. Er ist leicht. Dabei stößt du an ein kleines Holzpferd auf dem Bett, und es fällt.
+
+Du hebst es auf und stellst es zurück, genau an seinen Platz, damit die Mutter es morgen findet. Dann trägst du ihren Sohn hinaus in den Wagen.
+
+Du bist ein guter Dieb. Der beste.
+&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;if $spiegelK12Fehler is 0&gt;&gt;&lt;&lt;gesinnung 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Weiter|Das Dorf hinter dem Glas]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;set $spiegelK12Fehler += 1&gt;&gt;\
+Du gehst auf den &lt;&lt;if $spiegelK12Wahl is &quot;gold&quot;&gt;&gt;goldenen&lt;&lt;else&gt;&gt;silbernen&lt;&lt;/if&gt;&gt; Spiegel zu, und dein Spiegelbild lächelt dich an, ganz freundlich, bis du es berührst.
+
+Dann zerspringt es. In tausend Scherben, und alle fliegen auf dich zu.
+&lt;&lt;wunde 1 6&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Im Glas verloren&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+Als du wieder hinsiehst, steht der Spiegel heil da, und dein Spiegelbild hat die Arme verschränkt, als wäre nichts gewesen.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal überlegen|Die drei Spiegel]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="943" name="Im Glas verloren" tags="bgm-titel kapitel-12" position="14650,1100" size="100,100">Du sinkst gegen das Glas, und es gibt nach. Du fällst hinein, immer tiefer, an tausend Spiegelbildern vorbei, und keines davon bist du.
+
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="944" name="Das Dorf hinter dem Glas" tags="bgm-stille kapitel-12" position="14800,1100" size="100,100">&lt;&lt;szene &quot;duester&quot; 133&gt;&gt;\
+Hinter dem Glas ist kein Palast mehr. Es ist ein Dorf.
+
+Ein kleines Dorf am Abend, mit Strohdächern und einem Bach und Haselsträuchern am Weg. Aus den Schornsteinen steigt Rauch, und es riecht nach Brot. Über dem Brunnen hängt ein Schild: &#39;&#39;Haselbruch.&#39;&#39;
+
+Alles ist ein bisschen blass, wie ein Bild, das zu lange in der Sonne hing. Es ist eine Erinnerung. Nicht deine.
+
+Vor einem der Häuser steht eine Frau in einer Schürze, die Hände um den Mund gelegt, und ruft über die Felder. Sie ruft ihren Sohn zum Abendessen.
+&lt;&lt;if $held.freiesSpiel&gt;&gt;\
+
+„Fenn!“, ruft sie. „Fenn, komm rein, es wird dunkel!“
+
+Du kennst den Namen. Du weißt ihn, seit dem Ende des dritten Kreises.
+&lt;&lt;elseif $held.kreis is 1&gt;&gt;\
+&lt;&lt;splitter &quot;name1&quot;&gt;&gt;\
+Der Wind kommt über die Felder und nimmt ihr das Wort aus dem Mund. Nur der Anfang bleibt bei dir: ein weiches &#39;&#39;F&#39;&#39;, wie Wind durch Farn.
+&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;elseif $held.kreis is 2&gt;&gt;\
+&lt;&lt;splitter &quot;name2&quot;&gt;&gt;\
+Ein Hund bellt, als sie ruft, und deckt den Anfang und das Ende zu. Nur die Mitte hörst du: ein helles, kurzes &#39;&#39;e&#39;&#39;.
+&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;splitter &quot;name3&quot;&gt;&gt;\
+Diesmal hörst du das Ende. &#39;&#39;nn&#39;&#39;, lang gezogen, so wie man ruft, wenn man jemanden liebt und sich Sorgen macht.
+&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;if setup.kreis.hatSplitter(&quot;name1&quot;) or setup.kreis.hatSplitter(&quot;name2&quot;)&gt;&gt;\
+Und du erinnerst dich an die anderen Male. &lt;&lt;if setup.kreis.hatSplitter(&quot;name1&quot;)&gt;&gt;Einmal hast du den Anfang gehört.&lt;&lt;/if&gt;&gt;&lt;&lt;if setup.kreis.hatSplitter(&quot;name2&quot;)&gt;&gt; Einmal die Mitte.&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+
+Dann sieht die Frau dich. Sie kommt den Weg herunter, und sie hat keine Angst vor dir, nicht ein bisschen.
+
+„Habt Ihr meinen Jungen gesehen?“, fragt sie. „Er ist ungefähr so groß.“ Sie hält die Hand in die Höhe deiner Schulter. Genau in die Höhe deiner Schulter. „Blass. Ein bisschen dünn. Er hat gute Augen.“
+&lt;&lt;if $held.gesinnung gte 20&gt;&gt;\
+
+Du kannst nicht antworten. Sie wartet einen Augenblick, dann nickt sie, als hättest du doch etwas gesagt, und geht zurück zu ihrem Haus, und ruft wieder.
+&lt;&lt;elseif $held.gesinnung lte -20&gt;&gt;\
+
+„Nein“, sagst du. Es ist ganz leicht. Du hast es schon einmal gesagt, das weißt du jetzt. Vor diesem Haus. Zu dieser Frau.
+&lt;&lt;else&gt;&gt;\
+
+Du schüttelst den Kopf. Es ist die größte Lüge, die du je erzählt hast.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Weiter, ins Herz des Palasts|Das Herz des Palasts]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="945" name="Das Herz des Palasts" tags="bgm-stille kapitel-12" position="14725,1250" size="100,100">&lt;&lt;if not $herzBeschrieben&gt;&gt;\
+&lt;&lt;set $herzBeschrieben to true&gt;&gt;\
+&lt;&lt;szene &quot;nacht&quot; 134&gt;&gt;\
+Das Herz des Palasts ist ein runder Raum, ganz aus Spiegeln. Wände, Boden, die Kuppel über dir, alles ist Glas, und in jedem Stück Glas ist derselbe Junge.
+
+Nur in der Mitte des Raums steht er wirklich. Kein Spiegelbild. Ein Junge in einem weißen Hemd, blass und ein bisschen kleiner als die anderen Kinder, mit großen, ruhigen Augen.
+
+Er hat dein Gesicht. Nein. Du hast seines.
+
+Er sieht dich an, wie er dich im Käfig der Bibliothek angesehen hat, im Labyrinth aus Spiegeln, in der Galerie, im Saal der weißen Hemden. Dann spricht er, und es ist deine Stimme. Es war immer seine.
+
+„Ich will meinen Namen zurück.“
+&lt;&lt;if $held.kreis is 2 and not $held.freiesSpiel&gt;&gt;\
+
+Er neigt den Kopf. „Wieder Ihr. Ihr wisst es immer noch nicht, oder?“
+&lt;&lt;elseif $held.kreis gte 3 and not $held.freiesSpiel&gt;&gt;\
+
+„Zum dritten Mal“, sagt er leise. „Ich zähle mit. Ihr nicht.“
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $held.positiv is &quot;Mutig&quot;&gt;&gt;\
+
+Du gehst auf ihn zu, bis du direkt vor ihm stehst. Er ist kleiner als du. Er weicht nicht zurück, und du auch nicht.
+
+„Ihr habt keine Angst“, sagt er überrascht. „Die anderen Male hattet Ihr Angst.“
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;\
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if $ibboZeichnung and not $zeichnungGezeigt&gt;&gt;[[Ihm Ibbos Zeichnung zeigen|Ibbos Zeichnung]]
+&lt;&lt;/if&gt;&gt;[[Die Waffe heben|Der Spiegelkampf]]
+[[Die Waffe niederlegen|Die Waffe niedergelegt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="946" name="Ibbos Zeichnung" tags="bgm-stille kapitel-12" position="14575,1400" size="100,100">&lt;&lt;set $zeichnungGezeigt to true&gt;&gt;\
+Du hältst ihm das Blatt hin. Er nimmt es nicht. Er sieht es nur an, sehr lange.
+
+„Das bin ich“, sagt er. „Im Käfig. Da habt Ihr mich nicht angesehen.“
+
+„Er hat dich gesehen“, sagst du. „Ibbo. Der alte Mann mit der Brille.“
+
+Der Junge streckt die Hand aus und berührt das Papier, ganz vorsichtig, als könne es zerfallen. Seine Finger zittern.
+
+„Mich hat noch nie jemand gezeichnet“, sagt er. „Nur Euch. Immer nur Euch, mit meinem Gesicht.“ Er gibt dir das Blatt zurück. „Sagt ihm danke. Falls Ihr ihn wiederseht.“
+&lt;div class=&quot;spielleiter&quot;&gt;Der Junge wird zögern, wenn es darauf ankommt. Ein Kampf mit ihm dauert eine Runde länger.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Das Herz des Palasts]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="947" name="Die Waffe niedergelegt" tags="bgm-stille kapitel-12" position="14725,1400" size="100,100">&lt;&lt;set _final to $held.kreis gte 3 or $held.freiesSpiel&gt;&gt;\
+Du legst deine Waffe auf den Glasboden. Sie klirrt leise, und tausend Spiegelbilder legen tausend Waffen nieder.
+
+Der Junge sieht auf die Waffe. Dann sieht er dich an.
+
+„Dann sagt ihn“, sagt er. „Sagt meinen Namen.“
+&lt;&lt;if not _final&gt;&gt;\
+
+Du öffnest den Mund. Und da ist nichts. Du hast ein Stück gehört, draußen im Dorf, ein einziges Stück, und das ist kein Name. Das ist nur ein Laut.
+
+Der Junge wartet. Dann nickt er, als hätte er nichts anderes erwartet. Er hebt deine Waffe auf und legt sie dir in die Hand, und seine Finger sind kalt wie Glas.
+
+„Noch nicht“, sagt er. „Dann kämpft. So geht das Spiel.“
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Kämpfen|Der Spiegelkampf]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;&lt;if $nameFehler gte 3&gt;&gt;\
+
+Er tritt an die gläserne Wand, haucht dagegen und schreibt mit dem Finger etwas in den Hauch. Die Buchstaben sind von dir aus verkehrt herum: &#39;&#39;NNEF&#39;&#39;.
+
+„Ich helfe Euch“, sagt er. „Weil Ihr es sonst nie schafft.“
+&lt;&lt;elseif $nameFehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: In jedem Kreis hast du im Dorf ein Stück des Namens gehört. Im ersten Kreis den Anfang, ein &#39;&#39;F&#39;&#39;. Im zweiten die Mitte, ein &#39;&#39;e&#39;&#39;. In diesem das Ende, &#39;&#39;nn&#39;&#39;. Setz sie zusammen.&lt;/div&gt;
+&lt;&lt;elseif $nameFehler is 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Denk an die Mutter im Dorf. Was hast du in den drei Kreisen von ihrem Rufen gehört?&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if setup.kreis.hatSplitter(&quot;name1&quot;) or setup.kreis.hatSplitter(&quot;name2&quot;) or setup.kreis.hatSplitter(&quot;name3&quot;)&gt;&gt;\
+
+Du denkst an die Frau vor dem Haus in Haselbruch, wie sie über die Felder ruft. &lt;&lt;if setup.kreis.hatSplitter(&quot;name1&quot;)&gt;&gt;Ein weiches F. &lt;&lt;/if&gt;&gt;&lt;&lt;if setup.kreis.hatSplitter(&quot;name2&quot;)&gt;&gt;Ein helles e. &lt;&lt;/if&gt;&gt;&lt;&lt;if setup.kreis.hatSplitter(&quot;name3&quot;)&gt;&gt;Ein langes nn.&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;raetsel &quot;fenn&quot; &quot;Du kennst seinen Namen&quot; &quot;Das ist nicht mein Name&quot;&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Ich weiß ihn nicht.“|Der Spiegelkampf]]
+&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="948" name="Das ist nicht mein Name" tags="bgm-stille kapitel-12" position="14575,1550" size="100,100">&lt;&lt;set $nameFehler += 1&gt;&gt;\
+Der Junge zuckt zusammen, als hättest du ihn geschlagen. Der Name, den du gesagt hast, hängt in der Luft zwischen euch und gehört niemandem. Dann zerspringt er wie Glas, und die Splitter treffen dich.
+&lt;&lt;wunde 1 4&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;set $held.lp to 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
+„Das ist nicht mein Name“, sagt er. „Das ist irgendeiner. Ihr habt so viele.“
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Noch einmal|Die Waffe niedergelegt]]
+[[Die Waffe wieder aufheben|Der Spiegelkampf]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="949" name="Der Spiegelkampf" tags="bgm-kampf kapitel-12" position="14875,1400" size="100,100">&lt;&lt;set _r to 3&gt;&gt;\
+&lt;&lt;if $held.positiv is &quot;Mutig&quot;&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $zeichnungGezeigt&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;portrait &quot;fenn&quot;&gt;&gt;\
+Du hebst die Waffe. Der Junge hebt die Hand, und in seiner Hand ist dieselbe Waffe, aus Glas.
+
+Er steht da wie du. Er atmet wie du. Als du einen Schritt nach links machst, macht er einen Schritt nach rechts, und ihr seid wieder genau voreinander.
+&lt;div class=&quot;spielleiter&quot;&gt;Er hat deine Werte. Jede Runde aufs Neue.&lt;/div&gt;
+&lt;&lt;kampf &quot;fenn&quot; &quot;Der Kreis&quot; &quot;Der Kreis&quot; `&quot;spiegel:&quot; + _r`&gt;&gt;</tw-passagedata><tw-passagedata pid="950" name="Der Kreis" tags="ohneleiste bgm-titel kapitel-12" position="14725,1550" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;h3&gt;Der Kreis&lt;/h3&gt;
+Du triffst ihn. Er blutet nicht. Er trifft dich, und du blutest für euch beide.
+
+Dann macht er deine Bewegung, nur einen Herzschlag früher als du, und der letzte Treffer gehört ihm. Er gehört ihm immer. Gegen dich selbst kannst du nicht gewinnen.
+
+Du liegst auf dem Glas. Über dir steht der Junge und sieht auf dich herunter, und in seinen Augen ist kein Triumph. Nur Müdigkeit.
+&lt;&lt;if $held.positiv is &quot;Mutig&quot;&gt;&gt;\
+
+„Ihr habt länger gestanden als sonst“, sagt er. „Das ist neu. Vielleicht …“ Er spricht nicht weiter.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $held.kreis gte 3 and not $held.freiesSpiel&gt;&gt;\
+
+„Ihr hättet es wissen können“, sagt er. „Diesmal hättet Ihr es wissen können.“
+&lt;&lt;else&gt;&gt;\
+
+„Beim nächsten Mal“, sagt er. „Hört besser zu.“
+&lt;&lt;/if&gt;&gt;
+
+Alles wird still. Das Letzte, was du siehst, ist dein eigenes Gesicht in tausend Spiegeln, und es gehört nicht dir.
+
+Dann ist da nur noch Dunkelheit. Und irgendwo, ganz weit weg, das Rauschen von Blättern im Wind.
+
+&lt;p class=&quot;kreis-hinweis&quot;&gt;&lt;&lt;if $held.freiesSpiel&gt;&gt;Der Kreis dreht sich weiter. Im freien Spiel bleibt alles, wie es ist.&lt;&lt;elseif $held.kreis gte 3&gt;&gt;Der Kreis dreht sich weiter. Du kannst es noch einmal versuchen. Diesmal weißt du mehr.&lt;&lt;else&gt;&gt;Du erwachst im nächsten Kreis. Diesmal bist du jemand anderes. Und du nimmst mehr mit, als du denkst.&lt;&lt;/if&gt;&gt;&lt;/p&gt;
+
+&lt;&lt;kreisende &quot;kreis&quot;&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="951" name="Du kennst seinen Namen" tags="bgm-stille kapitel-12" position="14875,1550" size="100,100">&lt;&lt;set _s to Math.round(setup.kreis.schnittMit($held))&gt;&gt;\
+&lt;&lt;portrait &quot;fenn&quot;&gt;&gt;\
+Du hast ihn noch nicht gesagt. Er liegt dir auf der Zunge, warm und klein wie ein Kiesel, den man lange in der Hand getragen hat.
+
+Der Junge sieht dich an. Er weiß, dass du ihn weißt. Zum ersten Mal, seit du ihn kennst, hat er Angst. Nicht vor dir. Vor dem, was du jetzt tust.
+
+Denn du könntest ihn sagen. Oder du könntest ihn behalten. Ein Name ist das Letzte, was dieser Körper nicht ganz dir gehört. Wenn du ihn nimmst, gehört dir alles. Für immer.
+&lt;&lt;if $urteilGelesen&gt;&gt;\
+
+&#39;&#39;Bis er einen davon zurückgibt.&#39;&#39;
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $morrowWarnung&gt;&gt;\
+
+Und Morrows Stimme, ganz nah: //Wenn Ihr ihm seinen Namen gebt, seid Ihr fort.//
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Hier zählt, wer du in allen Kreisen warst. Deine Gesinnung im Schnitt: &#39;&#39;_s&#39;&#39;.&lt;&lt;if _s lt 0&gt;&gt; Das ist zu dunkel. Der Name will nicht aus deinem Mund.&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+&lt;&lt;if _s lt 0&gt;&gt;\
+Du versuchst es. Du öffnest den Mund, und es kommen andere Namen heraus. Alwin. Arno. Ansgar. Adrian. Albrecht. Aurel. Du hast zu viele genommen. Seiner geht nicht mehr hindurch.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+&lt;&lt;if _s gte 0&gt;&gt;[[„Fenn.“|Der Name]]
+&lt;&lt;/if&gt;&gt;[[Den Namen behalten. Zugreifen.|Die Krone]]
+&lt;&lt;if _s lt 0&gt;&gt;[[Die Waffe heben|Der Spiegelkampf]]
+&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="952" name="Der Name" tags="ohneleiste bgm-morgen kapitel-12" position="14650,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
+&lt;div class=&quot;ende-box&quot;&gt;
+&lt;h3&gt;Der Name&lt;/h3&gt;
+„Fenn“, sagst du.
+
+Es ist nur ein Wort. Es geht aus deinem Mund wie ein Atemzug an einem kalten Morgen, und du siehst es durch die Luft wandern, bis zu ihm, und dann ist es bei ihm.
+
+Fenn schließt die Augen.
+
+Die Farbe kommt in sein Gesicht zurück, als würde jemand Wasser in ein trockenes Glas gießen. Seine Wangen werden rot. Sein Hemd wird zu einem Hemd, wie es Jungen tragen, mit einem Riss am Ellbogen. Er holt Luft, tief, und lacht, ganz überrascht, wie man lacht, wenn man aus einem bösen Traum aufwacht und merkt, dass es Morgen ist.
+
+Und du wirst leicht.
+
+Du spürst, wie die Namen von dir abfallen, einer nach dem anderen, wie Blätter von einem Baum im Herbst. Albrecht. Adrian. Ansgar. Arno. Alwin. Sie gehören dir nicht, und sie haben dir nie gehört. Ganz zuletzt geht der älteste. Aurel. Er geht ohne Lärm.
+
+„Danke“, sagt Fenn. Dann, nach einem Augenblick: „Wie heißt Ihr?“
+
+Du denkst nach. Du weißt es nicht mehr. Und es macht dir keine Angst.
+
+In tausend Spiegeln steht jetzt nur noch ein Junge, und er hat sein eigenes Gesicht.
+
+Draußen, in der stehenden Stadt, fällt der erste Schnee seit hundert Jahren auf den Boden. Die Fackeln knistern. Auf dem Platz blinzeln tausend Menschen, sehen sich an und wissen nicht, warum sie hier stehen, und gehen nach Hause. Auf dem Balkon liest ein alter Mann das letzte Wort von seiner Rolle und rollt sie zusammen. Und an der Tür eines weißen Saals hält ein alter Kartograf einen rothaarigen Jungen an der Hand und spürt, wie die Zeit zurückkommt.
+
+//Du erwachst im Wald. Diesmal weißt du, wer du bist.//
+
+&lt;p class=&quot;kreis-hinweis&quot;&gt;Das wahre Ende. Du hast &lt;&lt;= setup.kreis.anzahlSplitter()&gt;&gt; von &lt;&lt;= setup.kreis.splitterGesamt()&gt;&gt; Erinnerungssplittern gefunden. Ab jetzt kannst du im freien Spiel Klasse und Startgebiet selbst wählen.&lt;/p&gt;
+&lt;&lt;if setup.kreis.anzahlSplitter() gte $epilogSchwelle&gt;&gt;\
+&lt;div class=&quot;aktionen&quot;&gt;
+[[Epilog: Was aus ihnen wurde|Epilog]]
+&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+&lt;p class=&quot;kreis-hinweis&quot;&gt;Mit mindestens $epilogSchwelle Splittern erfährst du im Epilog, was aus allen wurde.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;kreisende &quot;name&quot;&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="953" name="Epilog" tags="ohneleiste bgm-morgen kapitel-12" position="14725,1850" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;h3&gt;Was aus ihnen wurde&lt;/h3&gt;
+&#39;&#39;Ibbo&#39;&#39; zeichnete noch neun Jahre lang. Sein großer Atlas, &#39;&#39;Die Welt, wie sie wirklich ist&#39;&#39;, liegt heute in der neuen Bibliothek von Kaltbrunn, bei Benno und Bruder Anselm. Auf der letzten Seite ist ein Junge mit guten Augen. Es ist das einzige Bild im ganzen Atlas, unter dem ein Name steht.
+
+&#39;&#39;Kalle&#39;&#39; bekam von Motte eine Ohrfeige, weil er einfach verschwunden war, und dann eine Umarmung, die ihm fast die Rippen brach. Die Kanalkinder von Vantheim haben heute ein Haus mit einem Dach, das nicht leckt. Motte trägt immer noch die zu große Mütze.
+
+&#39;&#39;Lotte&#39;&#39;, das kleine Mädchen aus dem Keller in der Stadt im Süden, wurde die erste Hauptfrau der Stadtwache. Sie lässt jeden Keller in der Stadt zweimal im Jahr durchsuchen. Niemand weiß, warum, und niemand traut sich zu fragen.
+
+&#39;&#39;Kapitän Lahngbard&#39;&#39; fährt die MS Nini bis heute. Einmal nahm er einen blassen Jungen mit, der kein Geld hatte und den Fluss hinunter nach Hause wollte. „Kost nix, Jung“, sagte er. „Moin.“
+
+&#39;&#39;Grabbel&#39;&#39; hat einen Laden. Ein richtiges Haus mit einem Schild: &#39;&#39;Grabbels Steine. Seit immer.&#39;&#39; Er verkauft jeden Stein, den er hat. Nur Gundula nicht.
+
+Und &#39;&#39;Fenn&#39;&#39; ging nach Haselbruch. Das Haus mit dem Strohdach stand nicht mehr, und auf dem kleinen Friedhof hinter dem Bach fand er einen Stein, auf dem eine Mutter um ihren Sohn trauerte. Der Name auf dem Stein war verwittert.
+
+Fenn kratzte ihn neu hinein, mit einem Messer, Buchstabe für Buchstabe. Und darunter seinen eigenen.
+
+&#39;&#39;Fenn. Wieder da.&#39;&#39;
+
+&lt;&lt;kreisende &quot;name&quot;&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="954" name="Die Krone" tags="ohneleiste bgm-titel kapitel-12" position="14800,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
+&lt;div class=&quot;ende-box&quot;&gt;
+&lt;h3&gt;Die Krone&lt;/h3&gt;
+Du sagst ihn nicht.
+
+Du streckst die Hand aus und packst den Jungen am Handgelenk, und er ist leicht, so leicht wie in jener Nacht, als du ihn aus dem Bett gehoben hast. Er schreit nicht. Er sieht dich nur an.
+
+„Bitte“, sagt er.
+
+Du ziehst. Er kommt zu dir, in dich hinein, wie Wasser in einen Krug, und mit ihm kommt der Name, und du schließt den Mund darüber, und dann ist er fort. Für immer. Jetzt gehört dir alles.
+
+In tausend Spiegeln steht jetzt nur noch einer. Er hat dein Gesicht, und es ist wirklich deins.
+
+Draußen erwacht die stehende Stadt. Als du die Palasttreppe hinuntersteigst, fällt das Volk auf die Knie, und die Kinder am Fuß der Treppe weichen vor dir zurück. An der Tür des weißen Saals steht ein alter Kartograf. Er sieht dich an, lange. Dann klappt er sein Buch zu.
+
+„So seid Ihr also“, sagt er. „Ich zeichne Euch nicht.“
+
+Du bist der König. Diesmal für immer. Und in keinem Spiegel der Welt wird je wieder ein anderer stehen als du.
+
+&lt;p class=&quot;kreis-hinweis&quot;&gt;Ein dunkles Ende. Der Kreis ist gebrochen, aber nicht so, wie er gebrochen werden sollte. Ab jetzt kannst du im freien Spiel Klasse und Startgebiet selbst wählen.&lt;/p&gt;
+
+&lt;&lt;kreisende &quot;krone&quot;&gt;&gt;
 &lt;/div&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */

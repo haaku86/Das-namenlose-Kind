@@ -83,6 +83,7 @@ painted storybook illustration for a dark fairy-tale gamebook, muted earthy pale
 | Der Kämmerer | ancient courtier in a dusty velvet coat a hundred years out of fashion, silver chain with a key, white hair and beard, moving very slowly, dust trickling from his shoulders |
 | Ebba, Lorenz und Fritzi | a girl with braids, a boy with a cap, a tiny child sucking its thumb; tied up, frightened |
 | Dein Spiegelbild | the hero's own reflection stepping out of a tall mirror in a black wooden frame, seen only as a silvery figure with cracks of light, face hidden in the glare, eyes much older than the body |
+| Fenn (Kapitel 12, der Junge im Spiegel) | same pale boy as above, now standing upright in an oversized white shirt, the player's face but younger, large calm grey-blue eyes, faintly translucent like a reflection; after he gets his name back: rosy cheeks and a tear at the elbow of his shirt |
 | Morrow (Kapitel 11, sein eigener Leib) | impossibly ancient man, skin thin as paper held against a lamp, beard down to his knees, grey hood, glowing green eyes, a small hourglass on a chain around his neck with sand running upwards, a loving smile |
 | Kalle | boy of about ten from the slums, red hair, freckles, gap-toothed grin, white linen shirt much too clean for him |
 | Der Eiserne Seneschall | huge empty suit of black plate armour, bucket-shaped helmet with faint green light behind the visor, a two-handed sword as long as a child |
@@ -320,6 +321,23 @@ Porträts: `portrait-spiegelbild` (siehe Figurenbogen). Gegner `spiegelbild` nut
 | `kopf-der-spiegel.webp` | Kapitel 12 (Kopf steht schon) | a wall-sized mirror in a white hall, a pale boy in a white shirt standing inside the glass with his palm pressed against it from within |
 
 Porträts: `portrait-morrow`, `portrait-seneschall`, `portrait-kalle`, `portrait-mathilde` (siehe Figurenbögen). Gegner `morrow` und `morrowalt` nutzen `portrait-morrow`, die Schatten sind `schattenwesen`.
+
+---
+
+## Kapitel 12: Der Spiegel
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `szene-nacht-131.webp` | „Der Palast hinter dem Glas“ | the same royal palace but mirrored and silent, endless corridors whose walls are mirrors showing rooms that do not exist, candles burning downwards, writing on the walls running backwards, cold blue light |
+| `szene-duester-132.webp` | Klassenwege („Die gläserne Wache“, „Das Wort im Glas“, „Die drei Spiegel“) | a mirrored hall with three tall mirrors in gold, silver and black frames, a green glass door with an armoured guard behind it, a glass wall with backwards writing scratched into it, mist swirling behind the glass |
+| `szene-duester-133.webp` | „Das Dorf hinter dem Glas“ | a small village at dusk, thatched roofs, a brook and hazel bushes, smoke from chimneys, a well with the sign "Haselbruch", everything faded like an old painting left in the sun, a woman in an apron calling across the fields with her hands around her mouth |
+| `szene-nacht-134.webp` | „Das Herz des Palasts“ | a round chamber made entirely of mirrors, walls, floor and dome, the same pale boy in a white shirt reflected a thousand times, only one of him real in the centre, a lone figure facing him |
+| `ende-name.webp` (5:2) | Ende „Der Name“ | the pale boy suddenly full of colour, laughing in surprise, rosy cheeks, a torn elbow on his shirt, mirrors around him showing only his own face, outside the windows the frozen city waking up under the first falling snow |
+| `ende-krone.webp` (5:2) | Ende „Die Krone“ | a lone young king descending a palace staircase, the crowd kneeling, children shrinking back, an old cartographer at a white door closing his book, cold and triumphant, every mirror showing only one face |
+| `epilog.webp` (5:2) | „Epilog“ | a quiet village graveyard behind a brook in spring, a boy kneeling at a weathered gravestone carving letters with a knife, in the distance a river boat, a goblin's little shop with a sign, an old man drawing in a big atlas |
+| `ende-kreis.webp` (5:2) | Ende „Der Kreis“ (alle Kreise) | a figure lying on a floor of glass, a pale boy standing over them looking down without triumph, only tiredness, a thousand mirrors around, darkness creeping in from the edges, faint leaves in the wind |
+
+Porträt: `portrait-fenn` (Figurenbogen Fenn). Der Gegner `fenn` nutzt es auch. Grabbel im Glas nutzt `goblinbild` (wie in den anderen Kapiteln, mit einem umgedrehten Eimer und Steinen).
 
 ---
 

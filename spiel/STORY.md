@@ -102,7 +102,7 @@ Ab Kapitel 7 gilt: gemeinsamer Rahmen (Ankunft, Nebenaufgaben, Finale), dazwisch
 ### Akt III: Vantheim
 10. **Die stehende Stadt**: leer, Zeit eingefroren, frei erkundbar. Porträtgalerie: Könige mit demselben Blick, das letzte Bild bist du. Steht schon (siehe Abschnitt 21).
 11. **Morrow**: im Thronsaal, kniet nieder: „Willkommen zu Hause, Majestät.“ Mehrere Wege, Bosskampf. Steht schon (siehe Abschnitt 22).
-12. **Der Spiegel**: Fenn steht im Herzen des Palasts. „Ich will meinen Namen zurück.“ Ein Kampf, der nicht zu gewinnen ist: Fenn kopiert jede Runde deine Werte und hat den letzten Treffer. Danach wird der Bildschirm schwarz, und du erwachst im Startgebiet des nächsten Kreises.
+12. **Der Spiegel**: Fenn steht im Herzen des Palasts. „Ich will meinen Namen zurück.“ Ein Kampf, der nicht zu gewinnen ist: Fenn kopiert jede Runde deine Werte und hat den letzten Treffer. Danach wird der Bildschirm schwarz, und du erwachst im Startgebiet des nächsten Kreises. Steht schon (siehe Abschnitt 23).
 
 ---
 
@@ -120,7 +120,7 @@ Jeder Kreis zeigt eine andere Seite derselben Wahrheit:
 | 2 Magier | das Ritual | wie das Einschreiben funktioniert, und dass Morrow es noch heute versucht. |
 | 3 Dieb | den Diebstahl | Aurel ist der größte Dieb von allen. Kral verkauft Morrow Kinder „zur Auswahl“. |
 
-Aus Splittern aller drei Kreise setzt sich Fenns Name zusammen. Wer alle Splitter findet, bekommt einen zusätzlichen Epilog.
+Aus Splittern aller drei Kreise setzt sich Fenns Name zusammen: In Kapitel 12 hört man im Dorf Haselbruch in Kreis 1 den Anfang (`name1`, „F“), in Kreis 2 die Mitte (`name2`, „e“) und in Kreis 3 das Ende (`name3`, „nn“). Dazu flüstert die Phiole in Kap. 11 (Neugierig) je Kreis ein Stück. Wer genug Splitter findet (`$epilogSchwelle`, derzeit 22 von 36, also etwa zwei Drittel), bekommt nach dem wahren Ende einen zusätzlichen Epilog. Die Gesamtzahl zählt `setup.kreis.splitterGesamt()` selbst aus allen Passagen.
 
 ---
 
@@ -180,11 +180,11 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 
 | Ende | Bedingung | Inhalt |
 |---|---|---|
-| **Der Kreis** | Kreis 1 und 2 (immer) | Spiegelkampf verloren, Erwachen im nächsten Kreis. |
+| **Der Kreis** (eingebaut) | Kreis 1 und 2 (immer), später, wer kämpft oder den Namen nicht weiß | Spiegelkampf verloren, Erwachen im nächsten Kreis. |
 | **Der König** (eingebaut) | Kap. 11, böse, Morrows Angebot angenommen, im letzten Augenblick nicht umgekehrt | Morrows Ritual gelingt. Du erwachst als König auf dem Balkon, unten jubeln die Menschen. Du hast „gewonnen“. |
-| **Der Name** | alle drei Kreise gespielt, durchschnittlich gute Gesinnung | Du legst die Waffe nieder und sagst Fenn seinen Namen. Fenn bekommt sein Leben zurück, Aurel geht. Letzte Zeile aus Fenns Sicht: *„Du erwachst im Wald. Diesmal weißt du, wer du bist.“* |
-| **Die Krone** | alle drei Kreise gespielt, durchschnittlich böse Gesinnung | Du sagst den Namen nicht, sondern greifst zu. Du nimmst Fenns Körper endgültig. |
-| **Epilog** | zusätzlich alle Splitter gefunden | Was aus Lotte, Ibbo, Lahngbard und dem Goblin wird. |
+| **Der Name** (eingebaut) | ab Kreis 3 (oder freies Spiel), Waffe niedergelegt, Name „Fenn“ gewusst, Gesinnungsschnitt aller Kreise ≥ 0 | Du legst die Waffe nieder und sagst Fenn seinen Namen. Fenn bekommt sein Leben zurück, Aurel geht. Letzte Zeile aus Fenns Sicht: *„Du erwachst im Wald. Diesmal weißt du, wer du bist.“* |
+| **Die Krone** (eingebaut) | ab Kreis 3, Name gewusst, aber „Zugreifen“ gewählt (bei Schnitt < 0 bleibt nur das oder der Kampf) | Du sagst den Namen nicht, sondern greifst zu. Du nimmst Fenns Körper endgültig. |
+| **Epilog** (eingebaut) | nach „Der Name“, mit mindestens `$epilogSchwelle` Splittern (22) | Was aus Lotte, Ibbo, Lahngbard und dem Goblin wird. |
 | **Der Apfelbaum** (geheim) | Kreis 3, Kap. 10, viele von Spinnis Äpfeln gegessen, ihr Angebot angenommen | Nebenquest-Ende, siehe Abschnitt 16. |
 
 ---
@@ -791,4 +791,51 @@ Hinter der weißen Tür liegt der Thronsaal, der einzige Raum der stehenden Stad
 - `$urteilGelesen`: „bis er einen davon zurückgibt“. Morrows letzte Warnung: Wer Fenn seinen Namen gibt, ist fort. Der Name setzt sich aus der Phiole (Neugierig) und den Splittern aller Kreise zusammen.
 - Ibbo und die Kinder warten an der Tür des Saals (oder Ibbo steht erstarrt im Thronsaal, böser Zweig).
 - Mutig: im Spiegelkampf eine Runde länger, zusätzlicher Dialog mit Fenn (Abschnitt 6).
+
+---
+
+## 23. Kapitel 12: Der Spiegel (geschrieben)
+
+Das letzte Kapitel. Durch den großen Spiegel im Saal der weißen Hemden geht es in den **Palast hinter dem Glas**: derselbe Palast, nur verkehrt herum, ohne jeden Ton. Ibbo kann nicht mit („In Spiegeln bin ich nicht“) und hält Kalle fest. Vorher reißt er die Zeichnung des blassen Jungen aus dem Käfig (Kap. 8) aus seinem Buch: **Ibbos Zeichnung** (`ibbozeichnung`, `$ibboZeichnung`).
+
+**Aufbau:** Hub „Der Palast hinter dem Glas“ mit zwei Nebenzielen und dem Klassenweg, dann für alle das Dorf Haselbruch und das Herz des Palasts.
+
+**Nebenaufgaben (für alle)**
+- **Grabbel im Glas:** Er sitzt auf einem Eimer und zählt Steine. „Schon WIEDER Ihr?! Sogar HIER?“ Er ist jedes Mal am Ende hier und hat es satt. Ab Kreis 3 wettet er zum ersten Mal auf dich. Lebenstrank für 5 Taler, umsonst, wenn man ihm Gundula zurückgebracht hat (`$grabbel is "erledigt"`).
+- **Die sechs Kinder im Glas:** die Kinder der fünf jungen Könige mit ihren echten Namen: **Mira** (Zahnlücke), **Jakob** (Schleuder), die Zwillinge **Ella und Ilka**, **Tobi** mit dem Hund **Wurst**, **Konrad** (Neffe des Fechtmeisters). Der sechste Spiegel ist leer. „Ihr habt seinen verbrannt. Damit ihn keiner sucht.“ „Es tut mir leid“: Gesinnung +3, volle Heilung, Hinweis „Er will nur, was ihm gehört.“ „Was vorbei ist, ist vorbei“: Gesinnung −2 („Das hat er auch immer gesagt. Der König.“). Ab Gesinnung 20 gibt es nur die gute Antwort.
+
+**Krieger: Die gläserne Wache**
+- Hinter einer Glastür steht eine Wache in Rüstung, mit vier Hebeln wie deine (oben, Mitte, unten). Inschrift: „Stell deine Hebel so, wie er die seinen sieht. Vergiss nicht: Er steht dir gegenüber.“ Du siehst von links: Oben, Mitte, Unten, Unten.
+- **Rätsel (`<<schloss>>`, gespiegelt):** **Unten, Unten, Mitte, Oben**. Falsch: Die Klinge fährt durch das Glas, 1W6 LP. Tipps nach einem und zwei Fehlern.
+- Unter dem Visier ist dein erstes Gesicht: „Majestät.“ Splitter `thronrede` („Ich vergesse nie.“).
+
+**Magier: Das Wort im Glas**
+- Eine Inschrift in Spiegelschrift (CSS-Klasse `spiegelschrift`): „Nur ein Wort, das sich im Spiegel nicht verliert … Es ruft in der Nacht. Und von vorn ist es, wie es von hinten ist.“ Daneben gekratzt: „ANNA. OTTO.“
+- **Rätsel (Palindrom):** **Uhu**. Falsch: 1W4 LP, Tipps nach einem und zwei Fehlern.
+- Splitter `einschreibung` (das Ritual von innen).
+
+**Dieb: Die drei Spiegel**
+- Gold: „Der Weg führt nicht durch mich.“ Silber: „Der Weg führt durch den schwarzen Spiegel.“ Schwarz: „Der goldene Spiegel lügt.“ Genau einer lügt, und nur durch einen geht es weiter.
+- **Rätsel (Logik):** Der Weg führt durch den **schwarzen** Spiegel, den Lügner („Natürlich führt der Weg durch den Lügner. Wohin denn sonst?“). Als einzige Lösung geprüft. Falsch: Scherben, 1W6 LP, Tipps nach einem und zwei Fehlern.
+- Splitter `haselbruch`: Du holst Fenn nachts aus seinem Bett in Haselbruch und stellst das umgefallene Holzpferd zurück.
+
+Jeder Klassenweg gibt ohne Fehler Gesinnung +1. Wer im Glas auf 0 LP fällt, landet in „Im Glas verloren“ (Niederlage).
+
+**Das Dorf hinter dem Glas (für alle):** Haselbruch am Abend, blass wie eine alte Erinnerung. Eine Mutter ruft ihren Sohn. Je Kreis hört man ein Stück des Namens (Splitter `name1`, `name2`, `name3`, siehe Abschnitt 5), im freien Spiel den ganzen Namen. Sie fragt: „Habt Ihr meinen Jungen gesehen? … Er hat gute Augen.“ Antwort nach Gesinnung (gut: du bringst kein Wort heraus; böse: „Nein“, wie schon einmal).
+
+**Das Herz des Palasts**
+- Fenn in der Mitte eines Raums aus Spiegeln: „Ich will meinen Namen zurück.“ Kreis 2: „Wieder Ihr.“ Kreis 3: „Zum dritten Mal. Ich zähle mit. Ihr nicht.“ Mutig: Du gehst direkt vor ihn („Ihr habt keine Angst.“).
+- **Ibbos Zeichnung zeigen:** „Mich hat noch nie jemand gezeichnet.“ Der Kampf dauert eine Runde länger (`$zeichnungGezeigt`).
+- **Die Waffe heben → Der Spiegelkampf:** Gegner `fenn` mit der Option `spiegel:N`. Fenn übernimmt jede Runde deine LP, Abwehr, Angriff, Würfel und Waffenbonus, fällt nie unter 1 LP und spricht pro Runde einen Satz. Nach N Runden (3, +1 Mutig, +1 Zeichnung) hat er den letzten Treffer. Danach Ende **„Der Kreis“** (Erwachen im nächsten Kreis; im Erzählmodus führt „Überspringen“ ebenfalls dorthin).
+- **Die Waffe niederlegen:** Vor Kreis 3 weißt du nur ein Stück, „Noch nicht. Dann kämpft.“ Ab Kreis 3 und im freien Spiel: **Rätsel „Sagt meinen Namen“**, Antwort **Fenn**. Bekannte Stücke werden angezeigt. Falsch: 1W4 LP, Tipps nach einem und zwei Fehlern, nach drei Fehlern schreibt Fenn „NNEF“ in den Hauch am Glas. „Ich weiß ihn nicht“ führt zum Kampf.
+- **Du kennst seinen Namen:** Das Urteil („Bis er einen davon zurückgibt“, `$urteilGelesen`) und Morrows Warnung (`$morrowWarnung`) klingen nach. Der Gesinnungsschnitt aller Kreise (`setup.kreis.schnittMit($held)`) entscheidet: ab 0 kann man „Fenn.“ sagen. Darunter kommen nur die alten Namen heraus, dann bleiben „Zugreifen“ oder der Kampf.
+
+**Die Enden**
+- **Der Name:** Fenn bekommt Farbe, Atem und sein Hemd mit dem Riss am Ellbogen zurück. Die Namen fallen von dir ab, Aurel zuletzt. „Wie heißt Ihr?“ Du weißt es nicht mehr, und es macht dir keine Angst. Die stehende Stadt erwacht, es schneit. Letzte Zeile: „Du erwachst im Wald. Diesmal weißt du, wer du bist.“ Zeigt die gefundenen Splitter und schaltet das freie Spiel frei.
+- **Epilog** (ab 22 Splittern): Ibbos Atlas mit dem einzigen Namen darin, Kalle und Motte, Lotte als Hauptfrau der Stadtwache, Lahngbard nimmt Fenn umsonst mit („Kost nix, Jung. Moin.“), Grabbels Laden (nur Gundula ist unverkäuflich), Fenn am Grab seiner Mutter in Haselbruch: „Fenn. Wieder da.“
+- **Die Krone:** Du nimmst den Namen und damit alles. Ibbo an der Tür: „So seid Ihr also. Ich zeichne Euch nicht.“ Dunkles Ende, schaltet ebenfalls das freie Spiel frei.
+
+**Splitter:** `thronrede`, `einschreibung`, `haselbruch`, `name1`, `name2`, `name3`.
+
+Spinni tritt in Kapitel 12 nicht auf (ihr Finale ist in Kreis 3, Kap. 10).
 

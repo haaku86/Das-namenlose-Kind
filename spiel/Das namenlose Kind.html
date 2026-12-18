@@ -2523,7 +2523,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	}
 	function hat(id) { return anzahl(id) > 0; }
 	/* Gegner werden ab Kapitel 5 mit jedem Kapitel härter (fest pro Kapitel, unabhängig vom Helden):
-	   LP wachsen exponentiell um 10 % je Kapitel, der Angriff um 1 je Kapitel, Abwehr und Schaden um 1 je zwei Kapitel,
+	   in Kapitel 5 ein Sprung, danach wachsen die LP exponentiell um 7 % je Kapitel, Angriff, Abwehr und Schaden in kleinen Schritten,
 	   damit der W20 nicht kippt. Gegen stärkere Gegner hilft bessere Ausrüstung von den Händlern. */
 	function kapitelNr() {
 		const p = Story.get(State.passage);
@@ -2532,7 +2532,9 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	}
 	function KAPITEL_STUFE(k) {
 		const n = Math.max(0, k - 4);
-		return { lp: Math.pow(1.1, n), angriff: n, abwehr: Math.floor(n / 2), bonus: Math.floor(n / 2) };
+		if (!n) return { lp: 1, angriff: 0, abwehr: 0, bonus: 0 };
+		/* spürbarer Sprung in Kapitel 5, danach gleichmäßig bis zu den Werten von Kapitel 11 */
+		return { lp: 1.3 * Math.pow(1.07, n - 1), angriff: 4 + Math.round((n - 1) / 2), abwehr: 2 + Math.floor((n - 1) / 6), bonus: 2 + Math.floor((n - 1) / 6) };
 	}
 
 	function darfTragen(h, g) { return !g.klassen || g.klassen.includes(h.klasse); }
@@ -4256,7 +4258,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	/* Beschreibung eines Spielstands: Name des Helden, Kreis und Passage (statt „Zug 3“) */
 	Config.saves.descriptions = () => { const h = State.variables.held; return (h && h.name ? h.name + ' · ' + (h.freiesSpiel ? 'Freies Spiel' : h.kreis + '. Kreis') + ' · ' : '') + State.passage; };
 	Config.passages.nobr = false;
-})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;

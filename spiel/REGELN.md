@@ -59,14 +59,14 @@ Verlierst du, kannst du den Kampf noch einmal versuchen. Der neue Versuch beginn
 
 ### Gegner ab Kapitel 5
 
-Kapitel 1 bis 4 sind von Hand ausbalanciert. Ab Kapitel 5 werden alle Gegner mit jedem Kapitel stärker, fest pro Kapitel und unabhängig vom Helden (n = Kapitel − 4):
+Kapitel 1 bis 4 sind von Hand ausbalanciert. Ab Kapitel 5 werden alle Gegner stärker, fest pro Kapitel und unabhängig vom Helden. In Kapitel 5 gibt es einen spürbaren Sprung, danach steigen die Werte gleichmäßig weiter (n = Kapitel − 4):
 
-| | Wachstum | Kap. 5 | Kap. 7 | Kap. 9 | Kap. 11 |
+| | Formel | Kap. 5 | Kap. 7 | Kap. 9 | Kap. 11 |
 |---|---|---|---|---|---|
-| Lebenspunkte | × 1,1ⁿ (exponentiell) | × 1,1 | × 1,33 | × 1,61 | × 1,95 |
-| Angriff | + n | +1 | +3 | +5 | +7 |
-| Abwehr | + n/2 (abgerundet) | +0 | +1 | +2 | +3 |
-| Schaden | + n/2 (abgerundet) | +0 | +1 | +2 | +3 |
+| Lebenspunkte | × 1,3 · 1,07ⁿ⁻¹ (exponentiell) | × 1,3 | × 1,49 | × 1,70 | × 1,95 |
+| Angriff | + 4 + (n−1)/2 | +4 | +5 | +6 | +7 |
+| Abwehr | + 2 + (n−1)/6 (abgerundet) | +2 | +2 | +2 | +3 |
+| Schaden | + 2 + (n−1)/6 (abgerundet) | +2 | +2 | +2 | +3 |
 
 Das gilt zusätzlich zur Kreisstufe. Ausgenommen ist das Spiegelbild in Kapitel 12. Weil die Gegner öfter treffen, lohnt sich bessere Rüstung besonders. Messung (volle LP, vernünftige Taktik): Ohne Einkäufe gewinnt man den Kampf gegen Morrow in etwa der Hälfte der Versuche, mit den Waffen der Händler in zwei von drei, mit voller Ausrüstung in vier von fünf.
 

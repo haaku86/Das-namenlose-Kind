@@ -474,6 +474,12 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 #ui-dialog-body { color: var(--tinte); background: var(--pergament); }
 #ui-dialog-body .kurzregeln p, .kurzregeln { line-height: 1.55; }
 #ui-dialog-body button { font-family: var(--schrift); }
+#ui-dialog-body h2, #ui-dialog-body.saves h2 { color: #fbf3dc; background: #3a2a1e; }
+#ui-dialog-body.saves #saves-list button { color: var(--tinte); background-color: rgba(255, 250, 235, 0.7); border: 1px solid #5a3a28; }
+#ui-dialog-body.saves #saves-list button.load:not(:disabled) { color: #fbf3dc; background-color: #3d6b3a; border-color: #2a4a28; }
+#ui-dialog-body.saves #saves-list button.delete:not(:disabled) { color: #fbf3dc; background-color: var(--rot); border-color: #5a1e14; }
+#ui-dialog-body.saves #saves-list button:not(:disabled):hover { color: #fbf3dc; background-color: #5a3a28; border-color: #3a2a1e; }
+#ui-dialog-body.saves #saves-list button:disabled { color: var(--tinte); opacity: 0.3; }
 
 /* ---------- Ende ---------- */
 
@@ -4169,14 +4175,30 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			uiBarToggle: 'Leiste ein-/ausblenden', uiBarBackward: 'Zurück', uiBarForward: 'Vor',
 			savesLabelExport: 'Auf Datenträger speichern…', savesLabelImport: 'Von Datenträger laden…',
 			savesLabelClear: 'Alle löschen', savesLabelSave: 'Speichern', savesLabelLoad: 'Laden', savesLabelDelete: 'Löschen',
-			savesEmptySlot: '— leer —', savesUnknownDate: 'unbekannt', settingsOff: 'Aus', settingsOn: 'An', settingsReset: 'Zurücksetzen'
+			savesEmptySlot: '— leer —', savesUnknownDate: 'unbekannt', settingsOff: 'Aus', settingsOn: 'An', settingsReset: 'Zurücksetzen',
+			/* Schlüssel von SugarCube 2.37 */
+			textAbort: 'Abbrechen', textAborting: 'Breche ab', textCancel: 'Abbrechen', textClear: 'Löschen', textClose: 'Schließen',
+			textDelete: 'Löschen', textExport: 'Exportieren', textIdentity: 'Spiel', textImport: 'Importieren', textLoad: 'Laden',
+			textOff: 'Aus', textOk: 'OK', textOn: 'An', textSave: 'Speichern', textTurn: 'Zug',
+			uiBarLabelToggle: 'Leiste ein-/ausblenden', uiBarLabelBackward: 'Einen Schritt zurück', uiBarLabelForward: 'Einen Schritt vor',
+			uiBarLabelJumpto: 'Zu einem früheren Schritt springen',
+			alertTitle: 'Hinweis', restartMesgPrompt: 'Wirklich von vorne beginnen? Nicht gespeicherter Fortschritt geht verloren.',
+			continueTitle: 'Weiter', savesHeaderBrowser: 'Im Browser', savesHeaderDisk: 'Als Datei',
+			savesLabelBrowserClear: 'Alle Spielstände im Browser löschen', savesLabelBrowserExport: 'Alle Spielstände als Paket exportieren',
+			savesLabelBrowserImport: 'Spielstände aus einem Paket importieren', savesLabelDiskLoad: 'Aus Datei laden', savesLabelDiskSave: 'Als Datei speichern',
+			savesTextBrowserAuto: 'Automatisch', savesTextBrowserSlot: 'Platz', savesTextNoDate: 'unbekanntes Datum',
+			settingsTextReset: 'Zurücksetzen', errorViewTitle: 'Fehler', autoloadTitle: 'Automatisch gespeichert',
+			autoloadMesgPrompt: 'Es gibt einen automatisch gespeicherten Stand. Jetzt laden oder zum Anfang gehen?',
+			autoloadTextCancel: 'Zum Anfang', autoloadTextOk: 'Laden', jumptoTitle: 'Springen zu', shareTitle: 'Teilen'
 		});
 	}
 
 	Config.history.maxStates = 40;
 	Config.saves.maxSlotSaves = 8;
+	/* Beschreibung eines Spielstands: Name des Helden, Kreis und Passage (statt „Zug 3“) */
+	Config.saves.descriptions = () => { const h = State.variables.held; return (h && h.name ? h.name + ' · ' + (h.freiesSpiel ? 'Freies Spiel' : h.kreis + '. Kreis') + ' · ' : '') + State.passage; };
 	Config.passages.nobr = false;
-})();</script><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -7788,7 +7810,7 @@ Du setzt dich neben sie auf den Brunnenrand, nicht zu nah. Tilde rückt ein Stü
 &lt;&lt;if $held.negativ is &quot;Naiv&quot;&gt;&gt;\
 Dann sieht sie dir eine ganze Weile ins Gesicht. Was immer sie da sieht, es scheint ihr zu gefallen. Sie rückt wieder heran.
 
-„Du guckst wie ein Kind“, sagt sie. „Du glaubst einem alles, oder?“
+„Ihr guckt wie ein Kind“, sagt sie. „Ihr glaubt einem alles, oder?“
 
 Du weißt nicht, was du darauf sagen sollst. Tilde nickt, als hättest du geantwortet.
 
@@ -7823,7 +7845,7 @@ Tilde springt vom Brunnen und rennt davon, die Puppe an die Brust gedrückt, und
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="346" name="Tilde kommt zu mir" tags="bgm-stille kapitel-5" position="6200,1550" size="100,100">&lt;&lt;portrait &quot;tilde&quot;&gt;&gt;\
 Tilde rutscht vom Brunnenrand und kommt zu dir gelaufen. Sie bleibt vor dir stehen und knetet ihre Schilfpuppe.
 
-„Wilma sagt, du hast die Lilie geholt. Für Pim.“ Sie schnieft. „Pim hat schon wieder Hunger. Das ist gut, sagt Mama.“
+„Wilma sagt, Ihr habt die Lilie geholt. Für Pim.“ Sie schnieft. „Pim hat schon wieder Hunger. Das ist gut, sagt Mama.“
 
 Dann zieht sie dich am Ärmel zu sich herunter.
 
@@ -8178,7 +8200,7 @@ Malwin tritt vor und legt dir die Hand auf die Schulter. Sie ist warm und weich.
 
 Mara sieht dich lange an. Dann sieht sie Malwin an. Was sie denkt, kannst du nicht erkennen.
 
-„Dann ist es dein Wort gegen das eines Bruders. Und das reicht nicht.“
+„Dann ist es Euer Wort gegen das eines Bruders. Und das reicht nicht.“
 
 &lt;&lt;include &quot;Die Versammlung endet&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="382" name="Malwin ist überführt" tags="bgm-kampf kapitel-5" position="5975,2750" size="100,100">&lt;&lt;set $ueberfuehrt to true&gt;&gt;\
 Es ist, als würde ein Damm brechen. Die Menge dreht sich, langsam erst, dann ganz. Hundert Augen wandern von dir zu Malwin.
@@ -8389,7 +8411,7 @@ Ein schmaler Bohlenweg führt vom Ufer zum Steg.
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="400" name="Die Wache am Senkturm" tags="bgm-nacht kapitel-5" position="5900,3500" size="100,100">&lt;&lt;portrait &quot;bootsmann&quot;&gt;&gt;\
 Du gehst über den Bohlenweg, als wäre es das Natürlichste der Welt. Der Mann in Grau hebt die Armbrust.
 
-„Halt. Wer da?“ Er kneift die Augen zusammen. „Dich kenn ich nicht. Losung?“
+„Halt. Wer da?“ Er kneift die Augen zusammen. „Euch kenn ich nicht. Losung?“
 
 &lt;div class=&quot;spielleiter&quot;&gt;Kennst du die Losung?&lt;/div&gt;
 
@@ -8594,7 +8616,7 @@ Klack. Klack. Klack. Das Schloss springt auf, und die Tür des Käfigs schwingt 
 
 Einen Moment lang rührt sich keines der Kinder. Dann kriecht Elske heraus, ganz langsam, und sieht dich an. Ihr Gesicht ist schmutzig und verweint.
 
-„Bist du der Moorkönig?“, fragt sie.
+„Seid Ihr der Moorkönig?“, fragt sie.
 
 Du kniest dich vor sie hin. „Nein“, sagst du. Und dann, nach einer Weile, leiser: „Ich glaube nicht.“
 &lt;&lt;if $ibboDabei&gt;&gt;
@@ -8645,7 +8667,7 @@ Sie drückt dir einen Beutel in die Hand. „Viel ist es nicht. Ein Dorf voller 
 &lt;&lt;portrait &quot;tilde&quot;&gt;&gt;\
 Dann zupft dich jemand am Ärmel. Tilde. Sie hält dir ihre Schilfpuppe hin.
 
-„Die ist für dich. Damit du nicht mehr allein bist.“
+„Die ist für Euch. Damit Ihr nicht mehr allein seid.“
 
 &lt;&lt;gegenstand &quot;schilfpuppe&quot;&gt;&gt;
 
@@ -10384,7 +10406,7 @@ Danach ist nichts mehr.
 
 Dann erlischt sie doch, und der Rauch steigt auf. Er steigt nicht nach oben. Er sammelt sich, wird dichter, bekommt Schultern, Arme, ein Gesicht ohne Augen.
 
-&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Der Schatten zerfällt&quot; &quot;Der Schatten verschlingt mich&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="512" name="Der Schatten verschlingt mich" tags="bgm-titel kapitel-7" position="8100,2150" size="100,100">Der Schatten legt sich über dich wie eine kalte Decke. Du hörst ihn flüstern, mit deiner eigenen Stimme: „Wir kennen dich.“
+&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Der Schatten zerfällt&quot; &quot;Der Schatten verschlingt mich&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="512" name="Der Schatten verschlingt mich" tags="bgm-titel kapitel-7" position="8100,2150" size="100,100">Der Schatten legt sich über dich wie eine kalte Decke. Du hörst ihn flüstern, mit deiner eigenen Stimme: „Wir kennen Euch.“
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="513" name="Der Schatten zerfällt" tags="bgm-stille kapitel-7" position="8250,2150" size="100,100">&lt;&lt;set $kerzeAus to true&gt;&gt;\
 Der Schatten zerreißt wie nasses Papier und sinkt zu Boden, als feiner grauer Staub. In der Kammer wird es heller. Die Runen glimmen auf, nicht stark, aber sie atmen wieder.

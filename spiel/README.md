@@ -39,7 +39,7 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<wertplus "st">>` | +1 auf einen Wert (bei 6 gibt es stattdessen einen freien Punkt) |
 | `<<angeln>>` | Angel-Minispiel, Fang steht in `$fische` |
 | `<<duell "Sieg" "Niederlage" ["Name" Stärke]>>` | Daumenringen, wer zuerst 3 Runden gewinnt. Ohne Name gegen Marcel (W6+3), z. B. `<<duell "Sieg" "Niederlage" "Rudger" 4>>` |
-| `<<laden "ration:3 lebenstrank:15">>` | Ladentheke: Gegenstand:Preis, Kaufen-Knopf je Ware (ausgegraut, wenn die Taler nicht reichen) |
+| `<<laden "ration:3 lebenstrank:15">>` | Ladentheke: Gegenstand:Preis, Kaufen-Knopf je Ware (ausgegraut, wenn die Taler nicht reichen). Waffen anderer Klassen werden ausgeblendet; Ausrüstung gibt es nur einmal („Im Besitz“) und wird beim Kauf angelegt, wenn sie besser ist als die getragene |
 | `<<raetsel "echo" "Richtig" "Falsch">>` | Eingabefeld für ein Rätsel. Mehrere Lösungen mit `|` trennen, Artikel und Großschreibung sind egal. Mit `"*"` gilt jede Antwort (z. B. wenn der Spieler seinen Namen nennen soll). |
 | `<<schloss "Krone,Rabe,Ähre" "Ähre,Krone" "Richtig" "Falsch">>` | Drehscheiben-Schloss: Jede Scheibe zeigt die Symbole der ersten Liste und dreht sich per Klick weiter. Die zweite Liste ist die richtige Stellung (so viele Scheiben, wie sie Einträge hat). Knopf „Am Hebel ziehen“. |
 | `<<ibbo 1>>` / `<<ibbo -2>>` | Ibbos Vertrauen ändern (0 bis 10, steht in `$ibbo`), mit kurzer Einblendung |

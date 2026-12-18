@@ -55,6 +55,19 @@ Die Klasse wählt man nicht frei, sie ergibt sich aus dem Durchgang („Kreis“
 
 Ein Kampf dauert so etwa 3–5 Runden.
 
+### Gegner ab Kapitel 5
+
+Kapitel 1 bis 4 sind von Hand ausbalanciert. Ab Kapitel 5 werden alle Gegner mit jedem Kapitel stärker, fest pro Kapitel und unabhängig vom Helden (n = Kapitel − 4):
+
+| | Wachstum | Kap. 5 | Kap. 7 | Kap. 9 | Kap. 11 |
+|---|---|---|---|---|---|
+| Lebenspunkte | × 1,1ⁿ (exponentiell) | × 1,1 | × 1,33 | × 1,61 | × 1,95 |
+| Angriff | + n | +1 | +3 | +5 | +7 |
+| Abwehr | + n/2 (abgerundet) | +0 | +1 | +2 | +3 |
+| Schaden | + n/2 (abgerundet) | +0 | +1 | +2 | +3 |
+
+Das gilt zusätzlich zur Kreisstufe. Ausgenommen ist das Spiegelbild in Kapitel 12. Weil die Gegner öfter treffen, lohnt sich bessere Rüstung besonders. Messung (volle LP, vernünftige Taktik): Ohne Einkäufe gewinnt man den Kampf gegen Morrow in etwa der Hälfte der Versuche, mit den Waffen der Händler in zwei von drei, mit voller Ausrüstung in vier von fünf.
+
 ## Was aus dem alten System bleibt
 
 - **Gesinnung** (gut/böse) mit Folgen in der Geschichte
@@ -67,6 +80,15 @@ Ein Kampf dauert so etwa 3–5 Runden.
 - **Getragen** werden Waffe, Rüstung und Schild. Waffen geben Schadensbonus (Messer +2, Einhandaxt +3, Dolch der Elster +4; Magier: Ring +2, Mondsteinring +4), Rüstungen erhöhen die Abwehr (Lederwams +2, Lederschild +1). Ist der Platz frei, legt der Held Gefundenes selbst an.
 - **Beutel:** 8 Plätze, gleiche Tränke und Mahlzeiten stapeln sich.
 - **Rasten:** heilt einen Anteil der Lebenspunkte (Strohlager 50 %, gutes Bett 100 %). Wer hungrig ist, isst dabei von selbst eine Mahlzeit aus dem Beutel. Ohne Essen gibt es keine Erholung. Wer vorher gegessen hat, ist satt.
+- **Ausrüstung bei Händlern:** Ab Kapitel 5 verkaufen drei Händler Waffen und Rüstungen. Jede Klasse sieht nur ihre eigene Waffe, jedes Stück gibt es einmal, und Gekauftes wird gleich angelegt, wenn es besser ist.
+
+  | Kapitel | Händler | Waffe (je Klasse) | Rüstung |
+  |---|---|---|---|
+  | 5 | Ruth, „Zur Nassen Socke“ | Moorstahlschwert / Aalhautdolche / Irrlichtring +5 · 60 Taler | Rostiges Kettenhemd +4 · 70 Taler |
+  | 7 | Gesas Marketenderei | Söldnerklinge / Gesas Kurzklingen / Stab der Feldhexe +6 · 90 Taler | Söldnerbrünne +5 · 100 Taler, Eisenbeschlagener Schild +3 · 45 Taler |
+  | 9 | Wanda Kiel, „Zur ersoffenen Ratte“ | Schmugglerbeil / Wandas Kanalmesser / Geschmuggelter Sternenring +7 · 130 Taler | Schuppenpanzer +6 · 140 Taler |
+
+  Ein Spieler hat beim Erreichen von Kapitel 5 im Schnitt etwa 100 Taler und verdient danach rund 25–50 Taler pro Kapitel. Alles zu kaufen (635 Taler) geht also nicht: Man muss wählen, ob man in Waffen, Rüstung oder Tränke investiert. Die Belohnungswaffen aus Kapitel 11 (Schwert des Seneschalls, Stab des Hofmagiers, Dolche des Leibpagen) geben +7.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
 - **Leihwaffen:** Eine geliehene Waffe (Säbel +3, Knorrenstab +3) ersetzt die eigene, bis du sie zurückgibst.
 - **Training:** Manche Taten geben direkt +1 auf einen Wert (höchstens 6, sonst ein freier Punkt).

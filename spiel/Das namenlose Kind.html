@@ -2383,12 +2383,39 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Zwei schmale Dolche mit Griffen aus schwarzem Horn, aus der Kiste der Grauen Leser. Leicht wie Federn. +4 Schaden.' },
 		morrowbriefe: { genus: 'pl', name: 'Morrows Briefe', art: 'andenken', icon: 'brief',
 			text: '„Veit. Die Auswahl fährt bei Sonnenaufgang über den Pass. Krals Leute erwarten sie am Kanaltor der Unterstadt, wie jedes Mal. Kein Kind darf verloren gehen. Ich brauche alle, um zu wählen. Den Fremden lass ziehen. Was immer er tut. M.“ Darunter ein Bündel alter Briefe, nie abgeschickt, alle „An meinen König“: „Majestät, sie sagen, Ihr seid tot. Ich weiß es besser. Ich sehe Euch manchmal, auf den Straßen, in einem fremden Gesicht. Ihr erkennt mich nie. Das macht nichts. Ich erkenne Euch.“' },
-		seneschallschwert: { genus: 'n', name: 'Schwert des Seneschalls', art: 'waffe', slot: 'waffe', schaden: 5, klassen: ['Krieger'], icon: 'saebel',
-			text: 'Lang, schwer und schwarz, mit dem Wappen des Königs auf dem Knauf. Es hat hundert Jahre in einer leeren Rüstung gewartet. +5 Schaden.' },
-		hofmagierstab: { name: 'Stab des Hofmagiers', art: 'waffe', slot: 'waffe', schaden: 5, klassen: ['Magier'], icon: 'stab',
-			text: 'Schwarz und knorrig, mit einem grünen Stein in der Spitze, der in deiner Hand weiß wird. Er hat schon einmal einem König gedient. +5 Schaden für deine Zauber.' },
-		pagendolche: { genus: 'pl', name: 'Dolche des Leibpagen', art: 'waffe', slot: 'waffe', schaden: 5, klassen: ['Dieb'], icon: 'dolch',
-			text: 'Zwei schlanke Dolche mit silbernen Griffen, aus der Truhe der Pagen hinter dem Kinderzimmer. So leicht, als wären sie aus Mondlicht. +5 Schaden.' },
+		seneschallschwert: { genus: 'n', name: 'Schwert des Seneschalls', art: 'waffe', slot: 'waffe', schaden: 7, klassen: ['Krieger'], icon: 'saebel',
+			text: 'Lang, schwer und schwarz, mit dem Wappen des Königs auf dem Knauf. Es hat hundert Jahre in einer leeren Rüstung gewartet. +7 Schaden.' },
+		hofmagierstab: { name: 'Stab des Hofmagiers', art: 'waffe', slot: 'waffe', schaden: 7, klassen: ['Magier'], icon: 'stab',
+			text: 'Schwarz und knorrig, mit einem grünen Stein in der Spitze, der in deiner Hand weiß wird. Er hat schon einmal einem König gedient. +7 Schaden für deine Zauber.' },
+		pagendolche: { genus: 'pl', name: 'Dolche des Leibpagen', art: 'waffe', slot: 'waffe', schaden: 7, klassen: ['Dieb'], icon: 'dolch',
+			text: 'Zwei schlanke Dolche mit silbernen Griffen, aus der Truhe der Pagen hinter dem Kinderzimmer. So leicht, als wären sie aus Mondlicht. +7 Schaden.' },
+		/* Ausrüstung bei Händlern (ab Kapitel 5): je Kapitel ein Stück besser, damit sich gesparte Taler lohnen */
+		moorstahlschwert: { genus: 'n', name: 'Moorstahlschwert', art: 'waffe', slot: 'waffe', schaden: 5, klassen: ['Krieger'], icon: 'saebel',
+			text: 'Schwarz angelaufen und schwerer, als es aussieht. Ruth sagt, der Besitzer wollte nur kurz über das Moor. +5 Schaden.' },
+		aaldolche: { genus: 'pl', name: 'Aalhautdolche', art: 'waffe', slot: 'waffe', schaden: 5, klassen: ['Dieb'], icon: 'dolch',
+			text: 'Zwei kurze Klingen mit Griffen aus Aalhaut. Sie rutschen nie aus der Hand, auch nicht nass. +5 Schaden.' },
+		irrlichtring: { name: 'Irrlichtring', art: 'waffe', slot: 'waffe', schaden: 5, klassen: ['Magier'], icon: 'mondring',
+			text: 'Ein Ring mit einem trüben Stein, in dem nachts ein kleines grünes Licht wandert. +5 Schaden für deine Zauber.' },
+		kettenhemd: { genus: 'n', name: 'Rostiges Kettenhemd', art: 'ruestung', slot: 'koerper', ruestung: 4, icon: 'wams',
+			text: 'Ein Kettenhemd mit grünem Rost an den Rändern. Ruth hat es einem Ertrunkenen abgekauft. Er hat nicht gefeilscht. +4 Abwehr.' },
+		soeldnerklinge: { genus: 'f', name: 'Söldnerklinge', art: 'waffe', slot: 'waffe', schaden: 6, klassen: ['Krieger'], icon: 'saebel',
+			text: 'Ein breites, schlichtes Schwert, das schon drei Kriege gesehen hat und keinen davon verloren. +6 Schaden.' },
+		kurzklingen: { genus: 'pl', name: 'Gesas Kurzklingen', art: 'waffe', slot: 'waffe', schaden: 6, klassen: ['Dieb'], icon: 'dolch',
+			text: 'Zwei Klingen, so kurz, dass man sie im Ärmel trägt, und so scharf, dass man das besser nicht tut. +6 Schaden.' },
+		feldscherstab: { name: 'Stab der Feldhexe', art: 'waffe', slot: 'waffe', schaden: 6, klassen: ['Magier'], icon: 'stab',
+			text: 'Ein Eschenstab voller Kerben, einer für jeden Söldner, den seine Besitzerin wieder zusammengeflickt hat. +6 Schaden für deine Zauber.' },
+		bruenne: { genus: 'f', name: 'Söldnerbrünne', art: 'ruestung', slot: 'koerper', ruestung: 5, icon: 'wams',
+			text: 'Leder mit eingenähten Eisenplatten. Riecht nach Pferd und nach dem Mut von jemand anderem. +5 Abwehr.' },
+		eisenschild: { name: 'Eisenbeschlagener Schild', art: 'ruestung', slot: 'schild', ruestung: 3, icon: 'lederschild',
+			text: 'Eichenholz mit Eisenrand. Auf der Innenseite hat jemand mit dem Messer „Mama“ eingeritzt. +3 Abwehr.' },
+		schmugglerbeil: { genus: 'n', name: 'Schmugglerbeil', art: 'waffe', slot: 'waffe', schaden: 7, klassen: ['Krieger'], icon: 'axt',
+			text: 'Ein Beil aus Vantheimer Stahl, das offiziell nie gebaut wurde. Wanda sagt, es habe „einem Freund“ gehört. +7 Schaden.' },
+		kanalmesser: { genus: 'pl', name: 'Wandas Kanalmesser', art: 'waffe', slot: 'waffe', schaden: 7, klassen: ['Dieb'], icon: 'dolch',
+			text: 'Zwei schwarze Messer ohne Glanz, gemacht für Arbeit, bei der man nicht gesehen werden will. +7 Schaden.' },
+		sternenring: { name: 'Geschmuggelter Sternenring', art: 'waffe', slot: 'waffe', schaden: 7, klassen: ['Magier'], icon: 'mondring',
+			text: 'Ein Ring aus dem Schatz eines Sternguckers, der jetzt keinen Schatz mehr hat. Der Stein ist kalt wie eine Winternacht. +7 Schaden für deine Zauber.' },
+		schuppenpanzer: { name: 'Schuppenpanzer', art: 'ruestung', slot: 'koerper', ruestung: 6, icon: 'wams',
+			text: 'Hunderte kleine Eisenschuppen auf Leder, von einem Hafenkapitän, der seine Schulden bei Wanda nicht bezahlt hat. +6 Abwehr.' },
 		koenigskuchen: { name: 'Königskuchen', art: 'essen', stapel: true, icon: 'brot',
 			text: 'Ein Stück vom Kuchen der Königsnacht, hundert Jahre alt und frisch wie am ersten Tag. Eine Mahlzeit.' },
 		ibbozeichnung: { genus: 'f', name: 'Ibbos Zeichnung', art: 'andenken', icon: 'brief',
@@ -2495,6 +2522,19 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		return imBeutel + getragen;
 	}
 	function hat(id) { return anzahl(id) > 0; }
+	/* Gegner werden ab Kapitel 5 mit jedem Kapitel härter (fest pro Kapitel, unabhängig vom Helden):
+	   LP wachsen exponentiell um 10 % je Kapitel, der Angriff um 1 je Kapitel, Abwehr und Schaden um 1 je zwei Kapitel,
+	   damit der W20 nicht kippt. Gegen stärkere Gegner hilft bessere Ausrüstung von den Händlern. */
+	function kapitelNr() {
+		const p = Story.get(State.passage);
+		const t = (p && p.tags || []).find(x => /^kapitel-\d+$/.test(x));
+		return t ? Number(t.slice(8)) : 0;
+	}
+	function KAPITEL_STUFE(k) {
+		const n = Math.max(0, k - 4);
+		return { lp: Math.pow(1.1, n), angriff: n, abwehr: Math.floor(n / 2), bonus: Math.floor(n / 2) };
+	}
+
 	function darfTragen(h, g) { return !g.klassen || g.klassen.includes(h.klasse); }
 
 	function inDenBeutel(h, id, n) {
@@ -2800,8 +2840,9 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 				laufend[id] = (laufend[id] || 0) + 1;
 				const name = zaehler[id] > 1 ? `${vorlage.name} ${laufend[id]}` : vorlage.name;
 				const stufe = setup.kreis.stufe(held());
-				const lp = Math.round(vorlage.lp * stufe.lp);
-				return Object.assign({}, vorlage, { id, name, nr: i, lp, lpMax: lp, angriff: (vorlage.angriff || 0) + stufe.angriff, brand: 0, gift: 0, eingefroren: 0, anfuehrer: !!(optionen && optionen.anfuehrer === id) });
+				const kap = vorlage.spiegel ? KAPITEL_STUFE(0) : KAPITEL_STUFE(kapitelNr());
+				const lp = Math.round(vorlage.lp * stufe.lp * kap.lp);
+				return Object.assign({}, vorlage, { id, name, nr: i, lp, lpMax: lp, angriff: (vorlage.angriff || 0) + stufe.angriff + kap.angriff, abwehr: (vorlage.abwehr || 0) + kap.abwehr, bonus: (vorlage.bonus || 0) + kap.bonus, brand: 0, gift: 0, eingefroren: 0, anfuehrer: !!(optionen && optionen.anfuehrer === id) });
 			});
 			this.gegner = alle.slice(0, gegnerIds.length);
 			this.reserve = alle.slice(gegnerIds.length);
@@ -3600,16 +3641,23 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const box = el('div', 'laden');
 		const geld = el('div', 'geld');
 		box.appendChild(geld);
-		const zeilen = String(angebot).trim().split(/\s+/).map(t => {
+		const wert = x => x ? (x.schaden || x.ruestung || 0) : 0;
+		const zeilen = String(angebot).trim().split(/\s+/).filter(t => {
+			const g = GEGENSTAENDE[t.split(':')[0]];
+			return !g || !g.slot || darfTragen(h, g);
+		}).map(t => {
 			const [id, preis] = t.split(':');
 			const g = GEGENSTAENDE[id];
 			if (!g) throw new Error('Unbekannter Gegenstand im Laden: ' + id);
 			const karte = el('div', 'karte', `${setup.grafik.icon(g.icon, 'gross')}<div><b>${g.name}</b><br><small>${g.text}</small></div>`);
 			const rechts = el('div', 'preis', `<b>${preis} ${setup.grafik.icon('taler')}</b>`);
 			const kauf = knopf('Kaufen', 'primaer', () => {
-				if (h.taler < Number(preis)) return;
-				if (gib(id, 1) === 'voll') return;
+				if (h.taler < Number(preis) || (g.slot && hat(id))) return;
+				const ergebnis = gib(id, 1);
+				if (ergebnis === 'voll') return;
 				h.taler -= Number(preis);
+				/* Gekaufte Ausrüstung wird gleich angelegt, wenn sie besser ist als die getragene */
+				if (g.slot && ergebnis === 'beutel' && wert(g) > wert(GEGENSTAENDE[ausruestung(h)[g.slot]])) anlegen(id);
 				setup.audio.sfx('muenze');
 				aktualisieren();
 				auffrischen();
@@ -3617,11 +3665,15 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			rechts.appendChild(kauf);
 			karte.appendChild(rechts);
 			box.appendChild(karte);
-			return { kauf, preis: Number(preis) };
+			return { kauf, preis: Number(preis), id, slot: !!g.slot };
 		});
 		const auffrischen = () => {
 			geld.innerHTML = `Du hast <b>${h.taler}</b> ${setup.grafik.icon('taler')} Taler.`;
-			zeilen.forEach(z => { z.kauf.disabled = h.taler < z.preis; });
+			zeilen.forEach(z => {
+				const gekauft = z.slot && hat(z.id);
+				z.kauf.disabled = gekauft || h.taler < z.preis;
+				z.kauf.textContent = gekauft ? 'Im Besitz' : 'Kaufen';
+			});
 		};
 		auffrischen();
 		ziel.appendChild(box);
@@ -4198,7 +4250,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	/* Beschreibung eines Spielstands: Name des Helden, Kreis und Passage (statt „Zug 3“) */
 	Config.saves.descriptions = () => { const h = State.variables.held; return (h && h.name ? h.name + ' · ' + (h.freiesSpiel ? 'Freies Spiel' : h.kreis + '. Kreis') + ' · ' : '') + State.passage; };
 	Config.passages.nobr = false;
-})();</script><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -4255,6 +4307,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 &#39;&#39;Ausrüstung:&#39;&#39; Waffen erhöhen deinen Schaden, Rüstungen deine Abwehr. Im Beutel ist Platz für 8 Dinge. Klicke links in der Leiste auf einen Gegenstand, um ihn zu benutzen.
 
 &#39;&#39;Aufstieg:&#39;&#39; Nach jedem Kapitel und nach besonderen Taten bekommst du einen Attributpunkt.
+
+&#39;&#39;Händler:&#39;&#39; Ab Kapitel 5 werden die Gegner mit jedem Kapitel stärker. Bessere Waffen und Rüstungen kannst du bei Händlern kaufen.
 
 &#39;&#39;Speichern&#39;&#39; kannst du jederzeit über die Leiste links. Dort findest du auch Musik und Lautstärke unter „Einstellungen“.
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="Titel" tags="ohneleiste bgm-titel titel nobr start" position="100,350" size="100,100">&lt;&lt;titelbild&gt;&gt;
@@ -8051,6 +8105,12 @@ Ruth nickt dir zu und trocknet weiter ihren Becher.
 
 &lt;&lt;laden &quot;ration:3 moorbrot:2 raeucheraal:3 lebenstrank:15&quot;&gt;&gt;
 
+An der Wand hinter dem Tresen hängt ein Gestell mit Dingen, die nicht nach Wirtshaus aussehen: ein Schwert, ein Kettenhemd, ein Ring an einem Nagel.
+
+„Das Moor nimmt sich die Leute“, sagt Ruth, ohne sich umzudrehen. „Ihre Sachen spuckt es manchmal wieder aus. Ich verkaufe sie weiter. Den Toten ist es gleich, und Euch sollte es das auch sein.“
+&lt;&lt;laden &quot;moorstahlschwert:60 aaldolche:60 irrlichtring:60 kettenhemd:70&quot;&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Ab jetzt werden die Gegner von Kapitel zu Kapitel stärker. Bessere Ausrüstung macht die Kämpfe leichter. Überleg dir, wofür du deine Taler ausgibst.&lt;/div&gt;
+
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich frage Ruth nach dem Dorfklatsch|Ruths Klatsch]]
 [[Zurück zum Dorfplatz|Der Dorfplatz von Senkwasser]]
@@ -9922,6 +9982,11 @@ Sie beugt sich vor. „Ihr habt ein ehrliches Gesicht. Hier, für Euch. Die Söl
 Sie legt die Hand auf einen Knüppel unter der Theke, ganz beiläufig. „Bar bezahlen. Vorher.“
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;laden &quot;ration:3 fleisch:4 lebenstrank:15&quot;&gt;&gt;
+
+Unter einer Plane am Ende des Karrens liegt, was Söldner verkaufen, wenn ihnen der Sold ausgeht, und was andere Söldner kaufen, wenn ihnen das Glück ausgeht.
+
+„Alles gut in Schuss“, sagt Gesa. „Fast alles. Das Schild hat ein Loch, aber da ist keiner mehr dahinter gestorben. Glaube ich.“
+&lt;&lt;laden &quot;soeldnerklinge:90 kurzklingen:90 feldscherstab:90 bruenne:100 eisenschild:45&quot;&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück ins Lager|Das Lager der Dornauer]]
@@ -13747,6 +13812,11 @@ Du fragst sie nach ihrem Auge, und nach dem Kahn, und nach ihren Kindern, und ir
 &lt;div class=&quot;spielleiter&quot;&gt;Wanda hat dir einen Schleichweg zum Kanaltor verraten. Im Finale bist du vor dem Kahn dort.&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;laden &quot;ration:3 fleisch:4 lebenstrank:15&quot;&gt;&gt;
+
+Als du nach dem Bier zahlst, zieht Wanda ohne ein Wort eine Klappe im Tresen auf. Darunter liegt Öltuch, und unter dem Öltuch liegt Stahl.
+
+„Ich verkaufe nur Bier“, sagt sie. „Das hier ist Bier. Sehr teures Bier.“
+&lt;&lt;laden &quot;schmugglerbeil:130 kanalmesser:130 sternenring:130 schuppenpanzer:140&quot;&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if not $rattenschleuse&gt;&gt;[[Wanda nach einem Weg zum Kanaltor fragen (15 Taler)|Wanda verkauft ein Geheimnis]]

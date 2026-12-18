@@ -72,6 +72,8 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 
 **Abstände:** Leerzeilen musst du nicht zählen. Das Story-JavaScript glättet beim Anzeigen jede Passage: höchstens eine Leerzeile am Stück, keine Leerzeilen am Anfang oder Ende. Zeilen mit `<<set>>`, `<<taler>>` oder leeren `<<if>>`-Zweigen hinterlassen dadurch keine Löcher mehr.
 
+**Bilder:** Später sollen gemalte Bilder (Midjourney) die SVG-Grafiken ersetzen. Die Liste mit Dateinamen und Prompts steht in [BILDER.md](BILDER.md).
+
 **Musik** wird über Passage-Tags gesteuert: `bgm-titel`, `bgm-wald`, `bgm-nacht`, `bgm-meer`, `bgm-stadt`, `bgm-kampf` oder `bgm-stille`. Eine Passage ohne Tag behält die laufende Musik.
 
 **Neue Gegner und Gegenstände** kommen im Story-JavaScript unter `GEGNER` und `GEGENSTAENDE` dazu. Das übernimmt am besten Claude.

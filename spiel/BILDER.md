@@ -1,0 +1,194 @@
+# Bilder für Midjourney
+
+Diese Liste wächst mit jedem Kapitel. Die Bilder werden erst erzeugt, wenn das Spiel fertig ist, in einem einzigen „Bildermonat“. Bis dahin zeigt das Spiel die gezeichneten SVG-Grafiken.
+
+**Für Spieler: enthält Spoiler.**
+
+---
+
+## So läuft der Bildermonat
+
+1. **Stil festlegen (erste Tage):** Den Stilblock unten mit 3–5 Probebildern testen (Vorschlag: `kopf-erwachen`, `portrait-ibbo`, `portrait-spinni`). Gefällt ein Ergebnis, dessen Stil-Code bzw. Bild als `--sref` merken und in **allen** Prompts statt `STIL` einsetzen.
+2. **Figuren festlegen:** Für jede wiederkehrende Figur zuerst das Porträt erzeugen. Dieses Bild dann als `--oref` (Figurenreferenz) in allen Szenen benutzen, in denen sie vorkommt (statt `REF-IBBO` usw.).
+3. **Liste abarbeiten:** Von oben nach unten. Jedes fertige Bild unter dem angegebenen **Dateinamen** in `spiel/bilder/` ablegen (PNG oder JPG reicht, Claude verkleinert und wandelt in WebP um).
+4. **Claude baut ein:** Liegt ein Bild im Ordner, zeigt das Spiel es an; fehlt eins, erscheint weiter die SVG-Grafik. Es geht also nichts kaputt, wenn ein Bild fehlt.
+
+Abo-Hinweis: Im Basic-Abo sind nach Stand Ende 2026 rund 200 Generierungen im Monat drin. Für die ganze Liste mit Nachbesserungen ist das knapp; für diesen einen Monat ist das Standard-Abo (unbegrenzt im langsamen Modus) entspannter. Preise und Nutzungsrechte vorher selbst prüfen.
+
+---
+
+## Feste Regeln für alle Bilder
+
+- **Der Held wird nie von vorn gezeigt.** Der Spieler wählt Namen, Geschlecht und Klasse selbst, und das Kind ist „namenlos“. Wenn der Held im Bild ist, dann von hinten, als Silhouette oder nur Hände und Füße.
+- **Kein Text im Bild** (Midjourney malt sonst Fantasie-Buchstaben).
+- **Formate:** Szenen und Kapitelköpfe `--ar 3:1` (breites Band), Titelbild `--ar 5:2`, Porträts und Gegner `--ar 1:1`.
+- **Porträts:** Brustbild, Blick zum Betrachter, schlichter, dunkler, leicht verschwommener Hintergrund, damit alle Porträts zusammenpassen.
+
+### Stilblock (in jeden Prompt, steht unten schon drin)
+
+```
+painted storybook illustration for a dark fairy-tale gamebook, muted earthy palette, soft directional light, visible brushwork, gentle film grain, melancholic but warm --no text, letters, watermark, signature, frame, border --sref STIL --v 7
+```
+
+---
+
+## Figurenbögen (immer gleich beschreiben)
+
+| Figur | Feste Beschreibung (englisch, für die Prompts) |
+|---|---|
+| Ibbo | small old cartographer, wild snow-white hair sticking out in all directions, fluffy white beard, round spectacles with very thick lenses, ink-stained fingers, patched brown coat full of rolled maps |
+| Spinni Immerfroh | young woman in her mid-twenties, honey-blond long hair with one fresh green leaf tangled in it, bright green eyes, freckles, a warm smile that is just a little too wide, simple linen dress and apron, basket of glossy red apples |
+| Gerlind | weathered caravan master, woman in her fifties, dark braided hair, scar across one cheek, leather coat, whip at her belt, hard but fair eyes |
+| Mutter Unke | ancient swamp witch, wrinkled skin with a greenish tint, wart on the nose, crooked pointed hat, a fat toad on her shoulder |
+| Fährmann Jost | grumpy ferryman, sunburnt, broad, grey stubble beard, wool cap, fishing line wrapped around his hand |
+| Der alte Pip | toothless old prison thief, scrawny, mischievous grin, ragged blanket around his shoulders |
+| Fiete | street girl of about twelve, leader of the sewer kids, wild copper-red hair, soot on her face, oversized coat, fierce eyes |
+| Tilde | small girl of about seven, bright red hair in messy braids, suspicious serious stare, holding a doll made of reeds |
+| Mara | tiny hunched old village elder, one eye milky white, the other sharp, dark hooded shawl, walking stick |
+| Bruder Malwin | round-faced friendly monk, rosy cheeks, brown hood, honey-coloured candle in his hands, smile that does not reach his eyes |
+| Wilma | tall thin old herb woman, like a heron, waist-long white hair, green eyes, bundles of herbs, three cats |
+| Hennek | peat cutter with shoulders like an ox, mud up to his hips, dark beard, spits into the water |
+| Jorin | grieving fisherman, weathered face, brown hair and beard, red eyes from not sleeping |
+| Morrow, der Schattenmagier | grey sunken face under a dark hood, eyes glowing in the same green as his candles, thin polite smile |
+| Die Elster | lean female bodyguard, black and white clothes like a magpie, two daggers, cold amused look |
+
+---
+
+## Titelbild
+
+| Datei | Format | Wo |
+|---|---|---|
+| `titel.webp` | 5:2 | Titelbildschirm |
+
+```
+a lone small figure seen from behind standing at the edge of a dark forest at night, huge old trees, moonlight through mist, a faint trail leading into the woods, sense of a forgotten name, painted storybook illustration for a dark fairy-tale gamebook, muted earthy palette, soft directional light, visible brushwork, gentle film grain, melancholic but warm --ar 5:2 --no text, letters, watermark, signature, frame, border --sref STIL --v 7
+```
+
+---
+
+## Kapitel 1: Erwachen (Kreis 1)
+
+| Datei | Wo (Passage) | Prompt (Stilblock wird angehängt) |
+|---|---|---|
+| `kopf-erwachen.webp` | Kapitel 1 | view from the forest floor looking straight up into dense swaying tree crowns, early morning light, an ancient tree beside with something carved into its bark |
+| `szene-morgen-23.webp` | „Ich gehe einfach weiter geradeaus“, „Ich mache mich wieder auf den Weg zum Meer“ | the dense forest breaking open onto a sunny dirt road through fields, morning, hopeful mood |
+| `szene-nacht-31.webp` | „Ich folge weiter dem Trampelpfad“, „Ich mache für einen Moment die Augen zu“ | a tiny dark hunter's hut on the horizon at dusk, no light in the windows, owl on a branch, moonrise |
+| `szene-nacht-37.webp` | „Ich folge dem Trampelpfad weiter nach rechts“ | narrow forest trail at night, bush full of dark berries by the path, cold blue moonlight |
+| `szene-morgen-41.webp` | „Ich gehe durch den Bergpass“ | stepping out of a narrow rocky mountain pass into bright daylight, a small lively village with market stalls below |
+| `szene-duester-53.webp` | „Ich gehe weiter zur Goblin-Höhle“ | small gloomy wood at the foot of a cliff, a cave entrance hidden behind bushes, overcast |
+| `szene-duester-59.webp` | „Ich gehe in die Höhle“ | inside a filthy goblin cave, torchlight, bones and junk, smoky air, menacing shadows |
+| `szene-nacht-67.webp` | „Eine Gestalt am Fußende“ | a dark figure in a long leather coat and scarf standing silently at the foot of a bed in a small inn room at night, only moonlight, unsettling |
+| `szene-morgen-71.webp` | „Zum nächsten Morgen“ | simple inn room in the morning, unmade bed, sunlight through a small window, dust in the air |
+
+Gegner (Kampfbilder, `--ar 1:1`):
+
+| Datei | Prompt |
+|---|---|
+| `gegner-wolf.webp` | gaunt grey wolf snarling, low stance, glowing eyes, dark forest background |
+| `gegner-goblin.webp` | scrawny green goblin with a rusty knife, ugly grin, dirty rags, cave background |
+| `gegner-goblin-wuetend.webp` | the same goblin furious, screaming, veins bulging, red-tinted light |
+
+---
+
+## Kapitel 2: Der Weg zum Meer (Kreis 1)
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-der-weg-zum-meer.webp` | Kapitel 2 | gravel road winding over green hills towards a distant sea on the horizon, morning, wide and open |
+| `szene-duester-37.webp` | „Ich folge dem Leuchten in den Wald“ | pitch-dark misty forest, a warm honey-coloured glow between the trunks, bitterly cold, enchanting and dangerous |
+
+Porträts: `portrait-oger`, `portrait-troll` (tree troll: troll made of bark and roots, mossy), `portrait-pirat`, `portrait-kapitaen` (pirate captain, eye patch, black beard, tricorn hat). Prompt-Muster für Porträts siehe unten.
+
+---
+
+## Kapitel 3: Die Großstadt (Kreis 1, Anschluss für alle Kreise)
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-die-grossstadt.webp` | Kapitel 3 | huge crowded medieval market square, big banners, fire breathers and sword jugglers, wooden market carts, overwhelming |
+| `stadt-33.webp` | Stadtmitte | the same market square calmer, a lute player, a fire breather making children shriek |
+| `stadt-71-nacht.webp` | „Zum Lagerhaus am Hafen“ | harbour at night, water slapping the quay wall, a warehouse marked with a red anchor, a drunk sailor staggering out of a tavern |
+
+Porträts: `portrait-ogerAnfuehrer`, `portrait-schattenmagier` (Morrow, siehe Figurenbogen), `portrait-elster`.
+
+---
+
+## Startgebiet Kreis 2: Moor und Fluss (Magier)
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-das-moor.webp` | Kreis 2 | lying half in a muddy puddle in a grey swamp, low heavy sky, reeds, fog |
+| `bild-moor-33.webp` | „Ich gehe auf den Turm zu“ | ancient crooked tower overgrown with moss in the fog, green light from a tiny top window |
+| `kopf-der-fluss.webp` | „Zur Krötenfurt“ | a wide river coming out of the forest, ferry landing with a small wooden barge |
+| `bild-morgen-61.webp` | „Auf dem Fluss“ | barge gliding down a calm river past meadows, forests and small villages, peaceful |
+| `stadt-37.webp` | „Ankunft am Flusstor“ | a giant walled city, the river running through a great gate into the city, boats crowding on both sides, late afternoon |
+
+Porträts: `portrait-hexe` (Mutter Unke), `portrait-jost`, `portrait-wegelagerer`, Gegner `gegner-irrlicht` (will-o'-the-wisp, cold blue flame with a sly face), `gegner-moorschlurfer` (lumbering swamp creature of mud and reeds, snoring).
+
+---
+
+## Startgebiet Kreis 3: Zelle und Kanäle (Dieb)
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-die-zelle.webp` | Kreis 3 | damp prison cell, wet straw, a rat scurrying away, iron-bound oak door, faint light from a grate |
+| `bild-zelle-13.webp` | „In der Zelle“ | the same cell, an old man snoring under a blanket in the corner, rusty lock |
+| `kopf-die-kanaele.webp` | „In die Kanäle“ | maze of vaulted brick sewer tunnels, rushing water, dripping, torch light |
+| `stadt-41.webp` | „Unter dem Fischmarkt“ | narrow alley behind a fish stall in bright daylight, a fishmonger staring, an open sewer grate |
+
+Porträts: `portrait-waerter`, `portrait-pip`, `portrait-fiete`, Gegner `gegner-ratte`, `gegner-rattenkoenig` (rat king: three rat heads grown together, six red eyes, yellow teeth).
+
+---
+
+## Kapitel 4: Die Handelsstraße
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-die-handelsstrasse.webp` | Kapitel 4 | crowded north gate of a city, six heavy covered wagons with wheels as tall as a man, oxen, shouting drivers |
+| `szene-morgen-47.webp` | „Die Karawane bricht auf“ | caravan on a wide dusty road north past wheat fields and windmills, children running beside the wagons |
+| `szene-nacht-52.webp` | „Das erste Lager“ | wagons in a circle at sunset, oxen in the middle, three campfires, stew pots |
+| `szene-nacht-53.webp` | „Die erste Nacht“ | view from under a wagon at night, dying campfires, sleeping oxen, stars |
+| `szene-duester-54.webp` | „Der Hohlweg“ | narrow sunken road between steep thorny banks, wagons in single file, ambush feeling |
+| `szene-morgen-55.webp` | „Am Hügelgrab“ | big grassy burial mound beside the road, entrance of carved stones half overgrown, a royal crest above it (tower with a crown) |
+| `szene-duester-56.webp` | „Die Königsbrücke“ | gigantic gorge with fog like milk below, a white stone arch bridge with a gatehouse whose face is carved in stone |
+| `szene-duester-57.webp` | „Über die Königsbrücke“ | the last wagon crossing the bridge, the drawbridge behind rising, fog below |
+
+Porträts: `portrait-ibbo`, `portrait-gerlind`, `portrait-pilger` (grey hooded pilgrim with staff and empty bowl, something false about him), `portrait-raeuber`, `portrait-raeuberHauptmann` (Rabenbart: bull of a man, pitch-black beard, war hammer shaped like a raven's beak), `portrait-grabwaechter` (skeleton guard in a rusty helmet, pale blue glowing eyes), `portrait-zoellner` (stone toll-keeper face in the bridge, golden glowing eyes, crown of stone, cracks).
+
+---
+
+## Kapitel 5: Senkwasser
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-senkwasser.webp` | Kapitel 5 | swamp village on stilts, black wooden huts with reed roofs, walkways over the water like a spider web, thick fog between the poles |
+| `szene-duester-63.webp` | „Der Dorfplatz von Senkwasser“ (Abend) | red sunset behind the reeds, villagers with torches coming over the walkways to the square, storm bell |
+| `bild-moor-62.webp` | „Der Dorfplatz von Senkwasser“ | wooden plank square in the swamp village, storm bell hanging from an oak gallows, a pillory, a fish cage with someone crouching inside |
+| `bild-moor-64.webp` | „Zur Krötensenke“ | hollow full of water and thousands of toads on every stone, a white lily glowing in the middle |
+| `szene-duester-65.webp` | „Die Dorfversammlung“ | whole village gathered on the square at night, hissing torches in the fog, angry faces, an old woman with her head held high between two guards |
+| `szene-nacht-66.webp` | „Der Moorpfad“ | open moor at night, no path, tussocks and half-sunk planks, black water, fog so thick you can barely see your hand, faint will-o'-the-wisps |
+| `bild-moor-67.webp` | „Der Senkturm“ | wide black water, in the middle a crooked tower so slanted it seems to lie down, lower floors sunk into the moor, a light in a window |
+| `szene-morgen-68.webp` | „Morgen in Senkwasser“ | dawn at the jetty, the whole village waiting, a fisherman jumping into the water to lift his little daughter from a boat |
+
+Porträts: `portrait-mara`, `portrait-malwin`, `portrait-wilma`, `portrait-hennek`, `portrait-jorin`, `portrait-tilde`, `portrait-bootsmann` (man in grey wool with a red anchor stitched on, crossbow), `portrait-dorfbuettel` (village constable with a club). Gegner nutzen dieselben Porträts.
+
+---
+
+## Nebenquest Spinni Immerfroh (alle Kreise)
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `portrait-spinni.webp` | alle Begegnungen | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
+| `gegenstand-spinniapfel.webp` (optional, 1:1) | Apfel-Ereignis | a single perfect glossy red apple on dark cloth, warm light, a tiny green leaf on the stem, almost too perfect |
+
+Weitere Bilder (Alter Land, Obstgarten mit Gesichtern in der Rinde, Bonusende „Der Apfelbaum“) kommen mit den Kapiteln dazu.
+
+---
+
+## Prompt-Muster für Porträts
+
+```
+portrait of [Figurenbogen oder Beschreibung], bust shot, looking at the viewer, dark softly blurred background, painted storybook illustration for a dark fairy-tale gamebook, muted earthy palette, soft directional light, visible brushwork, gentle film grain, melancholic but warm --ar 1:1 --no text, letters, watermark, signature, frame, border --sref STIL --v 7
+```
+
+Für Szenen gilt dasselbe mit `--ar 3:1` und der Szenenbeschreibung vorn. Kommt eine wiederkehrende Figur vor, ihr Porträt mit `--oref` anhängen.

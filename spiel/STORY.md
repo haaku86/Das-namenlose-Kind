@@ -100,7 +100,7 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 Ab Kapitel 7 gilt: gemeinsamer Rahmen (Ankunft, Nebenaufgaben, Finale), dazwischen je eine eigene Hauptaufgabe für Krieger, Magier und Dieb. Da jeder Kreis die Klasse festlegt, erlebt man pro Kreis einen anderen Weg.
 
 ### Akt III: Vantheim
-10. **Die stehende Stadt**: leer, Zeit eingefroren, frei erkundbar. Porträtgalerie: Könige mit demselben Blick, das letzte Bild bist du.
+10. **Die stehende Stadt**: leer, Zeit eingefroren, frei erkundbar. Porträtgalerie: Könige mit demselben Blick, das letzte Bild bist du. Steht schon (siehe Abschnitt 21).
 11. **Morrow**: im Thronsaal, kniet nieder: „Willkommen zu Hause, Majestät.“ Mehrere Wege, Bosskampf.
 12. **Der Spiegel**: Fenn steht im Herzen des Palasts. „Ich will meinen Namen zurück.“ Ein Kampf, der nicht zu gewinnen ist: Fenn kopiert jede Runde deine Werte und hat den letzten Treffer. Danach wird der Bildschirm schwarz, und du erwachst im Startgebiet des nächsten Kreises.
 
@@ -398,7 +398,7 @@ Immer schön **und** seltsam. Der Spieler soll nie sicher sein, was mit ihr los 
 |---|---|---|
 | 1 | Kap. 6, am Flussanleger: Sie stellt sich vor (**eingebaut:** „Ein Karren ohne Pferd“) | Kap. 9, Unterstadt von Vantheim (**eingebaut:** „Äpfel unter der Brücke“, auch im freien Spiel) |
 | 2 | Kap. 6, nachts an Deck der MS Nini (**eingebaut:** „Eine Frau an der Reling“) | Kap. 7, im Lager vor Graufels (**eingebaut:** „Der Apfelbaum im Lager“) |
-| 3 | Kap. 8, in der Bibliothek der Asche (**eingebaut:** „Ein Apfelbaum im Schnee“) | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. |
+| 3 | Kap. 8, in der Bibliothek der Asche (**eingebaut:** „Ein Apfelbaum im Schnee“) | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. (**eingebaut:** „Der Garten, in dem es blüht“) |
 
 Begegnungen mit `setup.kreis.spinniTreffen($held, "ort")` merken (pro Durchgang und Ort einmal), Gesamtzahl über alle Kreise: `setup.kreis.spinniTreffenGesamt()`. Im freien Spiel taucht sie wie in Kreis 1 auf, ohne Finale.
 
@@ -668,4 +668,54 @@ Vantheim liegt auf einem Hügel in einem See und **steht still**: Tauben hängen
 - **Schlüssel des Kämmerers** (`kaemmererschluessel`): öffnet die Porträtgalerie.
 - `$k9Ende`: „befreit“ oder „uebergabe“ (dann sind die Kinder oben in der Stadt und Ibbo ist fort).
 - Spinni Kreis 3: letzte Begegnung in der stehenden Stadt.
+
+
+## 21. Kapitel 10: Die stehende Stadt (geschrieben)
+
+Hinter dem Schimmer steht Vantheim still, seit die Uhr in der Königsnacht dreizehn schlug: Mitternacht, kein Mond, Schnee hängt in der Luft, tausend Fackeln brennen wie gelbes Glas. Die Stadt ist nicht leer, sondern voller erstarrter Menschen. Das Volk steht auf dem Platz und hört das Urteil, auf dem Balkon klafft eine Lücke, wo der König stand.
+
+**Regeln der stehenden Stadt** (stehen als Spielleiter-Hinweis am Anfang): Nichts bewegt sich, das du nicht bewegst. Was du anfasst, bleibt, wo du es hinlegst. Wen du berührst, der bekommt einen einzigen Herzschlag Zeit. Morrows Schatten bewegen sich frei. Ibbo erstarrt, sobald er dich loslässt, und hält deshalb das ganze Kapitel deinen Ärmel fest.
+
+**Aufbau:** gemeinsamer Rahmen (Platz der Tausend Fackeln als Hub), drei Klassenwege in den Palast, gemeinsames Finale (Schatzkammer, Porträtgalerie, die weiße Tür zum Thronsaal).
+
+**Rahmen und Nebenaufgaben**
+- **Ankunft:** Der Kämmerer auf der siebten Stufe atmet einmal aus, als dein Ärmel ihn streift. Kreis 3 kennt die Straßen.
+- **Platz der Tausend Fackeln:** Gute sehen einen Mann, der seit hundert Jahren weint; Böse fühlen sich zu Hause. Wer die Kinder in Kap. 9 übergeben hat (`$k9Ende` „uebergabe“), sieht Ebba, Lorenz und Fritzi erstarrt am Fuß der Palasttreppe (im Zweig „mit“ auch Lina, Mats, Wim, Hanne und Sigwin).
+- **Die Menge:** Ein alter Mann bekommt seinen Herzschlag und sagt „… Kinderdieb.“
+- **Frohnatur:** Dein Summen bewegt das Mädchen mit der Kornblume, sie tanzt: „Das habt Ihr uns immer vorgesummt.“ Splitter `lied` (Aurel summt im Saal der weißen Hemden und sucht den blassen Jungen aus: „Der hat gute Augen.“). Ibbo: „Summt das bitte nicht mehr.“
+- **Der Bäcker und das fliegende Brot** (Humor): Ein Brot fliegt seit hundert Jahren hinter einem Brotdieb her. Man pflückt es (Reiseration) und gibt dem Bäcker eins zurück (Gesinnung +1).
+- **Die Kartenkammer des Königs** (nur mit Ibbo): Ibbos Großvater hieß auch Ibbo und war hier Lehrling bei Meister Oswald Fink; am Tag der Königsnacht war er Tinte holen. Ibbo zeichnet den Palast mit einem durchgestrichenen **Geheimgang hinter dem Thronsaal** (`$ibboKarte`, Gegenstand `ibbokarte`, Ibbo +1). Das ist der geheime Weg für Kap. 11.
+- **Spinni, Kreis 3** („Der Garten, in dem es blüht“): der einzige lebendige Ort, Apfelbäume mit Gesichtern in der Rinde, darunter Matthes' Bruder und ein Baum mit verwittertem Hut. Mit 4 oder mehr gegessenen Äpfeln (über alle Kreise) schlagen die Füße Wurzeln: **„Ja“** führt ins geheime Ende **„Der Apfelbaum“** (`<<kreisende "apfelbaum">>`), „Nein“: „Dann eben beim nächsten Mal. Ihr kommt immer wieder.“ (noch ein Apfel). Mit weniger Äpfeln ist sie gekränkt und verschwindet mit dem Garten. Zurück bleibt ein junger Apfelbaum mit deinem Gesicht. Hat Ibbo Äpfel bekommen, hängt ein Blatt in seinem Bart (unkommentiert).
+
+**Krieger: Das Torhaus**
+- Das Palasttor „öffnet sich nur der rechten Wache“. Vier erstarrte Wachen würfeln im Torhof, die Würfel hängen in der Luft. Man trägt sie auf die vier Posten.
+- **Wachordnung** (von des Königs eigener Hand, die Schrift kommt dir bekannt vor): Spieß ganz links. Fahne nie am Rand. Armbrust gleich rechts neben der Fahne. Spieß und Hellebarde nie nebeneinander.
+- **Rätsel (`<<schloss>>`):** Lösung **Spieß, Fahne, Armbrust, Hellebarde**. Falsch: Das Fallgitter rutscht, 1W6 LP. Tipps nach einem und zwei Fehlern. Kreis 2/3: Kerben neben der Tafel.
+- Die Wachen grüßen „Majestät!“, aus dem Tor quillt ein Schattenwesen (Kampf). Splitter `torwache` („Damit niemand hereinkommt, wenn ich es nicht will.“ – „Und hinaus?“ – „Hinaus auch nicht.“).
+
+**Magier: Der Turm des Hofmagiers**
+- Ein Labyrinth aus Spiegeln, die zeigen, was sie gesehen haben. Die Messingtafel steht in echter Spiegelschrift (CSS-Klasse `spiegelschrift`): „Dem Herzen nach. Dann zweimal geradeaus, wie ein Pfeil. Dann zur Schwerthand. Und sieh dich niemals um.“
+- **Rätsel (Weg nach einem Spruch):** **links, geradeaus, geradeaus, rechts**. Jeder Schritt bietet links, geradeaus, rechts und umdrehen. Falsch: 1W4 LP, zurück zum Eingang. Nach zwei Fehlern zeigt der blasse Junge im Spiegel den Weg.
+- Am Ende tritt **dein Spiegelbild** aus dem Glas („Ihr kommt zu spät, Majestät. Ihr kommt immer zu spät.“), Kampf. Splitter `spiegel` (Aurel lernt sein neues Gesicht kennen: „Wie fühlt es sich an, Majestät?“ – „Wie immer.“).
+
+**Dieb: Die Dienerstube**
+- Fünf Schlüssel am Brett, die **Dienerordnung**: Eisen für die Diener, Silber für Küche und Weinkeller, Messing zum König, je näher am König, desto mehr Zähne. Hilfsbereit oder Freundlich finden zusätzlich den Zettel des neuen Dieners (Kleiderkammer und Königsflur).
+- **Rätsel (Logik):** Lösung **Messing mit drei Zähnen**. Messing zwei: die Kleiderkammer mit Stiefeln in allen Kindergrößen. Silber: die Küche mit der Suppe in der Luft. Eisen: Der Oberdiener brüllt „DIEB!“, ein Schattenwesen kommt (Kampf). Tipp nach zwei Fehlern.
+- **Königsflur:** an zwei Schatten vorbei (Geschick 13, sonst Kampf). Splitter `diener` (Aurel bringt ein schlafendes Kind durch den Dienstbotengang, „damit das Volk es nicht sieht“).
+
+**Finale (für alle)**
+- **Im Palast:** erstarrte Höflinge, die weiße Tür zum Thronsaal, links die Schatzkammer, rechts die Galerie.
+- **Schatzkammer:** Münzen mit deinem Gesicht, nie benutzt. Eine Handvoll nehmen: +30 Taler, Gesinnung −1 („Es ist ja ohnehin meins“). **Gierig** greift nach der Krone: Nadelfalle 2W6 LP, Splitter `kronenfalle` („Ihr müsst erst wieder hineinwachsen, Majestät. Wie jedes Mal.“ … Sie hat dir schon einmal gepasst.)
+- **Porträtgalerie** (der Schlüssel des Kämmerers, `$kaemmererSchluessel` aus Kap. 9; ohne Schlüssel Stärke 12): **Aurel der Erste, Alwin, Arno, Ansgar, Adrian, Albrecht**, verschiedene Gesichter, derselbe Blick. Unter jedem Bild steht „Ich“. Kreis 2/3: Kerben im letzten Rahmen wie im ersten Baum.
+- **Das letzte Bild** ist ein Spiegel. Böse (≤ −20): kein Schock, du gehst durch dein eigenes Haus. Gut (≥ 20): Du setzt dich auf den Boden und weinst, „so, wie man weint, wenn man versteht“. Sonst: „Nein. Nein.“ Im Spiegel steht hinter dir der blasse Junge und wartet. Splitter `galerie` (Albrechts Bildnis: „Und das Schild, Majestät?“ – „Schreib Ich.“). Ibbo: „Ich habe es gewusst. Seit der Münze an der Straße … Ich lasse Euch trotzdem nicht los.“
+- **Vor der weißen Tür:** grünes Licht, das einzige, das flackert. Morrow: „Kommt herein, Majestät. Ich habe den Thron für Euch abgestaubt.“
+
+**Splitter:** `lied`, `torwache`, `spiegel`, `diener`, `kronenfalle`, `galerie`.
+
+**Offene Fäden für Kapitel 11**
+- Morrow wartet im Thronsaal (grünes Licht). Kap. 11 beginnt mit „Willkommen zu Hause, Majestät“.
+- `$ibboKarte`: Geheimgang hinter dem Thronsaal.
+- Die Kinder aus dem Übergabe-Zweig stehen erstarrt am Fuß der Palasttreppe.
+- Der blasse Junge (Fenn) wartet. Die Lücke auf dem Balkon.
+- Neugierig (Kap. 11): Phiole in Morrows Labor. Stur (Kap. 11): eigener Weg gegen Morrow. Böse: Morrows Angebot, Ende „Der König“.
 

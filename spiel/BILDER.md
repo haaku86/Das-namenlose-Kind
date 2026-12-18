@@ -82,6 +82,8 @@ painted storybook illustration for a dark fairy-tale gamebook, muted earthy pale
 | Ilse | quick scribe in her forties, hair in a tight bun, spectacles, dark dress with a large round brass brooch over the heart |
 | Der Kämmerer | ancient courtier in a dusty velvet coat a hundred years out of fashion, silver chain with a key, white hair and beard, moving very slowly, dust trickling from his shoulders |
 | Ebba, Lorenz und Fritzi | a girl with braids, a boy with a cap, a tiny child sucking its thumb; tied up, frightened |
+| Dein Spiegelbild | the hero's own reflection stepping out of a tall mirror in a black wooden frame, seen only as a silvery figure with cracks of light, face hidden in the glare, eyes much older than the body |
+| Meister Oswald Fink | old royal cartographer frozen at his desk, quill on the paper, an empty stool beside him |
 
 ---
 
@@ -274,9 +276,26 @@ Porträts: `portrait-hedwig`, `portrait-bertolt`, `portrait-anselm`, `portrait-b
 | `szene-nacht-107.webp` | „Die drei Schreiber“ | view from a rooftop through a large window into a stone pawnshop at night, three scribes at three desks, a thin man with a loupe in the background before an iron door |
 | `szene-duester-108.webp` | „Das Gewölbe des Pfandmeisters“ | a vault full of shelves with unclaimed pawned things, a wooden horse, spectacles, children's shoes, a black iron safe with four picture dials, an ancient ledger thick as a loaf of bread on a lectern |
 | `szene-nacht-109.webp` | „Der Kämmerer verneigt sich“ | a white stone quay in a dark canal basin at midnight, a flat barge with a red anchor, an ancient courtier in dusty velvet bowing deeply on the lowest step of a staircase leading up into a shimmering wall, a hooded figure seen from behind |
-| `kopf-die-stehende-stadt.webp` | Kapitel 10 (Kopf steht schon) | an empty white palace city frozen in time in morning light, people standing still in the streets mid-step, pigeons hanging in the air, dust in a sunbeam that does not move |
+| `kopf-die-stehende-stadt.webp` | Kapitel 10 | siehe Tabelle Kapitel 10 |
 
 Porträts: `portrait-pfandmeister`, `portrait-wanda`, `portrait-rubina`, `portrait-kralsmann`, `portrait-matthes`, `portrait-motte`, `portrait-rudger`, `portrait-quirin`, `portrait-ilse`, `portrait-kaemmerer` (alle siehe Figurenbögen). Gegner `kralsmann` und `pfandmeister` nutzen dieselben Porträts. Im Uhrturm kämpft ein Grauer Leser (`portrait-aschenleser`), im Verrat-Zweig Sigwin (`portrait-grauer`).
+
+---
+
+## Kapitel 10: Die stehende Stadt
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-die-stehende-stadt.webp` | Kapitel 10 | a white palace city frozen at midnight, snowflakes hanging motionless in the air, a swarm of pigeons frozen mid-flight, a thousand torches with flames like yellow glass |
+| `szene-nacht-111.webp` | „Der Platz der Tausend Fackeln“ | a huge square full of frozen people holding torches with glass-like flames, all looking up at a palace balcony where an old man in grey reads from a scroll beside guards, an empty gap in the middle of the balcony, snow hanging in the air |
+| `szene-duester-112.webp` | „Das Torhaus“ | a palace gate with a portcullis frozen half down, four guards frozen around a barrel playing dice, the dice hanging in the air, four round stone posts with iron rings before the gate |
+| `szene-nacht-113.webp` | „Der Turm des Hofmagiers“ | a labyrinth of hundreds of mirrors in silver, wood and gold frames, ghostly figures of the past moving inside the mirrors, a brass plaque with mirrored writing |
+| `szene-duester-114.webp` | „Die Dienerstube“ | a long warm servants' hall, servants in blue livery frozen at supper with spoons halfway to their mouths, a sour old head servant pointing at a boy, a key board with five keys beside a dark door |
+| `szene-nacht-115.webp` | „Im Palast“ | a vast palace hall with chandeliers whose candle flames hang like yellow drops, frozen courtiers, a page running up a staircase, a tall white double door at the end with a faint green light beneath it |
+| `szene-duester-116.webp` | „Die Galerie der jungen Könige“ | a long narrow gallery, life-size portraits of kings in heavy gold frames: one old bearded king, then boys and young men with the same cool knowing eyes, at the end a frame covered with a black cloth |
+| `kopf-morrow.webp` | Kapitel 11 (Kopf steht schon) | a throne room bathed in green candlelight, a dusty throne, a grey-hooded figure kneeling before it |
+
+Porträts: `portrait-spiegelbild` (siehe Figurenbogen). Gegner `spiegelbild` nutzt dasselbe Porträt, die Schatten sind `schattenwesen`. Spinnis Garten siehe Nebenquest.
 
 ---
 
@@ -284,10 +303,13 @@ Porträts: `portrait-pfandmeister`, `portrait-wanda`, `portrait-rubina`, `portra
 
 | Datei | Wo | Prompt |
 |---|---|---|
-| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“; Kap. 7 „Der Apfelbaum im Lager“; Kap. 8 „Ein Apfelbaum im Schnee“; Kap. 9 „Äpfel unter der Brücke“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
+| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“; Kap. 7 „Der Apfelbaum im Lager“; Kap. 8 „Ein Apfelbaum im Schnee“; Kap. 9 „Äpfel unter der Brücke“; Kap. 10 „Der Garten, in dem es blüht“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
 | `gegenstand-spinniapfel.webp` (optional, 1:1) | Apfel-Ereignis | a single perfect glossy red apple on dark cloth, warm light, a tiny green leaf on the stem, almost too perfect |
 
-Weitere Bilder (Alter Land, Obstgarten mit Gesichtern in der Rinde, Bonusende „Der Apfelbaum“) kommen mit den Kapiteln dazu.
+| `szene-garten.webp` (optional) | „Der Garten, in dem es blüht“ | the only living place in a frozen city: a palace garden in full bloom and fruit at the same time, bees, bright green grass, apple trees with smiling faces grown into the smooth bark, one tree wearing a weathered hat, a green cart with red wheels |
+| `ende-apfelbaum.webp` (5:2) | Ende „Der Apfelbaum“ | a young apple tree in warm sunlight in a garden, its branches raised like arms, a peaceful face grown into the bark with closed eyes, a small gnarled tree beside it with white moss like a beard and spectacles in its twigs |
+
+Weitere Bilder (Altes Land) kommen mit den Kapiteln dazu.
 
 ---
 

@@ -33,6 +33,7 @@ werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan a
 Der Nutzer will das nicht bei jedem Kapitel neu sagen müssen. Jedes Kapitel muss „fleischig“ sein und durch spannende Geschichte und spaßige Rätsel überzeugen, sonst fehlt der Anreiz zum Spielen.
 
 - **Hauptaufgabe mit Rätseln:** Der Weg ins nächste Kapitel führt über ein oder mehrere Rätsel, die den Spieler fordern (Pen-and-Paper-Gefühl). Abwechseln: Worträtsel, Inschriften, Mechanismen (`<<schloss>>`), Wege nach einem Spruch, Hinweise aus Text und Zetteln, Ermittlung mit Beweisen.
+- **Ab Kapitel 7: eine Hauptaufgabe pro Klasse** (Wunsch des Nutzers, für den Wiederspielwert): gemeinsamer Rahmen (Ankunft, Nebenaufgaben, Finale), dazwischen je ein eigener, gleichwertiger Weg mit eigenem Rätsel für Krieger, Magier und Dieb. Vorbild: Kapitel 7.
 - **Nebenaufgaben:** mindestens eine, besser zwei bis drei, mit Belohnung (Gegenstand, Taler, Hinweis für die Hauptaufgabe).
 - **Fair bleiben:** Hinweise stehen im Kapitel, nach mehreren Fehlversuchen gibt der Spielleiter einen Tipp, Fehler kosten LP oder Zeit statt in eine Sackgasse zu führen.
 - **Geschichte:** Spannung, Wendungen, Humor als Atempause, Hinweise auf den Twist (`spiel/STORY.md`), mindestens ein Erinnerungssplitter.

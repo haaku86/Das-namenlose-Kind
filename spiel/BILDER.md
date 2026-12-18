@@ -58,6 +58,11 @@ painted storybook illustration for a dark fairy-tale gamebook, muted earthy pale
 | Bolle | fat ship's cook with a white cap, rosy cheeks, apron full of stains, shifty eyes, dice in his hand |
 | Madame Rosalind | elegant older lady in a violet dress, dark red hair, feathered hat, rings on every finger, amused knowing smile |
 | Hechtmaul | river pirate chief, wide hat, bushy beard, scar across his face, iron hook instead of a hand, toothy grin like a pike |
+| Hauptmann Wendel Brack | tired fortress captain in his fifties, grey stubble beard, one bloodshot eye, dented steel cap, scar on the cheek, heavy cloak over chain mail |
+| Sigwin, der Graue | tall gaunt counsellor in a plain grey robe and hood, face pale grey like cold ash with fine cracks, soft friendly smile, faint green glow in the eyes, a lantern with a green candle |
+| Vogt Ottmar | frail old lord asleep in a big bed with faded curtains, white hair and beard, thin hands on the blanket |
+| Till | lanky stable boy of sixteen, limping, proud wisp of a beard, pitchfork, honest eyes |
+| Lina und Mats | a girl of seven with crooked self-made braids and a red ribbon, a serious fisher boy of nine; both pale and drowsy |
 
 ---
 
@@ -197,11 +202,31 @@ Porträts: `portrait-lahngbard`, `portrait-marcel`, `portrait-nini`, `portrait-p
 
 ---
 
-## Kapitel 7: Die Grenzfeste Graufels (Kopf steht schon)
+## Kapitel 7: Die Grenzfeste Graufels
 
 | Datei | Wo | Prompt |
 |---|---|---|
-| `kopf-die-grenzfeste-graufels.webp` | Kapitel 7 | a border fortress of grey stone on a cliff, walls as high as the rock face, a keep with a banner, a besieging army in the valley below, grey sky |
+| `kopf-die-grenzfeste-graufels.webp` | Kapitel 7 | a border fortress of grey stone on a cliff, walls as high as the rock face, a keep like a raised finger, a banner with a tower and a key, a besieging army in the valley below, grey sky |
+| `szene-duester-82.webp` | „Das Lager der Dornauer“ | mercenary siege camp at dusk, hundreds of tents, yellow banners with a black boar, camp fires, a catapult; in the middle a lone ancient apple tree with a rusty helmet grown into its bark |
+| `szene-nacht-83.webp` | „Das Tor in der Nacht“ (böser Zweig) | a low water gate with an iron portcullis right above a dark river at night, black boats full of soldiers waiting, a green light in a tower window above |
+| `szene-duester-84.webp` | „Graufels fällt“ | a fortress at sunrise with a yellow boar banner on the keep, smoke over the walls, footprints in fresh snow leading north into the mountains |
+| `szene-nacht-85.webp` | „Am Wassertor“ | the water gate of a fortress at night, soldiers carrying sacks from small boats, a sergeant with a torch |
+| `szene-nacht-86.webp` | „Auf der Mauer“ | defenders on a battlement at midnight, spears and torches, siege ladders hitting the wall, a faint green light in the keep window |
+| `szene-nacht-87.webp` | „Der Schmugglerstollen“ | a low flooded smugglers' tunnel behind a curtain of ivy, knee-deep black water, a woman in a dark cloak with a violet hem holding onto someone's belt |
+| `szene-duester-88.webp` | „Im Burghof von Graufels“ | crowded castle courtyard with refugees, goats and sleeping soldiers, an old well with a stone roof, a huge foundation stone with three dates at the foot of the keep |
+| `szene-nacht-89.webp` | „Der Brunnenkeller“ | damp vault around a well shaft, straw on the floor, two wooden bowls, a red hair ribbon, a hidden stone door ajar |
+| `szene-morgen-90.webp` | „An der Nordpforte“ | a small iron door in a mountain at dawn, a snowy path north into the fog, a grey-robed man kneeling in the snow, two children on ropes, a lantern with a green flame |
+| `szene-morgen-91.webp` | „Sonnenaufgang über Graufels“ | sunrise over a grey fortress, the besieging army striking its tents, a woman in violet holding a sleeping girl on a river jetty |
+
+Porträts: `portrait-brack`, `portrait-grauer`, `portrait-vogt` (alle siehe Figurenbögen), `portrait-dornauer` (mercenary with a brass helmet and yellow tabard with a black boar), `portrait-burgwache` (servant of the counsellor in a grey hooded cloak with a halberd), `portrait-schattenwesen` (a shape of grey smoke with shoulders and a face without eyes, green glow). Gegner `dornauer`, `burgwache`, `schattenwesen` und `grauer` nutzen dieselben Porträts. Rabenbart, Rosalind, Malwin und Spinni haben schon Porträts.
+
+---
+
+## Kapitel 8: Die Bibliothek der Asche (Kopf steht schon)
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-die-bibliothek-der-asche.webp` | Kapitel 8 | a burnt tower of scholars in the snowy mountains, black window holes, pages drifting in the wind like ash |
 
 ---
 
@@ -209,7 +234,7 @@ Porträts: `portrait-lahngbard`, `portrait-marcel`, `portrait-nini`, `portrait-p
 
 | Datei | Wo | Prompt |
 |---|---|---|
-| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
+| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“; Kap. 7 „Der Apfelbaum im Lager“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
 | `gegenstand-spinniapfel.webp` (optional, 1:1) | Apfel-Ereignis | a single perfect glossy red apple on dark cloth, warm light, a tiny green leaf on the stem, almost too perfect |
 
 Weitere Bilder (Alter Land, Obstgarten mit Gesichtern in der Rinde, Bonusende „Der Apfelbaum“) kommen mit den Kapiteln dazu.

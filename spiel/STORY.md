@@ -93,11 +93,11 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 4. **Die Handelsstraße**: Karawane, Überfälle, Lagerfeuergespräche, Begleiter **Ibbo** tritt auf, der Goblin-„Händler“ hat seinen ersten Auftritt. Steht schon (siehe Abschnitt 14).
 5. **Das Moordorf Senkwasser**: Kinder verschwinden, das abergläubische Dorf verdächtigt *dich*. Krimi mit mehreren Verdächtigen. Erste Splitter, die wirklich Angst machen. Steht schon (siehe Abschnitt 15).
 6. **Der Fluss und die MS Nini**: Lahngbard, Atempause mit Humor, Würfelspiel an Bord, Flusspiraten. Steht schon (siehe Abschnitt 17).
-7. **Die Grenzfeste Graufels**: Belagerung; verteidigen, verraten oder fliehen. **Klassenzweig Krieger** (erinnert sich an seinen Krieg).
-8. **Die Bibliothek der Asche**: verbrannter Gelehrtenturm, Rätsel, Morrows Briefe. **Klassenzweig Magier.**
-9. **Die Unterstadt von Vantheim**: Schmuggler, Diebe, Krals Netz. **Klassenzweig Dieb.**
+7. **Die Grenzfeste Graufels**: Belagerung; verteidigen oder verraten. **Drei gleichwertige Hauptaufgaben, eine pro Klasse** (Wunsch des Nutzers, mehr Wiederspielwert). Steht schon (siehe Abschnitt 18).
+8. **Die Bibliothek der Asche**: verbrannter Gelehrtenturm, Rätsel, Morrows Briefe. Schwerpunkt Magier, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe.
+9. **Die Unterstadt von Vantheim**: Schmuggler, Diebe, Krals Netz. Schwerpunkt Dieb, aber wie in Kap. 7 bekommt jede Klasse eine eigene, gleichwertige Hauptaufgabe.
 
-Die beiden anderen Klassen haben in 7–9 jeweils eigene, kürzere Wege.
+Ab Kapitel 7 gilt: gemeinsamer Rahmen (Ankunft, Nebenaufgaben, Finale), dazwischen je eine eigene Hauptaufgabe für Krieger, Magier und Dieb. Da jeder Kreis die Klasse festlegt, erlebt man pro Kreis einen anderen Weg.
 
 ### Akt III: Vantheim
 10. **Die stehende Stadt**: leer, Zeit eingefroren, frei erkundbar. Porträtgalerie: Könige mit demselben Blick, das letzte Bild bist du.
@@ -397,7 +397,7 @@ Immer schön **und** seltsam. Der Spieler soll nie sicher sein, was mit ihr los 
 | Kreis | 1. Begegnung | 2. Begegnung |
 |---|---|---|
 | 1 | Kap. 6, am Flussanleger: Sie stellt sich vor (**eingebaut:** „Ein Karren ohne Pferd“) | Kap. 9, Unterstadt von Vantheim |
-| 2 | Kap. 6, nachts an Deck der MS Nini (**eingebaut:** „Eine Frau an der Reling“) | Kap. 7, im Lager vor Graufels |
+| 2 | Kap. 6, nachts an Deck der MS Nini (**eingebaut:** „Eine Frau an der Reling“) | Kap. 7, im Lager vor Graufels (**eingebaut:** „Der Apfelbaum im Lager“) |
 | 3 | Kap. 8, in der Bibliothek der Asche | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. |
 
 Begegnungen mit `setup.kreis.spinniTreffen($held, "ort")` merken (pro Durchgang und Ort einmal), Gesamtzahl über alle Kreise: `setup.kreis.spinniTreffenGesamt()`. Im freien Spiel taucht sie wie in Kreis 1 auf, ohne Finale.
@@ -473,4 +473,64 @@ Die Atempause nach Senkwasser: ein Flussschiff, eine Mannschaft voller Originale
 - Rosalind reist „in Familienangelegenheiten“ nach Graufels.
 - Grabbel bleibt in Graufels, falls er an Bord war.
 - Kompass (1. Kreis), Bleiwürfel und Logbuch-Wissen können in Kap. 7 nützen.
+
+---
+
+## 18. Kapitel 7: Die Grenzfeste Graufels (geschrieben)
+
+Graufels wird seit drei Wochen von den **Dornauern** belagert (Söldnerheer des Grafen Ruprecht von Dornau, gelbe Fahnen mit schwarzem Keiler). Bei Sonnenaufgang wollen sie stürmen. Im Inneren hat der Rat des Vogts, **Sigwin, „der Graue“**, die Feste verkauft: Er zeigt den Dornauern jede Nacht mit einem grünen Licht, wo die Mauer schwach ist, und will bei Sonnenaufgang das Wassertor öffnen. In dem Durcheinander bringt er die zwei verschleppten Kinder durch den Nordstollen nach Norden, zu Morrow.
+
+**Aufbau:** gemeinsamer Rahmen, drei Klassenwege, gemeinsames Finale.
+
+**Figuren**
+- **Hauptmann Wendel Brack**: müde, ehrlich, hält die Feste. Helfer im Finale, wenn er dir vertraut (Krieger, Optimistisch, Vogt geweckt, Rabenbarts Brief oder Runen repariert).
+- **Sigwin, der Graue**: Morrows Bote, grau wie Asche, leise und freundlich. Hält den Vogt mit Mohnsaft im Schlaf, hat den Hofmagier Eckhart und den Hornmeister Ulf beseitigt. Erkennt den Helden und kniet: „Ihr seid zu früh. Der Herr hat gesagt, Ihr kommt erst, wenn die Auswahl getroffen ist.“ Zerfällt zu Asche wie der Schattenmagier in Kap. 3.
+- **Vogt Ottmar**: schläft seit drei Wochen (Mohnsaft).
+- **Madame Rosalind**: kommt aus Rosenau, ihre Nichte **Lina** (7, schiefe Zöpfe) ist eines der Kinder. Das zweite Kind: **Mats** (9), Fischerjunge aus Rosenau.
+- **Rabenbart** (aus Kap. 4): jetzt Rottenführer der Dornauer, hat den Handel mit dem Grauen.
+- **Till** (aus Kap. 4, wenn freigelassen): Pferdeknecht im Lager, warnt vor Rabenbart; bei guter Gesinnung Helfer.
+- **Kuno**: alter Wächter mit Holzbein. **Agnes**: Feldscherin. **Gesa**: Marketenderin.
+- **Grabbel** (wenn er in Kap. 6 an Bord war): verkauft „echte Belagerungssteine“, kommt in die Feste mit und wirft im Finale Gundula.
+- **Malwin** (wenn in Kap. 5 gefangen): sitzt im Kerker von Graufels. „Sigwin ist nicht der Herr in Grau. Er ist nur sein Bote.“
+
+**Rahmen**
+1. Ankunft am Ziegenpfad: Lager der Dornauer oder Wassertor.
+2. **Lager der Dornauer:** Gerücht „Das Tor geht von ganz allein auf“, Gesa (Laden), Till, Rabenbart (Faustrecht im Kreis: Sieg bringt Rabenbarts Brief und 15 Taler; Niederlage kostet bis zu 20 Taler), Spinni (Kreis 2), Grabbel. Ein alter Apfelbaum mit eingewachsenem Helm (Spinni-Hinweis für alle Kreise).
+3. **Wassertor:** Hier trennen sich die Klassen.
+4. **Burghof (Hub, für alle):** Grundstein „Errichtet im 4. Jahr der Herrschaft König Aurels. Erneuert im 51. … im 98. Jahr“ (Twist-Hinweis, Ibbo kommentiert). Sigwin reicht Wein mit Mohnsaft (Naiv trinkt). Lazarett, Vogt, Kerker, Kartenkammer.
+
+**Krieger: Die Mauer**
+- Brack nimmt dich als Führer der Reserve. Wachstafel mit den Hornsignalen: ein langer Ton = Osttor, zwei kurze = Nordmauer, kurz-lang = Wassertor.
+- **Rätsel Hornsignale:** Kuno in der Wachstube verrät die Regel des toten Hornmeisters: „Drei kurze Töne, dann ist der nächste Ruf gelogen. Erst der Ruf danach ist ehrlich.“ Drei Wellen: (1) lang → **Osttor**; (2) drei kurz, lang, kurz-lang → **Wassertor**; (3) drei kurz, kurz-lang, zwei kurz → **Nordmauer**. Optimistisch (Moral): nur zwei Wellen. Falsch kostet 1W6 LP und einen Kampf, Tipps nach Fehlern.
+- Sturm auf die Mauer; **Stur** weicht nicht (drei Gegner statt zwei) und bekommt **Bracks Schwert** (+4).
+- Splitter `mauer`. Das grüne Licht im Bergfried (203 Stufen, im Kreis 2+ zählt man sie unbewusst) → Diener des Rats → **Brief des Rats**.
+
+**Magier: Die Schutzrunen**
+- Der Hofmagier Eckhart ist tot, die Runen erlöschen. In der Runenkammer saugt eine grüne Kerze (wie beim Schattenmagier) das Licht ab. Löschen → Kampf gegen ein Schattenwesen.
+- **Rätsel Runenring (`<<schloss>>`):** Eckharts Tagebuch: „Das Feuer wacht im Süden … Dem Feuer gegenüber ruht das Wasser. Der Berg steht, wo die Sonne aufgeht. Was übrig bleibt, weht der Sonne hinterher.“ Scheiben Nord, Ost, Süd, West: **Wasser, Berg, Feuer, Wind** (Eis ist die Niete). Falsch kostet 1W4 LP, Tipp nach zwei Fehlern.
+- Splitter `runen`. Graue Spur zur Kammer des Rats → Brief, grüner Schlüssel.
+
+**Dieb: Die Keller**
+- Die Wache lässt keine Fremden ein. Rosalind kennt den Salzschmugglerstollen ihres Großvaters (Mutig ohne Probe, sonst Geschick). Gitter knacken.
+- Keller: Brunnenkeller mit grün glimmendem Schloss („Tante Rosa?“), Frachtbrief beim schlafenden Kerkermeister, grauer Mantel in der Waschküche.
+- **Rätsel Losung (drei Rätselfelder):** Wer schickt Euch? **Kral**. Wie viele Fische? **zwei**. Wohin schwimmen die Fische? **Norden**. Alles steht im Frachtbrief, vieles auch in Hechtmauls Logbuch (Kap. 6). Falsch → Kampf mit der Wache, Tipp nach zwei Fehlern.
+- Kammer des Rats: Splitter `siegel`, Brief, grüner Schlüssel, 30 Taler (nehmen: Gesinnung −2, außer Dieb).
+
+**Nebenaufgaben (für alle)**
+- Rabenbart im Faustrecht besiegen: sein Brief erklärt das grüne Licht und überzeugt Brack.
+- Lazarett: Agnes helfen (Hilfsbereit ohne Probe, sonst Stärke) → Bitterwurz, Heilung. Damit den Vogt wecken → 20 Taler, Gesinnung +3, Brack hilft im Finale.
+- Malwin im Kerker: Hinweis auf den Weg durch den Brunnen.
+- Kartenkammer mit Ibbo: Plan mit Nordstollen und „Bibliothek der Asche“ (Ibbo +1).
+
+**Finale (für alle):** Brack schickt seine Männer ans Wassertor. Brunnenkeller leer, rotes Band. Wer den Nordstollen kennt (Plan, Kammer des Rats oder Malwin), findet die Tür sofort (Überraschungsangriff), sonst Intelligenz-Probe oder Zeitverlust (Gegner schlagen zuerst). An der Nordpforte: Sigwin kniet, dann Kampf gegen Sigwin, einen Söldner und (wenn nicht im Lager besiegt) Rabenbart. Helfer: Brack, Rosalind, Till, Grabbel, Ibbo. Sigwin zerfällt: „Er wartet schon so lange auf Euch, Majestät.“ Morrows Brief: „Nimm den Weg über die Bibliothek … Solltest du einem Fremden begegnen, der dir bekannt vorkommt: Knie nieder und lass ihn ziehen. Er hat den Weg immer gefunden.“ Sonnenaufgang: Die Dornauer ziehen ab, Rosalind und Lina, Rosalinds Feder, Sold, Grabbel bleibt als Burghändler, Ibbo: „Er hat Euch Majestät genannt.“
+
+**Böser Zweig (Gesinnung ≤ −20):** Rabenbart bietet 50 Taler für das Öffnen des Wassertors. Der Held überwältigt zwei Wachen, Sigwin kniet („Ich wusste, Ihr würdet verstehen“) und geht mit den Kindern nach Norden. Graufels fällt, Brack stirbt, Gesinnung −10, Ibbo geht.
+
+**Splitter:** `mauer` (Krieger: auf derselben Mauer, „Aurel! Aurel!“, ein Junge mit Becher, „Ein gutes Alter.“), `runen` (Magier: der alte Hofmagier und der junge Morrow, „Die Kinder gehören Euch, Majestät“, „Seit dem letzten Mal“), `siegel` (Dieb: Erlass „Aus jedem Dorf an der Grenze ein Kind. Zur Auswahl. Für die Krone.“).
+
+**Offene Fäden für Kapitel 8**
+- Morrows Brief: Der Weg der „Auswahl“ führt über die **Bibliothek der Asche**. Im bösen Zweig sind die Kinder mit Sigwin dorthin unterwegs.
+- Morrow weiß, dass der Held kommt, und hat befohlen, ihn ziehen zu lassen.
+- Ibbo hat den Plan mit dem Weg zur Bibliothek.
+- Rabenbart lebt (geflohen).
 

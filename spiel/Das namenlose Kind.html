@@ -3974,10 +3974,16 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	Macro.add('niederlage', {
 		handler() {
 			ausgabe(this, `<div class="ende-box"><h3>Dein Abenteuer endet hier</h3>
-				<p>Aber das muss es nicht. Du kannst den Kampf noch einmal versuchen oder einen Spielstand laden.</p>
+				<p>Aber das muss es nicht. Du kannst den Kampf noch einmal versuchen oder einen Spielstand laden. Ein neuer Versuch beginnt mit mindestens einem Drittel deiner Lebenspunkte.</p>
 				<div class="aktionen"></div></div>`);
 			const a = this.output.querySelector('.ende-box:last-of-type .aktionen');
-			a.appendChild(R().knopf('Noch einmal versuchen', 'primaer', () => Engine.backward()));
+			a.appendChild(R().knopf('Noch einmal versuchen', 'primaer', () => {
+				/* Der neue Versuch beginnt mit mindestens einem Drittel der LP, damit niemand mit 1 LP festhängt */
+				const vorher = State.peek(1);
+				const vh = vorher && vorher.variables && vorher.variables.held;
+				if (vh) vh.lp = Math.max(vh.lp, Math.ceil(setup.regeln.lpMax(vh) / 3));
+				Engine.backward();
+			}));
 			a.appendChild(R().knopf('Spielstand laden', '', () => setup.zeigeSpielstaende()));
 			a.appendChild(R().knopf('Neu beginnen', 'leise', () => Engine.restart()));
 		}
@@ -4250,7 +4256,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	/* Beschreibung eines Spielstands: Name des Helden, Kreis und Passage (statt „Zug 3“) */
 	Config.saves.descriptions = () => { const h = State.variables.held; return (h && h.name ? h.name + ' · ' + (h.freiesSpiel ? 'Freies Spiel' : h.kreis + '. Kreis') + ' · ' : '') + State.passage; };
 	Config.passages.nobr = false;
-})();</script><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;

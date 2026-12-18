@@ -55,6 +55,8 @@ Die Klasse wählt man nicht frei, sie ergibt sich aus dem Durchgang („Kreis“
 
 Ein Kampf dauert so etwa 3–5 Runden.
 
+Verlierst du, kannst du den Kampf noch einmal versuchen. Der neue Versuch beginnt mit den LP, die du vor dem Kampf hattest, aber mit mindestens einem Drittel deiner Lebenspunkte.
+
 ### Gegner ab Kapitel 5
 
 Kapitel 1 bis 4 sind von Hand ausbalanciert. Ab Kapitel 5 werden alle Gegner mit jedem Kapitel stärker, fest pro Kapitel und unabhängig vom Helden (n = Kapitel − 4):

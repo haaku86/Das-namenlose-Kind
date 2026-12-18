@@ -52,7 +52,7 @@ Wie wir die Datei zwischen Twine und GitHub austauschen, steht in [ZUSAMMENARBEI
 | `<<satt>>` | Der Held hat gegessen |
 | `<<aufstieg>>` | +1 Attributpunkt mit Auswahl |
 | `<<gluecksspiel>>` | Würfelspiel um Taler |
-| `<<niederlage>>` | Spielende mit „Noch einmal versuchen“ |
+| `<<niederlage>>` | Spielende mit „Noch einmal versuchen“ (zurück vor den Kampf, mit mindestens einem Drittel der LP) |
 | `<<probe "ge" 12 "Erfolg" "Fehlschlag" "Patzer">>` | Probe: W20 + Wert gegen 12. Werte: `st`, `ge`, `in`, `ch`, oder `""` für einen reinen Glückswurf. |
 | `<<wunde 1 6>>` | 1W6 Schaden (man bleibt bei mindestens 1 LP) |
 | `<<heilen 10>>` | heilt 10 LP |

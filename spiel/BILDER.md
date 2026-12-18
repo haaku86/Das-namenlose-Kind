@@ -51,6 +51,13 @@ painted storybook illustration for a dark fairy-tale gamebook, muted earthy pale
 | Jorin | grieving fisherman, weathered face, brown hair and beard, red eyes from not sleeping |
 | Morrow, der Schattenmagier | grey sunken face under a dark hood, eyes glowing in the same green as his candles, thin polite smile |
 | Die Elster | lean female bodyguard, black and white clothes like a magpie, two daggers, cold amused look |
+| Kapitän Lahngbard | gruff old river captain, completely bald head, weathered face, grey stubble, heavy dark coat, pipe in the corner of his mouth, eyes squinting at the river |
+| Marcel | young first mate in his twenties, lanky and strong, rolled-up sleeves, tousled brown hair, cheeky grin; in the 1st circle wearing a captain's cap that is far too big for him |
+| Nini Lahngbard | sharp-faced old lock keeper, an enormous mountain of grey-white curls sticking out in all directions, bright angry eyes, apron with keys |
+| Pegel | big brute with a bull neck, fists like hams, false friendly grin, wool vest |
+| Bolle | fat ship's cook with a white cap, rosy cheeks, apron full of stains, shifty eyes, dice in his hand |
+| Madame Rosalind | elegant older lady in a violet dress, dark red hair, feathered hat, rings on every finger, amused knowing smile |
+| Hechtmaul | river pirate chief, wide hat, bushy beard, scar across his face, iron hook instead of a hand, toothy grin like a pike |
 
 ---
 
@@ -174,11 +181,35 @@ Porträts: `portrait-mara`, `portrait-malwin`, `portrait-wilma`, `portrait-henne
 
 ---
 
+## Kapitel 6: Der Fluss und die MS Nini
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-der-fluss-und-die-ms-nini.webp` | Kapitel 6 | a wide brown river with reed islands and herons, a black wooden jetty, a two-masted ship far too big for the river scraping around the bend |
+| `szene-morgen-72.webp` | „An Bord der MS Nini“ (1. Abend) | evening on the deck of a two-masted river ship, sailors playing dice on a barrel, a lantern, reeds gliding past, warm golden light |
+| `szene-nacht-73.webp` | „An Bord der MS Nini“ (2. Abend) | the same ship deck at night, the river between dark rocks, lanterns swinging, a quiet crew |
+| `szene-nacht-74.webp` | „Die erste Nacht an Bord“ | hammocks below deck, snoring sailors, a herring barrel, moonlight through a hatch |
+| `bild-moor-75.webp` | „Moorbruch“ | an old stone weir across a river, a long lock chamber of grey stones with two huge wooden gates, a lock keeper's house with green shutters, a round tower on the weir |
+| `szene-duester-76.webp` | „Der Hechtschlund“ | narrow river gorge between black cliffs, a heavy iron chain stretched across the water, pirate boats with torches, a winch on a rock |
+| `szene-duester-77.webp` | „Graufels in Sicht“ | a grey fortress on a rock above the river at dusk, hundreds of camp fires and tents of a besieging army around it, smoke |
+
+Porträts: `portrait-lahngbard`, `portrait-marcel`, `portrait-nini`, `portrait-pegel`, `portrait-bolle`, `portrait-rosalind`, `portrait-hechtmaul` (alle siehe Figurenbögen), `portrait-flusspirat` (river pirate with a knife between his teeth, wet clothes, pike tattoo). Gegner `pegel`, `flusspirat` und `hechtmaul` nutzen dieselben Porträts.
+
+---
+
+## Kapitel 7: Die Grenzfeste Graufels (Kopf steht schon)
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-die-grenzfeste-graufels.webp` | Kapitel 7 | a border fortress of grey stone on a cliff, walls as high as the rock face, a keep with a banner, a besieging army in the valley below, grey sky |
+
+---
+
 ## Nebenquest Spinni Immerfroh (alle Kreise)
 
 | Datei | Wo | Prompt |
 |---|---|---|
-| `portrait-spinni.webp` | alle Begegnungen | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
+| `portrait-spinni.webp` | alle Begegnungen (bisher: Kap. 6 „Ein Karren ohne Pferd“, „Eine Frau an der Reling“) | siehe Figurenbogen; Hintergrund: blurred apple blossoms in golden light. Lovely at first glance, slightly uncanny at the second |
 | `gegenstand-spinniapfel.webp` (optional, 1:1) | Apfel-Ereignis | a single perfect glossy red apple on dark cloth, warm light, a tiny green leaf on the stem, almost too perfect |
 
 Weitere Bilder (Alter Land, Obstgarten mit Gesichtern in der Rinde, Bonusende „Der Apfelbaum“) kommen mit den Kapiteln dazu.

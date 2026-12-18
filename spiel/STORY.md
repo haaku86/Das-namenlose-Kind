@@ -92,7 +92,7 @@ Kreiszahl, gefundene Erinnerungssplitter, Gesinnung am Ende jedes Kreises, freig
 ### Akt II: Die Reise nach Norden
 4. **Die Handelsstraße**: Karawane, Überfälle, Lagerfeuergespräche, Begleiter **Ibbo** tritt auf, der Goblin-„Händler“ hat seinen ersten Auftritt. Steht schon (siehe Abschnitt 14).
 5. **Das Moordorf Senkwasser**: Kinder verschwinden, das abergläubische Dorf verdächtigt *dich*. Krimi mit mehreren Verdächtigen. Erste Splitter, die wirklich Angst machen. Steht schon (siehe Abschnitt 15).
-6. **Der Fluss und die MS Nini**: Lahngbard, Atempause mit Humor, Würfelspiel an Bord, Flusspiraten.
+6. **Der Fluss und die MS Nini**: Lahngbard, Atempause mit Humor, Würfelspiel an Bord, Flusspiraten. Steht schon (siehe Abschnitt 17).
 7. **Die Grenzfeste Graufels**: Belagerung; verteidigen, verraten oder fliehen. **Klassenzweig Krieger** (erinnert sich an seinen Krieg).
 8. **Die Bibliothek der Asche**: verbrannter Gelehrtenturm, Rätsel, Morrows Briefe. **Klassenzweig Magier.**
 9. **Die Unterstadt von Vantheim**: Schmuggler, Diebe, Krals Netz. **Klassenzweig Dieb.**
@@ -396,8 +396,8 @@ Immer schön **und** seltsam. Der Spieler soll nie sicher sein, was mit ihr los 
 
 | Kreis | 1. Begegnung | 2. Begegnung |
 |---|---|---|
-| 1 | Kap. 6, am Flussanleger: Sie stellt sich vor | Kap. 9, Unterstadt von Vantheim |
-| 2 | Kap. 6, nachts an Deck der MS Nini | Kap. 7, im Lager vor Graufels |
+| 1 | Kap. 6, am Flussanleger: Sie stellt sich vor (**eingebaut:** „Ein Karren ohne Pferd“) | Kap. 9, Unterstadt von Vantheim |
+| 2 | Kap. 6, nachts an Deck der MS Nini (**eingebaut:** „Eine Frau an der Reling“) | Kap. 7, im Lager vor Graufels |
 | 3 | Kap. 8, in der Bibliothek der Asche | **Kap. 10, die stehende Stadt:** die letzte Begegnung (Finale der Nebenquest). Alles ist erstarrt, nur Spinni bewegt sich. |
 
 Begegnungen mit `setup.kreis.spinniTreffen($held, "ort")` merken (pro Durchgang und Ort einmal), Gesamtzahl über alle Kreise: `setup.kreis.spinniTreffenGesamt()`. Im freien Spiel taucht sie wie in Kreis 1 auf, ohne Finale.
@@ -413,3 +413,64 @@ Spinni lädt dich ein, sie ein Stück zu begleiten. Am Rand eines Obstgartens si
 - **Ibbo hat Äpfel bekommen:** Er hat ein Blatt im Bart. Das bleibt unkommentiert.
 
 Das Bonusende ist ein Ausstieg neben der Hauptgeschichte, kein Ersatz für die richtigen Enden (Abschnitt 9).
+
+---
+
+## 17. Kapitel 6: Der Fluss und die MS Nini (geschrieben)
+
+Die Atempause nach Senkwasser: ein Flussschiff, eine Mannschaft voller Originale, Würfel, ein Lied und ein Familiendrama. Unter dem Humor läuft die Spur der verschleppten Kinder weiter bis nach Graufels.
+
+**Figuren**
+- **Lahngbard**: kahler, wortkarger Kapitän der MS Nini. **Im 1. Kreis ist er tot** (Kapitel 2), dort führt **Marcel** das Schiff und trägt Lahngbards ungeliebte Mütze. In den anderen Kreisen lebt er und hat ein Déjà-vu.
+- **Marcel**: Maat, Daumenringer, im 1. Kreis Kapitän wider Willen. Hat einen Brief Lahngbards an Nini nie abgegeben.
+- **Nini Lahngbard**: Lahngbards Schwester, Schleusenwärterin in Moorbruch, ein grauweißer Haarberg („Sie hat alle Haare der Familie abbekommen“). Das Schiff ist nach ihr benannt.
+- **Pegel**: falscher „Gehilfe“ in Moorbruch, von den Männern mit dem roten Anker bezahlt. Hat Nini im Turm eingesperrt.
+- **Bolle**: Schiffskoch und Falschspieler mit Bleiwürfel.
+- **Madame Rosalind von Rosenau**: elegante Mitreisende, in Wahrheit Taschendiebin.
+- **Hechtmaul**: Anführer der Flusspiraten („die Hechte“) im Hechtschlund. Haken statt Hand, lebt am Ende weiter.
+- **Grabbel** (falls in Kap. 5 befreit): versteckt sich in einem niesenden Fass.
+- **Spinni**: Begegnung 1 (1. Kreis und freies Spiel) am Anleger, Begegnung 2 (2. Kreis) nachts an der Reling.
+
+**Ablauf**
+1. **Anleger an der Velde:** Spinni (Kreis 1, frei). Überfahrt: im 1. Kreis umsonst bei Marcel (kühler, wenn die Piraten in Kap. 2 tot sind), sonst 15 Taler oder Arbeit (Stärke-Probe: Schiff freistoßen oder in den Fluss fallen).
+2. **An Bord (Hub, zwei Abende):** Würfeln mit Bolle, Kombüse (Laden), Rosalind, Ibbo zeichnet die Lotsenkarte (Legende der Königsschleuse, Spinni-Zeichnung), Gespräch mit Marcel bzw. Lahngbard, Daumenringen (`<<duell>>`, nur wenn Lahngbard lebt), das niesende Fass, Schlafen.
+3. **Moorbruch:** Die Schleuse sei „kaputt“, Nini „krank“. Ermittlung: Schleusenhaus (Bett seit Tagen kalt, Anker-Taler), Königsschleuse (Kurbel fehlt, Inschrift, Splitter), Turm (es klopft zurück). Pegel zur Rede stellen (ab 2 Beweisen, Naiv ab 3) oder den Turm aufbrechen.
+4. **Nini erzählt:** Wiedersehen der Geschwister bzw. im 1. Kreis Marcels Brief. Hinweis auf Kette und Lied.
+5. **Die Königsschleuse (Rätsel):** Vier Hebel, Statusanzeige, Merkspruch auf der Tafel.
+6. **Nachtwache:** Spinni an der Reling (2. Kreis), dann singen die Hechte ihr Lied.
+7. **Der Hechtschlund:** Kette über den Fluss. Zoll zahlen (halbe Taler), zum Kettenfelsen schleichen und das Schloss öffnen, oder (Gesinnung ≤ −20) sich den Hechten anschließen.
+8. **Graufels in Sicht:** Die Festung wird belagert. Abschied von der Nini („Moin. … Moin.“), Aufstieg, weiter zu Kapitel 7.
+
+**Rätsel**
+- **Wer schummelt? (Ermittlung):** Spuren am Spieltisch (Bolles Würfel fällt immer auf Sechs) und in der Kombüse (Bleistaub). Mit zwei Spuren überführt die Wasserprobe Bolle: 8 Taler, Bleiwürfel, Gesinnung +2. Falsche Beschuldigung kostet 3 Taler, nach zwei Fehlern Tipp. Dieb: Würfel heimlich tauschen.
+- **Moorbruch (Ermittlung):** drei Beweise (Bett, Schleuse, Klopfen; Anker-Taler mit Intelligenz ≥ 3 oder als Dieb). Ohne genug Beweise Tipp, wo man suchen soll.
+- **Königsschleuse (Mechanismus):** „Wer stromauf will … der schließe, was ihn eingelassen hat. Dann lass von oben Wasser ein … Erst dann gib frei das obere Tor.“ Lösung: **unteres Tor schließen, oberes Schütz öffnen, oberes Tor öffnen.** Fehler kosten LP, ab 2 Fehlern steht die Tafel in der Kammer. Ohne Fehler Gesinnung +1.
+- **Kettenschloss (`<<schloss>>`):** Inschrift „Wer zuletzt frisst, kommt zuerst.“ Das Lied der Hechte nennt die Fresskette Barsch, Hecht, Wels, Aal. Lösung rückwärts: **Aal, Wels, Hecht, Barsch** (Karpfen ist die Niete). Falsch kostet 1W4 LP, ab 2 Fehlern Tipp.
+
+**Das Lied der Hechte**
+> Der Barsch, der schwamm im Hechtschlund rum, / da kam der Hecht und schluckt’ ihn, bumm! / Den Hecht verschlang der Wels im Nu, / den Wels schnappt’ dann der Aal dazu. / Und wer zuletzt noch fressen kann, / der ist bei uns der erste Mann!
+
+**Nebenaufgaben**
+- Falschspieler Bolle entlarven (Bleiwürfel, Taler).
+- Grabbel als Schiffsgoblin (bürgen: Gesinnung +1, oder 5 Taler zahlen; über Bord: Gesinnung −2). Hilft im Endkampf.
+- Marcels Brief an Nini überbringen (1. Kreis): Messingkompass, Gesinnung +3.
+- Daumenringen gegen Marcel gewinnen: 5 Taler, Marcel kämpft am Kettenfelsen mit.
+
+**Eigenschaften, Klassen, Kreise**
+- Frohnatur: Freibier beim Würfeln. Lüstling: Nacht mit Rosalind, am Morgen fehlen bis zu 25 Taler. Gierig: Ninis Krug für schlechte Zeiten plündern (+12 Taler, Gesinnung −3, Ibbo −2, Nini merkt es). Naiv: braucht drei Beweise gegen Pegel. Mutig: erreicht den Kettenfelsen ohne Probe.
+- Dieb: Würfeltausch, Rosalind erkennt „Kollegin/Kollegen“, knackt den Turm, erreicht den Kettenfelsen ohne Probe. Magier: sprengt das Turmschloss, Nebelzauber am Kettenfelsen.
+- 1. Kreis: Lahngbard tot, Marcel Kapitän. Kreis 2+: Lahngbard lebt, Déjà-vu. Kreis 3: Pegel sieht dich an wie einen Steckbrief.
+- Böser Zweig (Gesinnung ≤ −20): mit den Hechten nach Graufels, Gesinnung −10, +30 Taler, **Ibbo verlässt den Helden**.
+
+**Splitter:** `schleuse` (an der Königsschleuse): Aurel weiht die Schleuse ein, die seinen Namen tausend Jahre tragen soll. „Länger als ich?“ Alle lachen, nur er weiß, dass es kein Scherz war.
+
+**Hinweise auf den Twist:** Ibbos Großvater: Der König fuhr jedes Jahr den Fluss hinauf „und sah jedes Jahr genau gleich aus“. Nini zum Helden: „Ihr seid noch nicht daheim.“
+
+**Offene Fäden für Kapitel 7**
+- Der Kahn mit dem roten Anker fuhr „vorletzte Nacht“ mit zwei „Fischen“ (Kindern) nach Graufels, Empfänger: **der Graue**. Steht in Hechtmauls Logbuch und in Pegels Geständnis.
+- Graufels wird belagert.
+- Pegel sitzt am Pfahl in Moorbruch (oder ist ins Schilf geflohen). Hechtmaul lebt.
+- Rosalind reist „in Familienangelegenheiten“ nach Graufels.
+- Grabbel bleibt in Graufels, falls er an Bord war.
+- Kompass (1. Kreis), Bleiwürfel und Logbuch-Wissen können in Kap. 7 nützen.
+

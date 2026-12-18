@@ -83,6 +83,10 @@ painted storybook illustration for a dark fairy-tale gamebook, muted earthy pale
 | Der Kämmerer | ancient courtier in a dusty velvet coat a hundred years out of fashion, silver chain with a key, white hair and beard, moving very slowly, dust trickling from his shoulders |
 | Ebba, Lorenz und Fritzi | a girl with braids, a boy with a cap, a tiny child sucking its thumb; tied up, frightened |
 | Dein Spiegelbild | the hero's own reflection stepping out of a tall mirror in a black wooden frame, seen only as a silvery figure with cracks of light, face hidden in the glare, eyes much older than the body |
+| Morrow (Kapitel 11, sein eigener Leib) | impossibly ancient man, skin thin as paper held against a lamp, beard down to his knees, grey hood, glowing green eyes, a small hourglass on a chain around his neck with sand running upwards, a loving smile |
+| Kalle | boy of about ten from the slums, red hair, freckles, gap-toothed grin, white linen shirt much too clean for him |
+| Der Eiserne Seneschall | huge empty suit of black plate armour, bucket-shaped helmet with faint green light behind the visor, a two-handed sword as long as a child |
+| Die Hofdame Mathilde | pretty court lady in pink silk, curls like wood shavings, cherry-red lips, a love letter pressed to her chest, frozen mid-sigh |
 | Meister Oswald Fink | old royal cartographer frozen at his desk, quill on the paper, an empty stool beside him |
 
 ---
@@ -296,6 +300,26 @@ Porträts: `portrait-pfandmeister`, `portrait-wanda`, `portrait-rubina`, `portra
 | `kopf-morrow.webp` | Kapitel 11 (Kopf steht schon) | a throne room bathed in green candlelight, a dusty throne, a grey-hooded figure kneeling before it |
 
 Porträts: `portrait-spiegelbild` (siehe Figurenbogen). Gegner `spiegelbild` nutzt dasselbe Porträt, die Schatten sind `schattenwesen`. Spinnis Garten siehe Nebenquest.
+
+---
+
+## Kapitel 11: Morrow
+
+| Datei | Wo | Prompt |
+|---|---|---|
+| `kopf-morrow.webp` | Kapitel 11 | a long gleaming throne room lit by green candles, an empty white-and-gold throne on seven steps, an impossibly old man in a grey hood kneeling before it, snow frozen in the air outside the tall windows |
+| `szene-nacht-121.webp` | „Der leere Thronsaal“ | the same throne room without the kneeling man, the throne knocked over or empty, shadows made of smoke with green eyes gliding along the walls between the pillars |
+| `szene-duester-122.webp` | „Morrows Labor“ | a vaulted cellar filled floor to ceiling with thousands of small hourglasses on shelves like wine bottles, sand running upwards in each, little paper labels hanging from them, a lectern with an open book in the middle |
+| `szene-nacht-123.webp` | „Der Balkon“ | view from a palace balcony over a square full of frozen people holding torches with flames like yellow glass, an old judge in grey with a scroll at the balustrade, guards, an empty gap between them the size of a person |
+| `szene-duester-124.webp` | „Der Bankettsaal“ | a royal banquet frozen in time, a table as long as a barge with sugar swans and a roast peacock, guests in velvet, a thin food taster with a fork in his mouth and bulging eyes, humorous |
+| `szene-duester-125.webp` | „Die Halle der Eide“ | a hall of red and gold banners all bearing the same coat of arms, kneeling circles in the floor, a giant empty black suit of armour with green light behind the visor before a wide door, a lectern with a fencing book |
+| `szene-nacht-126.webp` | „Morrows Schreibstube“ | a round tower room under the roof, papers everywhere, formulas, drawings of children's faces, a shadow figure with a tall hat writing at a desk, a narrow black door with glowing green letters |
+| `szene-duester-127.webp` | „Das Kinderzimmer der Könige“ | a blue nursery with painted stars on the ceiling, six small beds in a row with carved names, the last headboard scratched out, an old nurse frozen in a rocking chair with knitting, a wooden toy theatre with a knight, a dragon and a princess on the wall |
+| `szene-nacht-128.webp` | „Der Saal der weißen Hemden“ | a long white hall, hundreds of small white linen shirts hanging on hooks along the walls like ghosts, a stone table in a ring of green candles with a sleeping red-haired boy on it, a wall-sized mirror covered with black cloth at the end |
+| `ende-koenig.webp` (5:2) | Ende „Der König“ | a ten-year-old freckled boy king on a palace balcony at night, a heavy royal mantle far too big for his shoulders, the square below suddenly alive with fire and falling snow and cheering crowds, a grey-hooded man kneeling behind him, triumphant and terrible |
+| `kopf-der-spiegel.webp` | Kapitel 12 (Kopf steht schon) | a wall-sized mirror in a white hall, a pale boy in a white shirt standing inside the glass with his palm pressed against it from within |
+
+Porträts: `portrait-morrow`, `portrait-seneschall`, `portrait-kalle`, `portrait-mathilde` (siehe Figurenbögen). Gegner `morrow` und `morrowalt` nutzen `portrait-morrow`, die Schatten sind `schattenwesen`.
 
 ---
 

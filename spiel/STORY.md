@@ -101,7 +101,7 @@ Ab Kapitel 7 gilt: gemeinsamer Rahmen (Ankunft, Nebenaufgaben, Finale), dazwisch
 
 ### Akt III: Vantheim
 10. **Die stehende Stadt**: leer, Zeit eingefroren, frei erkundbar. Porträtgalerie: Könige mit demselben Blick, das letzte Bild bist du. Steht schon (siehe Abschnitt 21).
-11. **Morrow**: im Thronsaal, kniet nieder: „Willkommen zu Hause, Majestät.“ Mehrere Wege, Bosskampf.
+11. **Morrow**: im Thronsaal, kniet nieder: „Willkommen zu Hause, Majestät.“ Mehrere Wege, Bosskampf. Steht schon (siehe Abschnitt 22).
 12. **Der Spiegel**: Fenn steht im Herzen des Palasts. „Ich will meinen Namen zurück.“ Ein Kampf, der nicht zu gewinnen ist: Fenn kopiert jede Runde deine Werte und hat den letzten Treffer. Danach wird der Bildschirm schwarz, und du erwachst im Startgebiet des nächsten Kreises.
 
 ---
@@ -181,7 +181,7 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 | Ende | Bedingung | Inhalt |
 |---|---|---|
 | **Der Kreis** | Kreis 1 und 2 (immer) | Spiegelkampf verloren, Erwachen im nächsten Kreis. |
-| **Der König** | Kap. 11, böse, Morrows Angebot angenommen | Morrows Ritual gelingt. Du erwachst als König auf dem Balkon, unten jubeln die Menschen. Du hast „gewonnen“. |
+| **Der König** (eingebaut) | Kap. 11, böse, Morrows Angebot angenommen, im letzten Augenblick nicht umgekehrt | Morrows Ritual gelingt. Du erwachst als König auf dem Balkon, unten jubeln die Menschen. Du hast „gewonnen“. |
 | **Der Name** | alle drei Kreise gespielt, durchschnittlich gute Gesinnung | Du legst die Waffe nieder und sagst Fenn seinen Namen. Fenn bekommt sein Leben zurück, Aurel geht. Letzte Zeile aus Fenns Sicht: *„Du erwachst im Wald. Diesmal weißt du, wer du bist.“* |
 | **Die Krone** | alle drei Kreise gespielt, durchschnittlich böse Gesinnung | Du sagst den Namen nicht, sondern greifst zu. Du nimmst Fenns Körper endgültig. |
 | **Epilog** | zusätzlich alle Splitter gefunden | Was aus Lotte, Ibbo, Lahngbard und dem Goblin wird. |
@@ -718,4 +718,77 @@ Hinter dem Schimmer steht Vantheim still, seit die Uhr in der Königsnacht dreiz
 - Die Kinder aus dem Übergabe-Zweig stehen erstarrt am Fuß der Palasttreppe.
 - Der blasse Junge (Fenn) wartet. Die Lücke auf dem Balkon.
 - Neugierig (Kap. 11): Phiole in Morrows Labor. Stur (Kap. 11): eigener Weg gegen Morrow. Böse: Morrows Angebot, Ende „Der König“.
+
+
+## 22. Kapitel 11: Morrow (geschrieben)
+
+Hinter der weißen Tür liegt der Thronsaal, der einzige Raum der stehenden Stadt, in dem Zeit vergeht. Morrow kniet vor dem leeren Thron. Er ist hundertvierzig Jahre alt, dünn wie Papier, und trägt eine kleine Sanduhr am Hals, deren Sand nach oben rinnt: Er lebt von der Zeit gestohlener Kinder. Beim dreizehnten Schlag will er Aurel in einen neuen Körper schreiben, in **Kalle**, den Jungen aus der Unterstadt, der letzten Neumond verschwunden ist (Mottes Junge aus Kap. 9). Dann wäre Aurel frei vom Kreis, und der Junge im Spiegel hätte „Ruhe“.
+
+**Aufbau:** Gespräch mit Morrow im Thronsaal, dann ein Hub (der leere Thronsaal) mit drei Nebenzielen und dem Klassenweg, gemeinsames Finale im **Saal der weißen Hemden**.
+
+**Figuren**
+- **Morrow**: der Lehrling des Hofmagiers. Aurel hat ihm seinen Namen gegeben („Das Morgen. Du wirst mir das Morgen bringen.“), daher seine Treue. Der Schattenmagier aus Kap. 3 war Morrow in einem geliehenen Leib („Ich habe ‚Wie ärgerlich‘ gesagt … Ich hätte ‚Willkommen‘ sagen sollen.“, nur für Magier, mit `$schattenGefangen`). Riecht Äpfel, wenn man welche gegessen hat (Spinni, unkommentiert).
+- **Kalle**: etwa zehn, rote Haare, Sommersprossen, hungrig. „Motte? Die sucht ''mich''? Echt?“
+- **Der Eiserne Seneschall**: leere Rüstung mit grünem Licht im Helm, hütet die Gardetreppe.
+- **Meister Konrad**: Fechtmeister des Königs (nur im Fechtbuch und im Splitter).
+- **Die Amme**: erstarrt im Schaukelstuhl des Kinderzimmers, hat alle sechs Könige in den Schlaf gesungen.
+- **Der Vorkoster** und die **Hofdame Mathilde** im Bankettsaal (Humor).
+
+**Gespräch im Thronsaal**
+- Fragen (in beliebiger Reihenfolge): wer er ist, was mit der Stadt geschah (das Urteil und der Kreis, offen ausgesprochen), wo die Kinder sind (Kalle; im Übergabe-Zweig dankt er für die drei Kinder), wer der blasse Junge ist („Niemand. Ein Rest. Seht nicht in die Spiegel.“).
+- **Morrows Angebot:** „Ein Atemzug, ein kurzer Schmerz …“ Böse (≤ −20) können annehmen, alle können ablehnen. Optimistisch: „Es gibt einen anderen Weg.“ – „Das glaubt Ihr jedes Mal.“
+- **Stur:** Das Angebot entfällt („Spar dir deine Rede“). Stattdessen trittst du den Thron um und löschst die grüne Kerze darunter: Im Endkampf hat Morrow keinen Schatten an seiner Seite. (Stur kann deshalb nicht ins dunkle Ende.)
+- Morrow verschwindet im Schatten und lässt die Uhr wieder laufen: **sieben Schläge**.
+
+**Die Uhr (Zeitdruck)**
+- `$glocke` beginnt bei 7. Jeder Umweg kostet einen Schlag: Labor, Balkon, Bankettsaal, der Beginn des Klassenwegs, die Treppe in den Saal, die Phiole (Neugierig) und mehr als zwei Fehler im Klassenrätsel.
+- **Ibbos Gang** (`$ibboKarte` aus Kap. 10) führt hinter dem Saal auf die Empore: kein Schlag, Überraschungsangriff.
+- Im Saal: höchstens 10 Schläge (oder Ibbos Gang, oder Mutig) → Überraschung; 13 Schläge → Morrow hat begonnen, er greift zuerst an, und Kalles Zeichen müssen danach weggewischt werden (Intellekt 12, Hilfsbereit ohne Probe, Fehlschlag 1W6 LP). Dazwischen normaler Kampf. Wer alles mitnimmt, kommt meist mit 11 oder 12 Schlägen gerade noch rechtzeitig.
+
+**Nebenaufgaben (für alle)**
+- **Morrows Labor:** Tausende Sanduhren mit Kindernamen („Grete, 7“, „Ein Mädchen aus Senkwasser, ohne Namen“). Das Tagebuch verrät: Zerbrechen die Gläser, ist Morrow so alt, wie er ist; der große Spiegel muss beim Ritual verhängt sein; „Heute hat der König mir einen Namen gegeben.“
+  - **Gläser zerschlagen:** goldener Sand steigt auf, die Menge auf dem Platz seufzt. Gesinnung +3, Ibbo +1, Morrow ist im Endkampf geschwächt (`morrowalt`).
+  - **Ein Glas trinken** („Lene, 8“): volle LP, Gesinnung −3, Ibbo −2. Kalle riecht später Brombeeren an dir: „Wie Lene. Die ist auch weg.“
+  - **Neugierig: die schwarze Phiole „Das Erste“:** Kampf gegen ein Schattenwesen, dann ein Hauch, der einen Teil von Fenns Namen flüstert, **je Kreis ein Stück**: Kreis 1 „F“, Kreis 2 „F … e“, Kreis 3 „… enn“, im freien Spiel der ganze Name.
+- **Der Balkon:** Das Urteil des alten Richters endet mit „… bis er einen davon zurückgibt.“ (`$urteilGelesen`, wichtig für das wahre Ende). In die Lücke treten: Splitter `mantel`.
+- **Der Bankettsaal:** Der Vorkoster wartet seit hundert Jahren mit der Gabel im Mund: „… ist nicht vergiftet!“ Königskuchen (Mahlzeit), Frohnatur/Freundlich Gesinnung +1. **Lüstling:** Hofdame Mathilde mit einem Liebesbrief an den König, Handkuss, Ohrfeige: „Ihr seid zu jung für mich, Majestät! Schon wieder!“ (1W2 LP).
+
+**Krieger: Die Halle der Eide**
+- Der Eiserne Seneschall verlangt „fünf Gänge“. Das **Fechtbuch** von Meister Konrad beschreibt vier Huten nach ihrer Haltung: Vom Tag (Schwert über dem Kopf, oben decken), Ochs (Griff am Ohr, Gesicht decken), Pflug (Griff an der Hüfte, tief decken), Alber (Spitze am Boden, nicht decken, zuhauen).
+- **Rätsel (Huten erkennen):** Der Seneschall zeigt nur die Haltung. Folge: **Tag, Pflug, Alber, Ochs, Tag**. Falsch: 1W6 LP, derselbe Gang noch einmal. Tipp nach einem Fehler (Fechtbuch) und nach zwei Fehlern (ganze Zuordnung). Ohne Fehler Gesinnung +1.
+- Belohnung: **Schwert des Seneschalls** (+5), Splitter `fechtmeister` („Ihr fechtet wie Euer Großvater, Hoheit.“ – „Ich hatte viel Zeit zum Üben.“).
+
+**Magier: Morrows Schreibstube**
+- Der Schatten des alten Hofmagiers sitzt am Pult (Kampf). Belohnung: **Stab des Hofmagiers** (+5).
+- Das **Übungsblatt** des jungen Morrow: „Jeder Buchstabe geht dreizehn Schritte weiter“ (ROT13, passend zum dreizehnten Schlag), mit den beiden Alphabetreihen und dem Beispiel KOENIG = XBRAVT.
+- **Rätsel (Geheimschrift):** Die Runentür: „FCEVPU QRA ANZRA QRFFRA, SHRE QRA VPU QVRF GHR.“ = „Sprich den Namen dessen, für den ich dies tue.“ Antwort: **Aurel**. Du sprichst zum ersten Mal deinen eigenen Namen. Falsch: 1W4 LP, Tipps nach einem und zwei Fehlern.
+- Splitter `morgen`: Aurel gibt dem namenlosen Lampenjungen den Namen Morrow.
+
+**Dieb: Das Kinderzimmer der Könige**
+- Sechs Betten mit den Namen Alwin, Arno, Ansgar, Adrian, Albrecht, das sechste zerkratzt. Ein Spielwerk mit vier Löchern in der Walze und sechs Stiften (Krone, Mond, Lamm, Stern, Glocke, Vogel), die Kurbel steckt in der Schürze der Amme.
+- Kurbel stehlen: Geschick 12. Erfolg: Die Amme murmelt im Halbschlaf den Hinweis. Fehlschlag: „Hoheit! Nicht schon ''wieder'' an mein Nähzeug!“, Kampf gegen ein Schattenwesen, danach murmelt sie den Hinweis trotzdem: „Nur das Letzte, Hoheit. Von jeder Zeile nur das Letzte.“
+- **Rätsel (`<<schloss>>`):** Das Wiegenlied über der Wiege: „Schlaf, mein Prinz, die Krone wartet, schlaf beim Mond. / Schlaf, das Lamm im Stall, es träumt vom Stern. / Schlaf, die Glocke schweigt, es schläft der Vogel. / Schlaf, der Stern zieht weiter, schlaf beim Lamm.“ Jeweils das letzte Bild: **Mond, Stern, Vogel, Lamm**. Falsch: Der kleine Holzritter haut zu, 1W4 LP. Tipps nach einem und zwei Fehlern.
+- Belohnung: **Dolche des Leibpagen** (+5), Splitter `wiege` („Hier hat immer nur einer geschlafen, Hoheit. Ihr.“).
+
+**Finale (für alle): Der Saal der weißen Hemden**
+- Hunderte kleiner weißer Hemden an Haken, Kalle auf dem steinernen Tisch, der riesige verhängte Spiegel. Im Übergabe-Zweig schlafen Ebba, Lorenz und Fritzi auf einer Bank.
+- **Naiv** (ohne Ibbos Gang, vor dem 13. Schlag): Morrow verspricht, Kalle nichts zu tun. Wer ihm glaubt, wird angegriffen („Ihr wart immer so leicht zu überzeugen. In jedem Leben.“). **Mutig** springt zwischen Morrow und den Tisch (Überraschung).
+- **Kampf:** `morrow` (34 LP) oder `morrowalt` (24 LP, Gläser zerschlagen), dazu ein Schattenwesen (nicht nach Stur), Helfer Ibbo, Anführer Morrow.
+- **Morrow fällt:** Er altert in Sekunden und zerfällt zu Sand. Letzte Worte: „Es gibt kein Morgen für Euch, Majestät. Nur ihn.“ und **„Gebt ihm nicht seinen Namen. Wenn Ihr ihm seinen Namen gebt, seid Ihr fort.“** (Hinweis auf das wahre Ende). Gesinnung +5, Ibbo +1. Splitter `erstesmal` (der alte Aurel: „Es gibt einen Weg … aber er kostet ein Kind.“ – „Wir haben so viele.“).
+- Kalle wacht auf. Übergabe-Zweig: Ebba fragt „Ihr habt uns doch hergebracht. Und jetzt habt Ihr uns gerettet. Warum?“ (Gesinnung +5). Ibbo hält Kalle an der Hand (Kalle hat noch Morrows Zeit in sich) und wartet mit den Kindern an der Tür.
+- **Der Spiegel im Saal:** Das Tuch rutscht von selbst. Im Spiegel steht der blasse Junge im weißen Hemd, hebt die Hand nicht mit und legt sie von innen gegen das Glas: „Jetzt ich.“
+
+**Böser Zweig (Morrows Angebot angenommen, Gesinnung −10)**
+- Ibbo lässt absichtlich deinen Ärmel los und erstarrt im Thronsaal: „Ich lasse Euch los.“ (Ibbo −5, `$ibboDabei` false).
+- Morrow führt dich in den Saal. Kalle: „Seid Ihr der König?“ – „Gleich.“
+- **„Tu es.“** → Ende **„Der König“** (`<<kreisende "koenig">>`): Du erwachst auf dem Balkon in Kalles Körper, die Stadt erwacht, das Volk jubelt, der Mantel ist zu schwer für die Schultern eines Zehnjährigen. „Irgendwo tief unten im Palast zerspringt ein Spiegel. Niemand hört es, weil alle jubeln.“
+- **„Nein. Nicht so.“** im letzten Augenblick: Gesinnung +10, dann der normale Endkampf („Ihr sagt das jedes Mal. Jedes Mal im letzten Augenblick.“).
+
+**Splitter:** `mantel` (die erste Krönung im Körper eines Neunjährigen, hinten weint eine Mutter), `fechtmeister`, `morgen`, `wiege`, `erstesmal`.
+
+**Offene Fäden für Kapitel 12**
+- Fenn steht im großen Spiegel im Saal der weißen Hemden: „Jetzt ich.“ Kap. 12 beginnt mit „Ich will meinen Namen zurück.“
+- `$urteilGelesen`: „bis er einen davon zurückgibt“. Morrows letzte Warnung: Wer Fenn seinen Namen gibt, ist fort. Der Name setzt sich aus der Phiole (Neugierig) und den Splittern aller Kreise zusammen.
+- Ibbo und die Kinder warten an der Tür des Saals (oder Ibbo steht erstarrt im Thronsaal, böser Zweig).
+- Mutig: im Spiegelkampf eine Runde länger, zusätzlicher Dialog mit Fenn (Abschnitt 6).
 

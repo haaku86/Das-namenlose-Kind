@@ -4399,7 +4399,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const G = setup.regeln && setup.regeln.GEGENSTAENDE;
 		if (G && a.waffe && a.koerper && (G[a.waffe] || {}).schaden >= 7 && (G[a.koerper] || {}).ruestung >= 6) freischalten('beste-ausruestung');
 	});
-})();</script><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -6715,7 +6715,7 @@ Die Frau springt vom Kutschbock und mustert dich von oben bis unten.
 „Gerlind. Ich führe diese Karawane, und zwar seit zweiundzwanzig Jahren ohne einen einzigen Toten. Fast ohne.“ Sie spuckt aus. „Ihr wollt mit nach Norden? Mitfahren kostet zwanzig Taler. Oder Ihr arbeitet. Ich brauche Leute, die sich wehren können. Die Straße ist nicht mehr, was sie mal war.“
 
 &lt;&lt;if $held.gesinnung gte 20&gt;&gt;\
-Sie stutzt. „Moment. Euch kenne ich. Ihr seid doch das, von dem sie in der Gilde erzählen. Na, dann bin ich ja beruhigt.“
+Sie stutzt. „Moment. Von Euch erzählen sie doch in der Gilde. Na, dann bin ich ja beruhigt.“
 &lt;&lt;elseif $held.gesinnung lte -20&gt;&gt;\
 Sie kneift die Augen zusammen. „Über Euch hab ich Geschichten gehört. Keine schönen. Ich hab Euch im Auge, verstanden?“
 &lt;&lt;/if&gt;&gt;\
@@ -7597,7 +7597,7 @@ Später, als die Feuer niedrig brennen, setzt sich Ibbo zu dir. Er hat sein Buch
 
 „Ich bleibe bei Euch“, sagt er. „Nicht bei der Karawane. Bei Euch. Ihr wollt nach Vantheim, und ich will nach Vantheim. Und ich habe das Gefühl …“ Er stockt. „Ich habe das Gefühl, mit Euch komme ich dort an.“
 
-Er schlägt das Buch auf und zeigt dir die Zeichnung, die er an der Brücke gemacht hat. Es ist das steinerne Gesicht des Zöllners. Und daneben, ganz klein, bist du. Er hat dasselbe Kinn wie du.
+Er schlägt das Buch auf und zeigt dir die Zeichnung, die er an der Brücke gemacht hat. Es ist das steinerne Gesicht des Zöllners. Und daneben, ganz klein, bist du. Das steinerne Gesicht hat dasselbe Kinn wie du.
 
 &lt;&lt;set $ibboDabei to true&gt;&gt;\
 &lt;&lt;else&gt;&gt;\

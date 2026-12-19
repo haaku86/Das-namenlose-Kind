@@ -4399,7 +4399,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const G = setup.regeln && setup.regeln.GEGENSTAENDE;
 		if (G && a.waffe && a.koerper && (G[a.waffe] || {}).schaden >= 7 && (G[a.koerper] || {}).ruestung >= 6) freischalten('beste-ausruestung');
 	});
-})();</script><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -5277,7 +5277,7 @@ Du setzt einen Fuß vor den anderen und versuchst, auf dem feuchten Steinboden n
 &lt;div class=&quot;spielleiter&quot;&gt;Die Goblins sind im Vorteil: Sie haben den ersten Schlag.&lt;/div&gt;
 
 &lt;&lt;kampf &quot;goblin+goblin&quot; &quot;Ich konnte die Goblins besiegen&quot; &quot;Die Goblins haben mich besiegt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="106" name="Die Goblins haben mich besiegt" tags="bgm-titel kapitel-1" position="900,5450" size="100,100">&lt;&lt;goblinbild&gt;&gt;\
-Du liegst am Boden und spuckst Blut, während die Goblins dir dein Hab und Gut abnehmen. Du hörst ihr dreckiges Lachen und siehst sie vor Freude tanzen, dann wird dir schwarz vor Augen …
+Blut läuft dir in die Augen. Durch einen roten Schleier siehst du, wie die Goblins dir dein Hab und Gut unter sich aufteilen. Du hörst ihr dreckiges Lachen, dann wird dir schwarz vor Augen …
 
 Wir werden dich nie vergessen, $held.name.
 
@@ -5291,7 +5291,7 @@ Vor dir steht ein Goblin mit einer schweren Keule. Er ist angeschlagen. Sehr ang
 Eines steht jedenfalls fest: Dieser Goblin ist richtig sauer. Der Anblick seiner toten Freunde macht es nicht besser. Mit einem Zornesschrei springt er auf dich zu. Du hast den ersten Schlag.
 
 &lt;&lt;kampf &quot;goblinWuetend&quot; &quot;Ich habe den wütenden Goblin besiegt&quot; &quot;Der wütende Goblin hat mich besiegt&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="108" name="Der wütende Goblin hat mich besiegt" tags="bgm-titel kapitel-1" position="900,5600" size="100,100">&lt;&lt;goblinbild &quot;wuetend&quot;&gt;&gt;\
-Du liegst am Boden und spuckst Blut, während der Goblin dir dein Hab und Gut abnimmt. Du hörst sein dreckiges Lachen und siehst ihn vor Freude tanzen, dann wird dir schwarz vor Augen …
+Du liegst im Dreck, den Geschmack von Blut im Mund, und spürst die kleinen, flinken Finger des Goblins an deinem Gürtel. Du hörst sein dreckiges Lachen und siehst ihn vor Freude tanzen, dann wird dir schwarz vor Augen …
 
 Wir werden dich nie vergessen, $held.name.
 
@@ -6266,7 +6266,7 @@ Gerade zieht er seinen Säbel aus der Brust eines Seemanns, da greifst du an. Er
 
 &lt;&lt;kampf &quot;kapitaen&quot; &quot;Ich habe den Kapitän besiegt&quot; &quot;Der Piratenkapitän hat mich besiegt&quot; &quot;helfer:marcel&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="201" name="Der Piratenkapitän hat mich besiegt" tags="bgm-titel kapitel-2" position="2375,3200" size="100,100">&lt;&lt;portrait &quot;kapitaen&quot;&gt;&gt;\
-Ein Säbelhieb setzt deinem Leben ein trauriges Ende, und mit dir enden die Leben Dutzender Seeleute. Das Letzte, was du siehst, ist das hämische Grinsen des Piratenkapitäns. Du schließt die Augen …
+Die Klinge des Kapitäns fährt dir unter der Deckung hindurch, und mit dir fallen Dutzende Seeleute. Zuletzt siehst du das hämische Grinsen des Piratenkapitäns. Du schließt die Augen …
 
 Wir werden dich nie vergessen, $held.name.
 
@@ -7669,7 +7669,7 @@ Für einen Moment ist es ganz still. Dann wirft jemand einen Stein.
 [[Ich wehre mich|Der Mob greift an]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="312" name="Der Mob greift an" tags="bgm-kampf kapitel-5" position="5825,800" size="100,100">Zwei kräftige Kerle mit Knüppeln stürmen auf dich los. Die anderen bleiben hinten und brüllen. Dorfleute. Sie wollen dich nicht töten. Wahrscheinlich.
 
-&lt;&lt;kampf &quot;dorfbuettel+dorfbuettel&quot; &quot;Mara beendet die Prügelei&quot; &quot;Der Mob hat mich überwältigt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="313" name="Der Mob hat mich überwältigt" tags="bgm-titel kapitel-5" position="5600,950" size="100,100">Ein Knüppel trifft dich am Hinterkopf. Du gehst in die Knie, und dann sind sie über dir, zehn, zwanzig Hände. Man trägt dich zum Steg. Das Letzte, was du siehst, ist schwarzes Wasser, das dir entgegenkommt.
+&lt;&lt;kampf &quot;dorfbuettel+dorfbuettel&quot; &quot;Mara beendet die Prügelei&quot; &quot;Der Mob hat mich überwältigt&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="313" name="Der Mob hat mich überwältigt" tags="bgm-titel kapitel-5" position="5600,950" size="100,100">Ein Knüppel trifft dich am Hinterkopf. Du gehst in die Knie, und dann sind sie über dir, zehn, zwanzig Hände. Man trägt dich zum Steg. Dann kommt dir schwarzes Wasser entgegen.
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="314" name="Mara beendet die Prügelei" tags="bgm-stille kapitel-5" position="5750,950" size="100,100">&lt;&lt;set $stunde to 1, $senkEmpfang to &quot;boese&quot;&gt;&gt;\
 Der zweite Kerl liegt stöhnend auf den Planken, als Maras Stock wieder dreimal aufschlägt. So laut, dass alle zusammenzucken.
@@ -8765,7 +8765,7 @@ Sie spielen Würfel und sehen nicht einmal auf, als du die Treppe herunterkommst
 Sie stehen schon mit gezogenen Entermessern am Fuß der Treppe.
 
 &lt;&lt;if $ibboDabei&gt;&gt;&lt;&lt;kampf &quot;bootsmann+bootsmann&quot; &quot;Die Bootsleute sind besiegt&quot; &quot;Die Bootsleute haben mich überwältigt&quot; &quot;gegnerzuerst&quot; &quot;helfer:ibbo&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;kampf &quot;bootsmann+bootsmann&quot; &quot;Die Bootsleute sind besiegt&quot; &quot;Die Bootsleute haben mich überwältigt&quot; &quot;gegnerzuerst&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="410" name="Die Bootsleute haben mich überwältigt" tags="bgm-titel kapitel-5" position="6200,3800" size="100,100">Ein Entermesser trifft dich, dann noch eins. Du stürzt ins kalte Wasser am Fuß der Treppe. Das Letzte, was du hörst, ist ein Kind, das ganz leise weint.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="410" name="Die Bootsleute haben mich überwältigt" tags="bgm-titel kapitel-5" position="6200,3800" size="100,100">Ein Entermesser trifft dich, dann noch eins. Du stürzt ins kalte Wasser am Fuß der Treppe. Irgendwo über dir weint ganz leise ein Kind. Dann schließt sich das Wasser.
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="411" name="Die Bootsleute sind besiegt" tags="bgm-nacht kapitel-5" position="5975,3950" size="100,100">Der letzte Mann in Grau sinkt zu Boden. Es ist still im Turm. Nur das Wasser tropft.
 
@@ -11233,7 +11233,7 @@ Hinter dir taucht Grabbel aus dem Stollen auf, Gundula in beiden Händen. „Gra
 &lt;&lt;kampf _g &quot;Der Graue fällt&quot; &quot;Der Graue entkommt&quot; _h &quot;anfuehrer:grauer&quot; &quot;anfuehrertot:Der Graue fällt&quot; &quot;ueberraschung&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;kampf _g &quot;Der Graue fällt&quot; &quot;Der Graue entkommt&quot; _h &quot;anfuehrer:grauer&quot; &quot;anfuehrertot:Der Graue fällt&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="546" name="Der Graue entkommt" tags="bgm-titel kapitel-7" position="8625,2450" size="100,100">Der graue Staub aus Sigwins Händen legt sich dir über die Augen, schwer und süß, und du sinkst in den Schnee. Das Letzte, was du hörst, sind Schritte, die sich nach Norden entfernen. Große und kleine.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="546" name="Der Graue entkommt" tags="bgm-titel kapitel-7" position="8625,2450" size="100,100">Der graue Staub aus Sigwins Händen legt sich dir über die Augen, schwer und süß, und du sinkst in den Schnee. Zuletzt hörst du Schritte, die sich nach Norden entfernen. Große und kleine.
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="547" name="Der Graue fällt" tags="bgm-stille kapitel-7" position="8775,2450" size="100,100">&lt;&lt;set $graueBesiegt to true&gt;&gt;\
 Sigwin taumelt zurück. Die Laterne fällt ihm aus der Hand und zerspringt im Schnee, und die grüne Flamme erlischt mit einem Zischen.
@@ -11705,7 +11705,7 @@ Du schickst die Arbeiter nach Hause. Sie sollen sich ausruhen, zu ihren Familien
 
 Wir werden dich nie vergessen, $held.name.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="585" name="Der Anführer der Oger hat mich besiegt" tags="bgm-titel kapitel-3" position="3400,3650" size="100,100">Du liegst am Boden und spuckst Blut, während der Anführer der Oger dir dein Hab und Gut abnimmt. Du hörst seinen Siegesschrei und siehst, wie er, aufgeheizt vom Kampf, einen Minenarbeiter niederprügelt …
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="585" name="Der Anführer der Oger hat mich besiegt" tags="bgm-titel kapitel-3" position="3400,3650" size="100,100">Der Anführer der Oger stellt dir einen Fuß auf die Brust und reißt dir den Beutel vom Gürtel. Du hörst seinen Siegesschrei und siehst, wie er, aufgeheizt vom Kampf, einen Minenarbeiter niederprügelt …
 
 Wir werden dich nie vergessen, $held.name.
 
@@ -12093,7 +12093,7 @@ An seinem Gürtel hängt ein Schlüsselbund. Wenigstens die Gefangenen kannst du
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Gildenhaus|Wegen der Sache mit dem Sklavenhändler …]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="637" name="Die Elster hat mich besiegt" tags="bgm-titel kapitel-3" position="3625,2150" size="100,100">Du hast sie nicht einmal kommen sehen. Ein kalter Stich, dann noch einer. Du sinkst zwischen den Kisten zu Boden. Das Letzte, was du hörst, ist das leise Lachen der Elster …
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="637" name="Die Elster hat mich besiegt" tags="bgm-titel kapitel-3" position="3625,2150" size="100,100">Du hast sie nicht einmal kommen sehen. Ein kalter Stich, dann noch einer. Du sinkst zwischen den Kisten zu Boden. Über dir lacht leise die Elster, und dann lacht niemand mehr …
 
 Wir werden dich nie vergessen, $held.name.
 
@@ -12247,7 +12247,7 @@ Als du aufblickst, hat sich der Nebel ein wenig gelichtet. Der Bohlenweg führt 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe auf den Turm zu]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="652" name="Das Moor hat mich verschluckt" tags="bgm-nacht kreis-2" position="16350,800" size="100,100">Du sinkst in den kalten Schlamm. Er umschließt deine Beine, deine Brust, deinen Hals. Das Letzte, was du siehst, ist der graue Himmel. Das Letzte, was du hörst, ist ein leises Kichern.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="652" name="Das Moor hat mich verschluckt" tags="bgm-nacht kreis-2" position="16350,800" size="100,100">Du sinkst in den kalten Schlamm. Er umschließt deine Beine, deine Brust, deinen Hals. Über dir ist nur noch grauer Himmel. Und ganz nah, an deinem Ohr, kichert etwas.
 
 Wir werden dich nie vergessen, $held.name.
 
@@ -13757,7 +13757,7 @@ Bevor er die Säcke anheben kann, bist du schon aus dem Korb, an ihm vorbei und 
 Der Graue Leser hebt den obersten Sack an. Ihr seht euch an. Er ist genauso überrascht wie du.
 
 „Das ist kein Brot“, sagt er. Dann greift er nach dem Messer.
-&lt;&lt;kampf &quot;aschenleser&quot; &quot;Unbemerkt in der Vorratskammer&quot; &quot;Hinab in die Schlucht&quot; &quot;&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="775" name="Hinab in die Schlucht" tags="bgm-titel kapitel-8" position="9650,2000" size="100,100">Der Graue Leser stößt dich rückwärts aus der Luke. Das Letzte, was du siehst, ist der Turm, der kleiner wird, und das grüne Licht in seinem obersten Fenster.
+&lt;&lt;kampf &quot;aschenleser&quot; &quot;Unbemerkt in der Vorratskammer&quot; &quot;Hinab in die Schlucht&quot; &quot;&quot; &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="775" name="Hinab in die Schlucht" tags="bgm-titel kapitel-8" position="9650,2000" size="100,100">Der Graue Leser stößt dich rückwärts aus der Luke. Du fällst, und der Turm über dir wird kleiner und kleiner, bis nur noch das grüne Licht in seinem obersten Fenster zu sehen ist.
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="776" name="Unbemerkt in der Vorratskammer" tags="bgm-nacht kapitel-8" position="9800,1850" size="100,100">&lt;&lt;set $k8Haupt to &quot;dieb&quot;&gt;&gt;\
 Die Vorratskammer ist voller Brot, Mehl und Kerzen. Hinter einer Tür liegt ein langer Flur, und am Ende des Flurs glimmt grünes Licht.
@@ -15613,7 +15613,7 @@ Du denkst an Lotte, an Wim und Hanne im Käfig, an Ebba, Lorenz und Fritzi im Ka
 &lt;&lt;if $held.gesinnung lte -20&gt;&gt;[[„Gut. Bring mich zu dem Jungen.“|Morrows Angebot angenommen]]
 &lt;&lt;/if&gt;&gt;[[„Niemals. Kein Kind mehr.“|Morrow geht]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="888" name="Der Thron fällt" tags="bgm-kampf kapitel-11" position="13550,650" size="100,100">&lt;&lt;set $thronGestuerzt to true&gt;&gt;\
-Morrow öffnet den Mund, und du lässt ihn nicht reden. Du hast genug geredet bekommen, von Gildenmännern und Grauen und Pfandmeistern. Du gehst an ihm vorbei, die sieben Stufen hinauf, und trittst gegen den Thron.
+Morrow öffnet den Mund, und du lässt ihn nicht reden. Du hast dir genug Reden angehört, von Gildenmännern und Grauen und Pfandmeistern. Du gehst an ihm vorbei, die sieben Stufen hinauf, und trittst gegen den Thron.
 
 Er ist schwerer, als er aussieht, aber du trittst noch einmal, und noch einmal, und dann kippt er nach hinten und schlägt auf den Marmor, dass der ganze Saal dröhnt.
 
@@ -15832,7 +15832,7 @@ Du stehst auf einem Balkon. Unten jubeln Menschen. Jemand legt dir einen Mantel 
 Hinter dir, im Saal, steht eine Frau und weint, und niemand achtet auf sie. Sie hat ihren Sohn gesucht.
 &lt;&lt;/splitter&gt;&gt;
 &lt;&lt;if $held.gesinnung gte 20&gt;&gt;\
-Du suchst in der Menge nach dem Mann, der weint. Du findest ihn nicht. Es weinen viele.
+Du suchst in den Gesichtern unter dir nach der Frau, die geweint hat. Du findest sie nicht. Es sind zu viele Mütter darunter.
 &lt;&lt;elseif $held.gesinnung lte -20&gt;&gt;\
 Es fühlt sich gut an. Das ist das Schlimmste daran: wie gut es sich anfühlt.
 &lt;&lt;else&gt;&gt;\
@@ -15990,7 +15990,7 @@ Der Seneschall tritt zurück und nimmt dieselbe Hut noch einmal ein. Er hat Gedu
 [[Noch einmal|Der Eiserne Seneschall]]
 [[Erst ins Fechtbuch sehen|Das Fechtbuch des Königs]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="908" name="In der Halle der Eide gefallen" tags="bgm-titel kapitel-11" position="13475,2750" size="100,100">Das letzte, was du siehst, ist das grüne Licht hinter dem Visier. Es sieht beinahe traurig aus.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="908" name="In der Halle der Eide gefallen" tags="bgm-titel kapitel-11" position="13475,2750" size="100,100">Zuletzt siehst du das grüne Licht hinter dem Visier. Es sieht beinahe traurig aus.
 
 „Seine Hoheit hat nicht geübt“, sagt die Rüstung.
 
@@ -16292,7 +16292,7 @@ Er lächelt dich an, freundlich und müde. „Seht doch, er schläft nur. Kommt 
 &lt;&lt;if $glocke gte 13 or $naivGeglaubt&gt;&gt;&lt;&lt;set _art to &quot;gegnerzuerst&quot;&gt;&gt;&lt;&lt;elseif $saalWeg is &quot;gang&quot; or $glocke lte 10 or $mutigSprung&gt;&gt;&lt;&lt;set _art to &quot;ueberraschung&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
 &lt;&lt;if $naivGeglaubt&gt;&gt;\
-Du gehst auf ihn zu. Er lächelt. Und als du nah genug bist, schlägt ihm die Hand aus dem Ärmel, und darin ist kein Lappen, sondern grünes Feuer.
+Du gehst auf ihn zu. Er lächelt. Und als du nah genug bist, schnellt seine Hand aus dem Ärmel, und darin ist kein Lappen, sondern grünes Feuer.
 
 „Verzeiht, Majestät“, sagt er. „Ihr wart immer so leicht zu überzeugen. In jedem Leben.“
 &lt;&lt;elseif $saalWeg is &quot;gang&quot;&gt;&gt;\
@@ -16551,7 +16551,7 @@ Der Palast hinter dem Glas ist größer als der echte. Die Gänge hören nicht a
 
 Aus einem Seitengang dringt ein Geräusch, das hier nicht hingehört: jemand, der Steine zählt. Laut.
 
-Und an einer anderen Stelle hängen sechs Spiegel in einer Reihe, und in jedem steht ein Kind.
+Und an einer anderen Stelle hängen sechs Spiegel in einer Reihe, und in fast jedem steht ein Kind.
 
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $k12Klasse is &quot;Krieger&quot;&gt;&gt;\
@@ -16604,7 +16604,7 @@ Grabbel beißt auf jede Münze, einzeln, und nickt zufrieden.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="943" name="Die sechs Kinder im Glas" tags="bgm-stille kapitel-12" position="14575,650" size="100,100">&lt;&lt;set $kinderK12 to true&gt;&gt;\
-Sechs Spiegel in schweren Rahmen, so wie in der Galerie der jungen Könige. Aber in diesen Spiegeln stehen keine Könige. In jedem steht ein Kind, in einem weißen Hemd, und sieht dich an.
+Sechs Spiegel in schweren Rahmen, so wie in der Galerie der jungen Könige. Aber in diesen Spiegeln stehen keine Könige. In fünf von ihnen steht ein Kind in einem weißen Hemd und sieht dich an.
 
 Ein Mädchen mit Zahnlücke. Ein dicker kleiner Junge mit einer Schleuder im Gürtel. Zwillinge, die sich an der Hand halten, als wären sie eins. Ein Junge mit einem Hund auf dem Arm, der Hund auch im Hemd. Ein großer, ernster Junge, fast schon ein Mann.
 
@@ -16642,7 +16642,7 @@ Aber Mira nickt. Und Tobis Hund leckt das Glas ab, genau dort, wo deine Hand ist
 „Er wartet im Herzen“, sagt Konrad. „Er ist nicht böse. Er will nur, was ihm gehört. Wenn Ihr ihm das gebt …“ Er bricht ab. „Wir sind nur Erinnerungen. Wir wissen nicht, was dann passiert.“
 &lt;&lt;gesinnung 3&gt;&gt;\
 &lt;&lt;heilen 100&gt;&gt;\
-&lt;div class=&quot;spielleiter&quot;&gt;Du bist vollständig geheilt. Und du hast fünf Namen gehört, die dir nicht gehören.&lt;/div&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Du bist vollständig geheilt. Und du hast Namen gehört, die dir nicht gehören.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="945" name="Die Kinder im Glas wenden sich ab" tags="bgm-stille kapitel-12" position="14650,800" size="100,100">Die Kinder sehen dich an. Dann drehen sie sich um, eines nach dem anderen, und gehen tiefer in ihre Spiegel hinein, bis sie nur noch kleine weiße Flecken sind.
@@ -17007,7 +17007,7 @@ Du denkst nach. Du weißt es nicht mehr. Und es macht dir keine Angst.
 
 In tausend Spiegeln steht jetzt nur noch ein Junge, und er hat sein eigenes Gesicht.
 
-Draußen, in der stehenden Stadt, fällt der erste Schnee seit hundert Jahren auf den Boden. Die Fackeln knistern. Auf dem Platz blinzeln tausend Menschen, sehen sich an und wissen nicht, warum sie hier stehen, und gehen nach Hause. Auf dem Balkon liest ein alter Mann das letzte Wort von seiner Rolle und rollt sie zusammen. Und an der Tür eines weißen Saals hält ein alter Kartograf einen rothaarigen Jungen an der Hand und spürt, wie die Zeit zurückkommt.
+Draußen, in der stehenden Stadt, fällt der erste Schnee seit hundert Jahren auf den Boden. Die Fackeln knistern. Auf dem Platz blinzeln tausend Menschen, sehen sich an und wissen nicht, warum sie hier stehen, und gehen nach Hause. Auf dem Balkon liest ein alter Mann das letzte Wort von seiner Rolle und rollt sie zusammen. &lt;&lt;if $ibboDabei&gt;&gt;Und an der Tür eines weißen Saals hält ein alter Kartograf einen rothaarigen Jungen an der Hand und spürt, wie die Zeit zurückkommt.&lt;&lt;else&gt;&gt;Und an der Tür eines weißen Saals reibt sich ein rothaariger Junge die Augen und spürt, wie die Zeit zurückkommt.&lt;&lt;/if&gt;&gt;
 
 //Du erwachst im Wald. Diesmal weißt du, wer du bist.//
 
@@ -17033,7 +17033,7 @@ Draußen, in der stehenden Stadt, fällt der erste Schnee seit hundert Jahren au
 
 &#39;&#39;Grabbel&#39;&#39; hat einen Laden. Ein richtiges Haus mit einem Schild: &#39;&#39;Grabbels Steine. Seit immer.&#39;&#39; Er verkauft jeden Stein, den er hat. Nur Gundula nicht.
 
-Und &#39;&#39;Fenn&#39;&#39; ging nach Haselbruch. Das Haus mit dem Strohdach stand nicht mehr, und auf dem kleinen Friedhof hinter dem Bach fand er einen Stein, auf dem eine Mutter um ihren Sohn trauerte. Der Name auf dem Stein war verwittert.
+Und &#39;&#39;Fenn&#39;&#39; ging nach Haselbruch. Das Haus mit dem Strohdach stand nicht mehr, und auf dem kleinen Friedhof hinter dem Bach fand er den Stein seiner Mutter. Ihr Name war verwittert.
 
 Fenn kratzte ihn neu hinein, mit einem Messer, Buchstabe für Buchstabe. Und darunter seinen eigenen.
 
@@ -17053,9 +17053,9 @@ Du ziehst. Er kommt zu dir, in dich hinein, wie Wasser in einen Krug, und mit ih
 
 In tausend Spiegeln steht jetzt nur noch einer. Er hat dein Gesicht, und es ist wirklich deins.
 
-Draußen erwacht die stehende Stadt. Als du die Palasttreppe hinuntersteigst, fällt das Volk auf die Knie, und die Kinder am Fuß der Treppe weichen vor dir zurück. An der Tür des weißen Saals steht ein alter Kartograf. Er sieht dich an, lange. Dann klappt er sein Buch zu.
+Draußen erwacht die stehende Stadt. Als du die Palasttreppe hinuntersteigst, fällt das Volk auf die Knie, und die Kinder am Fuß der Treppe weichen vor dir zurück. &lt;&lt;if $ibboDabei&gt;&gt;An der Tür des weißen Saals steht ein alter Kartograf. Er sieht dich an, lange. Dann klappt er sein Buch zu.
 
-„So seid Ihr also“, sagt er. „Ich zeichne Euch nicht.“
+„So seid Ihr also“, sagt er. „Ich zeichne Euch nicht.“&lt;&lt;else&gt;&gt;An der Tür des weißen Saals steht ein rothaariger Junge. Er sieht dich an, lange. Dann senkt er den Blick, wie alle anderen.&lt;&lt;/if&gt;&gt;
 
 Du bist der König. Diesmal für immer. Und in keinem Spiegel der Welt wird je wieder ein anderer stehen als du.
 

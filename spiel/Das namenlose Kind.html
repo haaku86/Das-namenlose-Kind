@@ -396,7 +396,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 .schloss-reihe { display: flex; gap: 0.6em; justify-content: center; flex-wrap: wrap; margin: 0.6em 0; }
 .knopf.scheibe { min-width: 6.5em; padding: 0.7em 0.6em; font-weight: bold; letter-spacing: 0.04em; background: #5a544c; color: #f0e6cf;
 	border: 3px solid #2e2a25; border-radius: 50%/30%; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.35); }
-.laden .karte > div { flex: 1; }
+.laden .karte > div { flex: 1; min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 380px) { .laden .karte { gap: 0.5em; padding: 0.7em 0.6em; } .laden .preis { min-width: 5.2em; } }
 .laden .preis { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0.3em; min-width: 6.5em; }
 .laden .preis b { white-space: nowrap; }
 .laden .geld { text-align: right; margin: 0.4em 0; }
@@ -4854,7 +4855,7 @@ input[type="text"].raetsel-feld { min-width: 0; }
 		} else if (!v.held) $(box).append('<p class="ibbokarte-kopf"><i>Noch ist das Pergament leer.</i></p>');
 		Dialog.open();
 	};
-})();</script><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;

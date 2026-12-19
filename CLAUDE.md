@@ -63,3 +63,18 @@ Der Nutzer will das nicht bei jedem Kapitel neu sagen müssen. Jedes Kapitel mus
 - **Bilder:** Jede neue Szene (`<<kapitel>>`, `<<szene>>`, `<<bild>>`, `<<stadtbild>>`), jedes neue Porträt und jeden neuen Gegner in `spiel/BILDER.md` mit Dateinamen und fertigem Midjourney-Prompt eintragen (Stilblock und Figurenbögen dort beachten). Der Nutzer erzeugt alle Bilder erst, wenn das Spiel fertig ist; bis dahin bleiben die SVG-Grafiken.
 - **Vorher lesen:** `spiel/STORY.md`, `spiel/NPCs.md`, `spiel/ORTE.md`.
 - **Nachher:** im Browser durchspielen (Hauptweg und Nebenwege), Bot-Läufe über alle Kreise, `STORY.md` und `README.md` ergänzen.
+
+## Arbeitsplan bis zur Veröffentlichung (vom Nutzer beschlossen, Dez. 2026)
+
+Ziel: „Zahl, was du willst“ auf itch.io, bei Erfolg Steam. Das Spiel soll aus einem Guss sein, rund laufen und die Geschichte voll erlebbar machen. Der Reihe nach abarbeiten und hier abhaken:
+
+1. [ ] **Lektorat am Stück:** alle Kapitel in Reihenfolge lesen; Ton, Wiederholungen, Figurenstimmen, Widersprüche (Namen, Wissen, Tote). Der Nutzer will dafür keine Liste vorab, Claude ändert direkt (er prüft am Ende). Inhalt und Handlung bleiben, nur glätten.
+2. [ ] **Offene Fäden abhaken:** jeden Punkt unter „Offene Fäden“ in `spiel/STORY.md` prüfen, ob er später aufgegriffen wird; sonst einbauen.
+3. [ ] **Finale (Kap. 12) und Kap. 10 ausbauen:** beide deutlich dünner als die übrigen Kapitel. Mehr Raum für Ibbo, Fenn und die Folgen früherer Entscheidungen.
+4. [ ] **Chronik im Menü:** füllt sich selbst (was bisher geschah, offene Aufgaben, getroffene Figuren).
+5. [ ] **Ibbos Karte:** im Code gezeichnete Karte, Orte erscheinen beim Reisen.
+6. [ ] **Kreis 2 und 3 ohne Leerlauf:** bekannte Szenen gekürzt durchlaufen, Zeit für das Neue.
+7. [ ] **Musik fürs Finale:** eigenes Thema für den Spiegelpalast und das Ende.
+8. [ ] **Handy und kleine Bildschirme** testen und anpassen.
+9. [ ] **Abdeckungslauf:** Bots über alle Kreise, Bericht über nie besuchte Passagen und Variablen, die gesetzt, aber nie abgefragt werden.
+10. [ ] **Fragebogen für Testspieler** schreiben.

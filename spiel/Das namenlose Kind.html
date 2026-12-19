@@ -4399,7 +4399,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const G = setup.regeln && setup.regeln.GEGENSTAENDE;
 		if (G && a.waffe && a.koerper && (G[a.waffe] || {}).schaden >= 7 && (G[a.koerper] || {}).ruestung >= 6) freischalten('beste-ausruestung');
 	});
-})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -14153,7 +14153,7 @@ Das Zimmer ist klein, mit einem großen Fenster, und die stehende Stadt füllt e
 
 Du siehst. Und im Fenster spiegeln sich zwei Männer, die hinter dir aus dem Schrank steigen. Breit, mit Knüppeln, und auf ihren Handrücken ist ein kleiner Anker tätowiert. Krals Leute.
 
-„Es tut mir leid, Süßer“, sagt Rubina und klingt kein bisschen so. „Neue Leute haben immer so volle Taschen.“ Sie setzt sich aufs Bett und schlägt die Beine übereinander. „Dreißig Taler, und die Herren gehen wieder. Sonst gehen sie mit Euch spazieren. In den Kanal.“
+„Es tut mir leid, &lt;&lt;= $held.geschlecht is &quot;Abenteurerin&quot; ? &quot;Süße&quot; : &quot;Süßer&quot;&gt;&gt;“, sagt Rubina und klingt kein bisschen so. „Neue Leute haben immer so volle Taschen.“ Sie setzt sich aufs Bett und schlägt die Beine übereinander. „Dreißig Taler, und die Herren gehen wieder. Sonst gehen sie mit Euch spazieren. In den Kanal.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if $held.taler gte 30&gt;&gt;[[Zahlen (30 Taler)|Lösegeld für Rubina]]
@@ -14491,7 +14491,7 @@ Die Scheiben springen zurück auf die Zwölf.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Das Gegenwerk des Uhrturms]]
 [[Zurück in die Unterstadt|Die Unterstadt von Vantheim]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="823" name="Zu Stein geworden" tags="bgm-titel kapitel-9" position="11200,1700" size="100,100">Die Zeit schlägt noch einmal zurück, und diesmal hört sie nicht auf. Du siehst deine Hände grau werden. Dann siehst du nichts mehr. Irgendwann wird ein Kind vorbeikommen und sich wundern über den Mann aus Stein im Uhrturm.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="823" name="Zu Stein geworden" tags="bgm-titel kapitel-9" position="11200,1700" size="100,100">Die Zeit schlägt noch einmal zurück, und diesmal hört sie nicht auf. Du siehst deine Hände grau werden. Dann siehst du nichts mehr. Irgendwann wird ein Kind vorbeikommen und sich wundern über die Gestalt aus Stein im Uhrturm.
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="824" name="Das Gegenwerk läuft an" tags="bgm-nacht kapitel-9" position="10900,1400" size="100,100">&lt;&lt;portrait &quot;aschenleser&quot;&gt;&gt;\
 Die vierte Scheibe rastet ein, und tief im Kasten beginnt etwas zu ticken. Einmal. Zweimal. Über dir, im stehenden Teil des Turms, fällt der Hammer, den hundert Jahre nichts bewegt hat, und die Glocke schlägt.
@@ -14785,7 +14785,7 @@ Rudger schneidet die Fesseln durch und nimmt das Kleine auf den Arm, so vorsicht
 Du schneidest die Fesseln durch. Ebba nimmt die Kleine an die Hand und Lorenz die andere, und du schickst sie mit einer Laterne durch das Wassertor hinaus, zu Wanda in die ersoffene Ratte. Wanda wird schimpfen. Und dann wird sie ihnen Suppe machen.
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;if $k8Verrat is &quot;mit&quot;&gt;&gt;\
-Sigwin liegt auf dem Kai, und seine Kutte ist leer. Lina klettert aus dem Boot und bleibt vor dir stehen. „Ihr seid doch zurückgekommen“, sagt sie. Dann umarmt sie dich, ganz kurz, und läuft den anderen nach.
+Sigwin liegt auf dem Kai, nur noch ein leerer grauer Mantel. Lina klettert aus dem Boot und bleibt vor dir stehen. „Ihr seid doch zurückgekommen“, sagt sie. Dann umarmt sie dich, ganz kurz, und läuft den anderen nach.
 &lt;&lt;gesinnung 5&gt;&gt;\
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;gesinnung 3&gt;&gt;\
@@ -14974,7 +14974,7 @@ Drinnen ist es wie in einem Traum, den ein Kartograf hat. Karten an allen Wände
 
 Ibbo lässt deinen Ärmel nicht los, aber er beugt sich über das Pult des Meisters. Auf der Karte darunter, unten in der Ecke, stehen zwei Namen. &lt;i&gt;Gezeichnet von Meister Oswald Fink.&lt;/i&gt; Und darunter, in kleiner, krakeliger Kinderschrift: &lt;i&gt;und Ibbo, Lehrling.&lt;/i&gt;
 
-„Ibbo“, sagt Ibbo. Sein Großvater hieß wie er. Natürlich. „Er hat immer gesagt, er war an dem Tag nicht hier. Der Meister hat ihn in die Unterstadt geschickt, Tinte holen. Und als er zurückkam …“ Er sieht zu dem leeren Hocker. „Er hat hundert Jahre gebraucht, um mir davon zu erzählen. Ich dachte, er spinnt.“
+„Ibbo“, sagt Ibbo. Sein Großvater hieß wie er. Natürlich. „Er hat immer gesagt, er war an dem Tag nicht hier. Der Meister hat ihn in die Unterstadt geschickt, Tinte holen. Und als er zurückkam …“ Er sieht zu dem leeren Hocker. „Er hat ein ganzes Leben gebraucht, um mir davon zu erzählen. Ich dachte, er spinnt.“
 
 Er setzt sich auf den Hocker. Er zieht dich dabei fast um. Dann schlägt er sein Buch auf, und mit der freien Hand beginnt er zu zeichnen. Den Palast. Die Gänge. Die Treppen, die er auf der Karte des Meisters sieht, und noch etwas: einen schmalen Gang, auf keiner anderen Karte, der hinter dem Thronsaal entlangführt.
 
@@ -15265,7 +15265,7 @@ Ibbo hat eine Scherbe aufgehoben und sieht hinein. Darin ist nur er selbst, ein 
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="871" name="Die Dienerstube" tags="bgm-stille kapitel-10" position="12150,800" size="100,100">&lt;&lt;if not $dienerstubeBeschrieben&gt;&gt;\
 &lt;&lt;set $dienerstubeBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 114&gt;&gt;\
-Der Dienstboteneingang ist eine niedrige Tür in einer Gasse hinter dem Palast, zwischen Mülltonnen und einem Stapel Brennholz. Die Tür ist nicht verschlossen. Dahinter liegt die Dienerstube.
+Der Dienstboteneingang ist eine niedrige Tür in einer Gasse hinter dem Palast, zwischen Abfallkübeln und einem Stapel Brennholz. Die Tür ist nicht verschlossen. Dahinter liegt die Dienerstube.
 
 Es ist ein langer, warmer Raum mit einem großen Tisch. Am Tisch sitzen Diener in blauen Livreen beim Nachtmahl, erstarrt, die Löffel auf halbem Weg zum Mund. Am Kopfende steht ein alter Oberdiener mit einem Gesicht wie eine Zitrone und zeigt mit dem Finger auf einen Jungen, der ganz offensichtlich etwas falsch gemacht hat.
 
@@ -15299,7 +15299,7 @@ In der Hand des Jungen, auf den der Oberdiener zeigt, steckt ein Zettel. Du zieh
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="872" name="Der falsche Schlüssel" tags="bgm-stille kapitel-10" position="12225,2600" size="100,100">&lt;&lt;set $schluesselFehler += 1&gt;&gt;\
 &lt;&lt;if $schluesselWahl is &quot;messing2&quot;&gt;&gt;\
-Der Schlüssel passt. Die Tür schwingt auf, und dahinter ist … die Kleiderkammer des Königs. Mäntel, Umhänge, Hemden aus Seide, hundert Paar Stiefel, alle in derselben Größe. In derselben, kleinen Größe. Kinderstiefel, Jungenstiefel, Männerstiefel, ordentlich nebeneinander, nach Alter sortiert.
+Der Schlüssel passt. Die Tür schwingt auf, und dahinter ist … die Kleiderkammer des Königs. Mäntel, Umhänge, Hemden aus Seide, hundert Paar Stiefel in allen Größen. Kinderstiefel, Jungenstiefel, Männerstiefel, ordentlich nebeneinander, nach Alter sortiert. Die meisten sind klein.
 
 Du machst die Tür sehr schnell wieder zu.
 &lt;div class=&quot;auswahl&quot;&gt;

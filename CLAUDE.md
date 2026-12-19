@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Hinweise für Claude
 
 Projekt: „Das namenlose Kind“, ein Spielbuch in Twine 2 / SugarCube 2.37. Mit dem Nutzer auf Deutsch sprechen.
@@ -19,6 +23,22 @@ werkzeuge/einpacken.sh   # Twee -> HTML, ordnet die Story-Karte als Ablaufplan a
 - IFID und Story-Format im StoryData-Block nie ändern, sonst erkennt Twine die Story beim Import nicht als dieselbe.
 - Beim Einpacken ordnet `anordnen.py` die Story-Karte nach Kapiteln: ein Block pro Kapitel nebeneinander (Start, Kapitel 1, 2, …), darin der Ablauf von oben nach unten. Jede Passage bekommt das Tag `start`, `kapitel-N` oder `technik` (farbig in Twine, Farben im StoryData-Block). Ein Kapitel beginnt mit der Passage „Kapitel N“. **Der Nutzer will genau diese Ansicht dauerhaft behalten:** Aufbau, Abstände und Farben von `anordnen.py` nicht ändern, ohne vorher zu fragen. Neue Kapitel fügen sich als weiterer Block rechts an. Die Startgebiete späterer Durchgänge beginnen mit der Passage „Kreis N“ und stehen als eigene Blöcke (Tag `kreis-N`) rechts neben den Kapiteln. Hat der Nutzer seine Karte selbst angeordnet, vorher fragen.
 - Nach Änderungen im Browser testen (Playwright): Titel → Charaktererstellung → Kampf, auf Konsolenfehler achten.
+- Vor jedem Commit prüfen, dass IFID `4C6B017A-699A-4F88-87B0-20A948A39307` und `"format-version": "2.37.3"` unverändert im StoryData-Block stehen (`grep -n 'ifid\|format-version' .werkzeuge/story.twee`).
+- Es gibt keinen Build und keine Testsuite im Repo. Getestet wird die fertige HTML per Playwright über `file://…/spiel/Das%20namenlose%20Kind.html`. Eine einzelne Passage lässt sich in der Browserkonsole mit `Engine.play("Passagenname")` aufrufen, Zustand über `State.variables`. Test- und Bot-Skripte gehören in den Scratchpad, nicht ins Repo.
+- `.werkzeuge/` (Tweego, SugarCube, `story.twee`) ist nicht in git. Nach einem Pull immer neu auspacken, nie eine alte `story.twee` einpacken.
+
+## Aufbau des Codes
+
+Alles steckt in `.werkzeuge/story.twee` (rund 960 Passagen). Die Passage `Story JavaScript` ist in Abschnitte mit `/* ====` -Kopfzeilen geteilt, in dieser Reihenfolge:
+
+1. **Grafik** (`setup.grafik`): alle SVGs, Szenen, Porträts, Gegner, Icons.
+2. **Audio** (`setup.audio`): Musik und Effekte per Web Audio.
+3. **Der Kreis** (`setup.kreis`): Fortschritt über die Durchgänge (Kreis 1 Krieger, 2 Magier, 3 Dieb, dann frei). Liegt in den SugarCube-Metadaten (Schlüssel `kreis`), überdauert also Spielstände.
+4. **Regeln** (`setup.regeln`): Werte, Gegenstände, Gegnervorlagen, Kampf-Klasse, Proben. Gegner ab Kapitel 5 werden über `KAPITEL_STUFE` fest pro Kapitel stärker (aus dem Tag `kapitel-N` der aktuellen Passage), dazu die Kreisstufe `STUFEN`. Formeln und Tabellen: `spiel/REGELN.md`.
+5. **Makros** (`<<kampf>>`, `<<probe>>`, `<<raetsel>>`, `<<schloss>>`, `<<laden>>`, `<<splitter>>`, `<<kreisende>>` …): Bedeutung und Argumente in `spiel/README.md`.
+6. **Erfolge** (`setup.erfolg`, `<<erfolg "id">>`): Die Liste liest das Spiel aus der Passage `Erfolgsliste` (`ID | Name | Beschreibung | geheim`). Gespeichert in den Metadaten (Schlüssel `erfolge`), bleibt auch nach „Alle Kreise vergessen“. `window.steamErfolg(id)` ist der Haken für eine spätere Steam-Fassung.
+
+Technische Passagen (`StoryInit`, `StoryCaption`, `StoryMenu`, `Erfolgsliste`, `StoryAuthor`) tragen das Tag `technik`. Der Held liegt in `$held`.
 
 ## Inhalt
 

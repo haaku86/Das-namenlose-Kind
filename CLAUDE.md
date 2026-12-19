@@ -39,8 +39,9 @@ Alles steckt in `.werkzeuge/story.twee` (rund 960 Passagen). Die Passage `Story 
 6. **Erfolge** (`setup.erfolg`, `<<erfolg "id">>`): Die Liste liest das Spiel aus der Passage `Erfolgsliste` (`ID | Name | Beschreibung | geheim`). Gespeichert in den Metadaten (Schlüssel `erfolge`), bleibt auch nach „Alle Kreise vergessen“. `window.steamErfolg(id)` ist der Haken für eine spätere Steam-Fassung.
 
 7. **Chronik** (`setup.chronik`, `setup.zeigeChronik()`, Menüpunkt „Chronik“): liest die Passage `Chronikliste` (`Bereich | Bedingung | Text`, Bereiche `kapitel`, `geschehen`, `aufgabe`, `figur`). Bedingungen sind TwineScript mit `_kap`, `_kreis`, `_frei`.
+8. **Ibbos Karte** (`setup.karte`, `setup.zeigeKarte()`, Menüpunkt „Karte“): SVG-Gelände im Code, Orte aus der Passage `Kartenorte` (`Art | Name | x | y | Bedingung | Notiz`); Nebel lichtet sich um besuchte Orte.
 
-Technische Passagen (`StoryInit`, `StoryCaption`, `StoryMenu`, `Erfolgsliste`, `Chronikliste`, `StoryAuthor`) tragen das Tag `technik`. Der Held liegt in `$held`.
+Technische Passagen (`StoryInit`, `StoryCaption`, `StoryMenu`, `Erfolgsliste`, `Chronikliste`, `Kartenorte`, `StoryAuthor`) tragen das Tag `technik`. Der Held liegt in `$held`.
 
 ## Inhalt
 
@@ -61,7 +62,7 @@ Der Nutzer will das nicht bei jedem Kapitel neu sagen müssen. Jedes Kapitel mus
 - **Geschichte:** Spannung, Wendungen, Humor als Atempause, Hinweise auf den Twist (`spiel/STORY.md`), mindestens ein Erinnerungssplitter.
 - **Wirkung:** Klasse, Kreis, Eigenschaften und Gesinnung verändern Szenen (siehe STORY.md, Abschnitte 6 und 7). Ibbo reagiert, wenn er dabei ist.
 - **Spinni Immerfroh** (Nebenquest über alle Kreise, Plan vom Nutzer abgesegnet): prüfen, ob sie im Kapitel auftritt (Tabelle in `spiel/STORY.md`, Abschnitt 16). Begegnungen immer schön und seltsam zugleich, Twist nie vorher verraten.
-- **Chronik:** Für das neue Kapitel Zeilen in der Passage „Chronikliste“ ergänzen (Überschrift, wichtige Ereignisse, offene Aufgaben, neue Figuren).
+- **Chronik und Karte:** Für das neue Kapitel Zeilen in den Passagen „Chronikliste“ (Überschrift, wichtige Ereignisse, offene Aufgaben, neue Figuren) und „Kartenorte“ (neue Orte) ergänzen.
 - **Erfolge:** Passende Momente des neuen Kapitels mit `<<erfolg "id">>` auslösen, die Erfolge in der Passage „Erfolgsliste“ ergänzen und in `spiel/ERFOLGE.md` eintragen. Namen und Beschreibungen, die der Nutzer vergeben hat, nie ändern.
 - **Bilder:** Jede neue Szene (`<<kapitel>>`, `<<szene>>`, `<<bild>>`, `<<stadtbild>>`), jedes neue Porträt und jeden neuen Gegner in `spiel/BILDER.md` mit Dateinamen und fertigem Midjourney-Prompt eintragen (Stilblock und Figurenbögen dort beachten). Der Nutzer erzeugt alle Bilder erst, wenn das Spiel fertig ist; bis dahin bleiben die SVG-Grafiken.
 - **Vorher lesen:** `spiel/STORY.md`, `spiel/NPCs.md`, `spiel/ORTE.md`.
@@ -75,7 +76,7 @@ Ziel: „Zahl, was du willst“ auf itch.io, bei Erfolg Steam. Das Spiel soll au
 2. [x] **Offene Fäden abhaken:** jeden Punkt unter „Offene Fäden“ in `spiel/STORY.md` prüfen, ob er später aufgegriffen wird; sonst einbauen.
 3. [x] **Finale (Kap. 12) und Kap. 10 ausbauen:** beide deutlich dünner als die übrigen Kapitel. Mehr Raum für Ibbo, Fenn und die Folgen früherer Entscheidungen.
 4. [x] **Chronik im Menü:** füllt sich selbst (was bisher geschah, offene Aufgaben, getroffene Figuren).
-5. [ ] **Ibbos Karte:** im Code gezeichnete Karte, Orte erscheinen beim Reisen.
+5. [x] **Ibbos Karte:** im Code gezeichnete Karte, Orte erscheinen beim Reisen.
 6. [ ] **Kreis 2 und 3 ohne Leerlauf:** bekannte Szenen gekürzt durchlaufen, Zeit für das Neue.
 7. [ ] **Musik fürs Finale:** eigenes Thema für den Spiegelpalast und das Ende.
 8. [ ] **Handy und kleine Bildschirme** testen und anpassen.

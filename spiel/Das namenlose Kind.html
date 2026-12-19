@@ -286,6 +286,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 .versteckt { display: none; }
 .wertetabelle { display: grid; gap: 0.3em; max-width: 26em; }
 .wertzeile { display: grid; grid-template-columns: 7em 2em 2em 2em 1fr; align-items: center; gap: 0.3em; }
+@media (max-width: 380px) { .wertzeile { grid-template-columns: 5.6em 2em 2em 2em minmax(0, 1fr); } .wertzeile .punkte { overflow: hidden; } }
 .wertzahl { text-align: center; font-weight: bold; font-size: 1.1em; }
 .punkte { color: var(--rot); letter-spacing: 0.1em; }
 .mini {
@@ -434,6 +435,17 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 .bekannt.zu + br, .bekannt.zu + br + br { display: none; }
 .bekannt-auf { margin-left: 0.3em; font-style: normal; font-size: 0.9em; cursor: pointer; white-space: nowrap; }
 .bekannt-auf::before { content: "▸ "; }
+/* SugarCube gibt Textfeldern min-width: 18em, das sprengt schmale Bildschirme. */
+input, textarea, select { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) { input[type="text"], input[type="number"], input, textarea, select { min-width: 0; } }
+input[type="text"].raetsel-feld { min-width: 0; }
+.spezial-info { margin-top: 0.5em; font-size: 0.85em; color: #c9bc9c; text-align: center; display: none; }
+.nur-touch { display: none; }
+@media (hover: none) {
+	.spezial-info { display: block; }
+	.nur-maus { display: none; }
+	.nur-touch { display: inline; }
+}
 .raetsel-feld { font: inherit; font-size: 1.1em; padding: 0.35em 0.6em; margin: 0.3em 0 0.6em; width: min(100%, 18em);
 	background: #f6efdc; color: #2b2118; border: 1px solid #8a6a3e; border-radius: 4px; }
 .countdown { margin: 1em 0; padding: 0.6em 1em; text-align: center; font-size: 1.15em; border-radius: 6px;
@@ -481,6 +493,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 #ui-dialog-body button { font-family: var(--schrift); }
 #ui-dialog-body.ibbokarte-dialog .ibbokarte-kopf { margin: 0 0 0.6em; line-height: 1.45; }
 #ui-dialog-body.ibbokarte-dialog .ibbokarte-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+#ui-dialog-body.ibbokarte-dialog .ibbokarte-zoomhinweis { display: none; margin: 0.4em 0 0; font-size: 0.85em; font-style: italic; text-align: center; opacity: 0.75; }
 #ui-dialog-body.ibbokarte-dialog .ibbokarte-puls { animation: ibbokarte-puls 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes ibbokarte-puls { 0%, 100% { opacity: 0.9; transform: scale(1); } 50% { opacity: 0.25; transform: scale(1.5); } }
 #ui-dialog-body.ibbokarte-dialog h3 { margin: 1em 0 0.3em; padding-bottom: 0.15em; border-bottom: 1px solid #5a3a28; color: var(--rot); }
@@ -508,9 +521,17 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 
 @media (max-width: 640px) {
 	body { font-size: 17px; }
-	#story { padding: 1em 0.5em 3em; }
-	.passage { padding: 1.4em 1.2em 1.8em; }
-	.kapitel { margin: -1.4em -1.2em 1.2em; }
+	/* SugarCube hält links Platz für die Leiste und rechts einen breiten Rand frei: auf dem Handy nur so viel wie der Knopf braucht. */
+	#story, #ui-bar.stowed ~ #story { margin-left: 2.2em; margin-right: 0; padding: 0.8em 0.35em 3em; }
+	html.ohne-leiste #story { margin-left: 0 !important; margin-right: 0 !important; }
+	.passage { padding: 1.3em 1em 1.7em; }
+	.kapitel { margin: -1.3em -1em 1.2em; }
+	.probe { padding-left: 0.9em; padding-right: 0.9em; }
+	#ui-dialog { max-width: calc(100vw - 0.6em); }
+	#ui-dialog-body.ibbokarte-dialog .ibbokarte-zoomhinweis { display: block; }
+	#ui-dialog-body.ibbokarte-dialog .ibbokarte-rahmen { overflow: auto; max-height: 70vh; cursor: zoom-in; }
+	#ui-dialog-body.ibbokarte-dialog .ibbokarte-rahmen.gross { cursor: zoom-out; }
+	#ui-dialog-body.ibbokarte-dialog .ibbokarte-rahmen.gross .ibbokarte-svg { width: 220%; max-width: none; }
 	.kapitel .szene { height: 160px; }
 	.kapitel-titel { padding: 2em 1.2em 0.7em; }
 	.kampf { margin: 1em -0.4em; padding: 0.8em; }
@@ -3142,7 +3163,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			this.ziel.appendChild(box);
 			this.anzeigen();
 			if (this.helferBereit.length) this.log('An deiner Seite: ' + this.helferBereit.map(id => '<b>' + HELFER[id].name + '</b>').join(' und ') + '. Wird es eng, springen sie dir bei.');
-			if (this.gegner.length > 1) this.log('Du kämpfst gegen mehrere Gegner. Klicke auf einen Gegner, um ihn anzugreifen. Alle, die noch stehen, schlagen zurück.');
+			if (this.gegner.length > 1) this.log('Du kämpfst gegen mehrere Gegner. Klicke oder tippe auf einen Gegner, um ihn anzugreifen. Alle, die noch stehen, schlagen zurück.');
 			if (this.opt.gegnerzuerst) {
 				this.log('<b>Deine Gegner haben den ersten Schlag!</b>', 'schlecht');
 				this.sperren();
@@ -3214,6 +3235,10 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			s.disabled = !bereit;
 			s.title = bereit ? spezText : `Bereit in ${this.abklingen} Runde(n). ${spezText}`;
 			a.appendChild(s);
+			/* Ohne Maus (Handy, Tablet) gibt es kein Hover: die Beschreibung steht dann sichtbar unter den Knöpfen. */
+			let info = this.box.querySelector('.spezial-info');
+			if (!info) { info = el('div', 'spezial-info', ''); a.after(info); }
+			info.innerHTML = `<b>${spezName}:</b> ${spezText}`;
 			if (hat('lebenstrank')) {
 				const t = knopf(`${setup.grafik.icon('trank')} Lebenstrank (${anzahl('lebenstrank')})`, '', () => this.zug('trank'));
 				t.title = GEGENSTAENDE.lebenstrank.text;
@@ -3865,7 +3890,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	   symbole: Liste der Symbole, loesung: Symbole in Reihenfolge (eine Scheibe pro Symbol). */
 	function schloss(ziel, symbole, loesung, richtig, falsch) {
 		const box = el('div', 'probe schloss');
-		box.appendChild(el('div', 'probe-titel', 'Dreh die Scheiben (anklicken) und zieh dann am Hebel.'));
+		box.appendChild(el('div', 'probe-titel', 'Dreh die Scheiben (antippen) und zieh dann am Hebel.'));
 		const reihe = el('div', 'schloss-reihe');
 		const stand = loesung.map(() => 0);
 		loesung.forEach((_, i) => {
@@ -4808,8 +4833,18 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		if (!ibbo) kopf += 'Mit Kohle auf ein Stück Rinde gekritzelt. Was du noch nicht gesehen hast, liegt im Nebel.';
 		else if (v.ibboDabei) kopf += 'Ibbo zeichnet jeden Ort ein, den ihr erreicht. Wo ihr noch nicht wart, lässt er das Pergament leer.';
 		else kopf += 'Ibbo hat dir gezeigt, wie man Karten zeichnet. Seit der Brücke zeichnest du selbst weiter.';
-		box.innerHTML = `<p class="ibbokarte-kopf">${kopf}</p>${v.held ? setup.karte.svg() : ''}`;
+		box.innerHTML = `<p class="ibbokarte-kopf">${kopf}</p>${v.held ? `<div class="ibbokarte-rahmen" title="Antippen zum Vergrößern">${setup.karte.svg()}</div><p class="ibbokarte-zoomhinweis">Tippe auf die Karte, um sie zu vergrößern.</p>` : ''}`;
 		Dialog.append ? Dialog.append(box) : Dialog.body().appendChild(box);
+		/* Auf kleinen Bildschirmen: Antippen vergrößert die Karte (dann seitlich scrollbar). */
+		$(box).find('.ibbokarte-rahmen').on('click', function () {
+			const gross = this.classList.toggle('gross');
+			if (!gross) return;
+			/* Zum aktuellen Ort scrollen, sonst zur Mitte. */
+			const hier = this.querySelector('.ibbokarte-puls'), r = this.getBoundingClientRect();
+			const q = hier ? hier.getBoundingClientRect() : { left: r.left + this.scrollWidth / 2, top: r.top + this.scrollHeight / 2, width: 0, height: 0 };
+			this.scrollLeft += q.left + q.width / 2 - r.left - this.clientWidth / 2;
+			this.scrollTop += q.top + q.height / 2 - r.top - this.clientHeight / 2;
+		});
 		const orte = v.held ? setup.karte.orte().filter(o => o.art === 'ort' && o.notiz) : [];
 		if (orte.length) {
 			const n = document.createElement('div');
@@ -4819,7 +4854,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		} else if (!v.held) $(box).append('<p class="ibbokarte-kopf"><i>Noch ist das Pergament leer.</i></p>');
 		Dialog.open();
 	};
-})();</script><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -5347,7 +5382,7 @@ Als du dich gerade nach einer Sitzgelegenheit umschaust, hörst du ein tiefes Kn
 &lt;&lt;kampf &quot;wolf&quot; &quot;Der Wolf ist besiegt&quot; &quot;Ich habe gegen den Wolf verloren&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="24" name="Ich stürme auf das Knurren hinter mir zu" tags="bgm-kampf kapitel-1" position="1125,1100" size="100,100">Du drehst dich um und erblickst einen zähnefletschenden Wolf. Sein graues Fell ist aufgestellt, und er ist bereit zum Angriff. Du musst mit ihm kämpfen, ob du willst oder nicht.
 
 &lt;&lt;include &quot;Kampfhinweis&quot;&gt;&gt;
-&lt;&lt;kampf &quot;wolf&quot; &quot;Der Wolf ist besiegt&quot; &quot;Ich habe gegen den Wolf verloren&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="25" name="Kampfhinweis" tags="kapitel-1" position="825,1250" size="100,100">&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Hände wissen schon, was zu tun ist. Spezialfähigkeit: &lt;&lt;print setup.regeln.KLASSEN[$held.klasse].spezial.name&gt;&gt;&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt; (&lt;&lt;print setup.regeln.ELEMENTE[$held.element].zauber&gt;&gt;)&lt;&lt;/if&gt;&gt;.&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Dein erster Kampf! Ich würfle für dich, du entscheidest nur, &#39;&#39;was&#39;&#39; du tust. Mit dem roten Knopf greifst du an. Der goldene Knopf ist deine Spezialfähigkeit (&lt;&lt;print setup.regeln.KLASSEN[$held.klasse].spezial.name&gt;&gt;&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;: &lt;&lt;print setup.regeln.ELEMENTE[$held.element].zauber&gt;&gt;&lt;&lt;/if&gt;&gt;). Fahr mit der Maus darüber, um zu sehen, was sie kann. Du hast den ersten Schlag.&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="26" name="Ich habe gegen den Wolf verloren" tags="bgm-wald kapitel-1" position="975,1250" size="100,100">&lt;&lt;lpsetzen `Math.ceil(setup.regeln.lpMax($held) / 4)`&gt;&gt;\
+&lt;&lt;kampf &quot;wolf&quot; &quot;Der Wolf ist besiegt&quot; &quot;Ich habe gegen den Wolf verloren&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="25" name="Kampfhinweis" tags="kapitel-1" position="825,1250" size="100,100">&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Hände wissen schon, was zu tun ist. Spezialfähigkeit: &lt;&lt;print setup.regeln.KLASSEN[$held.klasse].spezial.name&gt;&gt;&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt; (&lt;&lt;print setup.regeln.ELEMENTE[$held.element].zauber&gt;&gt;)&lt;&lt;/if&gt;&gt;.&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Dein erster Kampf! Ich würfle für dich, du entscheidest nur, &#39;&#39;was&#39;&#39; du tust. Mit dem roten Knopf greifst du an. Der goldene Knopf ist deine Spezialfähigkeit (&lt;&lt;print setup.regeln.KLASSEN[$held.klasse].spezial.name&gt;&gt;&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;: &lt;&lt;print setup.regeln.ELEMENTE[$held.element].zauber&gt;&gt;&lt;&lt;/if&gt;&gt;). &lt;span class=&quot;nur-maus&quot;&gt;Fahr mit der Maus darüber, um zu sehen, was sie kann.&lt;/span&gt;&lt;span class=&quot;nur-touch&quot;&gt;Was sie kann, steht unter den Knöpfen.&lt;/span&gt; Du hast den ersten Schlag.&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="26" name="Ich habe gegen den Wolf verloren" tags="bgm-wald kapitel-1" position="975,1250" size="100,100">&lt;&lt;lpsetzen `Math.ceil(setup.regeln.lpMax($held) / 4)`&gt;&gt;\
 Der Wolf steht über dir. Sein heißer Atem streift dein Gesicht …
 
 &lt;div class=&quot;spielleiter&quot;&gt;… und hier drücke ich noch einmal ein Auge zu. Das war ein Übungskampf, damit du die Regeln kennenlernst. Die Schlacht hast du verloren, den Krieg noch lange nicht. Erkenntnis ist auch ein Sieg. Du rappelst dich mit &lt;&lt;print $held.lp&gt;&gt; Lebenspunkten wieder auf.&lt;/div&gt;

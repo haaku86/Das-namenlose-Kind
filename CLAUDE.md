@@ -82,4 +82,4 @@ Ziel: „Zahl, was du willst“ auf itch.io, bei Erfolg Steam. Das Spiel soll au
 7. [x] **Musik fürs Finale:** eigenes Thema für den Spiegelpalast und das Ende.
 8. [x] **Handy und kleine Bildschirme** testen und anpassen.
 9. [x] **Abdeckungslauf:** Bots über alle Kreise, Bericht über nie besuchte Passagen und Variablen, die gesetzt, aber nie abgefragt werden. Bericht: `spiel/ABDECKUNG.md`.
-10. [ ] **Fragebogen für Testspieler** schreiben.
+10. [x] **Fragebogen für Testspieler** schreiben. `spiel/FRAGEBOGEN.md`, dazu der Testmodus in den Einstellungen (Passagennamen anzeigen).

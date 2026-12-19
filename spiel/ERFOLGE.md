@@ -11,7 +11,7 @@ Regeln:
 - Freigeschaltete Erfolge bleiben über alle Kreise erhalten, auch wenn man „Alle Kreise vergessen“ wählt.
 - Die Übersicht öffnet sich auf dem Titelbildschirm und in der Leiste über „Erfolge“.
 
-Insgesamt: **64 Erfolge**.
+Insgesamt: **66 Erfolge**.
 
 ## Fortschritt
 
@@ -99,6 +99,8 @@ Insgesamt: **64 Erfolge**.
 | `morrow` | Schattenmagier | Besiege Morrow. |  | Kap. 11, „Morrow fällt“ |
 | `morrow-ohne-trank` | Ohne Netz | Besiege Morrow, ohne einen Trank zu trinken. |  | Kap. 11, „Morrow fällt“ |
 | `fenn` | Beim Namen genannt | Nenne den Namen beim ersten Versuch. | ja | Kap. 12, „Du kennst seinen Namen“ |
+| `mutter` | Abgewiesen | Finde in der stehenden Stadt die Frau vom Zettel. | ja | Kap. 10, „Die Frau mit dem geflickten Kopftuch“ |
+| `holzpferd` | Er kann ohne nicht schlafen | Gib dem Jungen im Spiegel das Holzpferd. | ja | Kap. 12, „Das Holzpferd“ |
 
 ## Spielmechanik
 

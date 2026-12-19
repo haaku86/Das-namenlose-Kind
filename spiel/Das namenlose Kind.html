@@ -2453,6 +2453,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			text: 'Hunderte kleine Eisenschuppen auf Leder, von einem Hafenkapitän, der seine Schulden bei Wanda nicht bezahlt hat. +6 Abwehr.' },
 		koenigskuchen: { name: 'Königskuchen', art: 'essen', stapel: true, icon: 'brot',
 			text: 'Ein Stück vom Kuchen der Königsnacht, hundert Jahre alt und frisch wie am ersten Tag. Eine Mahlzeit.' },
+		holzpferd: { genus: 'n', name: 'Das Holzpferd', art: 'andenken', icon: 'teddy',
+			text: 'Ein kleines Pferd aus Holz, braun bemalt, mit einem weißen Fleck auf der Stirn. Ein Ohr ist abgebrochen und wieder angeleimt. „Er kann ohne nicht schlafen.“' },
 		ibbozeichnung: { genus: 'f', name: 'Ibbos Zeichnung', art: 'andenken', icon: 'brief',
 			text: 'Eine Seite aus Ibbos Buch: der blasse Junge aus dem Käfig in der Bibliothek der Asche. Große Augen, schmale Schultern, ein zu großes Hemd. Ibbo hat ihn gesehen, als niemand sonst ihn sah.' },
 		ibbokarte: { genus: 'f', name: 'Ibbos Karte vom Palast', art: 'andenken', icon: 'brief',
@@ -4399,7 +4401,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const G = setup.regeln && setup.regeln.GEGENSTAENDE;
 		if (G && a.waffe && a.koerper && (G[a.waffe] || {}).schaden >= 7 && (G[a.koerper] || {}).ruestung >= 6) freischalten('beste-ausruestung');
 	});
-})();</script><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -4418,6 +4420,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 &lt;&lt;set $k9Klasse to &quot;&quot;, $unterstadtBeschrieben to false, $pfandhausBesucht to false, $pfandAngebot to false, $pfandBund to false, $ratteBesucht to false, $rattenschleuse to false, $rubina to &quot;&quot;, $matthesGetroffen to false, $reimK9 to false, $kanalkinderK9 to false, $spinniK9 to false, $k9Haupt to &quot;&quot;, $k9Ende to &quot;&quot;&gt;&gt;
 &lt;&lt;set $gardeBesucht to false, $gardeLied to false, $gardeVerloren to false, $gardetorFehler to 0, $uhrturmBesucht to false, $uhrturmIbbo to false, $quirinGelesen to false, $quirinProbe to false, $quirinTipp to false, $uhrFehler to 0&gt;&gt;
 &lt;&lt;set $schreiberBeschrieben to false, $schreiberFehler to 0, $schreiberWahl to &quot;&quot;, $broscheK9 to false, $gewoelbeBeschrieben to false, $tresorFehler to 0&gt;&gt;
+&lt;&lt;set $spurK10 to false, $mutterK10 to false, $mutterWahl to 0, $mutterFehler to 0, $brunnenK10 to false, $ibboAntwortK10 to &quot;&quot;, $echosK12 to false, $pferdGegeben to false&gt;&gt;
 &lt;&lt;set $kaemmererSchluessel to false, $k10Klasse to &quot;&quot;, $platzBeschrieben to false, $kinderGesehenK10 to false, $mengeGesehen to false, $summenK10 to false, $baeckerK10 to false, $brotGenommen to false, $kartenkammerK10 to false, $ibboKarte to false, $spinniK10 to false, $k10Haupt to &quot;&quot;&gt;&gt;
 &lt;&lt;set $torhausBeschrieben to false, $wachordnung to false, $wacheFehler to 0, $hofturmBeschrieben to false, $spiegelSchritt to 0, $spiegelWahl to &quot;&quot;, $spiegelFehler to 0, $dienerstubeBeschrieben to false, $schluesselWahl to &quot;&quot;, $schluesselFehler to 0&gt;&gt;
 &lt;&lt;set $palastBeschrieben to false, $schatzkammerBeschrieben to false, $kroneK10 to false, $schatzIbbo to false, $schatzGenommen to false, $galerieBeschrieben to false, $galerieGesehen to false&gt;&gt;
@@ -4505,6 +4508,8 @@ urteil | Das Urteil | Lies das alte Urteil. |
 morrow | Schattenmagier | Besiege Morrow. |
 morrow-ohne-trank | Ohne Netz | Besiege Morrow, ohne einen Trank zu trinken. |
 fenn | Beim Namen genannt | Nenne den Namen beim ersten Versuch. | geheim
+mutter | Abgewiesen | Finde in der stehenden Stadt die Frau vom Zettel. | geheim
+holzpferd | Er kann ohne nicht schlafen | Gib dem Jungen im Spiegel das Holzpferd. | geheim
 erste-niederlage | Aller Anfang | Verliere zum ersten Mal einen Kampf. |
 kritisch | Glänzend | Würfle bei einer Probe eine 20. |
 patzer | Hoppla | Würfle bei einer Probe eine 1. |
@@ -11221,7 +11226,7 @@ Du weißt, wo du suchen musst. Hinter dem Brunnenschacht, in der Wand, ist eine 
 Wohin? Es gibt keinen Ausgang. Nur den Brunnen und die Wände.
 &lt;&lt;if setup.regeln.hat(&quot;kompass&quot;)&gt;&gt;\
 
-In deiner Tasche ruckt etwas. Ninis Kompass. Du nimmst ihn heraus, und die Nadel zittert und zeigt nach Norden, stur und ohne Zweifel, genau auf die Wand hinter dem Brunnen. //Die Fische schwimmen nach Norden.//
+In deiner Tasche ruckt etwas. Der Kompass, den Nini dir geschenkt hat. Du nimmst ihn heraus, und die Nadel zittert und zeigt nach Norden, stur und ohne Zweifel, genau auf die Wand hinter dem Brunnen. //Die Fische schwimmen nach Norden.//
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Der Nadel folgen|Die Tür hinter dem Brunnen]]
 &lt;/div&gt;
@@ -14937,11 +14942,153 @@ Einer der Männer in der ersten Reihe hat Tränen auf den Wangen. Sie glitzern i
 [[In die Bäckergasse|Der Bäcker und das fliegende Brot]]
 &lt;&lt;if $ibboDabei and not $kartenkammerK10&gt;&gt;[[Ibbo zieht dich zu einem Haus mit einem Zirkel über der Tür|Die Kartenkammer des Königs]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if $held.kreis is 3 and not $held.freiesSpiel and not $spinniK10&gt;&gt;[[Aus dem Palastgarten weht ein Duft nach Äpfeln|Der Garten, in dem es blüht]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if not $spurK10&gt;&gt;[[Einer schmalen Spur im Schnee folgen|Die Spur im Schnee]]
+&lt;&lt;elseif not $mutterK10&gt;&gt;[[In der Menge nach der Frau vom Zettel suchen|Vier Frauen in der Menge]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if $ibboDabei and not $brunnenK10&gt;&gt;[[Mit Ibbo am Brunnen rasten|Am Brunnen mit Ibbo]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if $held.klasse is &quot;Krieger&quot; and not $k10Haupt&gt;&gt;[[Zum Torhaus des Palasts|Das Torhaus]]
 &lt;&lt;elseif $held.klasse is &quot;Magier&quot; and not $k10Haupt&gt;&gt;[[Zum Turm des Hofmagiers|Der Turm des Hofmagiers]]
 &lt;&lt;elseif $held.klasse is &quot;Dieb&quot; and not $k10Haupt&gt;&gt;[[Zum Dienstboteneingang des Palasts|Die Dienerstube]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if $k10Haupt&gt;&gt;[[In den Palast|Im Palast]]
-&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="850" name="Die Menge auf dem Platz" tags="bgm-stille kapitel-10" position="11850,650" size="100,100">&lt;&lt;set $mengeGesehen to true&gt;&gt;\
+&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="850" name="Die Spur im Schnee" tags="bgm-stille kapitel-10" position="11850,650" size="100,100">&lt;&lt;set $spurK10 to true&gt;&gt;\
+Zwischen den hängenden Flocken ist ein Gang. Du hast ihn nicht gemacht.
+
+Er ist schmal, so schmal, dass du dich seitwärts drehen musst, und er reicht dir nur bis zur Schulter. Jemand ist hier gegangen, nachdem alles stehen blieb. Jemand Kleines. Auf dem Pflaster darunter sind Abdrücke im dünnen Schnee, barfuß, und sie sind nicht erstarrt wie alles andere. An den Rändern schmelzen sie noch.
+
+Die Spur führt quer über den Platz, zwischen Beinen und Fackeln hindurch, bis zu einer Holztafel neben der Palasttreppe. Dort hört sie auf. Nicht so, als wäre jemand weitergegangen. So, als hätte jemand lange davorgestanden.
+
+Die Tafel ist voller Zettel. &#39;&#39;Bittschriften an Seine Majestät&#39;&#39; steht oben in goldenen Buchstaben. Ein Müller bittet um Aufschub für die Steuer. Eine Witwe bittet um das Pferd ihres Mannes. Ein Junge bittet darum, Ritter werden zu dürfen, und hat ein Schwert dazugemalt.
+
+Ganz unten hängt ein Zettel, der anders ist. Das Papier ist billig, die Schrift ungeübt, und jemand hat so fest aufgedrückt, dass die Feder an zwei Stellen durchs Papier gestochen hat.
+
+&lt;div class=&quot;brief&quot;&gt;&#39;&#39;An die Wachen des Königs. Ich suche meinen Sohn. Er ist neun Jahre alt und ungefähr so groß, blass und ein bisschen dünn, mit guten Augen. Er ist im Herbst aus seinem Bett verschwunden, in Haselbruch, und unterwegs hat man mir gesagt: Kinder, die verschwinden, findet man in Vantheim.&#39;&#39;
+
+&#39;&#39;Ich warte jeden Abend auf dem Platz, bis man mich vorlässt. Ihr erkennt mich: Ich trage das Kopftuch, wie es die Frauen in Haselbruch tragen, aber meins ist geflickt. Eine Fackel trage ich nicht, ich brauche beide Hände für das, was ich ihm mitgebracht habe. Und ich sehe nicht zum Balkon. Ich sehe zu den Fenstern, hinter denen die Kinder schlafen.&#39;&#39;&lt;/div&gt;
+
+Darunter steht in einer anderen, sauberen Schrift ein einziges Wort: &#39;&#39;Abgewiesen.&#39;&#39;
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Ibbo liest über deine Schulter mit, die Hand an deinem Ärmel. „Haselbruch“, sagt er. „Das liegt im Süden, an der alten Straße. Drei Wochen zu Fuß.“ Er schweigt eine Weile. „Drei Wochen, und dann &#39;&#39;Abgewiesen&#39;&#39;.“
+&lt;&lt;/if&gt;&gt;
+
+In einer dunklen Fensterscheibe neben der Tafel steht für einen Augenblick ein blasser Junge und sieht auf den Zettel. Als du dich umdrehst, ist da nur der Schnee.
+&lt;div class=&quot;auswahl&quot;&gt;
+[[In der Menge nach der Frau vom Zettel suchen|Vier Frauen in der Menge]]
+[[Zurück zur Mitte des Platzes|Der Platz der Tausend Fackeln]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="851" name="Vier Frauen in der Menge" tags="bgm-stille kapitel-10" position="12000,650" size="100,100">Du gehst die Reihen entlang. Tausend Gesichter, und alle sehen hinauf zum Balkon. Fast alle.
+
+Von hier unten siehst du beide Flügel des Palasts. Im Westflügel hohe Fenster mit goldenen Vorhängen, hinter denen Leuchter brennen. Im Ostflügel, unter dem Dach, eine Reihe kleiner Fenster mit Gittern davor, wie man sie vor Kinderzimmer setzt, damit keiner hinausfällt. Dort ist es dunkel.
+
+Vier Frauen fallen dir auf, weil sie Kopftücher tragen, wie man sie auf dem Land trägt.
+
+&lt;div class=&quot;inschrift&quot;&gt;&#39;&#39;Die Erste&#39;&#39; trägt ein Kopftuch, das an der Stirn mit braunem Garn geflickt ist. Sie hat keine Fackel und hält beide Hände in der Schürze, um etwas Kleines darin. Ihr Blick geht hinauf zu den hohen Fenstern mit den goldenen Vorhängen.
+&#39;&#39;Die Zweite&#39;&#39; hat einen langen Riss im Kopftuch, durch den ihr graues Haar schaut. Sie trägt keine Fackel und hält beide Hände in der Schürze. Sie sieht zu den kleinen vergitterten Fenstern unter dem Dach.
+&#39;&#39;Die Dritte&#39;&#39; trägt ein sorgfältig geflicktes Kopftuch und keine Fackel. Ihre Hände liegen beide in der Schürze, um etwas Kleines gelegt. Sie sieht zu den kleinen vergitterten Fenstern unter dem Dach.
+&#39;&#39;Die Vierte&#39;&#39; trägt ein geflicktes Kopftuch und hat sich eine Fackel unter den Arm geklemmt, damit sie mit beiden Händen ein Bündel halten kann. Auch sie sieht zu den vergitterten Fenstern.&lt;/div&gt;
+&lt;&lt;if $mutterFehler gte 2&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Tipp: Der Zettel nennt drei Dinge: ein &#39;&#39;geflicktes&#39;&#39; Kopftuch (ein Riss ist nicht geflickt), &#39;&#39;keine Fackel&#39;&#39;, und der Blick geht zu den Fenstern, hinter denen die &#39;&#39;Kinder&#39;&#39; schlafen, also zu den vergitterten. Nur eine Frau passt zu allen dreien.&lt;/div&gt;
+&lt;&lt;elseif $mutterFehler is 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Lies den Zettel noch einmal genau. Er nennt drei Dinge, an denen man die Frau erkennt.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Die Erste an der Schulter berühren|Die falsche Frau][$mutterWahl to 1]]
+[[Die Zweite an der Schulter berühren|Die falsche Frau][$mutterWahl to 2]]
+[[Die Dritte an der Schulter berühren|Die Frau mit dem geflickten Kopftuch]]
+[[Die Vierte an der Schulter berühren|Die falsche Frau][$mutterWahl to 4]]
+[[Den Zettel noch einmal lesen|Die Spur im Schnee]]
+[[Zurück zur Mitte des Platzes|Der Platz der Tausend Fackeln]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="852" name="Die falsche Frau" tags="bgm-stille kapitel-10" position="12225,2000" size="100,100">&lt;&lt;set $mutterFehler += 1&gt;&gt;\
+&lt;&lt;if $mutterWahl is 1&gt;&gt;\
+Sie bekommt ihren Herzschlag und seufzt verträumt, den Blick bei den goldenen Vorhängen. „Da oben wohnt der Kämmerer“, flüstert sie. „Der hat mir zugewinkt. Mir!“ In ihrer Schürze knistert eine Tüte mit gebrannten Mandeln.
+
+Dann ist sie wieder still. Das ist nicht die Frau vom Zettel.
+&lt;&lt;elseif $mutterWahl is 2&gt;&gt;\
+Sie bekommt ihren Herzschlag und nickt zu den vergitterten Fenstern hinauf, ganz zärtlich. „Schlaft, Hoheit“, murmelt sie. „Schlaft nur. Die Amme passt auf.“
+
+Dann ist sie wieder still. Eine Kinderfrau aus dem Palast, die ihren freien Abend hat. Nicht die Frau vom Zettel.
+&lt;&lt;else&gt;&gt;\
+Sie bekommt ihren Herzschlag, und die Fackel unter ihrem Arm bekommt ihn mit. Die gläserne Flamme wird für einen Augenblick echt und leckt dir über die Hand.
+
+„Passt doch auf!“, faucht die Frau und drückt ihr Bündel an sich. Darin quiekt ein Ferkel.
+&lt;&lt;wunde 1 3&gt;&gt;
+&lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;In der stehenden Stadt erstarrt&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+Dann ist sie wieder still. Nicht die Frau vom Zettel.
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Weitersuchen|Vier Frauen in der Menge]]
+[[Den Zettel noch einmal lesen|Die Spur im Schnee]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="853" name="Die Frau mit dem geflickten Kopftuch" tags="bgm-stille kapitel-10" position="11850,950" size="100,100">&lt;&lt;set $mutterK10 to true&gt;&gt;\
+&lt;&lt;erfolg &quot;mutter&quot;&gt;&gt;\
+Du legst ihr die Hand auf die Schulter.
+
+Sie bekommt ihren Herzschlag. Sie sieht nicht zu dir. Sie sieht weiter zu den kleinen Fenstern hinauf, und ihre Lippen bewegen sich.
+
+„Habt Ihr meinen Jungen gesehen?“
+
+Dann dreht sie doch den Kopf, nur ein kleines Stück, und sieht dein Gesicht. Etwas geschieht in ihrem Blick. Sie weiß nicht, was es ist. Du weißt es.
+
+„Ihr seht ihm ähnlich“, flüstert sie. „Um die Augen.“
+
+Sie nimmt die Hände aus der Schürze. Darin liegt ein kleines Pferd aus Holz, braun bemalt, mit einem weißen Fleck auf der Stirn. Ein Ohr ist abgebrochen und wieder angeleimt.
+
+„Wenn Ihr ihn seht“, sagt sie, „gebt ihm das. Er kann ohne nicht schlafen.“
+
+Dann ist ihr Herzschlag vorbei. Ihre Hände bleiben offen. Das Pferd liegt in deinen.
+&lt;&lt;gegenstand &quot;holzpferd&quot;&gt;&gt;
+&lt;&lt;splitter &quot;bittschrift&quot;&gt;&gt;\
+Ein Fenster im Ostflügel, spät am Abend. Du stehst dahinter, im Nachthemd, mit nackten Füßen auf dem kalten Boden, und siehst hinunter auf den Platz. Ein neuer Körper. Er ist noch ein bisschen fremd.
+
+Unten, im Licht der Wachfeuer, steht eine Frau mit einem geflickten Kopftuch und sieht herauf. Sie sieht dich nicht. Sie sieht nur das Fenster.
+
+Hinter dir räuspert sich der Kämmerer. „Sie war wieder an der Tafel, Majestät. Zum dritten Mal.“
+
+Du ziehst den Vorhang zu. „Abgewiesen“, sagst du.
+&lt;&lt;/splitter&gt;&gt;
+&lt;&lt;gesinnung 2&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+Ibbo sieht das Pferd lange an. Dann holt er sein Buch heraus und zeichnet es, mit der freien Hand, sehr sorgfältig, mitsamt dem geleimten Ohr. „Damit es nicht verloren geht“, sagt er. „Falls Ihr es verliert.“
+&lt;&lt;ibbo 1&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zur Mitte des Platzes|Der Platz der Tausend Fackeln]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="854" name="Am Brunnen mit Ibbo" tags="bgm-stille kapitel-10" position="12150,650" size="100,100">&lt;&lt;set $brunnenK10 to true&gt;&gt;\
+&lt;&lt;portrait &quot;ibbo&quot;&gt;&gt;\
+Mitten auf dem Platz steht ein Brunnen. Das Wasser, das aus dem Maul eines steinernen Fisches springt, hängt in der Luft wie ein gläserner Bogen. Ibbo setzt sich auf den Rand, ohne deinen Ärmel loszulassen, und zieht dich neben sich.
+
+„Nur einen Augenblick“, sagt er. „Meine Knie sind älter als diese Stadt. Fast.“
+
+Eine Weile sitzt ihr nur da. Dann schlägt er sein Buch auf und blättert, von vorn nach hinten, und erzählt dir, was du schon weißt. Als müsste es jemand einmal laut sagen, bevor es zu spät ist.
+
+„Die Königsbrücke. Der steinerne Zöllner, der Euch nach Eurem Namen gefragt hat.“ Er blättert. &lt;&lt;if $malwin is &quot;gefangen&quot;&gt;&gt;„Senkwasser. Malwin im Turm, mit seinem Wachs und seinem Mohn. Den haben wir erwischt.“&lt;&lt;elseif $malwin is &quot;geflohen&quot;&gt;&gt;„Senkwasser. Malwin, der uns durch die Finger geschlüpft ist. Der läuft noch irgendwo herum.“&lt;&lt;else&gt;&gt;„Senkwasser. Die Kinder im Turm.“&lt;&lt;/if&gt;&gt; Er blättert. &lt;&lt;if $niniFrei&gt;&gt;„Nini auf ihrem Stuhl am Schleusentor. Die winkt bestimmt immer noch.“&lt;&lt;else&gt;&gt;„Der Fluss. Die Nini.“&lt;&lt;/if&gt;&gt; Er blättert. „Graufels im Schnee.“&lt;&lt;if $bennoFrei&gt;&gt; „Benno, der seine Ketten nicht mehr trägt.“&lt;&lt;/if&gt;&gt;&lt;&lt;if $k9Ende is &quot;befreit&quot;&gt;&gt; „Und die Kinder am Kanaltor. Alle. Wir haben sie alle herausgeholt.“&lt;&lt;/if&gt;&gt;
+
+Er klappt das Buch zu und legt die Hand darauf.
+
+„Ich habe in meinem Leben viele Karten gezeichnet“, sagt er. „Die meisten von Orten, an denen ich nie war, nach dem, was andere erzählt haben. Das hier ist die erste Reise, bei der ich überall selbst gewesen bin.“ Er sieht dich von der Seite an. „Wenn das alles vorbei ist. Was macht Ihr dann?“
+&lt;div class=&quot;auswahl&quot;&gt;
+[[„Ich weiß es nicht. Ich weiß nicht einmal, wer ich dann bin.“|Ibbos letzte leere Seite][$ibboAntwortK10 to &quot;ehrlich&quot;]]
+[[„Dann zeichnest du mich. Mit einem Namen darunter.“|Ibbos letzte leere Seite][$ibboAntwortK10 to &quot;name&quot;]]
+&lt;&lt;if $held.gesinnung lte -20&gt;&gt;[[„Dann bin ich wieder König.“|Ibbos letzte leere Seite][$ibboAntwortK10 to &quot;koenig&quot;]]
+&lt;&lt;/if&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="855" name="Ibbos letzte leere Seite" tags="bgm-stille kapitel-10" position="12225,2150" size="100,100">&lt;&lt;portrait &quot;ibbo&quot;&gt;&gt;\
+&lt;&lt;if $ibboAntwortK10 is &quot;ehrlich&quot;&gt;&gt;\
+Ibbo nickt langsam. „Das ist die ehrlichste Antwort, die ich seit Langem gehört habe“, sagt er. „Die meisten Leute wissen ganz genau, wer sie sind. Und liegen trotzdem falsch.“
+&lt;&lt;ibbo 1&gt;&gt;\
+&lt;&lt;gesinnung 1&gt;&gt;\
+&lt;&lt;elseif $ibboAntwortK10 is &quot;name&quot;&gt;&gt;\
+Ibbo lacht, zum ersten Mal, seit ihr durch den Schimmer gekommen seid. „Mit einem Namen darunter“, wiederholt er. „Abgemacht. Dann müsst Ihr mir aber einen sagen. Den richtigen.“
+
+Er schlägt die letzte Seite seines Buches auf. Sie ist leer. Er streicht mit dem Daumen darüber. „Die hebe ich auf.“
+&lt;&lt;ibbo 1&gt;&gt;\
+&lt;&lt;else&gt;&gt;\
+Ibbo sieht dich an. Er lässt deinen Ärmel nicht los, aber sein Griff wird lockerer, nur ein kleines bisschen.
+
+„Ja“, sagt er. „Das hatte ich befürchtet.“
+&lt;&lt;ibbo -1&gt;&gt;\
+&lt;&lt;/if&gt;&gt;
+
+Ihr sitzt noch eine Weile auf dem Brunnenrand, unter dem gläsernen Wasserbogen, und keiner von euch sagt etwas. Es ist die stillste Rast deines Lebens. Vielleicht deiner Leben.
+&lt;&lt;rast 40&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück zur Mitte des Platzes|Der Platz der Tausend Fackeln]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="856" name="Die Menge auf dem Platz" tags="bgm-stille kapitel-10" position="12300,650" size="100,100">&lt;&lt;set $mengeGesehen to true&gt;&gt;\
 Du gehst zwischen den Menschen hindurch. Ein Schmied mit rußigen Armen. Eine Frau, die ein Baby an die Brust drückt, das Baby schläft. Zwei Jungen, die sich auf die Zehenspitzen stellen, um besser zu sehen. Keiner jubelt. Alle sind ernst, und manche haben die Fäuste geballt.
 
 Ganz vorn, unter dem Balkon, steht ein Mädchen mit einer Blume in der Hand. Sie hält sie hoch, als wollte sie sie jemandem dort oben zuwerfen.
@@ -14965,7 +15112,7 @@ Und weil die Stille so schwer ist, dass man sie kaum tragen kann, fängst du an 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zur Mitte des Platzes|Der Platz der Tausend Fackeln]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="851" name="Das Mädchen mit der Blume" tags="bgm-stille kapitel-10" position="11850,950" size="100,100">&lt;&lt;set $summenK10 to true&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="857" name="Das Mädchen mit der Blume" tags="bgm-stille kapitel-10" position="12000,950" size="100,100">&lt;&lt;set $summenK10 to true&gt;&gt;\
 Das Mädchen unter dem Balkon bewegt sich.
 
 Nicht nur einen Herzschlag lang. Sie dreht den Kopf, langsam wie im Traum, und sieht dich an, und dann tanzt sie. Einen Schritt nach links, einen nach rechts, genau im Takt deines Summens, und der Schnee in der Luft wirbelt um sie herum. Sie kommt zu dir und hält dir die Blume hin. Eine Kornblume, blau wie ein Sommerhimmel, nach hundert Jahren noch frisch.
@@ -14987,7 +15134,7 @@ Ibbo sieht dich an. Er hat das Lied auch gehört. Er sagt sehr leise: „Summt d
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zur Mitte des Platzes|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="852" name="Der Bäcker und das fliegende Brot" tags="bgm-stille kapitel-10" position="12000,650" size="100,100">&lt;&lt;if not $baeckerK10&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="858" name="Der Bäcker und das fliegende Brot" tags="bgm-stille kapitel-10" position="12450,650" size="100,100">&lt;&lt;if not $baeckerK10&gt;&gt;\
 &lt;&lt;set $baeckerK10 to true&gt;&gt;\
 In der Bäckergasse steht ein dicker Bäcker in der Tür seines Ladens, rot im Gesicht, den Arm ausgestreckt. Er hat gerade ein Brot geworfen. Es hängt mitten in der Gasse in der Luft, zwei Schritte vor der Nase eines Jungen, der mit offenem Mund davonläuft. Unter dem Arm hat der Junge noch zwei Brote. Gestohlen, offensichtlich.
 
@@ -15004,7 +15151,7 @@ Das Brot fliegt noch immer. Die Katze springt noch immer.
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if not $brotGenommen&gt;&gt;[[Das Brot aus der Luft pflücken|Ein hundert Jahre frisches Brot]]
 &lt;&lt;/if&gt;&gt;[[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="853" name="Ein hundert Jahre frisches Brot" tags="bgm-stille kapitel-10" position="12000,950" size="100,100">&lt;&lt;set $brotGenommen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="859" name="Ein hundert Jahre frisches Brot" tags="bgm-stille kapitel-10" position="12150,950" size="100,100">&lt;&lt;set $brotGenommen to true&gt;&gt;\
 Du pflückst das Brot aus der Luft wie einen Apfel vom Baum. Es ist warm. Es duftet, als käme es gerade aus dem Ofen, und es ist hundert Jahre alt.
 &lt;&lt;gegenstand &quot;ration&quot;&gt;&gt;\
 Dann, weil es dir richtig vorkommt, nimmst du dem Jungen eins der gestohlenen Brote unter dem Arm weg und legst es zurück in den Korb des Bäckers. Das andere lässt du ihm. Er sieht so hungrig aus.
@@ -15015,7 +15162,7 @@ Deine Finger haben es wie von selbst getan, ganz leicht, ganz leise. Der Junge h
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="854" name="Die Kartenkammer des Königs" tags="bgm-stille kapitel-10" position="12150,650" size="100,100">&lt;&lt;portrait &quot;ibbo&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="860" name="Die Kartenkammer des Königs" tags="bgm-stille kapitel-10" position="12600,650" size="100,100">&lt;&lt;portrait &quot;ibbo&quot;&gt;&gt;\
 &lt;&lt;set $kartenkammerK10 to true&gt;&gt;\
 Über der Tür hängt ein Zirkel aus Messing, und Ibbo zieht dich mit einer Kraft hinein, die du ihm nicht zugetraut hättest. „Die Kartenkammer“, flüstert er. „Die königliche Kartenkammer von Vantheim. Mein Großvater hat davon erzählt, immer wieder. Er war hier Lehrling. Als Junge.“
 
@@ -15037,7 +15184,7 @@ Er sieht dich nicht an, als er sie dir gibt. Aber er gibt sie dir.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="855" name="Der Garten, in dem es blüht" tags="bgm-wald kapitel-10" position="12300,650" size="100,100">&lt;&lt;portrait &quot;spinni&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="861" name="Der Garten, in dem es blüht" tags="bgm-wald kapitel-10" position="11925,800" size="100,100">&lt;&lt;portrait &quot;spinni&quot;&gt;&gt;\
 &lt;&lt;set $spinniK10 to true&gt;&gt;\
 &lt;&lt;run setup.kreis.spinniTreffen($held, &quot;k10-garten&quot;)&gt;&gt;\
 Hinter einem Tor aus grünem Eisen liegt der Palastgarten. Und er ist das Einzige in der ganzen stehenden Stadt, das lebt.
@@ -15066,7 +15213,7 @@ Ibbo hält deinen Ärmel so fest, dass die Naht reißt.
 &lt;&lt;include &quot;Spinnis Angebot&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;include &quot;Spinni ist gekränkt&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="856" name="Spinnis Angebot" tags="bgm-wald kapitel-10" position="12150,950" size="100,100">Du willst einen Schritt zurück machen. Es geht nicht. Deine Füße sind schwer, und als du hinuntersiehst, sind deine Zehen durch die Stiefel gewachsen, dünn und braun und weich, und sie graben sich in die warme Erde.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="862" name="Spinnis Angebot" tags="bgm-wald kapitel-10" position="12300,950" size="100,100">Du willst einen Schritt zurück machen. Es geht nicht. Deine Füße sind schwer, und als du hinuntersiehst, sind deine Zehen durch die Stiefel gewachsen, dünn und braun und weich, und sie graben sich in die warme Erde.
 
 Es tut nicht weh. Es fühlt sich an wie Heimkommen.
 
@@ -15075,7 +15222,7 @@ Es tut nicht weh. Es fühlt sich an wie Heimkommen.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Ja.“|Der Apfelbaum]]
 [[„Nein.“|Die Wurzeln weichen zurück]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="857" name="Die Wurzeln weichen zurück" tags="bgm-wald kapitel-10" position="11850,1250" size="100,100">&lt;&lt;portrait &quot;spinni&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="863" name="Die Wurzeln weichen zurück" tags="bgm-wald kapitel-10" position="11850,1250" size="100,100">&lt;&lt;portrait &quot;spinni&quot;&gt;&gt;\
 Das Wort fällt dir schwer, so schwer wie kein Wort zuvor. Aber du sagst es.
 
 Die Wurzeln ziehen sich aus der Erde zurück, langsam, zögernd, wie Finger, die eine Hand nicht loslassen wollen. Deine Zehen sind wieder Zehen. Deine Stiefel haben Löcher.
@@ -15086,7 +15233,7 @@ Sie gibt dir einen letzten Apfel, und dann setzt sie sich auf ihren Karren und i
 &lt;&lt;gegenstand &quot;spinniapfel&quot;&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Den Garten verlassen|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="858" name="Spinni ist gekränkt" tags="bgm-wald kapitel-10" position="12300,950" size="100,100">Spinni sieht in deine Augen. Lange. Dann lässt sie deine Hand los.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="864" name="Spinni ist gekränkt" tags="bgm-wald kapitel-10" position="12450,950" size="100,100">Spinni sieht in deine Augen. Lange. Dann lässt sie deine Hand los.
 
 „Ihr habt sie nicht gegessen“, sagt sie, und ihre Stimme ist ganz klein. „Kaum einen. Dabei hab ich sie extra für Euch ausgesucht. Die besten, die süßesten.“ Ihre Unterlippe zittert. „Wisst Ihr, wie lange man warten muss, bis so ein Apfel reif ist?“
 
@@ -15103,7 +15250,7 @@ Ibbo zeichnet den Baum nicht. Er zieht dich nur weg, so schnell er kann.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="859" name="Der Apfelbaum" tags="ohneleiste bgm-wald kapitel-10" position="12000,1250" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="865" name="Der Apfelbaum" tags="ohneleiste bgm-wald kapitel-10" position="12000,1250" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Der Apfelbaum&lt;/h3&gt;
 „Ja“, sagst du.
 
@@ -15120,7 +15267,7 @@ Und du bist immer froh.
 
 &lt;p class=&quot;kreis-hinweis&quot;&gt;Ein geheimes Ende. Die Geschichte von Aurel und Fenn ist damit nicht zu Ende erzählt.&lt;/p&gt;
 &lt;&lt;kreisende &quot;apfelbaum&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="860" name="Das Torhaus" tags="bgm-stille kapitel-10" position="12450,650" size="100,100">&lt;&lt;if not $torhausBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="866" name="Das Torhaus" tags="bgm-stille kapitel-10" position="12075,800" size="100,100">&lt;&lt;if not $torhausBeschrieben&gt;&gt;\
 &lt;&lt;set $torhausBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 112&gt;&gt;\
 Das große Tor des Palasts ist geschlossen, und davor ist ein Fallgitter halb heruntergelassen, die Spitzen eine Armlänge über dem Pflaster. Es hängt dort, wo es in der Königsnacht stehen blieb.
@@ -15142,7 +15289,7 @@ Das Fallgitter hängt in der Luft. Die Würfel hängen über dem Fass. Vier Post
 [[In die Wachstube|Die Wachordnung]]
 [[Die Wachen auf ihre Posten stellen|Die vier Posten vor dem Tor]]
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="861" name="Die Wachordnung" tags="bgm-stille kapitel-10" position="12450,950" size="100,100">&lt;&lt;set $wachordnung to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="867" name="Die Wachordnung" tags="bgm-stille kapitel-10" position="12600,950" size="100,100">&lt;&lt;set $wachordnung to true&gt;&gt;\
 In der Wachstube riecht es nach kaltem Rauch, obwohl kein Rauch mehr da ist. Ein Eintopf steht auf dem Ofen und dampft, und der Dampf steht still darüber wie eine weiße Feder. An der Wand hängt eine Tafel, sauber geschrieben, mit einem Siegel darunter.
 
 &lt;div class=&quot;inschrift&quot;&gt;Wachordnung für das Palasttor. Von des Königs eigener Hand.
@@ -15160,7 +15307,7 @@ Neben der Tafel ist eine Kerbe ins Holz geritzt. &lt;&lt;if $held.kreis is 2&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zu den vier Posten|Die vier Posten vor dem Tor]]
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="862" name="Die vier Posten vor dem Tor" tags="bgm-stille kapitel-10" position="12600,950" size="100,100">Du trägst die Wachen zum Tor, einen nach dem anderen. Sie sind steif und schwer wie Holzfiguren, und jeder bekommt, als du ihn anpackst, seinen einen Herzschlag: Der Erste flucht, der Zweite niest, der Dritte sagt „Mama?“ und der Vierte lacht immer noch über seine Sechs.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="868" name="Die vier Posten vor dem Tor" tags="bgm-stille kapitel-10" position="12000,1100" size="100,100">Du trägst die Wachen zum Tor, einen nach dem anderen. Sie sind steif und schwer wie Holzfiguren, und jeder bekommt, als du ihn anpackst, seinen einen Herzschlag: Der Erste flucht, der Zweite niest, der Dritte sagt „Mama?“ und der Vierte lacht immer noch über seine Sechs.
 
 Jetzt stehen sie in einer Reihe vor dem Tor, und du musst nur noch entscheiden, wer auf welchen Posten kommt. Die Posten zählen von links nach rechts.
 
@@ -15177,7 +15324,7 @@ Ohne die Wachordnung kannst du nur raten. Vielleicht hängt in der Wachstube etw
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if not $wachordnung&gt;&gt;[[Erst in die Wachstube|Die Wachordnung]]
 &lt;&lt;/if&gt;&gt;[[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="863" name="Das Fallgitter rutscht" tags="bgm-stille kapitel-10" position="12150,1250" size="100,100">&lt;&lt;set $wacheFehler += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="869" name="Das Fallgitter rutscht" tags="bgm-stille kapitel-10" position="12150,1250" size="100,100">&lt;&lt;set $wacheFehler += 1&gt;&gt;\
 Etwas knirscht im Torbogen. Das Fallgitter rutscht eine Handbreit tiefer, als hätte die Zeit es kurz losgelassen, und eine der Spitzen streift dich an der Schulter.
 &lt;&lt;wunde 1 6&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;In der stehenden Stadt erstarrt&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -15185,18 +15332,18 @@ Dann hängt es wieder still. Die Wachen stehen falsch. Du musst sie noch einmal 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Die vier Posten vor dem Tor]]
 [[Die Wachordnung noch einmal lesen|Die Wachordnung]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="864" name="In der stehenden Stadt erstarrt" tags="bgm-titel kapitel-10" position="12300,1250" size="100,100">Du sinkst auf die Knie. Es ist ganz leicht, hier stillzustehen. Alle tun es. Du schließt die Augen, und als du sie wieder öffnen willst, geht es nicht mehr.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="870" name="In der stehenden Stadt erstarrt" tags="bgm-titel kapitel-10" position="12300,1250" size="100,100">Du sinkst auf die Knie. Es ist ganz leicht, hier stillzustehen. Alle tun es. Du schließt die Augen, und als du sie wieder öffnen willst, geht es nicht mehr.
 
 Irgendwann, in hundert Jahren, wird jemand an dir vorbeigehen und sich wundern.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="865" name="Das Palasttor öffnet sich" tags="bgm-kampf kapitel-10" position="12450,1250" size="100,100">&lt;&lt;portrait &quot;schattenwesen&quot;&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="871" name="Das Palasttor öffnet sich" tags="bgm-kampf kapitel-10" position="12450,1250" size="100,100">&lt;&lt;portrait &quot;schattenwesen&quot;&gt;&gt;\
 Die vierte Wache steht auf ihrem Posten, und unter deinen Füßen geht ein Ruck durch den Stein. Die vier Männer heben gleichzeitig die Waffen zum Gruß, ein einziger Herzschlag für alle vier, und rufen mit einer Stimme:
 
 „Majestät!“
 
 Das Fallgitter fährt hinauf. Das große Tor schwingt auf. Und aus dem Spalt zwischen den Flügeln quillt etwas Schwarzes, das sich hier drinnen bewegt, als gäbe es für es keine Zeit: Rauch mit Händen, Rauch mit grünen Augen. Morrows Schatten.
 &lt;&lt;set _h to ($ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;)&gt;&gt;\
-&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Der Schatten am Tor zerfällt&quot; &quot;In der stehenden Stadt erstarrt&quot; _h&gt;&gt;</tw-passagedata><tw-passagedata pid="866" name="Der Schatten am Tor zerfällt" tags="bgm-stille kapitel-10" position="12150,1550" size="100,100">&lt;&lt;set $k10Haupt to &quot;krieger&quot;&gt;&gt;\
+&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Der Schatten am Tor zerfällt&quot; &quot;In der stehenden Stadt erstarrt&quot; _h&gt;&gt;</tw-passagedata><tw-passagedata pid="872" name="Der Schatten am Tor zerfällt" tags="bgm-stille kapitel-10" position="12150,1550" size="100,100">&lt;&lt;set $k10Haupt to &quot;krieger&quot;&gt;&gt;\
 Der Schatten zerfasert und zieht sich in die Ritzen des Pflasters zurück. Das Tor steht offen. Die vier Wachen stehen auf ihren Posten, die Waffen zum Gruß erhoben, und sehen an dir vorbei, als wäre es nichts Besonderes, dass ihr König zurückkommt.
 
 Du legst die Hand an das Tor.
@@ -15218,7 +15365,7 @@ Ibbo starrt auf die vier Männer mit den erhobenen Waffen. „Majestät“, wied
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In den Palast|Im Palast]]
 [[Erst noch einmal zurück auf den Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="867" name="Der Turm des Hofmagiers" tags="bgm-stille kapitel-10" position="12600,650" size="100,100">&lt;&lt;if not $hofturmBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="873" name="Der Turm des Hofmagiers" tags="bgm-stille kapitel-10" position="12225,800" size="100,100">&lt;&lt;if not $hofturmBeschrieben&gt;&gt;\
 &lt;&lt;set $hofturmBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 113&gt;&gt;\
 Der Turm des Hofmagiers lehnt am Palast wie ein alter Mann an einer Mauer. Er ist schmal und schwarz, und er hat keine Fenster, nur ganz oben ein einziges, rundes, wie ein Auge. Die Tür steht offen.
@@ -15241,7 +15388,7 @@ Ibbo dreht den Kopf schief. „Das ist Spiegelschrift“, sagt er. „Mein Groß
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Das Spiegellabyrinth betreten|Im Spiegellabyrinth][$spiegelSchritt to 0]]
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="868" name="Im Spiegellabyrinth" tags="bgm-stille kapitel-10" position="12225,2000" size="100,100">&lt;&lt;set _orte to [&quot;Du stehst am Eingang. Vor dir teilen sich die Spiegel in drei Gänge, und hinter dir ist die offene Tür.&quot;, &quot;Ein runder Raum aus Spiegeln. In einem sitzt ein Kind auf einem Thron, der viel zu groß ist, und lässt die Beine baumeln.&quot;, &quot;Ein langer Gang. In den Spiegeln links gehen Soldaten vorbei, in den Spiegeln rechts Mönche mit Büchern.&quot;, &quot;Ein Raum, in dem alle Spiegel blind sind, grau wie Asche. Nur einer nicht.&quot;]&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="874" name="Im Spiegellabyrinth" tags="bgm-stille kapitel-10" position="12225,2300" size="100,100">&lt;&lt;set _orte to [&quot;Du stehst am Eingang. Vor dir teilen sich die Spiegel in drei Gänge, und hinter dir ist die offene Tür.&quot;, &quot;Ein runder Raum aus Spiegeln. In einem sitzt ein Kind auf einem Thron, der viel zu groß ist, und lässt die Beine baumeln.&quot;, &quot;Ein langer Gang. In den Spiegeln links gehen Soldaten vorbei, in den Spiegeln rechts Mönche mit Büchern.&quot;, &quot;Ein Raum, in dem alle Spiegel blind sind, grau wie Asche. Nur einer nicht.&quot;]&gt;&gt;\
 &lt;&lt;print _orte[$spiegelSchritt]&gt;&gt;
 
 In jedem Spiegel siehst du dich selbst. Viele Male, von allen Seiten. Und jedes Mal ein kleines bisschen anders.
@@ -15259,7 +15406,7 @@ In einem der Spiegel steht ein blasser Junge mit dunklen Haaren. Er ist nicht hi
 [[Geradeaus|Ein Schritt im Spiegellabyrinth][$spiegelWahl to &quot;gerade&quot;]]
 [[Nach rechts|Ein Schritt im Spiegellabyrinth][$spiegelWahl to &quot;rechts&quot;]]
 [[Umdrehen|Ein Schritt im Spiegellabyrinth][$spiegelWahl to &quot;um&quot;]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="869" name="Ein Schritt im Spiegellabyrinth" tags="bgm-stille kapitel-10" position="12225,2150" size="100,100">&lt;&lt;set _weg to [&quot;links&quot;, &quot;gerade&quot;, &quot;gerade&quot;, &quot;rechts&quot;]&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="875" name="Ein Schritt im Spiegellabyrinth" tags="bgm-stille kapitel-10" position="12225,2450" size="100,100">&lt;&lt;set _weg to [&quot;links&quot;, &quot;gerade&quot;, &quot;gerade&quot;, &quot;rechts&quot;]&gt;&gt;\
 &lt;&lt;if $spiegelWahl is _weg[$spiegelSchritt]&gt;&gt;\
 &lt;&lt;set $spiegelSchritt += 1&gt;&gt;\
 &lt;&lt;if $spiegelSchritt gte 4&gt;&gt;\
@@ -15281,14 +15428,14 @@ Als du wieder klar siehst, stehst du am Eingang des Labyrinths, und die Messingt
 [[Noch einmal|Im Spiegellabyrinth]]
 [[Die Messingtafel ansehen|Der Turm des Hofmagiers]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="870" name="Die Spiegeltür" tags="bgm-kampf kapitel-10" position="12225,2300" size="100,100">&lt;&lt;portrait &quot;spiegelbild&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="876" name="Die Spiegeltür" tags="bgm-kampf kapitel-10" position="12225,2600" size="100,100">&lt;&lt;portrait &quot;spiegelbild&quot;&gt;&gt;\
 Am Ende des Labyrinths steht ein Spiegel, größer als alle anderen, in einem Rahmen aus schwarzem Holz. Dahinter muss die Tür in den Palast sein. Du siehst hinein, und dein Spiegelbild sieht dich an.
 
 Dann lächelt es. Du lächelst nicht.
 
 Es tritt aus dem Glas heraus, mit deinem Gesicht, deinen Händen, deiner Waffe. Aber seine Augen sind älter. Viel älter. „Ihr kommt zu spät, Majestät“, sagt es mit deiner Stimme. „Ihr kommt immer zu spät.“
 &lt;&lt;set _h to ($ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;)&gt;&gt;\
-&lt;&lt;kampf &quot;spiegelbild&quot; &quot;Das Spiegelbild zerspringt&quot; &quot;In der stehenden Stadt erstarrt&quot; _h &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="871" name="Das Spiegelbild zerspringt" tags="bgm-stille kapitel-10" position="12225,2450" size="100,100">&lt;&lt;set $k10Haupt to &quot;magier&quot;&gt;&gt;\
+&lt;&lt;kampf &quot;spiegelbild&quot; &quot;Das Spiegelbild zerspringt&quot; &quot;In der stehenden Stadt erstarrt&quot; _h &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="877" name="Das Spiegelbild zerspringt" tags="bgm-stille kapitel-10" position="12225,2750" size="100,100">&lt;&lt;set $k10Haupt to &quot;magier&quot;&gt;&gt;\
 Dein Spiegelbild zerspringt in tausend Scherben, und in jeder Scherbe ist ein Gesicht. Und alle Gesichter sind deins. Ein junger Mann. Ein alter Mann mit Krone. Ein Junge. Noch ein Junge. Noch einer.
 
 Du bückst dich und hebst eine Scherbe auf.
@@ -15311,7 +15458,7 @@ Ibbo hat eine Scherbe aufgehoben und sieht hinein. Darin ist nur er selbst, ein 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Durch die schmale Tür in den Palast|Im Palast]]
 [[Erst noch einmal zurück auf den Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="872" name="Die Dienerstube" tags="bgm-stille kapitel-10" position="12150,800" size="100,100">&lt;&lt;if not $dienerstubeBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="878" name="Die Dienerstube" tags="bgm-stille kapitel-10" position="12375,800" size="100,100">&lt;&lt;if not $dienerstubeBeschrieben&gt;&gt;\
 &lt;&lt;set $dienerstubeBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 114&gt;&gt;\
 Der Dienstboteneingang ist eine niedrige Tür in einer Gasse hinter dem Palast, zwischen Abfallkübeln und einem Stapel Brennholz. Die Tür ist nicht verschlossen. Dahinter liegt die Dienerstube.
@@ -15346,7 +15493,7 @@ In der Hand des Jungen, auf den der Oberdiener zeigt, steckt ein Zettel. Du zieh
 [[Den Silberschlüssel mit vier Zähnen nehmen|Der falsche Schlüssel][$schluesselWahl to &quot;silber4&quot;]]
 [[Den Eisenschlüssel mit zwei Zähnen nehmen|Der falsche Schlüssel][$schluesselWahl to &quot;eisen2&quot;]]
 [[Zurück zum Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="873" name="Der falsche Schlüssel" tags="bgm-stille kapitel-10" position="12225,2600" size="100,100">&lt;&lt;set $schluesselFehler += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="879" name="Der falsche Schlüssel" tags="bgm-stille kapitel-10" position="12225,2900" size="100,100">&lt;&lt;set $schluesselFehler += 1&gt;&gt;\
 &lt;&lt;if $schluesselWahl is &quot;messing2&quot;&gt;&gt;\
 Der Schlüssel passt. Die Tür schwingt auf, und dahinter ist … die Kleiderkammer des Königs. Mäntel, Umhänge, Hemden aus Seide, hundert Paar Stiefel in allen Größen. Kinderstiefel, Jungenstiefel, Männerstiefel, ordentlich nebeneinander, nach Alter sortiert. Die meisten sind klein.
 
@@ -15367,15 +15514,15 @@ Der Eisenschlüssel passt nicht. Du ruckelst daran, und das Schloss knirscht lau
 Er ist sofort wieder still. Aber etwas anderes hat ihn gehört. Aus dem Schatten unter dem Tisch kriecht Rauch mit Händen.
 &lt;&lt;set _h to ($ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;)&gt;&gt;\
 &lt;&lt;kampf &quot;schattenwesen&quot; &quot;Die Dienerstube&quot; &quot;In der stehenden Stadt erstarrt&quot; _h &quot;gegnerzuerst&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="874" name="Der Königsflur" tags="bgm-stille kapitel-10" position="12075,1100" size="100,100">Der Messingschlüssel mit den drei Zähnen gleitet ins Schloss, als hätte er nur auf dich gewartet. Die Tür öffnet sich auf einen langen Flur mit rotem Teppich und hohen Fenstern.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="880" name="Der Königsflur" tags="bgm-stille kapitel-10" position="12150,1100" size="100,100">Der Messingschlüssel mit den drei Zähnen gleitet ins Schloss, als hätte er nur auf dich gewartet. Die Tür öffnet sich auf einen langen Flur mit rotem Teppich und hohen Fenstern.
 
 Und in dem Flur bewegt sich etwas. Zwei Schatten, Rauch mit grünen Augen, die langsam auf und ab gleiten wie Wächter auf einer Mauer. Morrows Schatten. Sie sind nicht erstarrt. Für sie gibt es hier keine Zeit.
 
 Du drückst dich in eine Fensternische und wartest, bis sie sich umdrehen.
-&lt;&lt;probe &quot;ge&quot; 13 &quot;An den Schatten vorbei&quot; &quot;Ein Schatten dreht sich um&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="875" name="Ein Schatten dreht sich um" tags="bgm-kampf kapitel-10" position="12600,1250" size="100,100">&lt;&lt;portrait &quot;schattenwesen&quot;&gt;&gt;\
+&lt;&lt;probe &quot;ge&quot; 13 &quot;An den Schatten vorbei&quot; &quot;Ein Schatten dreht sich um&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="881" name="Ein Schatten dreht sich um" tags="bgm-kampf kapitel-10" position="12600,1250" size="100,100">&lt;&lt;portrait &quot;schattenwesen&quot;&gt;&gt;\
 Eine Diele knarrt. In dieser ganzen stillen Stadt knarrt ausgerechnet diese eine Diele. Der vordere Schatten dreht sich um, und seine grünen Augen finden dich.
 &lt;&lt;set _h to ($ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;)&gt;&gt;\
-&lt;&lt;kampf &quot;schattenwesen&quot; &quot;An den Schatten vorbei&quot; &quot;In der stehenden Stadt erstarrt&quot; _h &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="876" name="An den Schatten vorbei" tags="bgm-stille kapitel-10" position="12000,1400" size="100,100">&lt;&lt;set $k10Haupt to &quot;dieb&quot;&gt;&gt;\
+&lt;&lt;kampf &quot;schattenwesen&quot; &quot;An den Schatten vorbei&quot; &quot;In der stehenden Stadt erstarrt&quot; _h &quot;gegnerzuerst&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="882" name="An den Schatten vorbei" tags="bgm-stille kapitel-10" position="12000,1400" size="100,100">&lt;&lt;set $k10Haupt to &quot;dieb&quot;&gt;&gt;\
 Am Ende des Flurs ist eine Tür mit einem kleinen goldenen Griff, so niedrig, dass ein Kind ihn erreichen könnte. Ein Schild daran: &lt;i&gt;Nur für das Gefolge Seiner Majestät.&lt;/i&gt;
 
 Du legst die Hand auf den Griff.
@@ -15393,7 +15540,7 @@ Ibbo ist ganz blass. Er hält deinen Ärmel so fest, dass seine Knöchel weiß s
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Durch die kleine Tür in den Palast|Im Palast]]
 [[Erst noch einmal zurück auf den Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="877" name="Im Palast" tags="bgm-stille kapitel-10" position="12300,800" size="100,100">&lt;&lt;if not $palastBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="883" name="Im Palast" tags="bgm-stille kapitel-10" position="12525,800" size="100,100">&lt;&lt;if not $palastBeschrieben&gt;&gt;\
 &lt;&lt;set $palastBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 115&gt;&gt;\
 Der Palast ist innen noch größer als außen. Säle hinter Sälen, Treppen, die sich in die Höhe winden, Leuchter mit hundert Kerzen, deren Flammen wie gelbe Tropfen in der Luft stehen. Überall stehen Menschen, Höflinge, Diener, Wachen, erstarrt in der Bewegung, die sie gerade machten, als die Uhr dreizehn schlug. Ein Page, der eine Treppe hinaufläuft. Eine Hofdame, die sich vor einem Spiegel die Lippen färbt. Ein alter Höfling, der hinter einer Säule eingeschlafen ist.
@@ -15410,7 +15557,7 @@ Der große Saal. Die erstarrten Höflinge. Die hohe weiße Tür am Ende.
 [[Durch die linke Tür, unter dem goldenen Schlüssel|Die Schatzkammer]]
 [[Durch die rechte Tür, unter dem Bilderrahmen|Die Porträtgalerie]]
 [[Zurück auf den Platz|Der Platz der Tausend Fackeln]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="878" name="Die Schatzkammer" tags="bgm-stille kapitel-10" position="12225,1100" size="100,100">&lt;&lt;if not $schatzkammerBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="884" name="Die Schatzkammer" tags="bgm-stille kapitel-10" position="12300,1100" size="100,100">&lt;&lt;if not $schatzkammerBeschrieben&gt;&gt;\
 &lt;&lt;set $schatzkammerBeschrieben to true&gt;&gt;\
 Gold. Berge davon, Münzen in Truhen, Becher, Ketten, Schwerter mit Edelsteinen im Griff. Auf allen Münzen dasselbe Gesicht. Hohe Stirn, schmales Kinn. Du nimmst eine auf, und die Prägung ist ganz frisch, ganz scharf. Die Münze ist hundert Jahre alt und wurde nie benutzt.
 
@@ -15442,7 +15589,7 @@ Ibbo hebt eine Münze auf, hält sie neben dein Gesicht, wie Pfand es getan hat,
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if not $schatzGenommen&gt;&gt;[[Eine Handvoll Münzen einstecken|Ein Griff ins Gold]]
 &lt;&lt;/if&gt;&gt;[[Zurück in den großen Saal|Im Palast]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="879" name="Ein Griff ins Gold" tags="bgm-stille kapitel-10" position="12150,1400" size="100,100">&lt;&lt;erfolg &quot;gold&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="885" name="Ein Griff ins Gold" tags="bgm-stille kapitel-10" position="12150,1400" size="100,100">&lt;&lt;erfolg &quot;gold&quot;&gt;&gt;\
 &lt;&lt;set $schatzGenommen to true&gt;&gt;\
 Du füllst dir die Taschen. Niemand hindert dich. Wer sollte? Es ist ja ohnehin …
 
@@ -15454,18 +15601,18 @@ Ibbo sieht weg.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück in den großen Saal|Im Palast]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="880" name="Die Porträtgalerie" tags="bgm-stille kapitel-10" position="12375,1100" size="100,100">&lt;&lt;if $kaemmererSchluessel or setup.regeln.hat(&quot;kaemmererschluessel&quot;)&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="886" name="Die Porträtgalerie" tags="bgm-stille kapitel-10" position="12450,1100" size="100,100">&lt;&lt;if $kaemmererSchluessel or setup.regeln.hat(&quot;kaemmererschluessel&quot;)&gt;&gt;\
 &lt;&lt;goto &quot;Die Galerie der jungen Könige&quot;&gt;&gt;\
 &lt;&lt;else&gt;&gt;\
 Die Tür zur Galerie ist verschlossen. Im Schloss ist ein Wappen: eine Krone über einem Tor. Du hast keinen Schlüssel dafür. Aber das Holz ist alt.
 &lt;&lt;probe &quot;st&quot; 12 &quot;Die Galerie der jungen Könige&quot; &quot;Die Galerietür hält&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="881" name="Die Galerietür hält" tags="bgm-stille kapitel-10" position="12300,1400" size="100,100">Du wirfst dich gegen die Tür. Sie hält, und deine Schulter nicht.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="887" name="Die Galerietür hält" tags="bgm-stille kapitel-10" position="12300,1400" size="100,100">Du wirfst dich gegen die Tür. Sie hält, und deine Schulter nicht.
 &lt;&lt;wunde 1 6&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;In der stehenden Stadt erstarrt&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Die Porträtgalerie]]
 [[Zurück in den großen Saal|Im Palast]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="882" name="Die Galerie der jungen Könige" tags="bgm-stille kapitel-10" position="12450,1400" size="100,100">&lt;&lt;if not $galerieBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="888" name="Die Galerie der jungen Könige" tags="bgm-stille kapitel-10" position="12450,1400" size="100,100">&lt;&lt;if not $galerieBeschrieben&gt;&gt;\
 &lt;&lt;set $galerieBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 116&gt;&gt;\
 &lt;&lt;if $kaemmererSchluessel or setup.regeln.hat(&quot;kaemmererschluessel&quot;)&gt;&gt;Der Schlüssel des Kämmerers dreht sich im Schloss, und die Tür geht auf.&lt;&lt;else&gt;&gt;Die Tür gibt nach und kracht gegen die Wand. In der Stille klingt es wie ein Donnerschlag.&lt;&lt;/if&gt;&gt;
@@ -15495,7 +15642,7 @@ In den Goldrahmen des letzten Bildes ist etwas geritzt. &lt;&lt;if $held.kreis i
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Das Tuch herunterziehen|Das letzte Bild]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="883" name="Das letzte Bild" tags="bgm-stille kapitel-10" position="12300,1550" size="100,100">Unter dem Tuch ist kein Bild. Es ist ein Spiegel.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="889" name="Das letzte Bild" tags="bgm-stille kapitel-10" position="12300,1550" size="100,100">Unter dem Tuch ist kein Bild. Es ist ein Spiegel.
 
 Und im Spiegel bist du.
 
@@ -15545,7 +15692,7 @@ Ibbo steht neben dir. Seine Hand an deinem Ärmel zittert nicht mehr. Er hat das
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zur weißen Tür am Ende des Saals|Vor der weißen Tür]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="884" name="Vor der weißen Tür" tags="bgm-stille kapitel-10" position="12225,1700" size="100,100">&lt;&lt;set $galerieGesehen to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="890" name="Vor der weißen Tür" tags="bgm-stille kapitel-10" position="12225,1700" size="100,100">&lt;&lt;set $galerieGesehen to true&gt;&gt;\
 Du gehst zurück durch den großen Saal, an den erstarrten Höflingen vorbei, zu der hohen weißen Doppeltür. Dahinter liegt der Thronsaal. Du musst es nicht wissen. Du weißt es.
 
 Unter der Tür schimmert ein Licht. Grün, wie die Flamme in einer Laterne der Grauen. Es ist das einzige Licht im ganzen Palast, das flackert.
@@ -15563,7 +15710,7 @@ Unten auf dem Platz, das weißt du, stehen drei Kinder am Fuß der Treppe, Hand 
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Die Hand auf die Tür legen|Ende von Kapitel 10]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="885" name="Ende von Kapitel 10" tags="kapitel-10" position="12225,1850" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="891" name="Ende von Kapitel 10" tags="kapitel-10" position="12225,1850" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Ende von Kapitel 10&lt;/h3&gt;
 Du hast die stehende Stadt durchquert und dich selbst gesehen, $held.name. Zur Belohnung bekommst du einen Attributpunkt.
 
@@ -15572,7 +15719,7 @@ Du hast die stehende Stadt durchquert und dich selbst gesehen, $held.name. Zur B
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In den Thronsaal|Kapitel 11]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="886" name="Kapitel 11" tags="bgm-stille kapitel-11" position="13475,350" size="100,100">&lt;&lt;erfolg &quot;kapitel-10&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="892" name="Kapitel 11" tags="bgm-stille kapitel-11" position="13475,350" size="100,100">&lt;&lt;erfolg &quot;kapitel-10&quot;&gt;&gt;\
 &lt;&lt;kapitel 11 &quot;Morrow&quot; &quot;nacht&quot; 120&gt;&gt;\
 &lt;&lt;set $k11Klasse to $held.klasse&gt;&gt;\
 Die Tür ist leichter, als sie aussieht. Sie schwingt auf, ohne zu knarren, als hätte jemand die Angeln geölt. Jemand hat sie geölt.
@@ -15607,7 +15754,7 @@ Morrow zieht die Nase kraus. „Ihr riecht nach Äpfeln, Majestät. Seltsam. Hie
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ihn anhören|Morrow spricht]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="887" name="Morrow spricht" tags="bgm-stille kapitel-11" position="13475,500" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="893" name="Morrow spricht" tags="bgm-stille kapitel-11" position="13475,500" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
 &lt;&lt;if $morrowFrage is &quot;&quot;&gt;&gt;\
 Morrow bleibt auf den Knien. Er wartet, wie ein Diener wartet, der weiß, dass sein Herr gleich etwas fragen wird.
 &lt;&lt;elseif $morrowFrage is &quot;wer&quot;&gt;&gt;\
@@ -15643,7 +15790,7 @@ Zum ersten Mal hört Morrow auf zu lächeln. Seine Hand schließt sich um die Sa
 &lt;&lt;/if&gt;&gt;&lt;&lt;if $morrowGefragt.length gte 1&gt;&gt;&lt;&lt;if $held.negativ is &quot;Stur&quot;&gt;&gt;[[„Spar dir deine Rede. Ich höre dir nicht zu.“|Der Thron fällt]]
 &lt;&lt;else&gt;&gt;[[„Was willst du von mir?“|Morrows Angebot]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="888" name="Morrows Angebot" tags="bgm-stille kapitel-11" position="13400,650" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="894" name="Morrows Angebot" tags="bgm-stille kapitel-11" position="13400,650" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
 Morrow steht auf. Es dauert lange, und seine Knie knacken wie trockene Äste.
 
 „Hört mich an, Majestät. Nur dieses eine Mal bis zum Ende.“ Er tritt näher. „Ihr wart ein guter König. Das Volk hat Euch geliebt, und Ihr habt es geliebt. Ihr wolltet nur nicht gehen. Ist das so schlimm? Jeder Bettler will nicht gehen. Ihr hattet nur die Mittel dazu.“
@@ -15667,7 +15814,7 @@ Du denkst an Lotte, an Wim und Hanne im Käfig, an Ebba, Lorenz und Fritzi im Ka
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if $held.gesinnung lte -20&gt;&gt;[[„Gut. Bring mich zu dem Jungen.“|Morrows Angebot angenommen]]
 &lt;&lt;/if&gt;&gt;[[„Niemals. Kein Kind mehr.“|Morrow geht]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="889" name="Der Thron fällt" tags="bgm-kampf kapitel-11" position="13550,650" size="100,100">&lt;&lt;set $thronGestuerzt to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="895" name="Der Thron fällt" tags="bgm-kampf kapitel-11" position="13550,650" size="100,100">&lt;&lt;set $thronGestuerzt to true&gt;&gt;\
 Morrow öffnet den Mund, und du lässt ihn nicht reden. Du hast dir genug Reden angehört, von Gildenmännern und Grauen und Pfandmeistern. Du gehst an ihm vorbei, die sieben Stufen hinauf, und trittst gegen den Thron.
 
 Er ist schwerer, als er aussieht, aber du trittst noch einmal, und noch einmal, und dann kippt er nach hinten und schlägt auf den Marmor, dass der ganze Saal dröhnt.
@@ -15680,7 +15827,7 @@ Zwei der Schatten an der Wand zucken und lösen sich in Rauch auf. Morrow schrei
 &lt;div class=&quot;spielleiter&quot;&gt;&#39;&#39;Stur&#39;&#39;: Morrow kann dich nicht überreden, also bekommt er gar nicht erst die Gelegenheit. Weil du die Kerze unter dem Thron gelöscht hast, hat er im Endkampf einen Schatten weniger an seiner Seite.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Morrow geht]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="890" name="Morrow geht" tags="bgm-nacht kapitel-11" position="13400,800" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="896" name="Morrow geht" tags="bgm-nacht kapitel-11" position="13400,800" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
 &lt;&lt;if not $thronGestuerzt&gt;&gt;\
 Morrow sieht dich lange an. Dann seufzt er, und es ist kein böses Seufzen. Es ist das Seufzen eines Vaters, dessen Sohn zum hundertsten Mal dieselbe Dummheit macht.
 
@@ -15704,7 +15851,7 @@ Ibbo atmet aus. „Er hat Euch nicht angefasst“, flüstert er. „Er hätte ge
 &lt;div class=&quot;spielleiter&quot;&gt;Die Uhr läuft wieder. Jeder Umweg im Palast kostet einen Schlag. Beim &#39;&#39;dreizehnten Schlag&#39;&#39; beginnt Morrow sein Ritual, dann wird der Endkampf härter. Kommst du früh, kannst du ihn überraschen. Wie viel du dir anschaust, entscheidest du.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Der leere Thronsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="891" name="Der leere Thronsaal" tags="bgm-nacht kapitel-11" position="13400,950" size="100,100">&lt;&lt;if not $thronsaalBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="897" name="Der leere Thronsaal" tags="bgm-nacht kapitel-11" position="13400,950" size="100,100">&lt;&lt;if not $thronsaalBeschrieben&gt;&gt;\
 &lt;&lt;set $thronsaalBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 121&gt;&gt;\
 Ohne Morrow ist der Thronsaal sehr groß. Die grünen Kerzen flackern, und an den Wänden gleiten Schatten auf und ab, Rauch mit grünen Augen, die dich beobachten und nichts tun.
@@ -15728,7 +15875,7 @@ Hinter einem Wandteppich mit spielenden Kindern ist eine Tür, so niedrig, dass 
 &lt;&lt;/if&gt;&gt;&lt;&lt;if not $balkonBesucht&gt;&gt;[[Auf den Balkon (ein Schlag)|Der Balkon]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if not $bankettBesucht&gt;&gt;[[In den Bankettsaal (ein Schlag)|Der Bankettsaal]]
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="892" name="Morrows Labor" tags="bgm-stille kapitel-11" position="13100,1100" size="100,100">&lt;&lt;if not $laborBesucht&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="898" name="Morrows Labor" tags="bgm-stille kapitel-11" position="13100,1100" size="100,100">&lt;&lt;if not $laborBesucht&gt;&gt;\
 &lt;&lt;set $laborBesucht to true, $glocke += 1&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 122&gt;&gt;\
 Irgendwo über dir schlägt die große Uhr. &lt;&lt;= [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Acht&quot;, &quot;Neun&quot;, &quot;Zehn&quot;, &quot;Elf&quot;, &quot;Zwölf&quot;, &quot;Dreizehn&quot;][Math.min(13, $glocke)]&gt;&gt;.
@@ -15752,7 +15899,7 @@ Auf einem Pult in der Mitte liegt ein aufgeschlagenes Buch in Morrows zittriger 
 &lt;&lt;/if&gt;&gt;&lt;&lt;if not $glasGetrunken and not $glaeserZerbrochen&gt;&gt;[[Eine der Sanduhren öffnen und trinken|Geliehene Zeit]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if $held.negativ is &quot;Neugierig&quot; and not $phioleK11&gt;&gt;[[Die schwarze Phiole öffnen|Die schwarze Phiole]]
 &lt;&lt;/if&gt;&gt;[[Zurück in den Thronsaal|Der leere Thronsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="893" name="Morrows Tagebuch" tags="bgm-stille kapitel-11" position="13100,1400" size="100,100">&lt;&lt;set $laborTagebuch to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="899" name="Morrows Tagebuch" tags="bgm-stille kapitel-11" position="13100,1400" size="100,100">&lt;&lt;set $laborTagebuch to true&gt;&gt;\
 Die meisten Seiten sind Listen. Namen, Alter, Herkunft, und daneben, wie viel Zeit sie hergegeben haben. Dazwischen stehen andere Zeilen.
 
 &lt;div class=&quot;brief&quot;&gt;&#39;&#39;Der Körper des Königs ist geliehen. Meiner auch. Jedes Jahr ein Glas. Zerbrechen die Gläser, bin ich so alt, wie ich bin, und das ist sehr alt.&#39;&#39;
@@ -15769,7 +15916,7 @@ Ganz hinten, mit einem Band markiert, steht noch ein Satz. Die Schrift ist jüng
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück ins Labor|Morrows Labor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="894" name="Die Gläser zerspringen" tags="bgm-stille kapitel-11" position="13250,1400" size="100,100">&lt;&lt;erfolg &quot;glaeser&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="900" name="Die Gläser zerspringen" tags="bgm-stille kapitel-11" position="13250,1400" size="100,100">&lt;&lt;erfolg &quot;glaeser&quot;&gt;&gt;\
 &lt;&lt;set $glaeserZerbrochen to true&gt;&gt;\
 Du nimmst die erste Sanduhr vom Regal und wirfst sie auf den Boden.
 
@@ -15787,7 +15934,7 @@ Irgendwo im Palast schreit Morrow. Nicht laut. Wie ein alter Mann, der sich zu s
 &lt;div class=&quot;spielleiter&quot;&gt;Morrow hat seine geliehene Zeit verloren. Im Endkampf ist er geschwächt.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück ins Labor|Morrows Labor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="895" name="Geliehene Zeit" tags="bgm-stille kapitel-11" position="13400,1400" size="100,100">&lt;&lt;set $glasGetrunken to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="901" name="Geliehene Zeit" tags="bgm-stille kapitel-11" position="13400,1400" size="100,100">&lt;&lt;set $glasGetrunken to true&gt;&gt;\
 Du nimmst eine der Sanduhren vom Regal. &#39;&#39;Lene, 8.&#39;&#39; Du drehst den Deckel ab, und der Sand steigt dir entgegen, in den Mund, in die Nase.
 
 Es schmeckt nach Sommer. Nach Brombeeren am Wegrand und kaltem Wasser aus dem Brunnen, nach dem ersten Tag, an dem man allein bis zum Fluss laufen durfte. Es schmeckt nach einer Kindheit. Nach einer, die nicht deine ist.
@@ -15803,12 +15950,12 @@ Ibbo sieht dich an, als hättest du ihm ins Gesicht geschlagen. „Das war ein K
 &lt;div class=&quot;spielleiter&quot;&gt;Du bist vollständig geheilt.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück ins Labor|Morrows Labor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="896" name="Die schwarze Phiole" tags="bgm-kampf kapitel-11" position="13550,1400" size="100,100">&lt;&lt;set $phioleK11 to true, $glocke += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="902" name="Die schwarze Phiole" tags="bgm-kampf kapitel-11" position="13550,1400" size="100,100">&lt;&lt;set $phioleK11 to true, $glocke += 1&gt;&gt;\
 Du hebst die Glasglocke an. Du weißt, dass du es nicht tun solltest, und deine Finger tun es trotzdem. Die Phiole ist eiskalt. Du ziehst den Korken.
 
 Es kommt kein Sand heraus. Es kommt Rauch, schwarz und dicht, und der Rauch hat Augen.
 &lt;div class=&quot;spielleiter&quot;&gt;&#39;&#39;Neugierig&#39;&#39;: Du konntest nicht widerstehen. Der Kampf kostet dich einen Schlag der Uhr.&lt;/div&gt;
-&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Was in der Phiole war&quot; &quot;Von Morrows Schatten verschlungen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="897" name="Was in der Phiole war" tags="bgm-stille kapitel-11" position="13100,1850" size="100,100">Der Schatten zerfasert. Aber er verschwindet nicht ganz. Ein letzter Rest bleibt in der Luft hängen, ein Hauch, so leicht wie Atem an einer kalten Scheibe, und der Hauch flüstert.
+&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Was in der Phiole war&quot; &quot;Von Morrows Schatten verschlungen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="903" name="Was in der Phiole war" tags="bgm-stille kapitel-11" position="13100,1850" size="100,100">Der Schatten zerfasert. Aber er verschwindet nicht ganz. Ein letzter Rest bleibt in der Luft hängen, ein Hauch, so leicht wie Atem an einer kalten Scheibe, und der Hauch flüstert.
 
 Es ist eine Kinderstimme. Sie sagt ein Wort, das einmal ein Name war, und du verstehst nur einen Teil davon.
 &lt;&lt;if $held.freiesSpiel&gt;&gt;\
@@ -15834,11 +15981,11 @@ Ibbo schreibt etwas an den Rand seiner Seite. Dann streicht er es wieder durch. 
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück ins Labor|Morrows Labor]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="898" name="Von Morrows Schatten verschlungen" tags="bgm-titel kapitel-11" position="13700,1400" size="100,100">Der Rauch legt sich über dich wie eine Decke. Er ist kalt, und dann ist er gar nichts mehr. Du hörst Morrows Stimme von sehr weit weg: „Nicht doch, Majestät. Nicht so.“
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="904" name="Von Morrows Schatten verschlungen" tags="bgm-titel kapitel-11" position="13700,1400" size="100,100">Der Rauch legt sich über dich wie eine Decke. Er ist kalt, und dann ist er gar nichts mehr. Du hörst Morrows Stimme von sehr weit weg: „Nicht doch, Majestät. Nicht so.“
 
 Dann hörst du gar nichts mehr.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="899" name="Der Balkon" tags="bgm-nacht kapitel-11" position="13250,1100" size="100,100">&lt;&lt;if not $balkonBesucht&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="905" name="Der Balkon" tags="bgm-nacht kapitel-11" position="13250,1100" size="100,100">&lt;&lt;if not $balkonBesucht&gt;&gt;\
 &lt;&lt;set $balkonBesucht to true, $glocke += 1&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 123&gt;&gt;\
 Irgendwo über dir schlägt die große Uhr. &lt;&lt;= [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Acht&quot;, &quot;Neun&quot;, &quot;Zehn&quot;, &quot;Elf&quot;, &quot;Zwölf&quot;, &quot;Dreizehn&quot;][Math.min(13, $glocke)]&gt;&gt;.
@@ -15855,7 +16002,7 @@ Sie ist genau so groß wie du.
 &lt;&lt;if not $urteilGelesen&gt;&gt;[[Dem alten Mann die Hand auf die Schulter legen|Das Urteil]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if not $lueckeBetreten&gt;&gt;[[In die Lücke treten|Die Lücke auf dem Balkon]]
 &lt;&lt;/if&gt;&gt;[[Zurück in den Thronsaal|Der leere Thronsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="900" name="Das Urteil" tags="bgm-nacht kapitel-11" position="13850,1400" size="100,100">&lt;&lt;erfolg &quot;urteil&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="906" name="Das Urteil" tags="bgm-nacht kapitel-11" position="13850,1400" size="100,100">&lt;&lt;erfolg &quot;urteil&quot;&gt;&gt;\
 &lt;&lt;set $urteilGelesen to true&gt;&gt;\
 Du siehst über seine Schulter auf die Rolle. Die Schrift ist groß und feierlich, und der Finger des alten Mannes liegt unter der letzten Zeile, die er noch nicht vorgelesen hat.
 
@@ -15877,7 +16024,7 @@ Ibbo schreibt es ab, Buchstabe für Buchstabe. „Einen zurückgeben“, murmelt
 &lt;div class=&quot;spielleiter&quot;&gt;Merk dir diesen Satz. Er wird wichtig.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Balkon]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="901" name="Die Lücke auf dem Balkon" tags="bgm-nacht kapitel-11" position="13100,1550" size="100,100">&lt;&lt;set $lueckeBetreten to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="907" name="Die Lücke auf dem Balkon" tags="bgm-nacht kapitel-11" position="13100,1550" size="100,100">&lt;&lt;set $lueckeBetreten to true&gt;&gt;\
 Du trittst zwischen die Wachen. Die Lücke passt dir wie ein Mantel, den man nach langer Zeit wieder anzieht.
 
 Unter dir hängen tausend Gesichter im Fackellicht. Und für einen Augenblick, nur einen, ist dir, als würden sie dich sehen.
@@ -15895,7 +16042,7 @@ Du trittst schnell wieder zurück. Die Lücke bleibt offen, als warte sie.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Balkon]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="902" name="Der Bankettsaal" tags="bgm-nacht kapitel-11" position="13400,1100" size="100,100">&lt;&lt;if not $bankettBesucht&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="908" name="Der Bankettsaal" tags="bgm-nacht kapitel-11" position="13400,1100" size="100,100">&lt;&lt;if not $bankettBesucht&gt;&gt;\
 &lt;&lt;set $bankettBesucht to true, $glocke += 1&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 124&gt;&gt;\
 Irgendwo über dir schlägt die große Uhr. &lt;&lt;= [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Acht&quot;, &quot;Neun&quot;, &quot;Zehn&quot;, &quot;Elf&quot;, &quot;Zwölf&quot;, &quot;Dreizehn&quot;][Math.min(13, $glocke)]&gt;&gt;.
@@ -15911,7 +16058,7 @@ Weiter hinten, an einer Säule, steht eine Hofdame in rosa Seide. Sie hält eine
 &lt;&lt;if not $vorkosterK11&gt;&gt;[[Den Vorkoster anstupsen|Der Vorkoster]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if $held.negativ is &quot;Lüstling&quot; and not $mathildeK11&gt;&gt;[[Zu der Hofdame mit dem Brief|Die Hofdame Mathilde]]
 &lt;&lt;/if&gt;&gt;[[Zurück in den Thronsaal|Der leere Thronsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="903" name="Der Vorkoster" tags="bgm-stadt kapitel-11" position="13250,1550" size="100,100">&lt;&lt;set $vorkosterK11 to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="909" name="Der Vorkoster" tags="bgm-stadt kapitel-11" position="13250,1550" size="100,100">&lt;&lt;set $vorkosterK11 to true&gt;&gt;\
 Du stupst ihn mit dem Finger an die Schulter.
 
 Er bekommt seinen Herzschlag. Er kaut, schluckt, wartet. Seine Augen werden noch größer. Dann sagt er, sehr erleichtert und sehr laut:
@@ -15932,7 +16079,7 @@ Du klopfst dem Vorkoster zum Abschied auf die Schulter. Sein Herzschlag reicht f
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Bankettsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="904" name="Die Hofdame Mathilde" tags="bgm-stadt kapitel-11" position="13400,1550" size="100,100">&lt;&lt;set $mathildeK11 to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="910" name="Die Hofdame Mathilde" tags="bgm-stadt kapitel-11" position="13400,1550" size="100,100">&lt;&lt;set $mathildeK11 to true&gt;&gt;\
 &lt;&lt;portrait &quot;mathilde&quot;&gt;&gt;\
 Sie ist hübsch, mit Locken wie Hobelspäne und einem Mund wie eine Kirsche. Du ziehst ihr vorsichtig den Brief aus den Fingern.
 
@@ -15954,7 +16101,7 @@ Ibbo zeichnet. Er sagt nichts. Er zeichnet nur, sehr schnell und sehr zufrieden.
 &lt;div class=&quot;spielleiter&quot;&gt;&#39;&#39;Lüstling&#39;&#39;: Manche Fehler macht man in jedem Leben wieder.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Bankettsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="905" name="Die Halle der Eide" tags="bgm-stille kapitel-11" position="13550,1100" size="100,100">&lt;&lt;if not $halleBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="911" name="Die Halle der Eide" tags="bgm-stille kapitel-11" position="13550,1100" size="100,100">&lt;&lt;if not $halleBeschrieben&gt;&gt;\
 &lt;&lt;set $halleBeschrieben to true, $k11Haupt to &quot;krieger&quot;, $glocke += 1&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 125&gt;&gt;\
 Irgendwo über dir schlägt die große Uhr. &lt;&lt;= [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Acht&quot;, &quot;Neun&quot;, &quot;Zehn&quot;, &quot;Elf&quot;, &quot;Zwölf&quot;, &quot;Dreizehn&quot;][Math.min(13, $glocke)]&gt;&gt;.
@@ -15974,7 +16121,7 @@ An der Wand neben dir steht ein Lesepult, und darauf liegt ein großes Buch mit 
 &lt;&lt;else&gt;&gt;[[Noch einmal ins Fechtbuch sehen|Das Fechtbuch des Königs]]
 &lt;&lt;/if&gt;&gt;[[Vor die Rüstung treten|Der Eiserne Seneschall]]
 [[Zurück in den Thronsaal|Der leere Thronsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="906" name="Das Fechtbuch des Königs" tags="bgm-stille kapitel-11" position="13550,1550" size="100,100">&lt;&lt;set $fechtbuch to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="912" name="Das Fechtbuch des Königs" tags="bgm-stille kapitel-11" position="13550,1550" size="100,100">&lt;&lt;set $fechtbuch to true&gt;&gt;\
 Das Fechtbuch des Königs. Auf der ersten Seite steht in schöner, strenger Schrift: &#39;&#39;Für Seine Hoheit, damit er lernt, was sein Vater konnte. Meister Konrad, Fechtmeister.&#39;&#39;
 
 Darunter, mit Bleistift, in einer krakeligen Kinderschrift: &#39;&#39;Kann ich schon.&#39;&#39;
@@ -15995,7 +16142,7 @@ Ibbo pfeift leise durch die Zähne. „Wer soll sich das merken? Wartet.“ Er z
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Die Halle der Eide]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="907" name="Der Eiserne Seneschall" tags="bgm-kampf kapitel-11" position="13700,1550" size="100,100">&lt;&lt;portrait &quot;seneschall&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="913" name="Der Eiserne Seneschall" tags="bgm-kampf kapitel-11" position="13700,1550" size="100,100">&lt;&lt;portrait &quot;seneschall&quot;&gt;&gt;\
 &lt;&lt;set _huten to [&quot;tag&quot;, &quot;pflug&quot;, &quot;alber&quot;, &quot;ochs&quot;, &quot;tag&quot;]&gt;&gt;\
 &lt;&lt;set _bild to { tag: &quot;Er hebt das Schwert über den Kopf, die Klinge steil nach oben, als wolle er die Sonne festhalten.&quot;, pflug: &quot;Er zieht den Griff zurück an die Hüfte. Die Spitze zeigt schräg nach vorn und nach unten, genau auf deinen Bauch.&quot;, alber: &quot;Er lässt die Spitze sinken, bis sie fast den Boden berührt, und steht da, als hätte er keine Lust mehr.&quot;, ochs: &quot;Er hebt den Griff neben seinen Helm, ans Ohr. Die Spitze zeigt waagerecht auf dein Gesicht, wie ein Horn.&quot; }&gt;&gt;\
 &lt;&lt;if $fechtSchritt is 0 and $fechtFehler is 0&gt;&gt;\
@@ -16024,7 +16171,7 @@ Der Seneschall nimmt den &#39;&#39;&lt;&lt;= [&quot;ersten&quot;, &quot;zweiten&
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurücktreten|Die Halle der Eide]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="908" name="Ein Gang mit dem Seneschall" tags="bgm-kampf kapitel-11" position="13475,2600" size="100,100">&lt;&lt;set _huten to [&quot;tag&quot;, &quot;pflug&quot;, &quot;alber&quot;, &quot;ochs&quot;, &quot;tag&quot;]&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="914" name="Ein Gang mit dem Seneschall" tags="bgm-kampf kapitel-11" position="13475,2600" size="100,100">&lt;&lt;set _huten to [&quot;tag&quot;, &quot;pflug&quot;, &quot;alber&quot;, &quot;ochs&quot;, &quot;tag&quot;]&gt;&gt;\
 &lt;&lt;if $fechtWahl is _huten[$fechtSchritt]&gt;&gt;\
 &lt;&lt;set $fechtSchritt += 1&gt;&gt;\
 &lt;&lt;if $fechtSchritt gte 5&gt;&gt;\
@@ -16045,11 +16192,11 @@ Der Seneschall tritt zurück und nimmt dieselbe Hut noch einmal ein. Er hat Gedu
 [[Noch einmal|Der Eiserne Seneschall]]
 [[Erst ins Fechtbuch sehen|Das Fechtbuch des Königs]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="909" name="In der Halle der Eide gefallen" tags="bgm-titel kapitel-11" position="13475,2750" size="100,100">Zuletzt siehst du das grüne Licht hinter dem Visier. Es sieht beinahe traurig aus.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="915" name="In der Halle der Eide gefallen" tags="bgm-titel kapitel-11" position="13475,2750" size="100,100">Zuletzt siehst du das grüne Licht hinter dem Visier. Es sieht beinahe traurig aus.
 
 „Seine Hoheit hat nicht geübt“, sagt die Rüstung.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="910" name="Der Seneschall kniet" tags="bgm-stille kapitel-11" position="13475,2900" size="100,100">&lt;&lt;portrait &quot;seneschall&quot;&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="916" name="Der Seneschall kniet" tags="bgm-stille kapitel-11" position="13475,2900" size="100,100">&lt;&lt;portrait &quot;seneschall&quot;&gt;&gt;\
 Beim fünften Gang reißt du dein Schwert hoch, und sein Hieb von oben prallt daran ab, so hart, dass ihm die Klinge aus den eisernen Fingern springt. Sie schlittert über den Boden und bleibt vor deinen Füßen liegen.
 
 Der Seneschall steht still. Dann geht er auf ein Knie, mit einem Geräusch wie ein Topfregal, das umfällt. Der Helm rutscht ihm vom Kopf und rollt über den Boden.
@@ -16074,7 +16221,7 @@ Du hebst das Schwert des Seneschalls auf. Es ist lang und schwer, und es liegt i
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zur Gardetreppe|Der Weg in den Saal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="911" name="Morrows Schreibstube" tags="bgm-stille kapitel-11" position="13700,1100" size="100,100">&lt;&lt;if not $schreibstubeBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="917" name="Morrows Schreibstube" tags="bgm-stille kapitel-11" position="13700,1100" size="100,100">&lt;&lt;if not $schreibstubeBeschrieben&gt;&gt;\
 &lt;&lt;set $schreibstubeBeschrieben to true, $k11Haupt to &quot;magier&quot;, $glocke += 1&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 126&gt;&gt;\
 Irgendwo über dir schlägt die große Uhr. &lt;&lt;= [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Acht&quot;, &quot;Neun&quot;, &quot;Zehn&quot;, &quot;Elf&quot;, &quot;Zwölf&quot;, &quot;Dreizehn&quot;][Math.min(13, $glocke)]&gt;&gt;.
@@ -16101,13 +16248,13 @@ Morrows Schreibstube. Papier überall, und das Pult, an dem jetzt niemand mehr s
 &lt;&lt;/if&gt;&gt;[[Zu der schwarzen Tür|Die Runentür]]
 [[Zurück in den Thronsaal|Der leere Thronsaal]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="912" name="Der Schatten am Pult zerfällt" tags="bgm-stille kapitel-11" position="13850,1550" size="100,100">Der Schatten des Hofmagiers zerfällt über dem Pult, und seine Feder fällt herunter und rollt über den Boden. Sie ist echt. Eine alte, abgegriffene Gänsefeder, an der Spitze noch grün von Tinte.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="918" name="Der Schatten am Pult zerfällt" tags="bgm-stille kapitel-11" position="13850,1550" size="100,100">Der Schatten des Hofmagiers zerfällt über dem Pult, und seine Feder fällt herunter und rollt über den Boden. Sie ist echt. Eine alte, abgegriffene Gänsefeder, an der Spitze noch grün von Tinte.
 
 An der Wand hinter dem Pult hängt ein Stab, schwarz und knorrig, mit einem grünen Stein in der Spitze. Als du ihn berührst, wird der Stein für einen Augenblick weiß.
 &lt;&lt;gegenstand &quot;hofmagierstab&quot;&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Morrows Schreibstube]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="913" name="Das Übungsblatt" tags="bgm-stille kapitel-11" position="13100,1700" size="100,100">&lt;&lt;set $chiffreZettel to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="919" name="Das Übungsblatt" tags="bgm-stille kapitel-11" position="13100,1700" size="100,100">&lt;&lt;set $chiffreZettel to true&gt;&gt;\
 Zwischen Morrows Papieren liegt ein Blatt, das nicht zu den anderen passt. Es ist vergilbt und an den Rändern weich wie Stoff, so oft hat es jemand in der Hand gehabt. Die Schrift ist die eines Kindes, das gerade schreiben lernt.
 
 &lt;div class=&quot;brief&quot;&gt;&#39;&#39;Lektion des Meisters: Die Geheimschrift der Königsnacht.&#39;&#39;
@@ -16124,7 +16271,7 @@ N O P Q R S T U V W X Y Z&lt;/div&gt;
 Und ganz unten, viel später, in einer zittrigen Altmännerschrift: &#39;&#39;Ich habe sie nie vergessen. M.&#39;&#39;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Morrows Schreibstube]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="914" name="Die Runentür" tags="bgm-stille kapitel-11" position="13250,1700" size="100,100">Die Tür ist aus schwarzem Holz und hat weder Klinke noch Schloss. Über die ganze Fläche läuft eine Zeile in grün leuchtenden Buchstaben:
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="920" name="Die Runentür" tags="bgm-stille kapitel-11" position="13250,1700" size="100,100">Die Tür ist aus schwarzem Holz und hat weder Klinke noch Schloss. Über die ganze Fläche läuft eine Zeile in grün leuchtenden Buchstaben:
 
 &lt;div class=&quot;inschrift&quot;&gt;FCEVPU QRA ANZRA QRFFRA, SHRE QRA VPU QVRF GHR.&lt;/div&gt;
 
@@ -16137,7 +16284,7 @@ Wenn du die Hand auf das Holz legst, wird es warm, als warte es auf ein Wort.
 &lt;&lt;raetsel &quot;aurel|aurelvant|koenigaurel|königaurel|aurelderkoenig|aurelderkönig&quot; &quot;Die Runentür öffnet sich&quot; &quot;Die Runentür brennt&quot;&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Morrows Schreibstube]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="915" name="Die Runentür brennt" tags="bgm-stille kapitel-11" position="13250,1850" size="100,100">&lt;&lt;set $runenFehler += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="921" name="Die Runentür brennt" tags="bgm-stille kapitel-11" position="13250,1850" size="100,100">&lt;&lt;set $runenFehler += 1&gt;&gt;\
 Das Holz unter deiner Hand wird heiß, dann glühend. Grünes Feuer schlägt aus den Buchstaben und leckt dir über die Finger.
 &lt;&lt;wunde 1 4&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Von Morrows Schatten verschlungen&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -16145,7 +16292,7 @@ Die Schrift wird wieder ruhig. Sie wartet.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Die Runentür]]
 [[Das Übungsblatt ansehen|Das Übungsblatt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="916" name="Die Runentür öffnet sich" tags="bgm-stille kapitel-11" position="13400,1850" size="100,100">Du sprichst den Namen aus. Deinen Namen.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="922" name="Die Runentür öffnet sich" tags="bgm-stille kapitel-11" position="13400,1850" size="100,100">Du sprichst den Namen aus. Deinen Namen.
 
 Es ist das erste Mal, dass du ihn laut sagst, und er fühlt sich in deinem Mund an wie ein Stein, den man sehr lange getragen hat. Die grünen Buchstaben erlöschen, einer nach dem anderen. Dann leuchtet in der Mitte der Tür ein einziges Wort auf, golden diesmal:
 
@@ -16171,7 +16318,7 @@ Ibbo sieht dich lange an. „Ihr habt ihm seinen Namen gegeben“, sagt er. „U
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Die Treppe hinab|Der Weg in den Saal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="917" name="Das Kinderzimmer der Könige" tags="bgm-stille kapitel-11" position="13850,1100" size="100,100">&lt;&lt;if not $kinderzimmerBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="923" name="Das Kinderzimmer der Könige" tags="bgm-stille kapitel-11" position="13850,1100" size="100,100">&lt;&lt;if not $kinderzimmerBeschrieben&gt;&gt;\
 &lt;&lt;set $kinderzimmerBeschrieben to true, $k11Haupt to &quot;dieb&quot;, $glocke += 1&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 127&gt;&gt;\
 Irgendwo über dir schlägt die große Uhr. &lt;&lt;= [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;Acht&quot;, &quot;Neun&quot;, &quot;Zehn&quot;, &quot;Elf&quot;, &quot;Zwölf&quot;, &quot;Dreizehn&quot;][Math.min(13, $glocke)]&gt;&gt;.
@@ -16195,7 +16342,7 @@ Ibbo geht langsam an den Betten entlang. Er bleibt vor dem sechsten stehen und f
 &lt;&lt;/if&gt;&gt;&lt;&lt;if not $kurbel&gt;&gt;[[Der Amme die Kurbel aus der Schürze ziehen|Die Schürze der Amme]]
 &lt;&lt;else&gt;&gt;[[Die Stifte in die Walze stecken|Das Spielwerk]]
 &lt;&lt;/if&gt;&gt;[[Zurück in den Thronsaal|Der leere Thronsaal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="918" name="Das Wiegenlied" tags="bgm-stille kapitel-11" position="13400,1700" size="100,100">&lt;&lt;set $wiegenlied to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="924" name="Das Wiegenlied" tags="bgm-stille kapitel-11" position="13400,1700" size="100,100">&lt;&lt;set $wiegenlied to true&gt;&gt;\
 &lt;div class=&quot;inschrift&quot;&gt;&#39;&#39;Schlaf, mein Prinz, die Krone wartet, schlaf beim Mond.
 Schlaf, das Lamm im Stall, es träumt vom Stern.
 Schlaf, die Glocke schweigt, es schläft der Vogel.
@@ -16207,8 +16354,8 @@ Du kennst die Melodie nicht. Und dann summst du sie doch, leise, ohne es zu woll
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Das Kinderzimmer der Könige]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="919" name="Die Schürze der Amme" tags="bgm-stille kapitel-11" position="13550,1700" size="100,100">Du schleichst zum Schaukelstuhl. Die Kurbel steckt tief in der Schürzentasche, zwischen Wollknäueln und einem Fläschchen Fencheltee. Du musst sie herausziehen, ohne die Amme zu berühren, sonst bekommt sie ihren Herzschlag.
-&lt;&lt;probe &quot;ge&quot; 12 &quot;Die Kurbel der Amme&quot; &quot;Die Amme erwacht&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="920" name="Die Kurbel der Amme" tags="bgm-stille kapitel-11" position="13550,1850" size="100,100">&lt;&lt;set $kurbel to true, $ammeHinweis to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="925" name="Die Schürze der Amme" tags="bgm-stille kapitel-11" position="13550,1700" size="100,100">Du schleichst zum Schaukelstuhl. Die Kurbel steckt tief in der Schürzentasche, zwischen Wollknäueln und einem Fläschchen Fencheltee. Du musst sie herausziehen, ohne die Amme zu berühren, sonst bekommt sie ihren Herzschlag.
+&lt;&lt;probe &quot;ge&quot; 12 &quot;Die Kurbel der Amme&quot; &quot;Die Amme erwacht&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="926" name="Die Kurbel der Amme" tags="bgm-stille kapitel-11" position="13550,1850" size="100,100">&lt;&lt;set $kurbel to true, $ammeHinweis to true&gt;&gt;\
 Zwei Finger, ganz leicht, wie bei einer Geldkatze auf dem Markt. Die Kurbel gleitet heraus, ohne dass die Wolle sich bewegt.
 
 Nur ganz am Ende streift dein Handrücken die Hand der Amme. Sie bekommt ihren Herzschlag. Sie rührt sich nicht, aber ihre Lippen bewegen sich, und sie murmelt im Halbschlaf, wie man zu einem Kind spricht, das nicht einschlafen will:
@@ -16218,14 +16365,14 @@ Nur ganz am Ende streift dein Handrücken die Hand der Amme. Sie bekommt ihren H
 Dann strickt sie nicht weiter.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Spielwerk|Das Kinderzimmer der Könige]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="921" name="Die Amme erwacht" tags="bgm-kampf kapitel-11" position="13700,1850" size="100,100">Deine Finger bleiben in der Wolle hängen. Du ziehst, und das Knäuel zieht mit, und dann liegt deine Hand auf der Hand der Amme.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="927" name="Die Amme erwacht" tags="bgm-kampf kapitel-11" position="13700,1850" size="100,100">Deine Finger bleiben in der Wolle hängen. Du ziehst, und das Knäuel zieht mit, und dann liegt deine Hand auf der Hand der Amme.
 
 Sie bekommt ihren Herzschlag, und sie nutzt ihn. Sie packt dein Handgelenk und kreischt:
 
 „Hoheit! Nicht schon &#39;&#39;wieder&#39;&#39; an mein Nähzeug!“
 
 Der Schrei hallt durch den Palast. Und unter dem sechsten Bett kriecht etwas hervor, Rauch mit grünen Augen.
-&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Der Schatten im Kinderzimmer zerfällt&quot; &quot;Von Morrows Schatten verschlungen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="922" name="Der Schatten im Kinderzimmer zerfällt" tags="bgm-stille kapitel-11" position="13250,2150" size="100,100">&lt;&lt;set $kurbel to true, $ammeHinweis to true&gt;&gt;\
+&lt;&lt;kampf &quot;schattenwesen&quot; &quot;Der Schatten im Kinderzimmer zerfällt&quot; &quot;Von Morrows Schatten verschlungen&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="928" name="Der Schatten im Kinderzimmer zerfällt" tags="bgm-stille kapitel-11" position="13250,2150" size="100,100">&lt;&lt;set $kurbel to true, $ammeHinweis to true&gt;&gt;\
 Der Schatten zerfasert zwischen den kleinen Betten. Die Amme sitzt wieder still, die Hand noch nach dir ausgestreckt, und in ihrer Hand liegt die Kurbel. Du nimmst sie ihr ab.
 
 Dabei bekommt sie noch einen Herzschlag. Diesmal kreischt sie nicht. Sie murmelt, schon halb im Schlaf:
@@ -16233,7 +16380,7 @@ Dabei bekommt sie noch einen Herzschlag. Diesmal kreischt sie nicht. Sie murmelt
 „Nur das Letzte, Hoheit. Von jeder Zeile nur das Letzte. Sonst wacht Ihr wieder auf.“
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Spielwerk|Das Kinderzimmer der Könige]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="923" name="Das Spielwerk" tags="bgm-stille kapitel-11" position="13700,1700" size="100,100">Du steckst die Kurbel in das Loch. Die Walze hat vier Löcher, von links nach rechts, und in jedes passt ein Stift. Wenn du die richtigen Stifte in der richtigen Reihenfolge steckst und drehst, spielt das Theater sein Lied.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="929" name="Das Spielwerk" tags="bgm-stille kapitel-11" position="13700,1700" size="100,100">Du steckst die Kurbel in das Loch. Die Walze hat vier Löcher, von links nach rechts, und in jedes passt ein Stift. Wenn du die richtigen Stifte in der richtigen Reihenfolge steckst und drehst, spielt das Theater sein Lied.
 &lt;&lt;if $spieluhrFehler gte 2&gt;&gt;\
 &lt;div class=&quot;spielleiter&quot;&gt;Tipp: Die Amme meint die Zeilen des Wiegenlieds. Nimm aus jeder Zeile nur das &#39;&#39;letzte&#39;&#39; Bild, das darin vorkommt. Die erste Zeile endet beim &#39;&#39;Mond&#39;&#39;, die zweite beim &#39;&#39;Stern&#39;&#39;.&lt;/div&gt;
 &lt;&lt;elseif $spieluhrFehler is 1&gt;&gt;\
@@ -16243,7 +16390,7 @@ Dabei bekommt sie noch einen Herzschlag. Diesmal kreischt sie nicht. Sie murmelt
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if not $wiegenlied&gt;&gt;[[Erst das Lied über der Wiege lesen|Das Wiegenlied]]
 &lt;&lt;/if&gt;&gt;[[Zurück|Das Kinderzimmer der Könige]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="924" name="Das Spielwerk klemmt" tags="bgm-stille kapitel-11" position="13850,1850" size="100,100">&lt;&lt;set $spieluhrFehler += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="930" name="Das Spielwerk klemmt" tags="bgm-stille kapitel-11" position="13850,1850" size="100,100">&lt;&lt;set $spieluhrFehler += 1&gt;&gt;\
 Die Walze dreht sich, und es kommt eine Melodie heraus, schief und falsch wie eine Katze auf einem Klavier. Der kleine Ritter im Theater fährt herum und haut dir sein Holzschwert auf die Finger, mit erstaunlicher Wucht.
 &lt;&lt;wunde 1 4&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Von Morrows Schatten verschlungen&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -16251,7 +16398,7 @@ Die Stifte springen aus der Walze und rollen zurück in ihr Kästchen.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Das Spielwerk]]
 [[Das Wiegenlied lesen|Das Wiegenlied]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="925" name="Das Spielwerk spielt" tags="bgm-stille kapitel-11" position="13325,2000" size="100,100">Du drehst die Kurbel. Und das Spielwerk spielt.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="931" name="Das Spielwerk spielt" tags="bgm-stille kapitel-11" position="13325,2000" size="100,100">Du drehst die Kurbel. Und das Spielwerk spielt.
 
 Es ist das Lied. Vier Töne, hell und sanft, und dann noch einmal, und noch einmal. Im Theater verbeugt sich der Ritter vor dem Drachen, der Drache vor der Prinzessin, und die Prinzessin vor niemandem. Im Schaukelstuhl lächelt die Amme im Schlaf.
 
@@ -16272,7 +16419,7 @@ Gleich hinter der Öffnung steht eine Truhe mit dem Wappen der Pagen. Darin lieg
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In den Dienstbotengang|Der Weg in den Saal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="926" name="Der Weg in den Saal" tags="bgm-stille kapitel-11" position="13400,2150" size="100,100">&lt;&lt;if $k11Haupt is &quot;krieger&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="932" name="Der Weg in den Saal" tags="bgm-stille kapitel-11" position="13400,2150" size="100,100">&lt;&lt;if $k11Haupt is &quot;krieger&quot;&gt;&gt;\
 Die Gardetreppe führt hinab in die Tiefe des Palasts, breit genug für vier Mann nebeneinander.
 &lt;&lt;elseif $k11Haupt is &quot;magier&quot;&gt;&gt;\
 Die Treppe hinter der Runentür windet sich hinunter, tief unter den Thronsaal.
@@ -16289,7 +16436,7 @@ Ibbo zieht seine Karte aus der Tasche und hält sie ins grüne Licht. „Hier“
 [[Hinunter in den Saal der weißen Hemden (ein Schlag)|Der Saal der weißen Hemden][$saalWeg to &quot;treppe&quot;]]
 &lt;&lt;if $ibboKarte&gt;&gt;[[Durch Ibbos Gang auf die Empore|Der Saal der weißen Hemden][$saalWeg to &quot;gang&quot;]]
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="927" name="Der Saal der weißen Hemden" tags="bgm-nacht kapitel-11" position="13475,3050" size="100,100">&lt;&lt;if not $saalBetreten&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="933" name="Der Saal der weißen Hemden" tags="bgm-nacht kapitel-11" position="13475,3050" size="100,100">&lt;&lt;if not $saalBetreten&gt;&gt;\
 &lt;&lt;set $saalBetreten to true&gt;&gt;\
 &lt;&lt;if $saalWeg is &quot;treppe&quot;&gt;&gt;&lt;&lt;set $glocke += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
@@ -16340,7 +16487,7 @@ Er lächelt dich an, freundlich und müde. „Seht doch, er schläft nur. Kommt 
 &lt;&lt;elseif $held.positiv is &quot;Mutig&quot; and $glocke lt 13&gt;&gt;[[Zwischen Morrow und den Tisch springen|Der Kampf gegen Morrow][$mutigSprung to true]]
 &lt;&lt;else&gt;&gt;[[Morrow angreifen|Der Kampf gegen Morrow]]
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="928" name="Der Kampf gegen Morrow" tags="bgm-kampf kapitel-11" position="13850,1700" size="100,100">&lt;&lt;set _m to $glaeserZerbrochen ? &quot;morrowalt&quot; : &quot;morrow&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="934" name="Der Kampf gegen Morrow" tags="bgm-kampf kapitel-11" position="13850,1700" size="100,100">&lt;&lt;set _m to $glaeserZerbrochen ? &quot;morrowalt&quot; : &quot;morrow&quot;&gt;&gt;\
 &lt;&lt;set _g to $thronGestuerzt ? _m : _m + &quot;+schattenwesen&quot;&gt;&gt;\
 &lt;&lt;set _h to $ibboDabei ? &quot;helfer:ibbo&quot; : &quot;&quot;&gt;&gt;\
 &lt;&lt;set _art to &quot;&quot;&gt;&gt;\
@@ -16365,13 +16512,13 @@ Morrow hebt nicht einmal den Kopf. „Zu spät, Majestät“, sagt er. „Aber I
 Aus dem Schatten zwischen den Hemden löst sich ein Schattenwesen und gleitet an seine Seite.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;spielleiter&quot;&gt;Morrow ist der letzte, der dir im Weg steht. Fällt er, zerfallen auch seine Schatten.&lt;&lt;if $glaeserZerbrochen&gt;&gt; Er hat seine geliehene Zeit verloren und ist geschwächt.&lt;&lt;/if&gt;&gt;&lt;&lt;if $thronGestuerzt&gt;&gt; Weil du die Kerze unter dem Thron gelöscht hast, kämpft kein Schatten an seiner Seite.&lt;&lt;/if&gt;&gt;&lt;&lt;if _art is &quot;ueberraschung&quot;&gt;&gt; Du greifst zuerst an.&lt;&lt;elseif _art is &quot;gegnerzuerst&quot;&gt;&gt; Er greift zuerst an.&lt;&lt;/if&gt;&gt;&lt;/div&gt;
-&lt;&lt;kampf _g &quot;Morrow fällt&quot; &quot;Morrow hält dich fest&quot; _art _h `&quot;anfuehrer:&quot; + _m`&gt;&gt;</tw-passagedata><tw-passagedata pid="929" name="Morrow hält dich fest" tags="bgm-titel kapitel-11" position="13475,2000" size="100,100">Du liegst auf dem kalten Boden zwischen den Kerzen. Morrow kniet neben dir und streicht dir das Haar aus der Stirn, ganz sanft.
+&lt;&lt;kampf _g &quot;Morrow fällt&quot; &quot;Morrow hält dich fest&quot; _art _h `&quot;anfuehrer:&quot; + _m`&gt;&gt;</tw-passagedata><tw-passagedata pid="935" name="Morrow hält dich fest" tags="bgm-titel kapitel-11" position="13475,2000" size="100,100">Du liegst auf dem kalten Boden zwischen den Kerzen. Morrow kniet neben dir und streicht dir das Haar aus der Stirn, ganz sanft.
 
 „Nicht doch“, sagt er. „Ich tue Euch nichts. Ich habe Euch nie etwas getan. Ich lege Euch nur hierhin, neben ihn, und dann warten wir auf den dreizehnten Schlag. Es ist gleich vorbei, Majestät.“
 
 Seine Hand ist kalt. Das grüne Licht wird heller.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="930" name="Morrow fällt" tags="bgm-stille kapitel-11" position="13625,2000" size="100,100">&lt;&lt;erfolg &quot;morrow&quot;&gt;&gt;&lt;&lt;if $ohneTrank&gt;&gt;&lt;&lt;erfolg &quot;morrow-ohne-trank&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="936" name="Morrow fällt" tags="bgm-stille kapitel-11" position="13625,2000" size="100,100">&lt;&lt;erfolg &quot;morrow&quot;&gt;&gt;&lt;&lt;if $ohneTrank&gt;&gt;&lt;&lt;erfolg &quot;morrow-ohne-trank&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
 Morrow sinkt auf die Knie, mitten in seinem Kreis aus Kerzen. Die Sanduhr an seinem Hals hat einen Sprung bekommen, und durch den Sprung rieselt der Sand, nach unten, auf den Boden.
 
@@ -16412,7 +16559,7 @@ Auf Kalles Stirn leuchten noch immer die grünen Zeichen. Sie brennen weiter, au
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zu Kalle|Kalle wacht auf]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="931" name="Die Zeichen auf Kalles Stirn" tags="bgm-stille kapitel-11" position="13550,2150" size="100,100">&lt;&lt;if $held.positiv is &quot;Hilfsbereit&quot;&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="937" name="Die Zeichen auf Kalles Stirn" tags="bgm-stille kapitel-11" position="13550,2150" size="100,100">&lt;&lt;if $held.positiv is &quot;Hilfsbereit&quot;&gt;&gt;\
 Du überlegst nicht. Du legst Kalle die Hand auf die Stirn und wischst die Zeichen weg, und sie brennen dir in die Haut, und es ist dir egal.
 &lt;div class=&quot;spielleiter&quot;&gt;&#39;&#39;Hilfsbereit&#39;&#39;: Du hilfst, ohne nachzudenken.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -16421,12 +16568,12 @@ Du überlegst nicht. Du legst Kalle die Hand auf die Stirn und wischst die Zeich
 &lt;&lt;else&gt;&gt;\
 Die Zeichen sind heiß wie Kohle. Wenn du sie in der falschen Reihenfolge wegwischst, schlagen sie zurück. Du musst verstehen, wie sie geschrieben sind.
 &lt;&lt;probe &quot;in&quot; 12 &quot;Kalle wacht auf&quot; &quot;Die Zeichen brennen&quot;&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="932" name="Die Zeichen brennen" tags="bgm-stille kapitel-11" position="13400,2300" size="100,100">Du wischst das falsche Zeichen zuerst weg, und das grüne Feuer springt dir die Hand hinauf bis zum Ellbogen. Du beißt die Zähne zusammen und wischst weiter, bis keines mehr übrig ist.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="938" name="Die Zeichen brennen" tags="bgm-stille kapitel-11" position="13400,2300" size="100,100">Du wischst das falsche Zeichen zuerst weg, und das grüne Feuer springt dir die Hand hinauf bis zum Ellbogen. Du beißt die Zähne zusammen und wischst weiter, bis keines mehr übrig ist.
 &lt;&lt;wunde 1 6&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;set $held.lp to 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Kalle wacht auf]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="933" name="Kalle wacht auf" tags="bgm-morgen kapitel-11" position="13700,2150" size="100,100">&lt;&lt;portrait &quot;kalle&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="939" name="Kalle wacht auf" tags="bgm-morgen kapitel-11" position="13700,2150" size="100,100">&lt;&lt;portrait &quot;kalle&quot;&gt;&gt;\
 Kalle schlägt die Augen auf. Er sieht dich an, dann die Hemden an den Wänden, dann den Haufen Sand auf dem Boden.
 
 „Wo bin ich?“, fragt er. Dann, ohne eine Antwort abzuwarten: „Ich hab Hunger.“
@@ -16460,7 +16607,7 @@ Kalle schnuppert. „Ihr riecht nach Brombeeren“, sagt er. „Wie Lene. Die wa
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zu dem verhängten Spiegel|Der Spiegel im Saal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="934" name="Der Spiegel im Saal" tags="bgm-stille kapitel-11" position="13550,2300" size="100,100">Du gehst durch den Saal, an den Hemden vorbei. Sie bewegen sich, als du vorbeigehst, obwohl kein Luftzug geht.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="940" name="Der Spiegel im Saal" tags="bgm-stille kapitel-11" position="13550,2300" size="100,100">Du gehst durch den Saal, an den Hemden vorbei. Sie bewegen sich, als du vorbeigehst, obwohl kein Luftzug geht.
 
 Vor dem Spiegel bleibst du stehen. Das schwarze Tuch hängt bis auf den Boden. &lt;&lt;if $laborTagebuch&gt;&gt;Der große Spiegel muss verhängt sein, hat Morrow geschrieben. Sonst sieht ER zu.&lt;&lt;else&gt;&gt;Morrow hat ihn verhängt. Er wollte nicht, dass jemand zusieht.&lt;&lt;/if&gt;&gt;
 
@@ -16491,7 +16638,7 @@ Hinter dir, an der Tür, ruft Ibbo etwas. Du verstehst es nicht. Es klingt wie �
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Ende von Kapitel 11]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="935" name="Ende von Kapitel 11" tags="kapitel-11" position="13475,2450" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="941" name="Ende von Kapitel 11" tags="kapitel-11" position="13475,2450" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Ende von Kapitel 11&lt;/h3&gt;
 Morrow ist zu Sand geworden, und der Junge im Spiegel wartet, $held.name. Zur Belohnung bekommst du einen Attributpunkt.
 
@@ -16500,7 +16647,7 @@ Morrow ist zu Sand geworden, und der Junge im Spiegel wartet, $held.name. Zur Be
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In den Spiegel|Kapitel 12]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="936" name="Morrows Angebot angenommen" tags="bgm-nacht kapitel-11" position="13550,800" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="942" name="Morrows Angebot angenommen" tags="bgm-nacht kapitel-11" position="13550,800" size="100,100">&lt;&lt;portrait &quot;morrow&quot;&gt;&gt;\
 Morrow weint. Er kniet sich wieder hin, nimmt deine Hand und drückt seine Stirn darauf, und seine Tränen sind kalt.
 
 „Endlich“, flüstert er. „Endlich, Majestät. Ich wusste, dass Ihr eines Tages ja sagt.“
@@ -16520,7 +16667,7 @@ Und er erstarrt. Mitten im Thronsaal, die Feder in der Hand, den Mund noch offen
 „Kommt“, sagt Morrow und steht auf. „Der Junge wartet.“
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Morrow folgen|Morrows Weg in den Saal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="937" name="Morrows Weg in den Saal" tags="bgm-nacht kapitel-11" position="13550,950" size="100,100">&lt;&lt;szene &quot;nacht&quot; 128&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="943" name="Morrows Weg in den Saal" tags="bgm-nacht kapitel-11" position="13550,950" size="100,100">&lt;&lt;szene &quot;nacht&quot; 128&gt;&gt;\
 Morrow führt dich durch eine Tür hinter dem Thron und eine lange Treppe hinab, und er hält dabei die Laterne für dich, wie er es als Junge getan hat.
 
 Der Saal der weißen Hemden ist lang und weiß. An den Wänden hängen kleine Hemden an kleinen Haken, Hunderte. In der Mitte, in einem Kreis aus grünen Kerzen, liegt ein Junge mit roten Haaren auf einem steinernen Tisch und schläft. Am Ende des Saals hängt ein riesiger Spiegel unter einem schwarzen Tuch.
@@ -16537,7 +16684,7 @@ Und hoch über euch beginnt die Uhr zu schlagen.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Tu es.“|Der König]]
 [[„Nein. Nicht so.“|Im letzten Augenblick]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="938" name="Im letzten Augenblick" tags="bgm-kampf kapitel-11" position="13400,1250" size="100,100">&lt;&lt;set $saalWeg to &quot;treppe&quot;, $saalBetreten to true, $glocke to 12&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="944" name="Im letzten Augenblick" tags="bgm-kampf kapitel-11" position="13400,1250" size="100,100">&lt;&lt;set $saalWeg to &quot;treppe&quot;, $saalBetreten to true, $glocke to 12&gt;&gt;\
 Du reißt Morrows Hand von deiner Stirn. Die Uhr hört mitten im Schlag auf zu schlagen.
 
 Morrow starrt dich an. Dann lacht er, leise und bitter.
@@ -16547,7 +16694,7 @@ Morrow starrt dich an. Dann lacht er, leise und bitter.
 &lt;div class=&quot;spielleiter&quot;&gt;Du hast es dir anders überlegt. Für Morrow ist das Verrat, und er wird dich nicht noch einmal fragen.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Kämpfen|Der Kampf gegen Morrow]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="939" name="Der König" tags="ohneleiste bgm-titel kapitel-11" position="13550,1250" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="945" name="Der König" tags="ohneleiste bgm-titel kapitel-11" position="13550,1250" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Der König&lt;/h3&gt;
 „Tu es“, sagst du.
 
@@ -16568,7 +16715,7 @@ Irgendwo tief unten im Palast zerspringt ein Spiegel. Niemand hört es, weil all
 &lt;p class=&quot;kreis-hinweis&quot;&gt;Ein dunkles Ende. Du hast gewonnen. Der Kreis hat dich nicht mehr, und der Junge im Spiegel bekommt nie, was ihm gehört. Es gibt andere Enden.&lt;/p&gt;
 
 &lt;&lt;kreisende &quot;koenig&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="940" name="Kapitel 12" tags="bgm-stille kapitel-12" position="14725,350" size="100,100">&lt;&lt;erfolg &quot;kapitel-11&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="946" name="Kapitel 12" tags="bgm-stille kapitel-12" position="14725,350" size="100,100">&lt;&lt;erfolg &quot;kapitel-11&quot;&gt;&gt;\
 &lt;&lt;kapitel 12 &quot;Der Spiegel&quot; &quot;nacht&quot; 130&gt;&gt;\
 &lt;&lt;set $k12Klasse to $held.klasse&gt;&gt;\
 &lt;&lt;if $ibboDabei&gt;&gt;\
@@ -16599,7 +16746,7 @@ Du warst schon hier. Deine Füße wissen, wohin. &lt;&lt;if $held.kreis gte 3&gt
 &lt;div class=&quot;spielleiter&quot;&gt;Du bist im Spiegel. Hier gehört nichts dir. Am Ende dieses Weges liegt das Herz des Palasts, und dort wartet der, dem dein Körper gehört.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="941" name="Der Palast hinter dem Glas" tags="bgm-stille kapitel-12" position="14725,500" size="100,100">&lt;&lt;if not $glaspalastBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="947" name="Der Palast hinter dem Glas" tags="bgm-stille kapitel-12" position="14725,500" size="100,100">&lt;&lt;if not $glaspalastBeschrieben&gt;&gt;\
 &lt;&lt;set $glaspalastBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 131&gt;&gt;\
 Der Palast hinter dem Glas ist größer als der echte. Die Gänge hören nicht auf, wo sie aufhören sollten, und jede Wand ist ein Spiegel, in dem du dich nicht siehst. Du siehst nur Räume, die es nicht gibt, und in manchen bewegt sich etwas.
@@ -16607,6 +16754,8 @@ Der Palast hinter dem Glas ist größer als der echte. Die Gänge hören nicht a
 Aus einem Seitengang dringt ein Geräusch, das hier nicht hingehört: jemand, der Steine zählt. Laut.
 
 Und an einer anderen Stelle hängen sechs Spiegel in einer Reihe, und in fast jedem steht ein Kind.
+
+Aus einem dritten Gang kommt ein Flüstern, viele Stimmen durcheinander, als unterhielten sich Leute in einem Nebenzimmer.
 
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $k12Klasse is &quot;Krieger&quot;&gt;&gt;\
@@ -16622,8 +16771,9 @@ Geradeaus öffnet sich ein runder Raum mit drei hohen Spiegeln, einem goldenen, 
 &lt;&lt;else&gt;&gt;[[In den Raum mit den drei Spiegeln|Die drei Spiegel]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if not $grabbelK12&gt;&gt;[[Dem Steinezählen nach|Grabbel im Glas]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;if not $kinderK12&gt;&gt;[[Zu den sechs Spiegeln mit den Kindern|Die sechs Kinder im Glas]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if not $echosK12&gt;&gt;[[Dem Flüstern in den Seitengang folgen|Der Saal der Echos]]
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="942" name="Grabbel im Glas" tags="bgm-stadt kapitel-12" position="14425,650" size="100,100">&lt;&lt;set $grabbelK12 to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="948" name="Grabbel im Glas" tags="bgm-stadt kapitel-12" position="14350,650" size="100,100">&lt;&lt;set $grabbelK12 to true&gt;&gt;\
 &lt;&lt;goblinbild&gt;&gt;\
 In einer Nische zwischen zwei Spiegeln sitzt ein Goblin auf einem umgedrehten Eimer. Er hat einen Bauchladen vor dem Bauch und einen schiefen Hut auf dem Kopf, und er sortiert Steine.
 
@@ -16651,14 +16801,14 @@ Dann wühlt er unter seinem Bauchladen und holt eine kleine Flasche hervor.
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if not ($grabbel is &quot;erledigt&quot;)&gt;&gt;&lt;&lt;if $held.taler gte 5&gt;&gt;[[Fünf Taler für den Trank geben|Grabbels Trank]]
 &lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;[[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="943" name="Grabbels Trank" tags="bgm-stadt kapitel-12" position="14350,800" size="100,100">&lt;&lt;set _t to -5&gt;&gt;&lt;&lt;taler _t&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="949" name="Grabbels Trank" tags="bgm-stadt kapitel-12" position="14350,800" size="100,100">&lt;&lt;set _t to -5&gt;&gt;&lt;&lt;taler _t&gt;&gt;\
 Grabbel beißt auf jede Münze, einzeln, und nickt zufrieden.
 
 „Erster Kunde, der was kauft“, sagt er. „In allen Malen. Grabbel merkt sich das.“
 &lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="944" name="Die sechs Kinder im Glas" tags="bgm-stille kapitel-12" position="14575,650" size="100,100">&lt;&lt;set $kinderK12 to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="950" name="Die sechs Kinder im Glas" tags="bgm-stille kapitel-12" position="14500,650" size="100,100">&lt;&lt;set $kinderK12 to true&gt;&gt;\
 Sechs Spiegel in schweren Rahmen, so wie in der Galerie der jungen Könige. Aber in diesen Spiegeln stehen keine Könige. In fünf von ihnen steht ein Kind in einem weißen Hemd und sieht dich an.
 
 Ein Mädchen mit Zahnlücke. Ein dicker kleiner Junge mit einer Schleuder im Gürtel. Zwillinge, die sich an der Hand halten, als wären sie eins. Ein Junge mit einem Hund auf dem Arm, der Hund auch im Hemd. Ein großer, ernster Junge, fast schon ein Mann.
@@ -16688,7 +16838,75 @@ Der sechste Spiegel ist leer.
 [[„Es tut mir leid.“|Die Kinder im Glas hören zu]]
 [[„Was vorbei ist, ist vorbei.“|Die Kinder im Glas wenden sich ab]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="945" name="Die Kinder im Glas hören zu" tags="bgm-stille kapitel-12" position="14500,800" size="100,100">Du sagst es. Und dann sagst du es noch einmal, zu jedem Spiegel einzeln, und du nennst sie bei ihren Namen. Mira. Jakob. Ella und Ilka. Tobi. Konrad.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="951" name="Der Saal der Echos" tags="bgm-stille kapitel-12" position="14650,650" size="100,100">&lt;&lt;set $echosK12 to true, _gut to 0, _schlecht to 0&gt;&gt;\
+Der Gang führt in einen langen Saal, und die Spiegel hier zeigen nicht, was war. Sie zeigen, was ist. Draußen in der Welt, jetzt, in diesem Augenblick. Jeder flüstert etwas anderes, und wenn du vor einem stehen bleibst, wird das Flüstern deutlicher.
+&lt;&lt;if $quest is &quot;mord&quot;&gt;&gt;\
+&lt;&lt;if $kindgerettet&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
+
+In einem Hinterhof in der Stadt im Süden spielt ein Mädchen mit Zöpfen Himmel und Hölle. Lotte. Ihre Mutter ruft sie zum Essen, und sie tut so, als hörte sie nichts.
+&lt;&lt;else&gt;&gt;&lt;&lt;set _schlecht += 1&gt;&gt;\
+
+Ein Keller in der Stadt im Süden. Ein Altar, ein kaltes Kohlebecken. Auf dem Boden liegt ein Zopfband.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $quest is &quot;haendler&quot;&gt;&gt;\
+&lt;&lt;if $gefangeneFrei&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
+
+Auf einem Markt kauft eine Frau ihrer kleinen Tochter einen Kringel. Du kennst die beiden. Zuletzt hast du sie in einem Käfig gesehen.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $haendlerLebend&gt;&gt;\
+
+Oswin Kral sitzt in einer Zelle und ritzt Striche in die Wand. Er zählt die Tage. Es sind schon viele.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $malwin is &quot;gefangen&quot;&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
+
+Bruder Malwin kniet in einer Zelle und betet. Zum ersten Mal klingt es, als meinte er es.
+&lt;&lt;elseif $malwin is &quot;geflohen&quot;&gt;&gt;&lt;&lt;set _schlecht += 1&gt;&gt;\
+
+Malwin zählt in einer fremden Gaststube Gold, das ihm nicht gehört, und sieht sich dabei immer wieder zur Tür um.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $niniFrei&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
+
+Nini sitzt auf ihrem Stuhl am Schleusentor von Moorbruch und schimpft auf eine Fähre, die zu schnell fährt. Sie sieht sehr glücklich aus.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $grabbel is &quot;erledigt&quot;&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
+
+In einer Höhle zeigt ein Goblin einem verwirrten Huhn einen Stein. „Gundula“, sagt er stolz. Das Huhn ist nicht beeindruckt.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $bennoFrei&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
+
+In einem Gewölbe voller Asche stapeln Benno und Bruder Anselm Bücher in ein neues Regal. An keinem Buch hängt eine Kette.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $k9Ende is &quot;befreit&quot;&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
+
+Unter einer Brücke in der Unterstadt teilen die Kanalkinder ein Brot in gleich große Stücke. Es sind mehr Kinder als Stücke. Sie streiten, und es ist der schönste Streit, den du je gehört hast.
+&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $ibboDabei&gt;&gt;\
+
+Im letzten Spiegel sitzt Ibbo an der Tür des weißen Saals, Kalle an der Hand, und zeichnet. Er hebt den Kopf, als hätte er etwas gehört, und sieht genau in deine Richtung. Dann schreibt er etwas auf ein Blatt und hält es hoch. Draußen müsste die Schrift verkehrt herum sein. Hier, hinter dem Glas, kannst du sie lesen: &#39;&#39;Kommt wieder.&#39;&#39;
+&lt;&lt;else&gt;&gt;\
+
+Der letzte Spiegel bleibt dunkel. Du weißt nicht, wen er zeigen würde. Vielleicht einen alten Mann mit einer Brille, allein auf einer Straße, der sich nicht mehr umdreht.
+&lt;&lt;/if&gt;&gt;
+
+Hinter dir sagt eine Stimme, die klingt wie deine: „Das wart Ihr. In diesem Leben.“
+
+Du drehst dich nicht um. Du weißt, dass niemand da ist.
+&lt;&lt;if _gut gte _schlecht&gt;&gt;\
+
+Die Spiegel werden warm, einer nach dem anderen, als stünde draußen die Sonne auf ihnen. Die Wärme geht dir in die Hände und von dort in die Wunden.
+&lt;&lt;heilen 25&gt;&gt;\
+&lt;&lt;gesinnung 1&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Was du unterwegs getan hast, ist nicht vergessen. Du erholst dich ein wenig.&lt;/div&gt;
+&lt;&lt;else&gt;&gt;\
+
+Die Spiegel werden kalt. Du ziehst die Hände zurück, bevor sie am Glas festfrieren.
+&lt;div class=&quot;spielleiter&quot;&gt;Was du unterwegs getan hast, ist nicht vergessen. Auch das nicht.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Der Palast hinter dem Glas]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="952" name="Die Kinder im Glas hören zu" tags="bgm-stille kapitel-12" position="14500,800" size="100,100">Du sagst es. Und dann sagst du es noch einmal, zu jedem Spiegel einzeln, und du nennst sie bei ihren Namen. Mira. Jakob. Ella und Ilka. Tobi. Konrad.
 
 Es ist nicht genug. Das weißt du. Es wird nie genug sein.
 
@@ -16700,7 +16918,7 @@ Aber Mira nickt. Und Tobis Hund leckt das Glas ab, genau dort, wo deine Hand ist
 &lt;div class=&quot;spielleiter&quot;&gt;Du bist vollständig geheilt. Und du hast Namen gehört, die dir nicht gehören.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="946" name="Die Kinder im Glas wenden sich ab" tags="bgm-stille kapitel-12" position="14650,800" size="100,100">Die Kinder sehen dich an. Dann drehen sie sich um, eines nach dem anderen, und gehen tiefer in ihre Spiegel hinein, bis sie nur noch kleine weiße Flecken sind.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="953" name="Die Kinder im Glas wenden sich ab" tags="bgm-stille kapitel-12" position="14650,800" size="100,100">Die Kinder sehen dich an. Dann drehen sie sich um, eines nach dem anderen, und gehen tiefer in ihre Spiegel hinein, bis sie nur noch kleine weiße Flecken sind.
 
 Nur Mira bleibt noch einen Augenblick stehen. „Das hat er auch immer gesagt“, sagt sie. „Der König.“
 
@@ -16708,7 +16926,7 @@ Dann ist auch sie fort.
 &lt;&lt;gesinnung -2&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="947" name="Die gläserne Wache" tags="bgm-stille kapitel-12" position="14725,650" size="100,100">&lt;&lt;if not $wacheK12Beschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="954" name="Die gläserne Wache" tags="bgm-stille kapitel-12" position="14800,650" size="100,100">&lt;&lt;if not $wacheK12Beschrieben&gt;&gt;\
 &lt;&lt;set $wacheK12Beschrieben to true, $k12Haupt to &quot;krieger&quot;&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
 Die Tür ist aus dickem, grünlichem Glas, und hinter ihr steht eine Wache in voller Rüstung. Das Visier ist geschlossen. Sie steht dir genau gegenüber, so nah, dass nur das Glas zwischen euch ist.
@@ -16730,14 +16948,14 @@ Du siehst durch das Glas auf die Hebel der Wache. Von dir aus gesehen, von links
 &lt;&lt;schloss &quot;Oben,Mitte,Unten&quot; &quot;Unten,Unten,Mitte,Oben&quot; &quot;Die gläserne Tür öffnet sich&quot; &quot;Die Wache schlägt durch das Glas&quot;&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="948" name="Die Wache schlägt durch das Glas" tags="bgm-kampf kapitel-12" position="14800,800" size="100,100">&lt;&lt;set $wacheK12Fehler += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="955" name="Die Wache schlägt durch das Glas" tags="bgm-kampf kapitel-12" position="14800,800" size="100,100">&lt;&lt;set $wacheK12Fehler += 1&gt;&gt;\
 Die Wache rührt sich. Sie hebt ihr Schwert und stößt zu, und die Klinge fährt durch das Glas, als wäre es Wasser, und trifft dich. Dann zieht sie sie zurück, und das Glas ist wieder glatt.
 &lt;&lt;wunde 1 6&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Im Glas verloren&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 Die Hebel springen in ihre alte Stellung zurück.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Die gläserne Wache]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="949" name="Die gläserne Tür öffnet sich" tags="bgm-stille kapitel-12" position="14950,800" size="100,100">Die Hebel rasten ein, deine und ihre, mit einem einzigen Klick. Die Wache nimmt Haltung an. Dann hebt sie langsam das Visier.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="956" name="Die gläserne Tür öffnet sich" tags="bgm-stille kapitel-12" position="14950,800" size="100,100">Die Hebel rasten ein, deine und ihre, mit einem einzigen Klick. Die Wache nimmt Haltung an. Dann hebt sie langsam das Visier.
 
 Darunter ist ein Gesicht. Ein altes Gesicht mit grauem Bart, mit Falten um die Augen und einem Blick, den du kennst, weil du ihn in der Galerie gesehen hast, sechsmal.
 
@@ -16754,7 +16972,7 @@ Sie jubeln. Sie glauben dir. Du glaubst es selbst.
 &lt;&lt;if $wacheK12Fehler is 0&gt;&gt;&lt;&lt;gesinnung 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Durch die Tür|Das Dorf hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="950" name="Das Wort im Glas" tags="bgm-stille kapitel-12" position="14875,650" size="100,100">&lt;&lt;if not $wortK12Beschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="957" name="Das Wort im Glas" tags="bgm-stille kapitel-12" position="14950,650" size="100,100">&lt;&lt;if not $wortK12Beschrieben&gt;&gt;\
 &lt;&lt;set $wortK12Beschrieben to true, $k12Haupt to &quot;magier&quot;&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
 Die Wand am Ende des Ganges ist aus Glas, und dahinter wirbelt Nebel. In das Glas ist Schrift geritzt, aber die Buchstaben laufen verkehrt herum, und du musst den Kopf schief legen, um sie zu lesen:
@@ -16770,13 +16988,13 @@ Darunter hat jemand mit einer Nadel etwas dazugekratzt, in richtiger Schrift, kl
 &lt;&lt;raetsel &quot;uhu|uhus&quot; &quot;Das Glas lässt dich durch&quot; &quot;Das Glas schneidet&quot;&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="951" name="Das Glas schneidet" tags="bgm-stille kapitel-12" position="15100,800" size="100,100">&lt;&lt;set $wortK12Fehler += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="958" name="Das Glas schneidet" tags="bgm-stille kapitel-12" position="15100,800" size="100,100">&lt;&lt;set $wortK12Fehler += 1&gt;&gt;\
 Das Wort prallt vom Glas ab und kommt verkehrt herum zurück. Es klingt fremd und scharf, und es schneidet dir über die Wange wie eine Scherbe.
 &lt;&lt;wunde 1 4&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Im Glas verloren&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Das Wort im Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="952" name="Das Glas lässt dich durch" tags="bgm-stille kapitel-12" position="14725,950" size="100,100">„Uhu“, sagst du.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="959" name="Das Glas lässt dich durch" tags="bgm-stille kapitel-12" position="14725,950" size="100,100">„Uhu“, sagst du.
 
 Das Wort geht ins Glas hinein und kommt auf der anderen Seite genauso wieder heraus. Irgendwo im Nebel ruft eine kleine Eule, zweimal. Dann wird das Glas weich wie ein Vorhang, und du gehst hindurch.
 &lt;&lt;splitter &quot;einschreibung&quot;&gt;&gt;\
@@ -16791,7 +17009,7 @@ Der Hofmagier legt ihm schnell die Hand auf den Mund. „Nein“, sagt er. „Do
 &lt;&lt;if $wortK12Fehler is 0&gt;&gt;&lt;&lt;gesinnung 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Das Dorf hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="953" name="Die drei Spiegel" tags="bgm-stille kapitel-12" position="15025,650" size="100,100">&lt;&lt;if not $spiegelK12Beschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="960" name="Die drei Spiegel" tags="bgm-stille kapitel-12" position="15100,650" size="100,100">&lt;&lt;if not $spiegelK12Beschrieben&gt;&gt;\
 &lt;&lt;set $spiegelK12Beschrieben to true, $k12Haupt to &quot;dieb&quot;&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
 Drei hohe Spiegel stehen im Kreis, einer im goldenen Rahmen, einer im silbernen, einer im schwarzen. In jedem steht dein Spiegelbild. Es sind drei verschiedene: eins lächelt, eins sieht ernst aus, eins hat die Arme verschränkt.
@@ -16819,7 +17037,7 @@ Dann sagt jedes Spiegelbild seinen Satz:
 [[Durch den silbernen Spiegel|Ein Schritt durch den Spiegel][$spiegelK12Wahl to &quot;silber&quot;]]
 [[Durch den schwarzen Spiegel|Ein Schritt durch den Spiegel][$spiegelK12Wahl to &quot;schwarz&quot;]]
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="954" name="Ein Schritt durch den Spiegel" tags="bgm-stille kapitel-12" position="14725,2000" size="100,100">&lt;&lt;if $spiegelK12Wahl is &quot;schwarz&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="961" name="Ein Schritt durch den Spiegel" tags="bgm-stille kapitel-12" position="14725,2000" size="100,100">&lt;&lt;if $spiegelK12Wahl is &quot;schwarz&quot;&gt;&gt;\
 Du gehst auf den schwarzen Spiegel zu. Dein Spiegelbild darin verschränkt die Arme fester. Dann grinst es, schief und ertappt.
 
 „Erwischt“, sagt es. „Natürlich führt der Weg durch den Lügner. Wohin denn sonst? Du hast immer gelogen, und du bist immer weitergekommen.“
@@ -16849,9 +17067,9 @@ Als du wieder hinsiehst, steht der Spiegel heil da, und dein Spiegelbild hat die
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal überlegen|Die drei Spiegel]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="955" name="Im Glas verloren" tags="bgm-titel kapitel-12" position="14650,1100" size="100,100">Du sinkst gegen das Glas, und es gibt nach. Du fällst hinein, immer tiefer, an tausend Spiegelbildern vorbei, und keines davon bist du.
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="962" name="Im Glas verloren" tags="bgm-titel kapitel-12" position="14650,1100" size="100,100">Du sinkst gegen das Glas, und es gibt nach. Du fällst hinein, immer tiefer, an tausend Spiegelbildern vorbei, und keines davon bist du.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="956" name="Das Dorf hinter dem Glas" tags="bgm-stille kapitel-12" position="14800,1100" size="100,100">&lt;&lt;szene &quot;duester&quot; 133&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="963" name="Das Dorf hinter dem Glas" tags="bgm-stille kapitel-12" position="14800,1100" size="100,100">&lt;&lt;szene &quot;duester&quot; 133&gt;&gt;\
 Hinter dem Glas ist kein Palast mehr. Es ist ein Dorf.
 
 Ein kleines Dorf am Abend, mit Strohdächern und einem Bach und Haselsträuchern am Weg. Aus den Schornsteinen steigt Rauch, und es riecht nach Brot. Über dem Brunnen hängt ein Schild: &#39;&#39;Haselbruch.&#39;&#39;
@@ -16884,6 +17102,10 @@ Und du erinnerst dich an die anderen Male. &lt;&lt;if setup.kreis.hatSplitter(&q
 Dann sieht die Frau dich. Sie kommt den Weg herunter, und sie hat keine Angst vor dir, nicht ein bisschen.
 
 „Habt Ihr meinen Jungen gesehen?“, fragt sie. „Er ist ungefähr so groß.“ Sie hält die Hand in die Höhe deiner Schulter. Genau in die Höhe deiner Schulter. „Blass. Ein bisschen dünn. Er hat gute Augen.“
+&lt;&lt;if setup.regeln.hat(&quot;holzpferd&quot;)&gt;&gt;\
+
+Ihr Blick fällt auf das Holzpferd, das aus deiner Tasche schaut. Für einen Augenblick ist sie nicht mehr blass. „So eins hat er auch“, sagt sie. „Ohne kann er nicht schlafen.“
+&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $held.gesinnung gte 20&gt;&gt;\
 
 Du kannst nicht antworten. Sie wartet einen Augenblick, dann nickt sie, als hättest du doch etwas gesagt, und geht zurück zu ihrem Haus, und ruft wieder.
@@ -16896,7 +17118,7 @@ Du schüttelst den Kopf. Es ist die größte Lüge, die du je erzählt hast.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter, ins Herz des Palasts|Das Herz des Palasts]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="957" name="Das Herz des Palasts" tags="bgm-stille kapitel-12" position="14725,1250" size="100,100">&lt;&lt;if not $herzBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="964" name="Das Herz des Palasts" tags="bgm-stille kapitel-12" position="14725,1250" size="100,100">&lt;&lt;if not $herzBeschrieben&gt;&gt;\
 &lt;&lt;set $herzBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 134&gt;&gt;\
 Das Herz des Palasts ist ein runder Raum, ganz aus Spiegeln. Wände, Boden, die Kuppel über dir, alles ist Glas, und in jedem Stück Glas ist derselbe Junge.
@@ -16924,9 +17146,33 @@ Du gehst auf ihn zu, bis du direkt vor ihm stehst. Er ist kleiner als du. Er wei
 &lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if $ibboZeichnung and not $zeichnungGezeigt&gt;&gt;[[Ihm Ibbos Zeichnung zeigen|Ibbos Zeichnung]]
+&lt;&lt;/if&gt;&gt;&lt;&lt;if setup.regeln.hat(&quot;holzpferd&quot;) and not $pferdGegeben&gt;&gt;[[Ihm das Holzpferd geben|Das Holzpferd]]
 &lt;&lt;/if&gt;&gt;[[Die Waffe heben|Der Spiegelkampf]]
 [[Die Waffe niederlegen|Die Waffe niedergelegt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="958" name="Ibbos Zeichnung" tags="bgm-stille kapitel-12" position="14575,1400" size="100,100">&lt;&lt;set $zeichnungGezeigt to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="965" name="Das Holzpferd" tags="bgm-stille kapitel-12" position="14500,1400" size="100,100">&lt;&lt;set $pferdGegeben to true&gt;&gt;\
+&lt;&lt;erfolg &quot;holzpferd&quot;&gt;&gt;\
+&lt;&lt;portrait &quot;fenn&quot;&gt;&gt;\
+Du ziehst das Holzpferd aus der Tasche und hältst es ihm hin.
+
+Zuerst sieht er es nur an. Dann streckt er die Hand aus, ganz langsam, als könnte es verschwinden wie alles hier, und nimmt es.
+
+Es ist das einzige Ding im ganzen Spiegelpalast, das Farbe hat. Braun, mit einem weißen Fleck auf der Stirn.
+
+„Das Ohr“, sagt er. Seine Stimme ist plötzlich nicht mehr deine. Sie ist höher und dünner, eine Kinderstimme. „Das hab ich abgebrochen. Ich hab es vom Tisch geworfen, weil ich wütend war, und sie hat es wieder angeleimt und nicht geschimpft.“ Er drückt das Pferd an die Brust. „Woher habt Ihr das?“
+
+„Von deiner Mutter“, sagst du. „Sie hat dich gesucht. Bis nach Vantheim.“
+
+Lange sagt er nichts. In tausend Spiegeln drückt ein Junge ein Holzpferd an die Brust.
+
+„Ich dachte, sie hat mich vergessen“, sagt er dann. „Alle haben mich vergessen. Sogar ich.“
+&lt;&lt;if $held.kreis lt 3 and not $held.freiesSpiel&gt;&gt;\
+
+Er sieht zu dir auf. „Sie hat mich immer gerufen, abends, über die Felder. Aber ich weiß nicht mehr, wie.“
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Er hält das Holzpferd fest. Kommt es zum Kampf, zögert er eine Runde länger.&lt;/div&gt;
+&lt;div class=&quot;auswahl&quot;&gt;
+[[Zurück|Das Herz des Palasts]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="966" name="Ibbos Zeichnung" tags="bgm-stille kapitel-12" position="14650,1400" size="100,100">&lt;&lt;set $zeichnungGezeigt to true&gt;&gt;\
 Du hältst ihm das Blatt hin. Er nimmt es nicht. Er sieht es nur an, sehr lange.
 
 „Das bin ich“, sagt er. „Im Käfig. Da habt Ihr mich nicht angesehen.“
@@ -16939,7 +17185,7 @@ Der Junge streckt die Hand aus und berührt das Papier, ganz vorsichtig, als kö
 &lt;div class=&quot;spielleiter&quot;&gt;Der Junge wird zögern, wenn es darauf ankommt. Ein Kampf mit ihm dauert eine Runde länger.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Das Herz des Palasts]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="959" name="Die Waffe niedergelegt" tags="bgm-stille kapitel-12" position="14725,1400" size="100,100">&lt;&lt;set _final to $held.kreis gte 3 or $held.freiesSpiel&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="967" name="Die Waffe niedergelegt" tags="bgm-stille kapitel-12" position="14800,1400" size="100,100">&lt;&lt;set _final to $held.kreis gte 3 or $held.freiesSpiel&gt;&gt;\
 Du legst deine Waffe auf den Glasboden. Sie klirrt leise, und tausend Spiegelbilder legen tausend Waffen nieder.
 
 Der Junge sieht auf die Waffe. Dann sieht er dich an.
@@ -16974,7 +17220,7 @@ Du denkst an die Frau vor dem Haus in Haselbruch, wie sie über die Felder ruft.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Ich weiß ihn nicht.“|Der Spiegelkampf]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="960" name="Das ist nicht mein Name" tags="bgm-stille kapitel-12" position="14575,1550" size="100,100">&lt;&lt;set $nameFehler += 1&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="968" name="Das ist nicht mein Name" tags="bgm-stille kapitel-12" position="14575,1550" size="100,100">&lt;&lt;set $nameFehler += 1&gt;&gt;\
 Der Junge zuckt zusammen, als hättest du ihn geschlagen. Der Name, den du gesagt hast, hängt in der Luft zwischen euch und gehört niemandem. Dann zerspringt er wie Glas, und die Splitter treffen dich.
 &lt;&lt;wunde 1 4&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;set $held.lp to 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -16982,15 +17228,16 @@ Der Junge zuckt zusammen, als hättest du ihn geschlagen. Der Name, den du gesag
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Die Waffe niedergelegt]]
 [[Die Waffe wieder aufheben|Der Spiegelkampf]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="961" name="Der Spiegelkampf" tags="bgm-kampf kapitel-12" position="14875,1400" size="100,100">&lt;&lt;set _r to 3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="969" name="Der Spiegelkampf" tags="bgm-kampf kapitel-12" position="14950,1400" size="100,100">&lt;&lt;set _r to 3&gt;&gt;\
 &lt;&lt;if $held.positiv is &quot;Mutig&quot;&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $zeichnungGezeigt&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $pferdGegeben&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;portrait &quot;fenn&quot;&gt;&gt;\
 Du hebst die Waffe. Der Junge hebt die Hand, und in seiner Hand ist dieselbe Waffe, aus Glas.
 
 Er steht da wie du. Er atmet wie du. Als du einen Schritt nach links machst, macht er einen Schritt nach rechts, und ihr seid wieder genau voreinander.
 &lt;div class=&quot;spielleiter&quot;&gt;Er hat deine Werte. Jede Runde aufs Neue.&lt;/div&gt;
-&lt;&lt;kampf &quot;fenn&quot; &quot;Der Kreis&quot; &quot;Der Kreis&quot; `&quot;spiegel:&quot; + _r`&gt;&gt;</tw-passagedata><tw-passagedata pid="962" name="Der Kreis" tags="ohneleiste bgm-titel kapitel-12" position="14725,1550" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;&lt;kampf &quot;fenn&quot; &quot;Der Kreis&quot; &quot;Der Kreis&quot; `&quot;spiegel:&quot; + _r`&gt;&gt;</tw-passagedata><tw-passagedata pid="970" name="Der Kreis" tags="ohneleiste bgm-titel kapitel-12" position="14725,1550" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Der Kreis&lt;/h3&gt;
 Du triffst ihn. Er blutet nicht. Er trifft dich, und du blutest für euch beide.
 
@@ -17016,7 +17263,7 @@ Dann ist da nur noch Dunkelheit. Und irgendwo, ganz weit weg, das Rauschen von B
 &lt;p class=&quot;kreis-hinweis&quot;&gt;&lt;&lt;if $held.freiesSpiel&gt;&gt;Der Kreis dreht sich weiter. Im freien Spiel bleibt alles, wie es ist.&lt;&lt;elseif $held.kreis gte 3&gt;&gt;Der Kreis dreht sich weiter. Du kannst es noch einmal versuchen. Diesmal weißt du mehr.&lt;&lt;else&gt;&gt;Du erwachst im nächsten Kreis. Diesmal bist du jemand anderes. Und du nimmst mehr mit, als du denkst.&lt;&lt;/if&gt;&gt;&lt;/p&gt;
 
 &lt;&lt;kreisende &quot;kreis&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="963" name="Du kennst seinen Namen" tags="bgm-stille kapitel-12" position="14875,1550" size="100,100">&lt;&lt;if $nameFehler is 0&gt;&gt;&lt;&lt;erfolg &quot;fenn&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="971" name="Du kennst seinen Namen" tags="bgm-stille kapitel-12" position="14875,1550" size="100,100">&lt;&lt;if $nameFehler is 0&gt;&gt;&lt;&lt;erfolg &quot;fenn&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;set _s to Math.round(setup.kreis.schnittMit($held))&gt;&gt;\
 &lt;&lt;portrait &quot;fenn&quot;&gt;&gt;\
 Du hast ihn noch nicht gesagt. Er liegt dir auf der Zunge, warm und klein wie ein Kiesel, den man lange in der Hand getragen hat.
@@ -17041,7 +17288,7 @@ Du versuchst es. Du öffnest den Mund, und es kommen andere Namen heraus. Alwin.
 &lt;&lt;/if&gt;&gt;[[Den Namen behalten. Zugreifen.|Die Krone]]
 &lt;&lt;if _s lt 0&gt;&gt;[[Die Waffe heben|Der Spiegelkampf]]
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="964" name="Der Name" tags="ohneleiste bgm-morgen kapitel-12" position="14650,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="972" name="Der Name" tags="ohneleiste bgm-morgen kapitel-12" position="14650,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Der Name&lt;/h3&gt;
 „Fenn“, sagst du.
@@ -17050,7 +17297,7 @@ Es ist nur ein Wort. Es geht aus deinem Mund wie ein Atemzug an einem kalten Mor
 
 Fenn schließt die Augen.
 
-Die Farbe kommt in sein Gesicht zurück, als würde jemand Wasser in ein trockenes Glas gießen. Seine Wangen werden rot. Sein Hemd wird zu einem Hemd, wie es Jungen tragen, mit einem Riss am Ellbogen. Er holt Luft, tief, und lacht, ganz überrascht, wie man lacht, wenn man aus einem bösen Traum aufwacht und merkt, dass es Morgen ist.
+Die Farbe kommt in sein Gesicht zurück, als würde jemand Wasser in ein trockenes Glas gießen. Seine Wangen werden rot. Sein Hemd wird zu einem Hemd, wie es Jungen tragen, mit einem Riss am Ellbogen. Er holt Luft, tief, und lacht, ganz überrascht, wie man lacht, wenn man aus einem bösen Traum aufwacht und merkt, dass es Morgen ist.&lt;&lt;if $pferdGegeben&gt;&gt; Das Holzpferd hält er mit beiden Händen fest.&lt;&lt;/if&gt;&gt;
 
 Und du wirst leicht.
 
@@ -17075,7 +17322,7 @@ Draußen, in der stehenden Stadt, fällt der erste Schnee seit hundert Jahren au
 &lt;p class=&quot;kreis-hinweis&quot;&gt;Mit mindestens $epilogSchwelle Splittern erfährst du im Epilog, was aus allen wurde.&lt;/p&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;kreisende &quot;name&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="965" name="Epilog" tags="ohneleiste bgm-morgen kapitel-12" position="14725,1850" size="100,100">&lt;&lt;erfolg &quot;epilog&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="973" name="Epilog" tags="ohneleiste bgm-morgen kapitel-12" position="14725,1850" size="100,100">&lt;&lt;erfolg &quot;epilog&quot;&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Was aus ihnen wurde&lt;/h3&gt;
 &#39;&#39;Ibbo&#39;&#39; zeichnete noch neun Jahre lang. Sein großer Atlas, &#39;&#39;Die Welt, wie sie wirklich ist&#39;&#39;, liegt heute in der neuen Bibliothek von Kaltbrunn, bei Benno und Bruder Anselm. Auf der letzten Seite ist ein Junge mit guten Augen. Es ist das einzige Bild im ganzen Atlas, unter dem ein Name steht.
@@ -17090,17 +17337,17 @@ Draußen, in der stehenden Stadt, fällt der erste Schnee seit hundert Jahren au
 
 Und &#39;&#39;Fenn&#39;&#39; ging nach Haselbruch. Das Haus mit dem Strohdach stand nicht mehr, und auf dem kleinen Friedhof hinter dem Bach fand er den Stein seiner Mutter. Ihr Name war verwittert.
 
-Fenn kratzte ihn neu hinein, mit einem Messer, Buchstabe für Buchstabe. Und darunter seinen eigenen.
+Fenn kratzte ihn neu hinein, mit einem Messer, Buchstabe für Buchstabe. Und darunter seinen eigenen.&lt;&lt;if $pferdGegeben&gt;&gt; Das Holzpferd mit dem geleimten Ohr stellte er obendrauf, damit sie es findet.&lt;&lt;/if&gt;&gt;
 
 &#39;&#39;Fenn. Wieder da.&#39;&#39;
 
 &lt;&lt;kreisende &quot;name&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="966" name="Die Krone" tags="ohneleiste bgm-titel kapitel-12" position="14800,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="974" name="Die Krone" tags="ohneleiste bgm-titel kapitel-12" position="14800,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Die Krone&lt;/h3&gt;
 Du sagst ihn nicht.
 
-Du streckst die Hand aus und packst den Jungen am Handgelenk, und er ist leicht, so leicht wie in jener Nacht, als du ihn aus dem Bett gehoben hast. Er schreit nicht. Er sieht dich nur an.
+Du streckst die Hand aus und packst den Jungen am Handgelenk, und er ist leicht, so leicht wie in jener Nacht, als du ihn aus dem Bett gehoben hast. Er schreit nicht. Er sieht dich nur an.&lt;&lt;if $pferdGegeben&gt;&gt; Das Holzpferd fällt ihm aus der Hand und zerspringt auf dem Glas.&lt;&lt;/if&gt;&gt;
 
 „Bitte“, sagt er.
 

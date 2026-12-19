@@ -79,7 +79,7 @@ Ziel: „Zahl, was du willst“ auf itch.io, bei Erfolg Steam. Das Spiel soll au
 4. [x] **Chronik im Menü:** füllt sich selbst (was bisher geschah, offene Aufgaben, getroffene Figuren).
 5. [x] **Ibbos Karte:** im Code gezeichnete Karte, Orte erscheinen beim Reisen.
 6. [x] **Kreis 2 und 3 ohne Leerlauf:** bekannte Szenen gekürzt durchlaufen, Zeit für das Neue.
-7. [ ] **Musik fürs Finale:** eigenes Thema für den Spiegelpalast und das Ende.
+7. [x] **Musik fürs Finale:** eigenes Thema für den Spiegelpalast und das Ende.
 8. [ ] **Handy und kleine Bildschirme** testen und anpassen.
 9. [ ] **Abdeckungslauf:** Bots über alle Kreise, Bericht über nie besuchte Passagen und Variablen, die gesetzt, aber nie abgefragt werden.
 10. [ ] **Fragebogen für Testspieler** schreiben.

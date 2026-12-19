@@ -192,6 +192,8 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 
 ## 10. Ton
 
+**Musik im Finale:** Ab dem Spiegel im Saal (Kap. 11) läuft das Titelthema rückwärts (`bgm-spiegel`), im Spiegelkampf über dem Kampf-Puls (`bgm-spiegelkampf`). Das wahre Ende spielt es in Dur und zum ersten Mal ganz (`bgm-ende`), die dunklen Enden tief und verstimmt (`bgm-krone`). Sonnenaufgänge nach dunklen Nächten (Graufels, Asche im Schnee, Kalle wacht auf) haben ein eigenes Morgenstück (`bgm-morgen`).
+
 - Stellenweise düster und ernst (Moordorf, Porträtgalerie, Spiegel).
 - Humor als Atempause (Goblin-„Händler“, MS Nini, Lüstling-Szenen).
 - Erzählt in der Du-Form, im Stil der bisherigen Kapitel.

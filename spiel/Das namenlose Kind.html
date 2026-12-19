@@ -1377,7 +1377,8 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
    Audio – Soundeffekte und Musik werden live im Browser synthetisiert
    (Web Audio API). Es gibt keine Audiodateien und damit keine Lizenzfragen.
 
-   Musik pro Passage: Tag "bgm-titel", "bgm-wald", "bgm-kampf" oder "bgm-stille".
+   Musik pro Passage: Tag "bgm-titel", "bgm-wald", "bgm-kampf", "bgm-meer", "bgm-stadt",
+   "bgm-nacht", "bgm-morgen", "bgm-spiegel", "bgm-spiegelkampf", "bgm-ende", "bgm-krone" oder "bgm-stille".
    Effekt im Text:    <<sfx "vogel">>
    ========================================================================== */
 (function () {
@@ -1908,6 +1909,115 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 					ton(tr.aus, t, { typ: 'sine', f: 620, f2: 560, a: 0.05, d: 0.35, pegel: 0.04 });
 					ton(tr.aus, t + 0.5, { typ: 'sine', f: 600, f2: 520, a: 0.05, d: 0.6, pegel: 0.04 });
 				}
+			}
+		},
+		/* Morgen: F-Dur, langsame Harfe, hohe Vogelrufe. Für Sonnenaufgänge nach dunklen Nächten. */
+		morgen: {
+			takt: 0.42,
+			akkorde: [[53, 57, 60, 65], [50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64]],
+			beginn(tr, t) { windStarten(tr, t); },
+			schritt(tr, s, t) {
+				const def = MUSIK.morgen;
+				const takt = Math.floor(s / 16) % 4;
+				const akk = def.akkorde[takt];
+				if (s % 16 === 0) {
+					flaeche(tr.aus, t, akk.slice(1), 16 * def.takt + 1, 0.016, 1100);
+					ton(tr.aus, t, { typ: 'sine', f: hz(akk[0] - 12), a: 1.5, h: 4, d: 2.5, pegel: 0.12 });
+				}
+				/* Harfe: Akkord auf und ab */
+				const auf = [0, 1, 2, 3, 2, 1, 2, 3];
+				if (s % 2 === 0) zupfen(tr.aus, t, akk[auf[(s / 2) % 8]] + 12, 0.045);
+				/* Vogelruf, selten */
+				if (s % 29 === 11) {
+					ton(tr.aus, t, { typ: 'sine', f: 2400, f2: 3100, a: 0.01, d: 0.09, pegel: 0.025 });
+					ton(tr.aus, t + 0.13, { typ: 'sine', f: 2600, f2: 3300, a: 0.01, d: 0.12, pegel: 0.025 });
+				}
+			}
+		},
+		/* Spiegelpalast: das Titelthema rückwärts, gläserne Glocken, die einschwellen statt
+		   anzuschlagen (wie ein rückwärts abgespieltes Band), darüber ein kalter Schimmer. */
+		spiegel: {
+			takt: 0.55,
+			beginn(tr, t) {
+				[86, 93].forEach((n, i) => {
+					const o = ton(tr.aus, t, { typ: 'sine', f: hz(n), a: 6, h: 100000, d: 2, pegel: 0.012, verstimmt: i ? 9 : -9 });
+					tr.extra.push(o);
+				});
+			},
+			schritt(tr, s, t) {
+				const titel = MUSIK.titel;
+				const mel = titel.melodie;
+				const laenge = mel.length;
+				const takt = Math.floor(s / 16) % 4;
+				/* Akkorde des Titels in umgekehrter Folge */
+				if (s % 16 === 0) {
+					const akk = titel.akkorde[3 - takt];
+					flaeche(tr.aus, t, akk.map(n => n + 12), 16 * MUSIK.spiegel.takt + 1, 0.012, 1500);
+					ton(tr.aus, t, { typ: 'sine', f: hz(akk[0] - 12), a: 3, h: 4, d: 2, pegel: 0.1 });
+				}
+				/* Melodie rückwärts, Glocke mit verkehrter Hüllkurve */
+				const n = mel[laenge - 1 - (s % laenge)];
+				if (n) {
+					ton(tr.aus, t, { typ: 'sine', f: hz(n + 12), a: 0.5, d: 0.06, pegel: 0.075 });
+					ton(tr.aus, t, { typ: 'triangle', f: hz(n + 24), a: 0.5, d: 0.05, pegel: 0.018 });
+				}
+				/* Ab und zu ein Echo aus der anderen Seite des Glases */
+				if (n && s % 7 === 3) ton(tr.aus, t + 0.28, { typ: 'sine', f: hz(n + 19), a: 0.003, d: 1.6, pegel: 0.018, verstimmt: 14 });
+			}
+		},
+		/* Spiegelkampf: der Kampf-Puls, darüber das rückwärts laufende Titelthema als Glas */
+		spiegelkampf: {
+			takt: 0.2,
+			beginn(tr, t) { MUSIK.kampf.beginn(tr, t); },
+			schritt(tr, s, t) {
+				MUSIK.kampf.schritt(tr, s, t);
+				const mel = MUSIK.titel.melodie;
+				if (s % 2 === 0) {
+					const n = mel[mel.length - 1 - ((s / 2) % mel.length)];
+					if (n) ton(tr.aus, t, { typ: 'sine', f: hz(n + 12), a: 0.18, d: 0.05, pegel: 0.04 });
+				}
+				/* Klirren auf der Eins jedes vierten Takts */
+				if (s % 32 === 0) geraeusch(tr.aus, t, { typ: 'highpass', f: 5000, a: 0.002, d: 0.6, pegel: 0.08 });
+			}
+		},
+		/* Das Ende: das Titelthema in D-Dur, vorwärts und zum ersten Mal vollständig, warm und langsam */
+		ende: {
+			takt: 0.62,
+			akkorde: [[50, 57, 62, 66], [43, 55, 59, 62], [47, 54, 59, 62], [45, 52, 57, 61]],
+			dur: n => n == null ? null : ([5, 0, 10].includes(n % 12) ? n + 1 : n),
+			schritt(tr, s, t) {
+				const def = MUSIK.ende;
+				const takt = Math.floor(s / 16) % 4;
+				const akk = def.akkorde[takt];
+				if (s % 16 === 0) {
+					flaeche(tr.aus, t, akk.slice(1), 16 * def.takt + 1, 0.02, 1000);
+					ton(tr.aus, t, { typ: 'sine', f: hz(akk[0] - 12), a: 1.5, h: 6, d: 3, pegel: 0.14 });
+				}
+				if (s % 4 === 2) zupfen(tr.aus, t, akk[1 + (s / 4 | 0) % 3], 0.025);
+				const n = def.dur(MUSIK.titel.melodie[s % 64]);
+				if (n) {
+					zupfen(tr.aus, t, n + 12, 0.065);
+					/* Zweiter Durchgang: eine Stimme singt mit */
+					if (Math.floor(s / 64) % 2 === 1) ton(tr.aus, t, { typ: 'triangle', f: hz(n), a: 0.12, h: 0.3, d: 0.8, pegel: 0.04, verstimmt: 4 });
+				}
+			}
+		},
+		/* Die Krone: das Titelthema tief, langsam und verstimmt, darunter eine Totenglocke */
+		krone: {
+			takt: 0.85,
+			schritt(tr, s, t) {
+				const titel = MUSIK.titel;
+				const takt = Math.floor(s / 16) % 4;
+				if (s % 16 === 0) {
+					flaeche(tr.aus, t, titel.akkorde[takt].map(n => n - 12), 16 * MUSIK.krone.takt + 1, 0.022, 380);
+					ton(tr.aus, t, { typ: 'sine', f: hz(26), a: 2, h: 8, d: 3, pegel: 0.14 });
+				}
+				if (s % 8 === 0) {
+					ton(tr.aus, t, { typ: 'sine', f: hz(45), a: 0.003, d: 4, pegel: 0.09 });
+					ton(tr.aus, t, { typ: 'sine', f: hz(45) * 2.76, a: 0.003, d: 2.5, pegel: 0.04 });
+				}
+				const n = titel.melodie[s % 64];
+				if (n) ton(tr.aus, t, { typ: 'triangle', f: hz(n - 12), a: 0.01, d: 1.6, pegel: 0.05, verstimmt: -30 });
 			}
 		},
 		stille: null
@@ -4709,7 +4819,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		} else if (!v.held) $(box).append('<p class="ibbokarte-kopf"><i>Noch ist das Pergament leer.</i></p>');
 		Dialog.open();
 	};
-})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -17201,7 +17311,7 @@ Kalle schnuppert. „Ihr riecht nach Brombeeren“, sagt er. „Wie Lene. Die wa
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zu dem verhängten Spiegel|Der Spiegel im Saal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="943" name="Der Spiegel im Saal" tags="bgm-stille kapitel-11" position="13550,2300" size="100,100">Du gehst durch den Saal, an den Hemden vorbei. Sie bewegen sich, als du vorbeigehst, obwohl kein Luftzug geht.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="943" name="Der Spiegel im Saal" tags="bgm-spiegel kapitel-11" position="13550,2300" size="100,100">Du gehst durch den Saal, an den Hemden vorbei. Sie bewegen sich, als du vorbeigehst, obwohl kein Luftzug geht.
 
 Vor dem Spiegel bleibst du stehen. Das schwarze Tuch hängt bis auf den Boden. &lt;&lt;if $laborTagebuch&gt;&gt;Der große Spiegel muss verhängt sein, hat Morrow geschrieben. Sonst sieht ER zu.&lt;&lt;else&gt;&gt;Morrow hat ihn verhängt. Er wollte nicht, dass jemand zusieht.&lt;&lt;/if&gt;&gt;
 
@@ -17288,7 +17398,7 @@ Morrow starrt dich an. Dann lacht er, leise und bitter.
 &lt;div class=&quot;spielleiter&quot;&gt;Du hast es dir anders überlegt. Für Morrow ist das Verrat, und er wird dich nicht noch einmal fragen.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Kämpfen|Der Kampf gegen Morrow]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="948" name="Der König" tags="ohneleiste bgm-titel kapitel-11" position="13550,1250" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="948" name="Der König" tags="ohneleiste bgm-krone kapitel-11" position="13550,1250" size="100,100">&lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Der König&lt;/h3&gt;
 „Tu es“, sagst du.
 
@@ -17309,7 +17419,7 @@ Irgendwo tief unten im Palast zerspringt ein Spiegel. Niemand hört es, weil all
 &lt;p class=&quot;kreis-hinweis&quot;&gt;Ein dunkles Ende. Du hast gewonnen. Der Kreis hat dich nicht mehr, und der Junge im Spiegel bekommt nie, was ihm gehört. Es gibt andere Enden.&lt;/p&gt;
 
 &lt;&lt;kreisende &quot;koenig&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="949" name="Kapitel 12" tags="bgm-stille kapitel-12" position="14725,350" size="100,100">&lt;&lt;erfolg &quot;kapitel-11&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="949" name="Kapitel 12" tags="bgm-spiegel kapitel-12" position="14725,350" size="100,100">&lt;&lt;erfolg &quot;kapitel-11&quot;&gt;&gt;\
 &lt;&lt;kapitel 12 &quot;Der Spiegel&quot; &quot;nacht&quot; 130&gt;&gt;\
 &lt;&lt;set $k12Klasse to $held.klasse&gt;&gt;\
 &lt;&lt;if $ibboDabei&gt;&gt;\
@@ -17340,7 +17450,7 @@ Du warst schon hier. Deine Füße wissen, wohin. &lt;&lt;if $held.kreis gte 3&gt
 &lt;div class=&quot;spielleiter&quot;&gt;Du bist im Spiegel. Hier gehört nichts dir. Am Ende dieses Weges liegt das Herz des Palasts, und dort wartet der, dem dein Körper gehört.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="950" name="Der Palast hinter dem Glas" tags="bgm-stille kapitel-12" position="14725,500" size="100,100">&lt;&lt;if not $glaspalastBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="950" name="Der Palast hinter dem Glas" tags="bgm-spiegel kapitel-12" position="14725,500" size="100,100">&lt;&lt;if not $glaspalastBeschrieben&gt;&gt;\
 &lt;&lt;set $glaspalastBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 131&gt;&gt;\
 Der Palast hinter dem Glas ist größer als der echte. Die Gänge hören nicht auf, wo sie aufhören sollten, und jede Wand ist ein Spiegel, in dem du dich nicht siehst. Du siehst nur Räume, die es nicht gibt, und in manchen bewegt sich etwas.
@@ -17402,7 +17512,7 @@ Grabbel beißt auf jede Münze, einzeln, und nickt zufrieden.
 &lt;&lt;gegenstand &quot;lebenstrank&quot;&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="953" name="Die sechs Kinder im Glas" tags="bgm-stille kapitel-12" position="14500,650" size="100,100">&lt;&lt;set $kinderK12 to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="953" name="Die sechs Kinder im Glas" tags="bgm-spiegel kapitel-12" position="14500,650" size="100,100">&lt;&lt;set $kinderK12 to true&gt;&gt;\
 Sechs Spiegel in schweren Rahmen, so wie in der Galerie der jungen Könige. Aber in diesen Spiegeln stehen keine Könige. In fünf von ihnen steht ein Kind in einem weißen Hemd und sieht dich an.
 
 Ein Mädchen mit Zahnlücke. Ein dicker kleiner Junge mit einer Schleuder im Gürtel. Zwillinge, die sich an der Hand halten, als wären sie eins. Ein Junge mit einem Hund auf dem Arm, der Hund auch im Hemd. Ein großer, ernster Junge, fast schon ein Mann.
@@ -17432,7 +17542,7 @@ Der sechste Spiegel ist leer.
 [[„Es tut mir leid.“|Die Kinder im Glas hören zu]]
 [[„Was vorbei ist, ist vorbei.“|Die Kinder im Glas wenden sich ab]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="954" name="Der Saal der Echos" tags="bgm-stille kapitel-12" position="14650,650" size="100,100">&lt;&lt;set $echosK12 to true, _gut to 0, _schlecht to 0&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="954" name="Der Saal der Echos" tags="bgm-spiegel kapitel-12" position="14650,650" size="100,100">&lt;&lt;set $echosK12 to true, _gut to 0, _schlecht to 0&gt;&gt;\
 Der Gang führt in einen langen Saal, und die Spiegel hier zeigen nicht, was war. Sie zeigen, was ist. Draußen in der Welt, jetzt, in diesem Augenblick. Jeder flüstert etwas anderes, und wenn du vor einem stehen bleibst, wird das Flüstern deutlicher.
 &lt;&lt;if $quest is &quot;mord&quot;&gt;&gt;\
 &lt;&lt;if $kindgerettet&gt;&gt;&lt;&lt;set _gut += 1&gt;&gt;\
@@ -17500,7 +17610,7 @@ Die Spiegel werden kalt. Du ziehst die Hände zurück, bevor sie am Glas festfri
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="955" name="Die Kinder im Glas hören zu" tags="bgm-stille kapitel-12" position="14500,800" size="100,100">Du sagst es. Und dann sagst du es noch einmal, zu jedem Spiegel einzeln, und du nennst sie bei ihren Namen. Mira. Jakob. Ella und Ilka. Tobi. Konrad.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="955" name="Die Kinder im Glas hören zu" tags="bgm-spiegel kapitel-12" position="14500,800" size="100,100">Du sagst es. Und dann sagst du es noch einmal, zu jedem Spiegel einzeln, und du nennst sie bei ihren Namen. Mira. Jakob. Ella und Ilka. Tobi. Konrad.
 
 Es ist nicht genug. Das weißt du. Es wird nie genug sein.
 
@@ -17512,7 +17622,7 @@ Aber Mira nickt. Und Tobis Hund leckt das Glas ab, genau dort, wo deine Hand ist
 &lt;div class=&quot;spielleiter&quot;&gt;Du bist vollständig geheilt. Und du hast Namen gehört, die dir nicht gehören.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="956" name="Die Kinder im Glas wenden sich ab" tags="bgm-stille kapitel-12" position="14650,800" size="100,100">Die Kinder sehen dich an. Dann drehen sie sich um, eines nach dem anderen, und gehen tiefer in ihre Spiegel hinein, bis sie nur noch kleine weiße Flecken sind.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="956" name="Die Kinder im Glas wenden sich ab" tags="bgm-spiegel kapitel-12" position="14650,800" size="100,100">Die Kinder sehen dich an. Dann drehen sie sich um, eines nach dem anderen, und gehen tiefer in ihre Spiegel hinein, bis sie nur noch kleine weiße Flecken sind.
 
 Nur Mira bleibt noch einen Augenblick stehen. „Das hat er auch immer gesagt“, sagt sie. „Der König.“
 
@@ -17520,7 +17630,7 @@ Dann ist auch sie fort.
 &lt;&lt;gesinnung -2&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="957" name="Die gläserne Wache" tags="bgm-stille kapitel-12" position="14800,650" size="100,100">&lt;&lt;if not $wacheK12Beschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="957" name="Die gläserne Wache" tags="bgm-spiegel kapitel-12" position="14800,650" size="100,100">&lt;&lt;if not $wacheK12Beschrieben&gt;&gt;\
 &lt;&lt;set $wacheK12Beschrieben to true, $k12Haupt to &quot;krieger&quot;&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
 Die Tür ist aus dickem, grünlichem Glas, und hinter ihr steht eine Wache in voller Rüstung. Das Visier ist geschlossen. Sie steht dir genau gegenüber, so nah, dass nur das Glas zwischen euch ist.
@@ -17549,7 +17659,7 @@ Die Wache rührt sich. Sie hebt ihr Schwert und stößt zu, und die Klinge fähr
 Die Hebel springen in ihre alte Stellung zurück.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Die gläserne Wache]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="959" name="Die gläserne Tür öffnet sich" tags="bgm-stille kapitel-12" position="14950,800" size="100,100">Die Hebel rasten ein, deine und ihre, mit einem einzigen Klick. Die Wache nimmt Haltung an. Dann hebt sie langsam das Visier.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="959" name="Die gläserne Tür öffnet sich" tags="bgm-spiegel kapitel-12" position="14950,800" size="100,100">Die Hebel rasten ein, deine und ihre, mit einem einzigen Klick. Die Wache nimmt Haltung an. Dann hebt sie langsam das Visier.
 
 Darunter ist ein Gesicht. Ein altes Gesicht mit grauem Bart, mit Falten um die Augen und einem Blick, den du kennst, weil du ihn in der Galerie gesehen hast, sechsmal.
 
@@ -17566,7 +17676,7 @@ Sie jubeln. Sie glauben dir. Du glaubst es selbst.
 &lt;&lt;if $wacheK12Fehler is 0&gt;&gt;&lt;&lt;gesinnung 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Durch die Tür|Das Dorf hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="960" name="Das Wort im Glas" tags="bgm-stille kapitel-12" position="14950,650" size="100,100">&lt;&lt;if not $wortK12Beschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="960" name="Das Wort im Glas" tags="bgm-spiegel kapitel-12" position="14950,650" size="100,100">&lt;&lt;if not $wortK12Beschrieben&gt;&gt;\
 &lt;&lt;set $wortK12Beschrieben to true, $k12Haupt to &quot;magier&quot;&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
 Die Wand am Ende des Ganges ist aus Glas, und dahinter wirbelt Nebel. In das Glas ist Schrift geritzt, aber die Buchstaben laufen verkehrt herum, und du musst den Kopf schief legen, um sie zu lesen:
@@ -17582,13 +17692,13 @@ Darunter hat jemand mit einer Nadel etwas dazugekratzt, in richtiger Schrift, kl
 &lt;&lt;raetsel &quot;uhu|uhus&quot; &quot;Das Glas lässt dich durch&quot; &quot;Das Glas schneidet&quot;&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="961" name="Das Glas schneidet" tags="bgm-stille kapitel-12" position="15100,800" size="100,100">&lt;&lt;set $wortK12Fehler += 1&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="961" name="Das Glas schneidet" tags="bgm-spiegel kapitel-12" position="15100,800" size="100,100">&lt;&lt;set $wortK12Fehler += 1&gt;&gt;\
 Das Wort prallt vom Glas ab und kommt verkehrt herum zurück. Es klingt fremd und scharf, und es schneidet dir über die Wange wie eine Scherbe.
 &lt;&lt;wunde 1 4&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;goto &quot;Im Glas verloren&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Das Wort im Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="962" name="Das Glas lässt dich durch" tags="bgm-stille kapitel-12" position="14725,950" size="100,100">„Uhu“, sagst du.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="962" name="Das Glas lässt dich durch" tags="bgm-spiegel kapitel-12" position="14725,950" size="100,100">„Uhu“, sagst du.
 
 Das Wort geht ins Glas hinein und kommt auf der anderen Seite genauso wieder heraus. Irgendwo im Nebel ruft eine kleine Eule, zweimal. Dann wird das Glas weich wie ein Vorhang, und du gehst hindurch.
 &lt;&lt;splitter &quot;einschreibung&quot;&gt;&gt;\
@@ -17603,7 +17713,7 @@ Der Hofmagier legt ihm schnell die Hand auf den Mund. „Nein“, sagt er. „Do
 &lt;&lt;if $wortK12Fehler is 0&gt;&gt;&lt;&lt;gesinnung 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|Das Dorf hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="963" name="Die drei Spiegel" tags="bgm-stille kapitel-12" position="15100,650" size="100,100">&lt;&lt;if not $spiegelK12Beschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="963" name="Die drei Spiegel" tags="bgm-spiegel kapitel-12" position="15100,650" size="100,100">&lt;&lt;if not $spiegelK12Beschrieben&gt;&gt;\
 &lt;&lt;set $spiegelK12Beschrieben to true, $k12Haupt to &quot;dieb&quot;&gt;&gt;\
 &lt;&lt;szene &quot;duester&quot; 132&gt;&gt;\
 Drei hohe Spiegel stehen im Kreis, einer im goldenen Rahmen, einer im silbernen, einer im schwarzen. In jedem steht dein Spiegelbild. Es sind drei verschiedene: eins lächelt, eins sieht ernst aus, eins hat die Arme verschränkt.
@@ -17631,7 +17741,7 @@ Dann sagt jedes Spiegelbild seinen Satz:
 [[Durch den silbernen Spiegel|Ein Schritt durch den Spiegel][$spiegelK12Wahl to &quot;silber&quot;]]
 [[Durch den schwarzen Spiegel|Ein Schritt durch den Spiegel][$spiegelK12Wahl to &quot;schwarz&quot;]]
 [[Zurück|Der Palast hinter dem Glas]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="964" name="Ein Schritt durch den Spiegel" tags="bgm-stille kapitel-12" position="14725,2000" size="100,100">&lt;&lt;if $spiegelK12Wahl is &quot;schwarz&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="964" name="Ein Schritt durch den Spiegel" tags="bgm-spiegel kapitel-12" position="14725,2000" size="100,100">&lt;&lt;if $spiegelK12Wahl is &quot;schwarz&quot;&gt;&gt;\
 Du gehst auf den schwarzen Spiegel zu. Dein Spiegelbild darin verschränkt die Arme fester. Dann grinst es, schief und ertappt.
 
 „Erwischt“, sagt es. „Natürlich führt der Weg durch den Lügner. Wohin denn sonst? Du hast immer gelogen, und du bist immer weitergekommen.“
@@ -17663,7 +17773,7 @@ Als du wieder hinsiehst, steht der Spiegel heil da, und dein Spiegelbild hat die
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="965" name="Im Glas verloren" tags="bgm-titel kapitel-12" position="14650,1100" size="100,100">Du sinkst gegen das Glas, und es gibt nach. Du fällst hinein, immer tiefer, an tausend Spiegelbildern vorbei, und keines davon bist du.
 
-&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="966" name="Das Dorf hinter dem Glas" tags="bgm-stille kapitel-12" position="14800,1100" size="100,100">&lt;&lt;szene &quot;duester&quot; 133&gt;&gt;\
+&lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="966" name="Das Dorf hinter dem Glas" tags="bgm-spiegel kapitel-12" position="14800,1100" size="100,100">&lt;&lt;szene &quot;duester&quot; 133&gt;&gt;\
 Hinter dem Glas ist kein Palast mehr. Es ist ein Dorf.
 
 Ein kleines Dorf am Abend, mit Strohdächern und einem Bach und Haselsträuchern am Weg. Aus den Schornsteinen steigt Rauch, und es riecht nach Brot. Über dem Brunnen hängt ein Schild: &#39;&#39;Haselbruch.&#39;&#39;
@@ -17712,7 +17822,7 @@ Du schüttelst den Kopf. Es ist die größte Lüge, die du je erzählt hast.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter, ins Herz des Palasts|Das Herz des Palasts]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="967" name="Das Herz des Palasts" tags="bgm-stille kapitel-12" position="14725,1250" size="100,100">&lt;&lt;if not $herzBeschrieben&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="967" name="Das Herz des Palasts" tags="bgm-spiegel kapitel-12" position="14725,1250" size="100,100">&lt;&lt;if not $herzBeschrieben&gt;&gt;\
 &lt;&lt;set $herzBeschrieben to true&gt;&gt;\
 &lt;&lt;szene &quot;nacht&quot; 134&gt;&gt;\
 Das Herz des Palasts ist ein runder Raum, ganz aus Spiegeln. Wände, Boden, die Kuppel über dir, alles ist Glas, und in jedem Stück Glas ist derselbe Junge.
@@ -17743,7 +17853,7 @@ Du gehst auf ihn zu, bis du direkt vor ihm stehst. Er ist kleiner als du. Er wei
 &lt;&lt;/if&gt;&gt;&lt;&lt;if setup.regeln.hat(&quot;holzpferd&quot;) and not $pferdGegeben&gt;&gt;[[Ihm das Holzpferd geben|Das Holzpferd]]
 &lt;&lt;/if&gt;&gt;[[Die Waffe heben|Der Spiegelkampf]]
 [[Die Waffe niederlegen|Die Waffe niedergelegt]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="968" name="Das Holzpferd" tags="bgm-stille kapitel-12" position="14500,1400" size="100,100">&lt;&lt;set $pferdGegeben to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="968" name="Das Holzpferd" tags="bgm-spiegel kapitel-12" position="14500,1400" size="100,100">&lt;&lt;set $pferdGegeben to true&gt;&gt;\
 &lt;&lt;erfolg &quot;holzpferd&quot;&gt;&gt;\
 &lt;&lt;portrait &quot;fenn&quot;&gt;&gt;\
 Du ziehst das Holzpferd aus der Tasche und hältst es ihm hin.
@@ -17766,7 +17876,7 @@ Er sieht zu dir auf. „Sie hat mich immer gerufen, abends, über die Felder. Ab
 &lt;div class=&quot;spielleiter&quot;&gt;Er hält das Holzpferd fest. Kommt es zum Kampf, zögert er eine Runde länger.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Das Herz des Palasts]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="969" name="Ibbos Zeichnung" tags="bgm-stille kapitel-12" position="14650,1400" size="100,100">&lt;&lt;set $zeichnungGezeigt to true&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="969" name="Ibbos Zeichnung" tags="bgm-spiegel kapitel-12" position="14650,1400" size="100,100">&lt;&lt;set $zeichnungGezeigt to true&gt;&gt;\
 Du hältst ihm das Blatt hin. Er nimmt es nicht. Er sieht es nur an, sehr lange.
 
 „Das bin ich“, sagt er. „Im Käfig. Da habt Ihr mich nicht angesehen.“
@@ -17779,7 +17889,7 @@ Der Junge streckt die Hand aus und berührt das Papier, ganz vorsichtig, als kö
 &lt;div class=&quot;spielleiter&quot;&gt;Der Junge wird zögern, wenn es darauf ankommt. Ein Kampf mit ihm dauert eine Runde länger.&lt;/div&gt;
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück|Das Herz des Palasts]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="970" name="Die Waffe niedergelegt" tags="bgm-stille kapitel-12" position="14800,1400" size="100,100">&lt;&lt;set _final to $held.kreis gte 3 or $held.freiesSpiel&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="970" name="Die Waffe niedergelegt" tags="bgm-spiegel kapitel-12" position="14800,1400" size="100,100">&lt;&lt;set _final to $held.kreis gte 3 or $held.freiesSpiel&gt;&gt;\
 Du legst deine Waffe auf den Glasboden. Sie klirrt leise, und tausend Spiegelbilder legen tausend Waffen nieder.
 
 Der Junge sieht auf die Waffe. Dann sieht er dich an.
@@ -17814,7 +17924,7 @@ Du denkst an die Frau vor dem Haus in Haselbruch, wie sie über die Felder ruft.
 &lt;div class=&quot;auswahl&quot;&gt;
 [[„Ich weiß ihn nicht.“|Der Spiegelkampf]]
 &lt;/div&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="971" name="Das ist nicht mein Name" tags="bgm-stille kapitel-12" position="14575,1550" size="100,100">&lt;&lt;set $nameFehler += 1&gt;&gt;\
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="971" name="Das ist nicht mein Name" tags="bgm-spiegel kapitel-12" position="14575,1550" size="100,100">&lt;&lt;set $nameFehler += 1&gt;&gt;\
 Der Junge zuckt zusammen, als hättest du ihn geschlagen. Der Name, den du gesagt hast, hängt in der Luft zwischen euch und gehört niemandem. Dann zerspringt er wie Glas, und die Splitter treffen dich.
 &lt;&lt;wunde 1 4&gt;&gt;
 &lt;&lt;if $held.lp lte 0&gt;&gt;&lt;&lt;set $held.lp to 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -17822,7 +17932,7 @@ Der Junge zuckt zusammen, als hättest du ihn geschlagen. Der Name, den du gesag
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Noch einmal|Die Waffe niedergelegt]]
 [[Die Waffe wieder aufheben|Der Spiegelkampf]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="972" name="Der Spiegelkampf" tags="bgm-kampf kapitel-12" position="14950,1400" size="100,100">&lt;&lt;set _r to 3&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="972" name="Der Spiegelkampf" tags="bgm-spiegelkampf kapitel-12" position="14950,1400" size="100,100">&lt;&lt;set _r to 3&gt;&gt;\
 &lt;&lt;if $held.positiv is &quot;Mutig&quot;&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $zeichnungGezeigt&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $pferdGegeben&gt;&gt;&lt;&lt;set _r += 1&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -17882,7 +17992,7 @@ Du versuchst es. Du öffnest den Mund, und es kommen andere Namen heraus. Alwin.
 &lt;&lt;/if&gt;&gt;[[Den Namen behalten. Zugreifen.|Die Krone]]
 &lt;&lt;if _s lt 0&gt;&gt;[[Die Waffe heben|Der Spiegelkampf]]
 &lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="975" name="Der Name" tags="ohneleiste bgm-morgen kapitel-12" position="14650,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="975" name="Der Name" tags="ohneleiste bgm-ende kapitel-12" position="14650,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Der Name&lt;/h3&gt;
 „Fenn“, sagst du.
@@ -17916,7 +18026,7 @@ Draußen, in der stehenden Stadt, fällt der erste Schnee seit hundert Jahren au
 &lt;p class=&quot;kreis-hinweis&quot;&gt;Mit mindestens $epilogSchwelle Splittern erfährst du im Epilog, was aus allen wurde.&lt;/p&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;kreisende &quot;name&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="976" name="Epilog" tags="ohneleiste bgm-morgen kapitel-12" position="14725,1850" size="100,100">&lt;&lt;erfolg &quot;epilog&quot;&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="976" name="Epilog" tags="ohneleiste bgm-ende kapitel-12" position="14725,1850" size="100,100">&lt;&lt;erfolg &quot;epilog&quot;&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Was aus ihnen wurde&lt;/h3&gt;
 &#39;&#39;Ibbo&#39;&#39; zeichnete noch neun Jahre lang. Sein großer Atlas, &#39;&#39;Die Welt, wie sie wirklich ist&#39;&#39;, liegt heute in der neuen Bibliothek von Kaltbrunn, bei Benno und Bruder Anselm. Auf der letzten Seite ist ein Junge mit guten Augen. Es ist das einzige Bild im ganzen Atlas, unter dem ein Name steht.
@@ -17936,7 +18046,7 @@ Fenn kratzte ihn neu hinein, mit einem Messer, Buchstabe für Buchstabe. Und dar
 &#39;&#39;Fenn. Wieder da.&#39;&#39;
 
 &lt;&lt;kreisende &quot;name&quot;&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="977" name="Die Krone" tags="ohneleiste bgm-titel kapitel-12" position="14800,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="977" name="Die Krone" tags="ohneleiste bgm-krone kapitel-12" position="14800,1700" size="100,100">&lt;&lt;run setup.kreis.freischalten()&gt;&gt;\
 &lt;div class=&quot;ende-box&quot;&gt;
 &lt;h3&gt;Die Krone&lt;/h3&gt;
 Du sagst ihn nicht.

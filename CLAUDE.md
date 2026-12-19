@@ -69,7 +69,7 @@ Der Nutzer will das nicht bei jedem Kapitel neu sagen müssen. Jedes Kapitel mus
 Ziel: „Zahl, was du willst“ auf itch.io, bei Erfolg Steam. Das Spiel soll aus einem Guss sein, rund laufen und die Geschichte voll erlebbar machen. Der Reihe nach abarbeiten und hier abhaken:
 
 1. [x] **Lektorat am Stück:** alle Kapitel in Reihenfolge lesen; Ton, Wiederholungen, Figurenstimmen, Widersprüche (Namen, Wissen, Tote). Der Nutzer will dafür keine Liste vorab, Claude ändert direkt (er prüft am Ende). Inhalt und Handlung bleiben, nur glätten.
-2. [ ] **Offene Fäden abhaken:** jeden Punkt unter „Offene Fäden“ in `spiel/STORY.md` prüfen, ob er später aufgegriffen wird; sonst einbauen.
+2. [x] **Offene Fäden abhaken:** jeden Punkt unter „Offene Fäden“ in `spiel/STORY.md` prüfen, ob er später aufgegriffen wird; sonst einbauen.
 3. [ ] **Finale (Kap. 12) und Kap. 10 ausbauen:** beide deutlich dünner als die übrigen Kapitel. Mehr Raum für Ibbo, Fenn und die Folgen früherer Entscheidungen.
 4. [ ] **Chronik im Menü:** füllt sich selbst (was bisher geschah, offene Aufgaben, getroffene Figuren).
 5. [ ] **Ibbos Karte:** im Code gezeichnete Karte, Orte erscheinen beim Reisen.

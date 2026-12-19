@@ -261,10 +261,10 @@ Was dort passiert und welche Fäden später wieder aufgenommen werden.
 
 ### Offene Fäden für spätere Kapitel
 
-- Wer hat die Kerben geritzt? Vorschlag: Fenn, der die Kreise zählt.
-- Was passierte in der Gerbergasse 7, und wo ist der Junge? Kral und Morrow, Auflösung in Kap. 9 oder 11.
-- Mutter Unke weiß mehr. Ein Wiedersehen ist möglich, sie will es aber nicht.
-- Jost kann auf dem Fluss (Kap. 6) wieder auftauchen.
+- Wer hat die Kerben geritzt? Vorschlag: Fenn, der die Kreise zählt. **Aufgegriffen:** Kerben in Kap. 10 (Wachordnung, Galerie); in Kap. 12 („Das Herz des Palasts“) sagt Fenn in Kreis 2 und 3, dass er sie ritzt.
+- Was passierte in der Gerbergasse 7, und wo ist der Junge? Kral und Morrow, Auflösung in Kap. 9 oder 11. **Aufgegriffen:** Kap. 3, „Ich habe die Gefangenen befreit“: Wer in der Zelle erwacht ist, trifft den Jungen in Krals Käfigen. Der Held stand an seinem Bett und brach zusammen (der Kreis hat ihn eingeholt), Krals Leute nahmen das Kind und ließen den Helden liegen.
+- Mutter Unke weiß mehr. Ein Wiedersehen ist möglich, sie will es aber nicht. **Bewusst offen:** Sie will kein Wiedersehen. Jost erwähnt sie in Kap. 6.
+- Jost kann auf dem Fluss (Kap. 6) wieder auftauchen. **Aufgegriffen:** Kap. 6, „Die erste Nacht an Bord“ (`$jost` „freund“): Jost treibt mit seinem Kahn vorbei und gibt einen Hinweis auf die verschwundene Schleusenwärterin.
 
 ---
 
@@ -299,10 +299,10 @@ Vom Nordtor in Lanzier mit **Gerlinds** Karawane nach Norden, bis über die Kön
 **Splitter:** `heerschau` (Soldaten sterben gern für Euch, „Damals meintest du es freundlich“), `zoellner` (der Steinmetz fragt, welche Frage der Zöllner stellen soll: „Frag sie nach ihrem Namen. Niemand kennt seinen wirklich.“).
 
 **Offene Fäden**
-- Rabenbart lebt und hat Rache geschworen.
-- Till (Kap. 7).
-- Ibbos Zeichnung vom Zöllner und dem Helden.
-- Der Mann in Grau, der Ibbo vor Jahren eine alte Karte von Vantheim abgekauft hat (Morrow).
+- Rabenbart lebt und hat Rache geschworen. **Aufgegriffen:** Kap. 7 (Lager, Faustrecht, Bündnis).
+- Till (Kap. 7). **Aufgegriffen:** Kap. 7 (`$tillK7`).
+- Ibbos Zeichnung vom Zöllner und dem Helden. **Aufgegriffen:** Kap. 10, „Die Galerie der jungen Könige“: Ibbo hält die Zeichnung neben das Bild von Aurel dem Ersten (`$zoellnerBildK10`).
+- Der Mann in Grau, der Ibbo vor Jahren eine alte Karte von Vantheim abgekauft hat (Morrow). **Aufgegriffen:** Kap. 6 (Hechtmauls Logbuch), Kap. 7 (der Graue), Kap. 11 (Finks Gang, `$ibboKarte`).
 
 ---
 
@@ -350,10 +350,10 @@ Ein Dorf auf Stelzen im Moor. In der Nacht vor der Ankunft verschwindet Elske, d
 **Ende:** Rückkehr bei Tagesanbruch, Wiedersehen, 25 Taler, Tildes Schilfpuppe, Grabbel zieht mit dem Fluss. Mara schickt den Helden zur MS Nini (Kapitel 6).
 
 **Offene Fäden**
-- Malwin sitzt im Bootsschuppen für den Vogt von Graufels (oder ist mit seinem Gold geflohen).
-- Der Lieferzettel nennt Moorbruch und Graufels (Kap. 7). Unterschrieben mit „K.“ (Kral).
-- Morrow hat ein altes Bild des Königs, das aussieht wie der Held.
-- Grabbel will „ein Schiff sehen“ (Kap. 6).
+- Malwin sitzt im Bootsschuppen für den Vogt von Graufels (oder ist mit seinem Gold geflohen). **Aufgegriffen:** Kap. 7 (Kerker von Graufels, `$malwinK7`).
+- Der Lieferzettel nennt Moorbruch und Graufels (Kap. 7). Unterschrieben mit „K.“ (Kral). **Aufgegriffen:** Kap. 6 und 7 (Frachtbrief „O. Kral“), Kap. 9 (Krals Leute).
+- Morrow hat ein altes Bild des Königs, das aussieht wie der Held. **Aufgegriffen:** Kap. 10, Galerie der jungen Könige.
+- Grabbel will „ein Schiff sehen“ (Kap. 6). **Aufgegriffen:** Kap. 6 („Grabbel wird Schiffsgoblin“).
 
 ---
 
@@ -472,7 +472,7 @@ Die Atempause nach Senkwasser: ein Flussschiff, eine Mannschaft voller Originale
 - Pegel sitzt am Pfahl in Moorbruch (oder ist ins Schilf geflohen). Hechtmaul lebt.
 - Rosalind reist „in Familienangelegenheiten“ nach Graufels.
 - Grabbel bleibt in Graufels, falls er an Bord war.
-- Kompass (1. Kreis), Bleiwürfel und Logbuch-Wissen können in Kap. 7 nützen.
+- Kompass (1. Kreis), Bleiwürfel und Logbuch-Wissen können in Kap. 7 nützen. **Aufgegriffen:** Kompass im Brunnenkeller (die Nadel zeigt auf die Wand, keine Probe), Bleiwürfel bei Gesa („Würfeln hinter Gesas Karren“, `$wuerfelK7`), Logbuch und Frachtbrief beim Kerkermeister.
 
 ---
 

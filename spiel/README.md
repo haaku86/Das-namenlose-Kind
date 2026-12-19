@@ -12,6 +12,7 @@ Die Neufassung von „Das namenlose Kind“. Er läuft weiter mit Twine und Suga
 - **Ausrüstung und Beutel:** Waffe, Rüstung und Schild werden getragen, im Beutel sind 8 Plätze (gleiche Dinge stapeln sich). Alles links in der Leiste, per Klick benutzen, anlegen oder wegwerfen.
 - **Rasten und Hunger:** Beim Schlafen isst der Held von selbst eine Mahlzeit, ohne Essen erholt er sich nicht.
 - **Aufstieg:** +1 Attributpunkt am Ende jedes Kapitels und nach besonderen Taten.
+- **Chronik im Menü:** füllt sich von selbst mit dem, was bisher geschah, den offenen Aufgaben und den Figuren, denen du begegnet bist. Die Einträge stehen in der Passage „Chronikliste“ (Tag `technik`), eine Zeile pro Eintrag: `Bereich | Bedingung | Text`. Bereiche: `kapitel` (Überschrift), `geschehen`, `aufgabe`, `figur` („Name: Beschreibung“). Die Bedingung ist TwineScript wie in `<<if>>`, dazu gibt es `_kap` (aktuelles Kapitel), `_kreis` und `_frei`. Texte lassen sich direkt in Twine ändern; neue Kapitel brauchen dort neue Zeilen.
 - **Glücksspiel** in der Taverne: W6 gegen W6 um einen Taler.
 - **Minispiele:** Angeln, Daumenringen und Rätsel mit Eingabefeld. Bei einer Entscheidung läuft ein Countdown.
 - **Verbündete und Leihwaffen:** Im Kampf können Verbündete einmal einspringen, wenn es eng wird. Geliehene Waffen ersetzen kurzzeitig die eigene.

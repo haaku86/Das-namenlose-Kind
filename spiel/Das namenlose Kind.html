@@ -4399,7 +4399,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const G = setup.regeln && setup.regeln.GEGENSTAENDE;
 		if (G && a.waffe && a.koerper && (G[a.waffe] || {}).schaden >= 7 && (G[a.koerper] || {}).ruestung >= 6) freischalten('beste-ausruestung');
 	});
-})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -10171,7 +10171,7 @@ Du hast den Fluss bezwungen, $held.name! Zur Belohnung bekommst du einen Attribu
 &lt;&lt;set $k7Klasse to $held.klasse&gt;&gt;\
 Vom Fährsteg führt ein schmaler Ziegenpfad den Felsen hinauf, zwischen Ginster und Geröll. Oben thront Graufels: graue Mauern, die aus dem Stein zu wachsen scheinen, ein Bergfried wie ein erhobener Finger und ganz oben eine Fahne mit einem Turm und einem Schlüssel.
 
-Unten im Tal, zwischen Fluss und Felsen, lagert das Heer. Gelbe Fahnen mit einem schwarzen Keiler. Hunderte Zelte, Pferdekoppeln, Rauch, Hufschmiede, die bis in die Nacht hämmern. Und zwei Belagerungsmaschinen, die alle paar Minuten einen Stein gegen die Mauern schleudern. Jedes Mal zittert der Felsen.
+Unten im Tal, zwischen Fluss und Felsen, lagert das Heer. Gelbe Fahnen mit einem schwarzen Keiler. Hunderte Zelte, Pferdekoppeln, Rauch, Hufschmiede, die bis in die Nacht hämmern. Und zwei Belagerungsmaschinen, die immer wieder einen Stein gegen die Mauern schleudern. Jedes Mal zittert der Felsen.
 
 Ein Junge mit einem Wasserkarren kommt dir auf dem Pfad entgegen. „Die Dornauer“, sagt er, als du fragst. „Graf Ruprecht von Dornau will die Feste. Wer Graufels hat, hat den Weg nach Norden. Seit drei Wochen sitzen sie da.“ Er spuckt aus. „Morgen bei Sonnenaufgang wollen sie stürmen. Das sagen alle im Tross.“
 
@@ -10327,7 +10327,7 @@ Spinni sitzt auf der Deichsel und flicht einen Kranz aus Apfelblüten. Mitten im
 
 „Da seid Ihr ja wieder!“ Sie strahlt. „Ist es nicht schön hier? All die Leute. Und alle so müde.“ Sie seufzt glücklich. „Morgen sind viele von ihnen sehr, sehr müde.“
 
-Sie sieht hinauf in die Äste, zu dem rostigen Helm, der in der Rinde steckt. „Der da wollte auch nicht mehr kämpfen“, sagt sie. „Jetzt muss er nie wieder.“ Sie tätschelt den Stamm wie den Hals eines Pferdes. Die Rinde fühlt sich unter deiner Hand warm an. Fast wie Haut.
+Sie sieht hinauf in die Äste, zu dem rostigen Helm, der in der Rinde steckt. „Der da wollte auch nicht mehr kämpfen“, sagt sie. „Jetzt muss er nie wieder.“ Sie tätschelt den Stamm wie den Hals eines Pferdes. Als du ihn berührst, ist die Rinde warm. Fast wie Haut.
 
 &lt;&lt;if setup.kreis.aepfel() gt 0&gt;&gt;\
 „Ihr habt schon einen gegessen“, sagt sie und lächelt. „Bald wisst Ihr, wie schön es ist, einfach zu stehen.“
@@ -10350,7 +10350,7 @@ Zwischen zwei Zelten hat Grabbel seinen Bauchladen aufgebaut. Auf einem Schild s
 
 Die Söldner kaufen. Tatsächlich. Einer hat gerade drei genommen.
 
-„Seefahrer!“, ruft Grabbel, als er dich sieht. „Der Mann, der für Grabbel gebürgt hat!“ Er senkt die Stimme. „Die Steine sind nicht vom Feind geworfen. Grabbel hebt sie am Fluss auf. Aber die Soldaten haben Angst, und wer Angst hat, glaubt alles.“ Er blinzelt. „Grabbel ist jetzt Händler. Ein richtiger.“
+„Seefahrer!“, ruft Grabbel, als er dich sieht. „Kunde vom Schiff!“ Er senkt die Stimme. „Die Steine sind nicht vom Feind geworfen. Grabbel hebt sie am Fluss auf. Aber die Soldaten haben Angst, und wer Angst hat, glaubt alles.“ Er blinzelt. „Grabbel ist jetzt Händler. Ein richtiger.“
 
 Er zeigt dir einen besonders runden grauen Stein, den er nicht verkauft. Gundula. „Gundula hat die Mauer gesehen“, sagt er. „Sie sagt, da oben ist was Graues. Was Graues, das nicht schläft.“
 
@@ -10514,7 +10514,7 @@ Die Männer haben kaum Luft geholt, da flackert oben im Bergfried wieder das gr�
 
 &lt;div class=&quot;inschrift&quot;&gt;Drei kurze Töne. Dann ein langer Ton. Dann ein kurzer und ein langer.&lt;/div&gt;
 &lt;&lt;else&gt;&gt;\
-Es ist schon fast drei Uhr. Die Reserve ist erschöpft, einer der Männer schläft im Stehen. Im Bergfried wieder das grüne Licht.
+Es ist schon weit nach Mitternacht. Die Reserve ist erschöpft, einer der Männer schläft im Stehen. Im Bergfried wieder das grüne Licht.
 
 Die Hörner, ein letztes Mal.
 
@@ -10741,7 +10741,7 @@ Die Steine drehen sich langsam von selbst zurück. Sie warten.
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="517" name="Die Runen leuchten" tags="bgm-stille kapitel-7" position="8550,2150" size="100,100">&lt;&lt;set $runenAn to true&gt;&gt;\
 Ein tiefes Summen geht durch den Felsen, so tief, dass du es mehr in den Zähnen spürst als in den Ohren. Die vier Runen leuchten auf, eine nach der anderen: Wasser, Berg, Feuer, Wind. Das Licht läuft über die Bronzeplatte, die Wände hinauf, durch den ganzen Berg.
 
-Draußen schlägt ein Stein der Dornauer gegen die Mauer. Und prallt ab. Du hörst die Wachen auf den Wehrgängen jubeln, durch drei Meter Fels hindurch.
+Draußen schlägt ein Stein der Dornauer gegen die Mauer. Und prallt ab. Du hörst die Wachen auf den Wehrgängen jubeln, durch den Fels hindurch.
 
 Du legst die Hand auf den Stein mit der Feuerrune. Er ist warm. Und er erinnert sich an dich.
 
@@ -11194,7 +11194,7 @@ Im Stroh sind Spuren. Große Füße und kleine, und sie führen nicht zur Tür, 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[In den Nordstollen|An der Nordpforte]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="544" name="Zu lange gesucht" tags="bgm-stille kapitel-7" position="8475,2300" size="100,100">&lt;&lt;set $vorsprung to &quot;spaet&quot;&gt;&gt;\
-Du klopfst die Wände ab, tastest den Brunnenrand ab, suchst im Stroh. Nichts. Kostbare Minuten vergehen.
+Du klopfst die Wände ab, tastest den Brunnenrand ab, suchst im Stroh. Nichts. Kostbare Zeit verrinnt.
 
 Dann spürst du es: ein kalter Luftzug am Knöchel. Er kommt aus einer Fuge in der Wand hinter dem Brunnen. Du drückst dagegen, und ein Stück Wand schwingt auf. Dahinter ein Gang. Und ganz hinten, sehr weit weg, ein grünes Licht, das kleiner wird.
 
@@ -13277,7 +13277,7 @@ Du sagst etwas. Irgendetwas.
 
 „Hm.“ Er lauscht deiner Stimme nach, lange. „Als ich sieben war, Novize, da stand ich auf der Treppe, in der Nacht der Asche. Soldaten mit Fackeln. Und auf der Brücke stand einer, der den Befehl gab. Ich habe sein Gesicht nicht gesehen. Nur die Stimme gehört.“ Er lächelt, schief. „Hört nicht auf mich. Alte Männer hören Gespenster.“
 
-Er erklärt dir die drei Wege nach oben: die Siegeltür hier im Saal, „die nur antwortet, wer die Aschenschrift lesen kann“. Die alte Brücke der Gelehrten hinter dem Turm, „deren Platten nur den tragen, der den Eid kennt“. Und den Korb des Fuhrmanns, „aber den ziehen sie nur hoch, wenn man richtig läutet“.
+Er erklärt dir die drei Wege nach oben: die Siegeltür hier im Saal, „die nur dem antwortet, der die Aschenschrift lesen kann“. Die alte Brücke der Gelehrten hinter dem Turm, „deren Platten nur den tragen, der den Eid kennt“. Und den Korb des Fuhrmanns, „aber den ziehen sie nur hoch, wenn man richtig läutet“.
 
 „Und noch etwas. Mein Lehrling Benno wollte gestern in den Kartensaal, nach einem Atlas sehen. Er ist nicht zurückgekommen. Wenn Ihr ihn findet …“
 &lt;&lt;else&gt;&gt;\
@@ -13295,7 +13295,7 @@ Der Kartensaal liegt in einem Anbau, halb eingestürzt. Durch das Dach fällt Mo
 „Hallo“, sagt er mit klappernden Zähnen. „Ich bin Benno. Ich hab einen Atlas gesucht. Den hab ich gefunden.“ Er zeigt auf das Regal. „Er hat mich auch gefunden.“
 
 &lt;&lt;if $held.positiv is &quot;Hilfsbereit&quot;&gt;&gt;\
-Du überlegst nicht lange. Du stemmst die Schulter unter das Regal, Ibbo oder nicht, Schnee oder nicht, und hebst. Es ist so schwer wie ein Ochse. Du hebst trotzdem.
+Du überlegst nicht lange. Du stemmst die Schulter unter das Regal, Schnee hin oder her, und hebst. Es ist so schwer wie ein Ochse. Du hebst trotzdem.
 &lt;&lt;include &quot;Benno ist frei&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
 &lt;&lt;probe &quot;st&quot; 11 &quot;Benno ist frei&quot; &quot;Das Regal rutscht ab&quot;&gt;&gt;

@@ -4854,7 +4854,7 @@ input[type="text"].raetsel-feld { min-width: 0; }
 		} else if (!v.held) $(box).append('<p class="ibbokarte-kopf"><i>Noch ist das Pergament leer.</i></p>');
 		Dialog.open();
 	};
-})();</script><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -6611,7 +6611,7 @@ Kapitän Lahngbard sieht dich an.
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="167" name="Ich möchte mit dem Schiff in die Großstadt" tags="bgm-meer kapitel-2" position="2225,1700" size="100,100">Der Kapitän reibt sich gierig die Hände.
 
-„Natürlich. Macht 30 Taler. Sobald Ihr die habt, geht&#39;s los. Also, wie sieht&#39;s aus?“
+„Natürlich. Macht 30 Taler. Sobald du die hast, geht&#39;s los. Also, wie sieht&#39;s aus?“
 
 &lt;&lt;if $held.taler gte 30&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
@@ -6621,14 +6621,14 @@ Kapitän Lahngbard sieht dich an.
 &lt;&lt;else&gt;&gt;\
 Du wühlst in deinem Beutel und kommst auf gerade einmal $held.taler Taler. Der Kapitän sieht es und brummt:
 
-„Versucht&#39;s mal mit Angeln. Kommt wieder, wenn Ihr das Geld habt, und verschwendet nicht meine Zeit.“
+„Versuch&#39;s mal mit Angeln. Komm wieder, wenn du das Geld hast, und verschwende nicht meine Zeit.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Zurück zum Dorfplatz|Im Fischerdorf]]
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="168" name="Du siehst nicht aus wie ein Kapitän" tags="bgm-meer kapitel-2" position="2375,1700" size="100,100">Der Kapitän sieht dich zornig an und knurrt.
 
-„Habt &#39;nen Bart erwartet und &#39;ne Kapitänsmütze, was? Graue Haare und buschige Augenbrauen. Nee, nee, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;min Deern&lt;&lt;else&gt;&gt;min Jung&lt;&lt;/if&gt;&gt;. So einer bin ich nicht. Wenn Ihr einen Kapitän wie aus dem Märchen wollt, sucht Euch wen anders.“
+„Hast &#39;nen Bart erwartet und &#39;ne Kapitänsmütze, was? Graue Haare und buschige Augenbrauen. Nee, nee, &lt;&lt;if $held.geschlecht is &quot;Abenteurerin&quot;&gt;&gt;min Deern&lt;&lt;else&gt;&gt;min Jung&lt;&lt;/if&gt;&gt;. So einer bin ich nicht. Wenn du einen Kapitän wie aus dem Märchen willst, such dir wen anders.“
 
 Du erklärst ihm, dass du bei dem Namen „Lahngbard“ einfach etwas anderes erwartet hast. Seine Laune bessert das nicht.
 
@@ -6636,7 +6636,7 @@ Du erklärst ihm, dass du bei dem Namen „Lahngbard“ einfach etwas anderes er
 [[Ich habe noch Fragen an den Kapitän|Am Pier]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="169" name="Ich will auf deinem Schiff anheuern" tags="bgm-meer kapitel-2" position="2525,1700" size="100,100">Der alte Seebär mustert dich kurz.
 
-„Nee, nee. Ihr seid kein Seemann, das sieht man Euch an. Ihr bleibt mal schön an Land. Bei mir anheuern könnt Ihr vergessen.“
+„Nee, nee. Du bist kein Seemann, das sieht man dir an. Du bleibst mal schön an Land. Bei mir anheuern kannste vergessen.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich habe noch Fragen an den Kapitän|Am Pier]]
@@ -6850,7 +6850,7 @@ Er packt die Tischkante und reißt den Tisch hoch, dass er scheppernd zu Boden f
 
 &lt;&lt;include &quot;Der Kapitän kommt unter Deck&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="192" name="Der Kapitän kommt unter Deck" tags="kapitel-2" position="2000,3650" size="100,100">Plötzlich steht der Kapitän im Raum. Er betrachtet die Sauerei und das Durcheinander und brüllt:
 
-„Schluss jetzt! Ihr habt genug Unfug getrieben! Das hier ist keiner von euch, sondern ein Gast, der reichlich Taler bezahlt hat! Ihr Trunkenbolde habt euch wohl alle das Hirn weggesoffen! Zurück an die Arbeit! ALLE MANN! Und Ihr, „Gast“, kommt sofort in meine Kajüte!“
+„Schluss jetzt! Ihr habt genug Unfug getrieben! Das hier ist keiner von euch, sondern ein Gast, der reichlich Taler bezahlt hat! Ihr Trunkenbolde habt euch wohl alle das Hirn weggesoffen! Zurück an die Arbeit! ALLE MANN! Und du, „Gast“, kommst sofort in meine Kajüte!“
 
 Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halten sie vor die Brust und senken die Köpfe. Einige flüstern leise „Oh-oh …“. Du hast das Gefühl, dass dein Besuch in der Kapitänskajüte nicht ohne Folgen bleiben wird.
 
@@ -6884,7 +6884,7 @@ Du zappelst wie ein Fisch an Deck, und das Gelächter der Crew ist dir sicher. G
 
 Wortlos schneidet die Crew die Seile durch und hilft dir auf die Beine.
 
-„Zurück an die Arbeit! ALLE MANN! Und Ihr, „Gast“, kommt sofort hierher!“
+„Zurück an die Arbeit! ALLE MANN! Und du, „Gast“, kommst sofort hierher!“
 
 Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halten sie vor die Brust und senken die Köpfe. Einige flüstern „Oh-oh …“. Diese Geste macht dir Angst. Dir bleibt nichts anderes übrig …
 
@@ -6894,11 +6894,11 @@ Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halte
 
 Der Kapitän mustert dich argwöhnisch und holt tief Luft.
 
-„Ich weiß nicht, wer Ihr seid oder wo Ihr herkommt. Ich weiß auch nicht, was Ihr Euch dabei denkt, aber so einen „Gast“ hatte ich noch nie. Statt Euch in Eure Kajüte zu verziehen, bis wir da sind, &lt;&lt;if $hilfe&gt;&gt;geht Ihr meinen Männern tagelang an Deck zur Hand, lernt, wie man hier anpackt, und &lt;&lt;/if&gt;&gt;trainiert unter Deck mit ihnen&lt;&lt;if $daumen&gt;&gt;. Sogar mit Marcel habt Ihr Daumen gerungen&lt;&lt;if $daumenSieg&gt;&gt;, und gewonnen habt Ihr auch noch&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $grogKotze&gt;&gt;. Und gesoffen habt Ihr, bis meine Männer Euch über die Reling hängen mussten&lt;&lt;/if&gt;&gt;.
+„Ich weiß nicht, wer du bist oder wo du herkommst. Ich weiß auch nicht, was du dir dabei denkst, aber so einen „Gast“ hatte ich noch nie. Statt dich in deine Kajüte zu verziehen, bis wir da sind, &lt;&lt;if $hilfe&gt;&gt;gehst du meinen Männern tagelang an Deck zur Hand, lernst, wie man hier anpackt, und &lt;&lt;/if&gt;&gt;trainierst unter Deck mit ihnen&lt;&lt;if $daumen&gt;&gt;. Sogar mit Marcel hast du Daumen gerungen&lt;&lt;if $daumenSieg&gt;&gt;, und gewonnen hast du auch noch&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $grogKotze&gt;&gt;. Und gesoffen hast du, bis meine Männer dich über die Reling hängen mussten&lt;&lt;/if&gt;&gt;.
 
-&lt;&lt;if $frage&gt;&gt;Ihr habt Euch sogar die Rätsel von dem alten Seebären aufschwatzen lassen. ICH kann sie nicht mehr hören und ignoriere ihn seit Jahren, und meine Männer sind leider nicht die hellsten Sterne am Himmel. Niemand hat in all den Jahren auch nur eine seiner Fragen beantwortet.
+&lt;&lt;if $frage&gt;&gt;Du hast dir sogar die Rätsel von dem alten Seebären aufschwatzen lassen. ICH kann sie nicht mehr hören und ignoriere ihn seit Jahren, und meine Männer sind leider nicht die hellsten Sterne am Himmel. Niemand hat in all den Jahren auch nur eine seiner Fragen beantwortet.
 
-&lt;&lt;/if&gt;&gt;Ich weiß nicht, was in Euch gefahren ist, aber so hat sich noch keiner meiner Gäste aufgeführt. Hier habt Ihr Eure 30 Taler zurück. Ihr seid kein Gast. Ihr seid einer von uns, und so sollt Ihr auch behandelt werden. Wir schätzen Euch hier an Bord. So viel sei gesagt.“
+&lt;&lt;/if&gt;&gt;Ich weiß nicht, was in dich gefahren ist, aber so hat sich noch keiner meiner Gäste aufgeführt. Hier hast du deine 30 Taler zurück. Du bist kein Gast. Du bist einer von uns, und so sollst du auch behandelt werden. Wir schätzen dich hier an Bord. So viel sei gesagt.“
 
 &lt;&lt;taler 30&gt;&gt;\
 &lt;&lt;set $kapitaenLob to true&gt;&gt;\
@@ -6923,7 +6923,7 @@ Deine Frage war wohl überflüssig. Der Kapitän raunzt dich an:
 
 Er hat den Satz noch nicht beendet, da läutet schon die Schiffsglocke.
 
-„Das Läuten bedeutet nichts Gutes. Macht Euch auf einen Kampf gefasst. Wenn wir die Piraten sehen, sehen sie uns auch. Und dass Piraten nicht einfach friedlich an anderen Schiffen vorbeifahren, wisst sogar Ihr. Ich hoffe, Ihr könnt kämpfen. Sonst würde ich Euch raten, jetzt über Bord zu springen.“
+„Das Läuten bedeutet nichts Gutes. Mach dich auf einen Kampf gefasst. Wenn wir die Piraten sehen, sehen sie uns auch. Und dass Piraten nicht einfach friedlich an anderen Schiffen vorbeifahren, weißt sogar du. Ich hoffe, du kannst kämpfen. Sonst würde ich dir raten, jetzt über Bord zu springen.“
 
 Dir sitzt die Angst in den Knochen, aber du willst dich trotzdem in den Kampf stürzen. Gäbe es da nicht ein Problem: Deine &lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;Waffe&lt;&lt;else&gt;&gt;Klinge&lt;&lt;/if&gt;&gt; liegt sicher verstaut in deiner Kiste, ganz unten im Schiffsbauch. Der Kapitän bemerkt deinen Griff ins Leere.
 
@@ -6936,7 +6936,7 @@ Dir sitzt die Angst in den Knochen, aber du willst dich trotzdem in den Kampf st
 
 &lt;&lt;leihen &quot;saebel&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;\
-„Und das hier nehmt Ihr auch mit. Und jetzt raus mit Euch!“
+„Und das hier nimmst du auch mit. Und jetzt raus mit dir!“
 
 Er wirft dir einen Lebenstrank zu.
 
@@ -9390,8 +9390,12 @@ Du stehst wieder an der ersten Gabelung, nass bis zur Brust, und zitterst.
 einmal zum Stein,
 nie zu den Lichtern,
 sonst holt dich der Moorkönig heim!&lt;/div&gt;&lt;/div&gt;
+&lt;&lt;elseif $moorFehler is 1 and $nachtWache&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Du hast Malwins Kahn vom Steg aus gesehen: Er bog zuerst zu den Trauerweiden ab. Danach hat ihn der Nebel verschluckt.&lt;/div&gt;
 &lt;&lt;elseif $moorFehler is 1 and $ibboDabei&gt;&gt;\
-&lt;div class=&quot;spielleiter&quot;&gt;Ibbo hält dich am Ärmel fest. „Wir laufen im Kreis! Irgendwas haben wir falsch gemacht. Gibt es hier nicht irgendeinen Spruch? Die Leute im Moor haben immer einen Spruch für den Weg.“&lt;/div&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;Ibbo hält dich am Ärmel fest. „Wir laufen im Kreis! Irgendwas haben wir falsch gemacht. Gibt es hier nicht irgendeinen Spruch? Die Leute im Moor haben immer einen Spruch für den Weg.“&lt;&lt;if $reim&gt;&gt; Er stockt. „Die Kinder am Brunnen! Die haben doch so was gesungen. Mit einer Weide drin.“&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+&lt;&lt;elseif $moorFehler is 1 and $reim&gt;&gt;\
+&lt;div class=&quot;spielleiter&quot;&gt;Du läufst im Kreis. Da fällt dir das Abzählspiel der Kinder am Brunnen ein. Sie haben etwas von einer Weide gesungen, oder?&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="400" name="Die zweite Gabelung" tags="bgm-nacht kapitel-5" position="5975,3050" size="100,100">Unter der Trauerweide ist der Boden fest. Der Pfad führt weiter, zwischen Schilf hindurch, bis er sich wieder teilt.
 
 &lt;&lt;include &quot;Moorpfad: Hinweis&quot;&gt;&gt;
@@ -9822,7 +9826,7 @@ Ein alter Mann stapft die Planke herunter. Er hat keine Mütze, keinen Bart und 
 &lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;\
 Du starrst ihn an. Du kennst dieses Gesicht. Du hast es gesehen, grau und still, auf blutigen Planken, und jemand hat „Leb wohl, Kapitän“ gesagt. Aber das ist unmöglich. Der Mann steht vor dir, lebendig und schlecht gelaunt.
 
-„Was glotzt Ihr so?“, fragt Lahngbard. „Noch nie einen Glatzkopf gesehen?“
+„Was glotzt du so?“, fragt Lahngbard. „Noch nie einen Glatzkopf gesehen?“
 &lt;&lt;/if&gt;&gt;\
 Hinter ihm steht ein junger Seemann mit breitem Grinsen und tippt sich an die Stirn. „Marcel, Erster Maat. Lasst Euch von dem Alten nicht ärgern. Der ist so, seit er auf die Welt gekommen ist. Hat seine Mutter erzählt.“
 
@@ -9833,7 +9837,7 @@ Hinter ihm steht ein junger Seemann mit breitem Grinsen und tippt sich an die St
 
 „Ich bin Kartograf“, sagt Ibbo würdevoll.
 
-„Dann zeichnet Ihr mir eine Karte, wo die Sandbänke sind, und fahrt umsonst.“ Ibbo strahlt.
+„Dann zeichnest du mir eine Karte, wo die Sandbänke sind, und fährst umsonst.“ Ibbo strahlt.
 &lt;&lt;/if&gt;&gt;\
 &lt;div class=&quot;auswahl&quot;&gt;
 &lt;&lt;if $held.taler gte 15&gt;&gt;[[Ich zahle die fünfzehn Taler|Ich zahle die Überfahrt]]
@@ -9845,7 +9849,7 @@ Lahngbard zählt die Taler zweimal, beißt auf einen und steckt sie ein. „Kein
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[An Bord|An Bord der MS Nini]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="430" name="Ich arbeite für die Überfahrt" tags="bgm-meer kapitel-6" position="7225,650" size="100,100">„Arbeit gibt&#39;s genug“, sagt Lahngbard. Er drückt dir eine Stange in die Hand, so lang wie zwei Männer. „Die Velde hat mehr Sandbänke als Wasser. Ihr stoßt uns frei, wenn wir hängen bleiben. Und wir bleiben dauernd hängen.“
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="430" name="Ich arbeite für die Überfahrt" tags="bgm-meer kapitel-6" position="7225,650" size="100,100">„Arbeit gibt&#39;s genug“, sagt Lahngbard. Er drückt dir eine Stange in die Hand, so lang wie zwei Männer. „Die Velde hat mehr Sandbänke als Wasser. Du stößt uns frei, wenn wir hängen bleiben. Und wir bleiben dauernd hängen.“
 
 Keine Viertelstunde später sitzt die MS Nini zum ersten Mal fest.
 
@@ -9854,7 +9858,7 @@ Keine Viertelstunde später sitzt die MS Nini zum ersten Mal fest.
 &lt;&lt;probe &quot;st&quot; 11 &quot;Ich stoße das Schiff frei&quot; &quot;Ich falle von Bord&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="431" name="Ich stoße das Schiff frei" tags="bgm-meer kapitel-6" position="6850,800" size="100,100">&lt;&lt;set $ueberfahrt to &quot;gearbeitet&quot;&gt;&gt;\
 Du stemmst die Stange in den Sand, legst dein ganzes Gewicht dagegen, und mit einem schmatzenden Geräusch rutscht die MS Nini ins tiefe Wasser.
 
-Die Seeleute klatschen. Lahngbard nickt. Einmal. „Könnt bleiben.“
+Die Seeleute klatschen. Lahngbard nickt. Einmal. „Kannst bleiben.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter|An Bord der MS Nini]]
@@ -10106,7 +10110,7 @@ Er hält dir den Brief hin. „Er hat gesagt, in Euch steckt was Besonderes. Vie
 &lt;&lt;set $kapitaenGespraech to true&gt;&gt;\
 Lahngbard steht am Steuer und starrt geradeaus, als hätte der Fluss ihn beleidigt.
 
-„Wenn Ihr nach dem Namen fragen wollt: nein. Wenn Ihr nach den Haaren fragen wollt: auch nein.“ Er schweigt. Dann fragt er doch: „Wisst Ihr, warum das Schiff Nini heißt?“
+„Wenn du nach dem Namen fragen willst: nein. Wenn du nach den Haaren fragen willst: auch nein.“ Er schweigt. Dann fragt er doch: „Weißt du, warum das Schiff Nini heißt?“
 
 Du schüttelst den Kopf.
 
@@ -10115,7 +10119,7 @@ Du schüttelst den Kopf.
 „Früher sind wir aufs Meer gefahren“, sagt er dann. „Aber das Meer ist voller Piraten geworden. Hier gibt es nur Hechte.“ Er spuckt über die Reling. „Dachte ich.“
 
 &lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;\
-Er sieht dich von der Seite an. „Ihr guckt mich schon den ganzen Tag an, als wäre ich ein Gespenst.“
+Er sieht dich von der Seite an. „Du guckst mich schon den ganzen Tag an, als wäre ich ein Gespenst.“
 
 Du weißt nicht, was du sagen sollst. Dass du ihn sterben gesehen hast? In einem anderen Leben, das es nicht gibt?
 
@@ -10656,7 +10660,7 @@ Hinter dir knarrt eine Planke. Ibbo steht in seinem Nachthemd an Deck, sein Zeic
 &lt;&lt;/if&gt;&gt;\
 Du siehst kurz zu ihm. Als du dich zurückdrehst, ist der Bug leer. Kein Korb, keine Fußspuren, nur ein einzelnes grünes Blatt auf den nassen Planken.
 
-Am nächsten Morgen fragst du nach ihr. „Passagierin?“, sagt &lt;&lt;if $lahngbardTot&gt;&gt;Marcel&lt;&lt;else&gt;&gt;Lahngbard&lt;&lt;/if&gt;&gt;. „Wir haben keine Passagierin. Außer Euch. Habt Ihr getrunken?“
+Am nächsten Morgen fragst du nach ihr. &lt;&lt;if $lahngbardTot&gt;&gt;„Passagierin?“, sagt Marcel. „Wir haben keine Passagierin. Außer Euch. Habt Ihr getrunken?“&lt;&lt;else&gt;&gt;„Passagierin?“, sagt Lahngbard. „Wir haben keine Passagierin. Außer dir. Hast du getrunken?“&lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Weiter wachen|Das Lied der Hechte]]
@@ -11933,6 +11937,9 @@ Du legst Rabenbarts Brief daneben. Brack sieht von einem zum anderen. „Jede Na
 &lt;&lt;if $vogtWach&gt;&gt;\
 Dann gibst du ihm das Schreiben des Vogts. Brack liest es, und etwas in seinem Gesicht entspannt sich. „Er ist wach“, sagt er. „Gott sei Dank. Er ist wach.“
 &lt;&lt;/if&gt;&gt;
+&lt;&lt;if $torGeruecht&gt;&gt;\
+Du erzählst ihm, was der Söldner am Feuer im Lager geprahlt hat: Das Tor geht von ganz allein auf. Brack lacht nicht. „Jetzt wissen wir, wer es aufmachen soll.“
+&lt;&lt;/if&gt;&gt;\
 Brack faltet den Brief zusammen. „Sigwin. Der freundliche Sigwin, der allen Tee bringt.“ Er greift nach seinem Schwert. „Meine Männer gehen zum Wassertor. Wenn da einer an der Winde dreht, hängt er bei Sonnenaufgang daneben.“
 
 &lt;&lt;if $brackHilft&gt;&gt;\

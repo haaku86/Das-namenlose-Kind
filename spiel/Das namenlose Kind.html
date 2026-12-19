@@ -2175,7 +2175,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 			verbVerfehlt: ['zerstiebt und setzt sich hinter dir wieder zusammen', 'schnappt ins Leere', 'rutscht auf einer Brückenplatte aus']
 		},
 		veit: {
-			name: 'Veit, der Aschenhüter', lp: 26, abwehr: 12, angriff: 3, wuerfel: 6, bonus: 2, angriffName: 'Aschenwort',
+			name: 'Veit, der Aschenhüter', lp: 20, abwehr: 12, angriff: 2, wuerfel: 6, bonus: 1, angriffName: 'Aschenwort',
 			bild: () => setup.grafik.portrait('veit'), geraeusch: 'zauber',
 			verbAngriff: ['liest ein Wort aus der Luft, und es brennt dir auf der Haut', 'lässt die Asche aus den Regalen auf dich niederregnen', 'schlägt dir einen eisenbeschlagenen Folianten gegen die Schläfe'],
 			verbVerfehlt: ['verliest sich und flucht', 'schützt mit dem Arm ein Buch statt sich selbst', 'zögert und murmelt „Der Herr hat gesagt …“']
@@ -4258,7 +4258,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 	/* Beschreibung eines Spielstands: Name des Helden, Kreis und Passage (statt „Zug 3“) */
 	Config.saves.descriptions = () => { const h = State.variables.held; return (h && h.name ? h.name + ' · ' + (h.freiesSpiel ? 'Freies Spiel' : h.kreis + '. Kreis') + ' · ' : '') + State.passage; };
 	Config.passages.nobr = false;
-})();</script><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -13564,16 +13564,20 @@ In diesem Augenblick springen die Leser.
 &lt;&lt;if $ibboDabei&gt;&gt;&lt;&lt;set _h to &quot;ibbo&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $bennoFrei&gt;&gt;&lt;&lt;set _h to (_h is &quot;&quot; ? &quot;benno&quot; : _h + &quot;+benno&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if _h isnot &quot;&quot;&gt;&gt;&lt;&lt;set _h to &quot;helfer:&quot; + _h&gt;&gt;&lt;&lt;/if&gt;&gt;\
-&lt;&lt;set _g to ($k8Verrat is &quot;umkehr&quot; ? &quot;veit+grauer&quot; : &quot;veit+aschenleser+aschenleser&quot;)&gt;&gt;\
+&lt;&lt;set _g to ($k8Verrat is &quot;umkehr&quot; ? &quot;veit+grauer&quot; : &quot;veit+aschenleser&quot;)&gt;&gt;\
+&lt;&lt;set _v to ($k8Verrat is &quot;umkehr&quot; ? &quot;&quot; : &quot;verstaerkung:4:aschenleser&quot;)&gt;&gt;\
 &lt;&lt;if $bennoFrei&gt;&gt;\
 Hinter den Lesern poltert es auf der Treppe. Benno, mit einem Lexikon in beiden Händen, so dick wie ein Pflasterstein. „Bruder Anselm sagt, Bücher können einen umbringen“, keucht er. „Dann wollen wir mal sehen.“
 &lt;&lt;/if&gt;&gt;\
+&lt;&lt;if $k8Verrat isnot &quot;umkehr&quot;&gt;&gt;\
+Veit hebt die Hand, und der zweite Leser bleibt an der Tür stehen. „Warte“, sagt Veit, ohne den Blick von dir zu nehmen. „Erst sehen wir, was es kann.“
+&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if $held.negativ is &quot;Naiv&quot;&gt;&gt;\
-&lt;&lt;kampf _g &quot;Veit fällt&quot; &quot;Die Asche deckt mich zu&quot; _h &quot;anfuehrer:veit&quot; &quot;anfuehrertot:Veit fällt&quot; &quot;gegnerzuerst&quot;&gt;&gt;
+&lt;&lt;kampf _g &quot;Veit fällt&quot; &quot;Die Asche deckt mich zu&quot; _h &quot;anfuehrer:veit&quot; &quot;anfuehrertot:Veit fällt&quot; _v &quot;gegnerzuerst&quot;&gt;&gt;
 &lt;&lt;elseif $held.positiv is &quot;Mutig&quot;&gt;&gt;\
-&lt;&lt;kampf _g &quot;Veit fällt&quot; &quot;Die Asche deckt mich zu&quot; _h &quot;anfuehrer:veit&quot; &quot;anfuehrertot:Veit fällt&quot; &quot;ueberraschung&quot;&gt;&gt;
+&lt;&lt;kampf _g &quot;Veit fällt&quot; &quot;Die Asche deckt mich zu&quot; _h &quot;anfuehrer:veit&quot; &quot;anfuehrertot:Veit fällt&quot; _v &quot;ueberraschung&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;\
-&lt;&lt;kampf _g &quot;Veit fällt&quot; &quot;Die Asche deckt mich zu&quot; _h &quot;anfuehrer:veit&quot; &quot;anfuehrertot:Veit fällt&quot;&gt;&gt;
+&lt;&lt;kampf _g &quot;Veit fällt&quot; &quot;Die Asche deckt mich zu&quot; _h &quot;anfuehrer:veit&quot; &quot;anfuehrertot:Veit fällt&quot; _v&gt;&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="769" name="Die Asche deckt mich zu" tags="bgm-titel kapitel-8" position="9650,2450" size="100,100">Veit hebt die Hand, und die Asche aus allen Ecken des Archivs erhebt sich und fällt über dich wie Schnee. Sie ist warm. Sie ist schwer. Sie deckt dich zu, und das Letzte, was du hörst, ist Veits Stimme, die sich entschuldigt.
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="770" name="Veit fällt" tags="bgm-nacht kapitel-8" position="9800,2450" size="100,100">&lt;&lt;set $veitBesiegt to true&gt;&gt;\

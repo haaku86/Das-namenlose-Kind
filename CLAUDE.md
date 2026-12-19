@@ -62,6 +62,7 @@ Der Nutzer will das nicht bei jedem Kapitel neu sagen müssen. Jedes Kapitel mus
 - **Geschichte:** Spannung, Wendungen, Humor als Atempause, Hinweise auf den Twist (`spiel/STORY.md`), mindestens ein Erinnerungssplitter.
 - **Wirkung:** Klasse, Kreis, Eigenschaften und Gesinnung verändern Szenen (siehe STORY.md, Abschnitte 6 und 7). Ibbo reagiert, wenn er dabei ist.
 - **Spinni Immerfroh** (Nebenquest über alle Kreise, Plan vom Nutzer abgesegnet): prüfen, ob sie im Kapitel auftritt (Tabelle in `spiel/STORY.md`, Abschnitt 16). Begegnungen immer schön und seltsam zugleich, Twist nie vorher verraten.
+- **Kurzfassungen:** Lange Ortsbeschreibungen, die man in jedem Kreis liest (gemeinsamer Rahmen), mit `<<bekannt "Kurzfassung">>…<</bekannt>>` umschließen. Nie um Links, Rätselhinweise, Kreis-Varianten oder Hinweise auf den Twist.
 - **Chronik und Karte:** Für das neue Kapitel Zeilen in den Passagen „Chronikliste“ (Überschrift, wichtige Ereignisse, offene Aufgaben, neue Figuren) und „Kartenorte“ (neue Orte) ergänzen.
 - **Erfolge:** Passende Momente des neuen Kapitels mit `<<erfolg "id">>` auslösen, die Erfolge in der Passage „Erfolgsliste“ ergänzen und in `spiel/ERFOLGE.md` eintragen. Namen und Beschreibungen, die der Nutzer vergeben hat, nie ändern.
 - **Bilder:** Jede neue Szene (`<<kapitel>>`, `<<szene>>`, `<<bild>>`, `<<stadtbild>>`), jedes neue Porträt und jeden neuen Gegner in `spiel/BILDER.md` mit Dateinamen und fertigem Midjourney-Prompt eintragen (Stilblock und Figurenbögen dort beachten). Der Nutzer erzeugt alle Bilder erst, wenn das Spiel fertig ist; bis dahin bleiben die SVG-Grafiken.
@@ -77,7 +78,7 @@ Ziel: „Zahl, was du willst“ auf itch.io, bei Erfolg Steam. Das Spiel soll au
 3. [x] **Finale (Kap. 12) und Kap. 10 ausbauen:** beide deutlich dünner als die übrigen Kapitel. Mehr Raum für Ibbo, Fenn und die Folgen früherer Entscheidungen.
 4. [x] **Chronik im Menü:** füllt sich selbst (was bisher geschah, offene Aufgaben, getroffene Figuren).
 5. [x] **Ibbos Karte:** im Code gezeichnete Karte, Orte erscheinen beim Reisen.
-6. [ ] **Kreis 2 und 3 ohne Leerlauf:** bekannte Szenen gekürzt durchlaufen, Zeit für das Neue.
+6. [x] **Kreis 2 und 3 ohne Leerlauf:** bekannte Szenen gekürzt durchlaufen, Zeit für das Neue.
 7. [ ] **Musik fürs Finale:** eigenes Thema für den Spiegelpalast und das Ende.
 8. [ ] **Handy und kleine Bildschirme** testen und anpassen.
 9. [ ] **Abdeckungslauf:** Bots über alle Kreise, Bericht über nie besuchte Passagen und Variablen, die gesetzt, aber nie abgefragt werden.

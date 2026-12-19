@@ -206,7 +206,7 @@ Grenzwerte (Vorschlag): **gut ab +20, böse ab −20**.
 
 ## 12. Technische Notizen
 
-**Schon gebaut:** Kreiszahl, Klassensperre, Nachhall, Schwierigkeit, Splitter (`<<splitter>>`), Kreisende (`<<kreisende>>`), freies Spiel, „Alle Kreise vergessen“, Kerbe im ersten Baum. Gespeichert über `State.metadata` (Schlüssel `kreis`). Die Startgebiete für Kreis 2 und 3 sind geschrieben (siehe Abschnitt 13).
+**Schon gebaut:** Kreiszahl, Klassensperre, Nachhall, Schwierigkeit, Splitter (`<<splitter>>`), Kreisende (`<<kreisende>>`) mit Übergangsszene „Erwachen“ statt Titelbild, freies Spiel, „Alle Kreise vergessen“, Kerbe im ersten Baum. Gespeichert über `State.metadata` (Schlüssel `kreis`). Die Startgebiete für Kreis 2 und 3 sind geschrieben (siehe Abschnitt 13).
 
 
 - Neue Variablen: `$kreis`, `$splitter` (Liste), `$ibbo` (Vertrauen), Zähler für Eigenschaften.

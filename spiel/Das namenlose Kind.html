@@ -4399,7 +4399,7 @@ html.ohne-leiste #story { margin-left: auto !important; margin-right: auto !impo
 		const G = setup.regeln && setup.regeln.GEGENSTAENDE;
 		if (G && a.waffe && a.koerper && (G[a.waffe] || {}).schaden >= 7 && (G[a.koerper] || {}).ruestung >= 6) freischalten('beste-ausruestung');
 	});
-})();</script><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
+})();</script><tw-tag name="kapitel-1" color="blue"></tw-tag><tw-tag name="kapitel-4" color="purple"></tw-tag><tw-tag name="kapitel-5" color="yellow"></tw-tag><tw-tag name="kapitel-7" color="blue"></tw-tag><tw-tag name="kapitel-10" color="purple"></tw-tag><tw-tag name="kapitel-11" color="yellow"></tw-tag><tw-tag name="kreis-2" color="blue"></tw-tag><tw-tag name="start" color="green"></tw-tag><tw-tag name="kapitel-2" color="orange"></tw-tag><tw-tag name="kapitel-6" color="green"></tw-tag><tw-tag name="kapitel-8" color="orange"></tw-tag><tw-tag name="kapitel-12" color="green"></tw-tag><tw-tag name="technik" color="purple"></tw-tag><tw-tag name="kapitel-3" color="red"></tw-tag><tw-tag name="kapitel-9" color="red"></tw-tag><tw-tag name="kreis-3" color="orange"></tw-tag><tw-passagedata pid="1" name="StoryInit" tags="technik" position="100,100" size="100,100">/* Der Held entsteht in der Charaktererstellung (siehe &lt;&lt;charaktererstellung&gt;&gt;). */
 &lt;&lt;set $held to null, $erwachen to &quot;im Wald&quot;&gt;&gt;
 &lt;&lt;set $ibboApfel to 0&gt;&gt;
 &lt;&lt;set $lahngbardTot to false, $abend to 1, $ueberfahrt to &quot;&quot;, $spinniK6 to false, $wuerfelGesehen to false, $wuerfelSpur to 0, $wuerfelFehler to 0, $bolle to &quot;&quot;, $kombuese to false, $freibier to false&gt;&gt;
@@ -4575,7 +4575,7 @@ Ich bin dein Spielleiter. Ich sage dir, was du hörst, riechst, schmeckst und de
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="10" name="Kapitel 1" tags="bgm-wald kapitel-1" position="975,350" size="100,100">&lt;&lt;kapitel 1 &quot;Erwachen&quot; &quot;morgen&quot; 11&gt;&gt;\
-Du erwachst in einem dicht bewachsenen Wald und schaust, auf dem Rücken liegend, direkt in die dichten Baumkronen, die sich sanft im Wind hin und her wiegen. Dein Gefühl sagt dir, es ist noch morgens.&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt; Neben dir steht ein alter Baum. In seiner Rinde ist etwas eingeritzt, mit ungeschickter Hand und vor langer Zeit: &lt;&lt;= &quot;&#39;&#39;&quot; + setup.kreis.kerbe($held.kreis) + &quot;&#39;&#39;&quot;&gt;&gt;. Du weißt nicht, warum, aber dir wird kalt.&lt;&lt;/if&gt;&gt; Wie du in den Wald gekommen bist, weißt du nicht. Du hast jedoch ein leichtes Brummen im Kopf. Es geht dir nicht schlecht, aber es ging dir auch schon mal besser. Du setzt dich auf und schaust dich um.
+Du erwachst in einem dicht bewachsenen Wald und schaust, auf dem Rücken liegend, direkt in die Baumkronen, die sich sanft im Wind hin und her wiegen. Dein Gefühl sagt dir, es ist noch morgens.&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt; Neben dir steht ein alter Baum. In seiner Rinde ist etwas eingeritzt, mit ungeschickter Hand und vor langer Zeit: &lt;&lt;= &quot;&#39;&#39;&quot; + setup.kreis.kerbe($held.kreis) + &quot;&#39;&#39;&quot;&gt;&gt;. Du weißt nicht, warum, aber dir wird kalt.&lt;&lt;/if&gt;&gt; Wie du in den Wald gekommen bist, weißt du nicht. Du hast jedoch ein leichtes Brummen im Kopf. Es geht dir nicht schlecht, aber es ging dir auch schon mal besser. Du setzt dich auf und schaust dich um.
 
 Es ist ein angenehmer Tag. Die Sonne scheint, es sind nur vereinzelt Wolken am Himmel, und doch ist es etwas kühl. Es wird bald Herbst. Du trägst eine dir unbekannte Hose und deine Lieblingsjacke. Um dich herum sind Bäume, Blätter, Gräser und Büsche, und dir steigt der typische modrige Geruch aus Laub, Pilzen und entferntem Wild in die Nase. Alles deutet auf einen ganz normalen Wald hin. Einzig die Tatsache, dass du nicht weißt, wie du hierhergekommen bist, ist seltsam.
 
@@ -4626,7 +4626,7 @@ Du bist neugierig und schaust in deine Hosentaschen. Brauchbares findest du nich
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich möchte herausfinden, welche Richtung Norden ist]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="Ich möchte herausfinden, welche Richtung Norden ist" tags="bgm-wald kapitel-1" position="1125,800" size="100,100">Oho! Da ist jemand mutig und abenteuerlustig. Freut mich!
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="Ich möchte herausfinden, welche Richtung Norden ist" tags="bgm-wald kapitel-1" position="1125,800" size="100,100">Oho! Da denkt jemand mit. Freut mich!
 
 Du suchst nach Moos an den Baumstämmen, blinzelst durch das Blätterdach nach dem Stand der Sonne und versuchst dich an alles zu erinnern, was dir jemals jemand über Himmelsrichtungen erzählt hat. Leider ist $held.name darin nicht besonders bewandert.
 
@@ -4661,7 +4661,7 @@ Als du dich gerade nach einer Sitzgelegenheit umschaust, hörst du ein tiefes Kn
 &lt;&lt;kampf &quot;wolf&quot; &quot;Der Wolf ist besiegt&quot; &quot;Ich habe gegen den Wolf verloren&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="23" name="Kampfhinweis" tags="kapitel-1" position="825,1250" size="100,100">&lt;&lt;if $held.kreis gt 1 and not $held.freiesSpiel&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Hände wissen schon, was zu tun ist. Spezialfähigkeit: &lt;&lt;print setup.regeln.KLASSEN[$held.klasse].spezial.name&gt;&gt;&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt; (&lt;&lt;print setup.regeln.ELEMENTE[$held.element].zauber&gt;&gt;)&lt;&lt;/if&gt;&gt;.&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Dein erster Kampf! Ich würfle für dich, du entscheidest nur, &#39;&#39;was&#39;&#39; du tust. Mit dem roten Knopf greifst du an. Der goldene Knopf ist deine Spezialfähigkeit (&lt;&lt;print setup.regeln.KLASSEN[$held.klasse].spezial.name&gt;&gt;&lt;&lt;if $held.klasse is &quot;Magier&quot;&gt;&gt;: &lt;&lt;print setup.regeln.ELEMENTE[$held.element].zauber&gt;&gt;&lt;&lt;/if&gt;&gt;). Fahr mit der Maus darüber, um zu sehen, was sie kann. Du hast den ersten Schlag.&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="24" name="Ich habe gegen den Wolf verloren" tags="bgm-wald kapitel-1" position="975,1250" size="100,100">&lt;&lt;lpsetzen `Math.ceil(setup.regeln.lpMax($held) / 4)`&gt;&gt;\
 Der Wolf steht über dir. Sein heißer Atem streift dein Gesicht …
 
-&lt;div class=&quot;spielleiter&quot;&gt;… und hier drücke ich noch einmal ein Auge zu. Das war ein Übungskampf, damit du die Regeln kennenlernst. Du hast zwar nicht den Krieg gewonnen, aber die Schlacht. Erkenntnis ist auch ein Sieg. Du rappelst dich mit &lt;&lt;print $held.lp&gt;&gt; Lebenspunkten wieder auf.&lt;/div&gt;
+&lt;div class=&quot;spielleiter&quot;&gt;… und hier drücke ich noch einmal ein Auge zu. Das war ein Übungskampf, damit du die Regeln kennenlernst. Die Schlacht hast du verloren, den Krieg noch lange nicht. Erkenntnis ist auch ein Sieg. Du rappelst dich mit &lt;&lt;print $held.lp&gt;&gt; Lebenspunkten wieder auf.&lt;/div&gt;
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Mit letzter Kraft zuschlagen|Der Wolf ist besiegt]]
@@ -4700,7 +4700,7 @@ Mit langsamen, vorsichtigen Schritten kommt ein weiterer Wolf aus seinem Verstec
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich möchte mich einmal genauer umsehen]]
 [[Ich gehe einfach weiter geradeaus]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="31" name="Ich möchte mich einmal genauer umsehen" tags="bgm-wald kapitel-1" position="1125,1550" size="100,100">Du stellst dich auf einen umgekippten Baumstamm, schirmst deine Augen gegen die letzten Sonnenstrahlen ab, die durch das Blattwerk fallen, und konzentrierst dich auf deine Umgebung. Doch du kannst nichts von Bedeutung entdecken. Es gibt keinen Anhaltspunkt, nichts Wichtiges oder gar Nützliches. Der ernüchternde Blick ins Nichts demotiviert dich ein wenig. Mit gesenktem Kopf gehst du weiter deines Weges.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="31" name="Ich möchte mich einmal genauer umsehen" tags="bgm-wald kapitel-1" position="1125,1550" size="100,100">Du stellst dich auf einen umgekippten Baumstamm, schirmst deine Augen gegen die Sonnenstrahlen ab, die vereinzelt durch das Blattwerk fallen, und konzentrierst dich auf deine Umgebung. Doch du kannst nichts von Bedeutung entdecken. Es gibt keinen Anhaltspunkt, nichts Wichtiges oder gar Nützliches. Der ernüchternde Blick ins Nichts demotiviert dich ein wenig. Mit gesenktem Kopf gehst du weiter deines Weges.
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich gehe einfach weiter geradeaus]]
@@ -4873,11 +4873,11 @@ Was tust du?
 [[Ich möchte weitergehen]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="52" name="Ich habe das Tier gefangen" tags="bgm-wald kapitel-1" position="900,2300" size="100,100">&lt;&lt;satt&gt;&gt;\
 &lt;&lt;if $beute is &quot;Fuchs&quot;&gt;&gt;\
-Stolz auf deine Leistung, ist die Freude auch schon wieder vorbei. Dir wird etwas Wichtiges bewusst: Du hast keine Möglichkeit, das Fleisch zu braten, zu grillen oder wenigstens zu kochen. Doch dein Hunger ist einfach größer. Du reißt den Fuchs in kleine Stücke und isst, was du für „verträglich“ hältst. Es schmeckt absolut widerlich, aber es füllt den Magen. Fragt sich nur, wie lange …
+Kaum bist du stolz auf deinen Fang, ist die Freude auch schon wieder vorbei. Dir wird etwas Wichtiges bewusst: Du hast keine Möglichkeit, das Fleisch zu braten, zu grillen oder wenigstens zu kochen. Doch dein Hunger ist einfach größer. Du reißt den Fuchs in kleine Stücke und isst, was du für „verträglich“ hältst. Es schmeckt absolut widerlich, aber es füllt den Magen. Fragt sich nur, wie lange …
 &lt;&lt;else&gt;&gt;\
 Du bist ein bisschen stolz auf dich, auch wenn dir der Hase irgendwie leidtut. Dich tröstet der Gedanke, dass er wenigstens nicht grundlos gestorben ist.
 
-Nachdem du ihn ausgenommen und das Fell abgezogen hast, gehst du kurz zurück zur Hütte. Mit der kleinen Kerze und etwas Holz entfachst du ein Lagerfeuer und brätst den Hasen eher mittelmäßig durch. Dann schlingst du ihn hinunter. Du hast in deinem Leben schon besser gegessen, aber satt bist du allemal. Du bleibst noch ein paar Minuten sitzen und verdaust deine Beute.
+Nachdem du ihn ausgenommen und das Fell abgezogen hast, gehst du kurz zurück zur Hütte. Neben der kleinen Kerze liegen Feuerstein und Stahl, und mit etwas Holz entfachst du ein Lagerfeuer und brätst den Hasen eher mittelmäßig durch. Dann schlingst du ihn hinunter. Du hast in deinem Leben schon besser gegessen, aber satt bist du allemal. Du bleibst noch ein paar Minuten sitzen und verdaust deine Beute.
 &lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;spielleiter&quot;&gt;Du bist &#39;&#39;satt&#39;&#39;. Die nächste Rast musst du nicht hungrig antreten.&lt;/div&gt;
 
@@ -4922,7 +4922,7 @@ Als du mit gesenktem Blick weitergehst, entdeckst du plötzlich etwas Glitzernde
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Och menno!|Ok, ich gehe weiter]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="60" name="Ok, ich gehe weiter" tags="bgm-wald kapitel-1" position="975,2600" size="100,100">Ein bisschen gekränkt gehst du weiter. Wieder bist du seit Stunden unterwegs und tief in Gedanken versunken, als du plötzlich ein Tier auf dem Trampelpfad liegen siehst. Ein paar Schritte näher erkennst du einen Wolf. Ist es der Wolf von gestern? Nein, unmöglich. Der wäre nicht so weit gelaufen, um dann hier zu sterben.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="60" name="Ok, ich gehe weiter" tags="bgm-wald kapitel-1" position="975,2600" size="100,100">Wieder bist du seit Stunden unterwegs und tief in Gedanken versunken, als du plötzlich ein Tier auf dem Trampelpfad liegen siehst. Ein paar Schritte näher erkennst du einen Wolf. Ist es der Wolf von gestern? Nein, unmöglich. Der wäre nicht so weit gelaufen, um dann hier zu sterben.
 
 Du gehst näher an den toten Körper heran. Als du nur noch eine Armlänge entfernt bist, bemerkst du etwas Seltsames. Der Körper bewegt sich auf merkwürdige Weise, als regte sich etwas in seinen Gedärmen, dabei sieht er tot und zerfallen aus. Irgendetwas stimmt hier nicht!
 
@@ -5078,7 +5078,7 @@ Du antwortest …
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="83" name="Sakram?" tags="bgm-titel kapitel-1" position="900,4100" size="100,100">Der Wirt kichert erneut.
 
-„Ihr müsst ja ziemlich durch den Wind sein. Habt es letzte Nacht wohl etwas mit dem Met übertrieben, hm? Sakram ist das Land, in dem wir uns befinden. Das solltet Ihr trotz Eures Met-Konsums noch wissen. Wie kann man das eigene Land vergessen? Geht es Euch gut? Ich fürchte, nicht.“
+„Ihr müsst ja ziemlich durch den Wind sein. Habt es letzte Nacht wohl etwas mit dem Met übertrieben, hm? Sakram ist das Land, in dem wir uns befinden. Das solltet Ihr trotz allem Met noch wissen. Wie kann man das eigene Land vergessen? Geht es Euch gut? Ich fürchte, nicht.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich habe noch ein Anliegen|Zurück zum Wirt]]
@@ -5125,7 +5125,7 @@ Wortlos schiebt er dir einen Würfel hin. Die Regeln sind einfach: Jeder setzt e
 
 Mit dieser Antwort hattest du nicht gerechnet. Obwohl, eigentlich doch. Recht hat er ja. Er unterbricht deine Gedanken.
 
-„Nun … Die letzten Reisenden, die hier vorbeikamen, erzählten von Goblins. Sie stellen Fallen und lauern Wanderern auf. Man munkelt, &#39;&#39;östlich von hier&#39;&#39; verstecke sich eine kleine Bande in &#39;&#39;einer kleinen Höhle&#39;&#39; und schmiede dort ihre Pläne. Verlasst einfach unser Dorf, geht durch den Felsspalt und &#39;&#39;haltet Euch östlich&#39;&#39;. Ihr solltet bald auf eine &#39;&#39;Felswand nahe eines kleinen Waldes&#39;&#39; stoßen. In dieser Felswand ist die Höhle. Dort sollen sie sich aufhalten.“
+„Nun … Die letzten Reisenden, die hier vorbeikamen, erzählten von Goblins. Sie stellen Fallen und lauern Wanderern auf. Man munkelt, &#39;&#39;östlich von hier&#39;&#39; verstecke sich eine kleine Bande in &#39;&#39;einer kleinen Höhle&#39;&#39; und schmiede dort ihre Pläne. Verlasst einfach unser Dorf, geht durch den Felsspalt und &#39;&#39;haltet Euch östlich&#39;&#39;. Ihr solltet bald auf eine &#39;&#39;Felswand nahe einem kleinen Wald&#39;&#39; stoßen. In dieser Felswand ist die Höhle. Dort sollen sie sich aufhalten.“
 
 Du hörst gespannt zu und nickst.
 
@@ -5162,11 +5162,11 @@ Du willst gerade die Taverne verlassen, da knurrt dein Magen so laut, dass selbs
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Auf zur Goblin-Höhle!]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="90" name="Auf zur Goblin-Höhle!" tags="bgm-wald kapitel-1" position="825,4400" size="100,100">Du verlässt das Dorf und trittst durch den Felsspalt wieder aus dem sicheren Tal hinaus. Vor dir liegen der Trampelpfad und all die Felder von gestern. Von hier aus geht dein Abenteuer los.
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="90" name="Auf zur Goblin-Höhle!" tags="bgm-wald kapitel-1" position="825,4400" size="100,100">Du verlässt das Dorf und trittst durch den Felsspalt wieder aus dem sicheren Tal hinaus. Vor dir liegen der Trampelpfad und all die Felder, durch die du gekommen bist. Von hier aus geht dein Abenteuer los.
 
 Was hatte der Wirt noch gleich gesagt? Du schließt die Augen und versuchst, dich an die Wegbeschreibung zu erinnern.
 
-&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="91" name="Zurück zum Ausgangspunkt" tags="bgm-wald kapitel-1" position="825,4850" size="100,100">Du stehst wieder vor dem Felsspalt. Vor dir der Trampelpfad und all die Felder von gestern. Von hier aus geht es los.
+&lt;&lt;include &quot;Welche Richtung?&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="91" name="Zurück zum Ausgangspunkt" tags="bgm-wald kapitel-1" position="825,4850" size="100,100">Du stehst wieder vor dem Felsspalt. Vor dir der Trampelpfad und all die Felder, durch die du gekommen bist. Von hier aus geht es los.
 
 Was hat der Wirt noch gleich gesagt?
 
@@ -5253,7 +5253,7 @@ Du hast die Höhle der Goblins gefunden. Du rappelst dich noch einmal auf, prüf
 &lt;div class=&quot;auswahl&quot;&gt;
 [[… gehst in die Höhle!|Ich gehe in die Höhle]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="102" name="Ich gehe in die Höhle" tags="bgm-wald kapitel-1" position="900,5150" size="100,100">&lt;&lt;szene &quot;duester&quot; 59&gt;&gt;\
-Du schiebst die Büsche beiseite und betrittst die Höhle. Ein widerlicher Gestank steigt dir in die Nase: Verwesung, Fäulnis und Schweiß. Vor allem Schweiß. Diese Goblins stinken bestialisch. Körperpflege ist für die meisten von ihnen wohl ein Fremdwort. Jetzt bist du dir jedenfalls hundertprozentig sicher, hier richtig zu sein. Du hast zwar noch nie an einem Goblin gerochen und bis gestern auch nie einen gesehen, aber dein Instinkt sagt dir, dass genau so Goblins riechen. Diesen Gestank wirst du nie wieder vergessen.
+Du schiebst die Büsche beiseite und betrittst die Höhle. Ein widerlicher Gestank steigt dir in die Nase: Verwesung, Fäulnis und Schweiß. Vor allem Schweiß. Diese Goblins stinken bestialisch. Körperpflege ist für die meisten von ihnen wohl ein Fremdwort. Jetzt bist du dir jedenfalls hundertprozentig sicher, hier richtig zu sein. Du hast zwar noch nie an einem Goblin gerochen und bis heute auch nie einen gesehen, aber dein Instinkt sagt dir, dass genau so Goblins riechen. Diesen Gestank wirst du nie wieder vergessen.
 
 Die Höhle ist dunkel. Das Einzige, was du erkennen kannst, ist ein langer Gang, der tiefer in die Dunkelheit führt. An seinem Ende scheint ein größerer Raum zu liegen, doch sicher bist du dir nicht. Das Sonnenlicht reicht nicht so weit, und dir bleiben nur Intuition und Logik. Irgendwo müssen sich die Goblins ja aufhalten.
 
@@ -5470,8 +5470,8 @@ Unter dem Butterbrot ist noch etwas versteckt. &lt;&lt;if _waffe is &quot;ring&q
 Darunter liegt noch etwas: ein alter Lederwams. Ein bisschen löchrig, doch Schutz bietet er allemal! Du ziehst ihn schnell über.
 
 &lt;&lt;gegenstand &quot;lederwams&quot;&gt;&gt;\
-&lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;spielleiter&quot;&gt;Eine Rüstung ist ein wertvoller Fund. Gratulation! Wer dir das wohl vor die Tür gelegt hat?&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
 
 Du verlässt die Taverne. Bevor du das Dorf verlässt, gehst du …
 
@@ -5516,7 +5516,7 @@ Der Weg ist lang, es wird einige Stunden dauern, bis du am Meer bist. Du atmest 
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Auf zum Meer!]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="130" name="Auf zum Meer!" tags="bgm-wald kapitel-2" position="2225,500" size="100,100">Du bist schon einige Stunden unterwegs. Die Sonne steht hoch über dir, es muss Mittag oder früher Nachmittag sein. Zeit für eine Pause. Dein Magen knurrt und freut sich auf das üppig belegte Brot, um das deine Gedanken schon den ganzen Vormittag kreisen. Du hast extra bis jetzt gewartet, damit es noch besser schmeckt. Vorfreude ist die schönste Freude!
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="130" name="Auf zum Meer!" tags="bgm-wald kapitel-2" position="2225,500" size="100,100">Du bist schon einige Stunden unterwegs. Die Sonne steht hoch über dir, es muss Mittag oder früher Nachmittag sein. Zeit für eine Pause. Dein Magen knurrt und freut sich auf das Butterbrot, um das deine Gedanken schon den ganzen Vormittag kreisen. Du hast extra bis jetzt gewartet, damit es noch besser schmeckt. Vorfreude ist die schönste Freude!
 
 Du suchst dir einen flachen, großen Stein zum Sitzen und kramst in deinem Beutel. Dir läuft schon das Wasser im Mund zusammen, da fällt dir ein kleines hölzernes Kästchen im Gras auf. Du hebst es auf.
 
@@ -5575,7 +5575,7 @@ Du hast noch einen langen Weg vor dir, aber das kümmert dich gerade nicht. Allm
 &lt;&lt;/if&gt;&gt;\
 Mit dem noch immer fernen Meer als Ziel folgst du dem Kiesweg. Er schlängelt sich durch Täler, über Hügel und durch kleine Wälder. Je länger du unterwegs bist, desto frischer wird der Wind, und bald schmeckst du Salz auf deinen Lippen.
 
-Es ist ein entspannter Spaziergang. Die Ruhe gibt dir Zeit nachzudenken: darüber, wie du hierhergekommen bist. Doch es passiert dasselbe wie gestern. Sobald du dich zu erinnern versuchst, beginnt dein Kopf zu brummen, bis stechende Schmerzen dich aufgeben lassen.
+Es ist ein entspannter Spaziergang. Die Ruhe gibt dir Zeit nachzudenken: darüber, wie du hierhergekommen bist. Doch es passiert dasselbe wie auf dem Trampelpfad. Sobald du dich zu erinnern versuchst, beginnt dein Kopf zu brummen, bis stechende Schmerzen dich aufgeben lassen.
 
 Irgendetwas oder irgendjemand will verhindern, dass du dich erinnerst. Aber das wirst du noch. Du wirst Antworten auf all deine Fragen bekommen, da bist du dir sicher. Doch zuerst willst du ans Meer. Warum, weißt du selbst nicht genau. Du hast es einfach im Gefühl: Etwas wartet dort auf dich. Oder jemand.
 
@@ -6170,7 +6170,7 @@ Ein langes Raunen geht durch die Crew. Die Männer nehmen ihre Mützen ab, halte
 
 Der Kapitän mustert dich argwöhnisch und holt tief Luft.
 
-„Ich weiß nicht, wer Ihr seid oder wo Ihr herkommt. Ich weiß auch nicht, was Ihr Euch dabei denkt, aber so einen „Gast“ hatte ich noch nie. Statt Euch in Eure Kajüte zu verziehen, bis wir da sind, &lt;&lt;if $hilfe&gt;&gt;geht Ihr meinen Männern tagelang an Deck zur Hand, lernt, wie man hier anpackt, und &lt;&lt;/if&gt;&gt;trainiert unter Deck mit ihnen&lt;&lt;if $daumen&gt;&gt;. Sogar mit Marcel habt Ihr Daumen gerungen&lt;&lt;if $daumenSieg&gt;&gt;, und gewonnen habt Ihr auch noch&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $grogKotze&gt;&gt;. Und unter den Tisch getrunken habt Ihr Euch, bis meine Männer Euch über die Reling hängen mussten&lt;&lt;/if&gt;&gt;.
+„Ich weiß nicht, wer Ihr seid oder wo Ihr herkommt. Ich weiß auch nicht, was Ihr Euch dabei denkt, aber so einen „Gast“ hatte ich noch nie. Statt Euch in Eure Kajüte zu verziehen, bis wir da sind, &lt;&lt;if $hilfe&gt;&gt;geht Ihr meinen Männern tagelang an Deck zur Hand, lernt, wie man hier anpackt, und &lt;&lt;/if&gt;&gt;trainiert unter Deck mit ihnen&lt;&lt;if $daumen&gt;&gt;. Sogar mit Marcel habt Ihr Daumen gerungen&lt;&lt;if $daumenSieg&gt;&gt;, und gewonnen habt Ihr auch noch&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $grogKotze&gt;&gt;. Und gesoffen habt Ihr, bis meine Männer Euch über die Reling hängen mussten&lt;&lt;/if&gt;&gt;.
 
 &lt;&lt;if $frage&gt;&gt;Ihr habt Euch sogar die Rätsel von dem alten Seebären aufschwatzen lassen. ICH kann sie nicht mehr hören und ignoriere ihn seit Jahren, und meine Männer sind leider nicht die hellsten Sterne am Himmel. Niemand hat in all den Jahren auch nur eine seiner Fragen beantwortet.
 
@@ -12202,7 +12202,7 @@ Als du aufblickst, hat sich der Nebel ein wenig gelichtet. Der Bohlenweg führt 
 Wir werden dich nie vergessen, $held.name.
 
 &lt;&lt;niederlage&gt;&gt;</tw-passagedata><tw-passagedata pid="642" name="Ich gehe auf den Turm zu" tags="bgm-nacht kreis-2" position="16125,950" size="100,100">&lt;&lt;bild &quot;moor&quot; 33&gt;&gt;\
-Der Turm ist alt. Sehr alt. Er steht so schief, dass du dich fragst, warum er nicht längst umgefallen ist, und die Steine sind so dicht mit Moos bewachsen, dass er fast grün aussieht. Aus einem kleinen Fenster ganz oben fällt grünliches Licht in den Nebel, und aus dem Schornstein steigt Rauch. Es riecht nach Suppe. Dein Magen knurrt so laut, dass du dich fast erschrickst.
+Der Turm ist alt. Sehr alt. Er steht so schief, dass du dich fragst, warum er nicht längst umgefallen ist, und die Steine sind so dicht mit Moos bewachsen, dass er fast grün aussieht. Aus einem kleinen Fenster ganz oben fällt grünliches Licht in den Nebel, und aus dem Schornstein steigt Rauch. Es riecht nach Suppe. Dein Magen knurrt so laut, dass du fast erschrickst.
 
 Neben der Tür hängt ein krummes Holzschild. Darauf steht in krakeliger Schrift:
 
@@ -12349,7 +12349,7 @@ Du erzählst ihr von dem Kreis aus Kreide, von dem Kind auf dem Steintisch und v
 &lt;&lt;if $unkeBestohlen&gt;&gt;\
 Dann schaut sie zur Truhe. Und zu dir. Und zu Herrn Quak. Herr Quak quakt einmal.
 
-„Behalt sie“, sagt Mutter Unke kühl. „Ihr werdet sie brauchen. Aber das Moor vergisst nichts, Kind. Gar nichts.“
+„Behaltet sie“, sagt Mutter Unke kühl. „Ihr werdet sie brauchen. Aber das Moor vergisst nichts, Kind. Gar nichts.“
 &lt;&lt;/if&gt;&gt;\
 
 Sie setzt sich wieder zu dir, nimmt deine Hand und dreht sie im Licht des Feuers hin und her. Sie fährt mit ihrem krummen Finger die Linien entlang. Lange. Viel zu lange.
@@ -12521,7 +12521,7 @@ Jost schüttelt den Kopf, sagt aber nichts. Der Kahn gleitet unter der Brücke h
 &lt;&lt;else&gt;&gt;\
 Hinter dir hörst du es poltern. Jost klettert dir nach, das Ruder in der Hand.
 
-„Ich lass Euch doch nicht allein!“, schnauft er. „Wer meinen Kahn bezahlt hat, wird auch beschützt.“
+„Ich lass Euch doch nicht allein!“, schnauft er. „Wer in meinem Kahn sitzt, wird auch beschützt.“
 
 &lt;&lt;kampf &quot;wegelagerer+wegelagerer&quot; &quot;Ich habe die Wegelagerer besiegt&quot; &quot;Die Wegelagerer haben mich besiegt&quot; &quot;helfer:jost&quot;&gt;&gt;
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="670" name="Ich durchtrenne das Tau mit einem Zauber" tags="bgm-kampf kreis-2" position="16125,2300" size="100,100">Du konzentrierst dich auf das Tau. Wenn du es triffst, seid ihr durch, bevor die beiden überhaupt merken, was passiert.
@@ -12563,7 +12563,7 @@ In ihren Taschen findest du ihre gesamte Beute der letzten Tage.
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="674" name="Ich lasse ihn laufen" tags="bgm-meer kreis-2" position="15900,2600" size="100,100">&lt;&lt;gesinnung 3&gt;&gt;\
 „Verschwinde“, sagst du. „Und wenn ich dich noch einmal an einer Brücke sehe …“
 
-Den Rest des Satzes hört er schon nicht mehr. Er rennt, so schnell ihn seine Beine tragen. Jost nickt dir zu. Er sagt nichts, aber er sieht zufrieden aus.
+Den Rest des Satzes hört er schon nicht mehr. Er macht sich davon, so schnell er kann. Jost nickt dir zu. Er sagt nichts, aber er sieht zufrieden aus.
 
 &lt;&lt;aufstieg&gt;&gt;
 
@@ -12571,7 +12571,7 @@ Den Rest des Satzes hört er schon nicht mehr. Er rennt, so schnell ihn seine Be
 [[Weiter flussabwärts|Ankunft am Flusstor]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="675" name="Ich werfe ihn in den Fluss" tags="bgm-meer kreis-2" position="16050,2600" size="100,100">&lt;&lt;sfx &quot;platsch&quot;&gt;&gt;\
 &lt;&lt;gesinnung -5&gt;&gt;\
-Du packst ihn am Kragen und wirfst ihn über die Brüstung. Er schreit, dann platscht es. Du siehst noch, wie er strampelnd von der Strömung davongetragen wird. Ob er schwimmen kann, weißt du nicht. Es interessiert dich auch nicht besonders.
+Du packst ihn am Kragen und wirfst ihn ins Wasser. Er schreit, dann platscht es. Du siehst noch, wie er strampelnd von der Strömung davongetragen wird. Ob er schwimmen kann, weißt du nicht. Es interessiert dich auch nicht besonders.
 
 Jost sieht dich lange an. Dann wendet er den Blick ab und stakt weiter, ohne ein Wort.
 
@@ -12702,7 +12702,7 @@ Kurz darauf schnarcht er wieder. Irgendwie hast du das Gefühl, dass du gerade e
 
 Pip sieht dich an. Lange. Dann rückt er von dir weg, so weit, wie es in einer kleinen Zelle eben geht.
 
-„Fünfzig Jahre hab ich gestohlen“, sagt er leise. „Löffel, Geldbeutel, Pferde. Einmal sogar eine Kirchenglocke, frag nicht, wie. Aber nie ein Kind.“ Er dreht dir den Rücken zu. „Lasst mich in Ruhe.“
+„Fünfzig Jahre hab ich gestohlen“, sagt er leise. „Löffel, Geldbeutel, Pferde. Einmal sogar eine Kirchenglocke, fragt nicht, wie. Aber nie ein Kind.“ Er dreht dir den Rücken zu. „Lasst mich in Ruhe.“
 
 &lt;div class=&quot;auswahl&quot;&gt;
 [[Ich sehe mich in der Zelle um|In der Zelle]]
@@ -12898,7 +12898,7 @@ Das Mädchen mustert dich misstrauisch. Dann senkt es den Stock ein kleines Stü
 „Aus dem Kerker? Echt?“ Die anderen Kinder flüstern aufgeregt. „Ich bin Fiete. Ich bin hier der Boss.“ Ein kleiner Junge hinter ihr räuspert sich. „Na gut, wir sind alle der Boss. Aber ich ein bisschen mehr.“
 
 &lt;&lt;if $held.negativ is &quot;Naiv&quot;&gt;&gt;&lt;div class=&quot;spielleiter&quot;&gt;Deine Schwäche &#39;&#39;Naiv&#39;&#39; lässt dich Fiete sofort vertrauen. Und Kinder merken so etwas. Fiete vertraut dir auch.&lt;/div&gt;&lt;&lt;/if&gt;&gt;\
-Du setzt dich mit ihnen ans Feuer. Sie haben nicht viel, aber sie teilen. Ein Stück hartes Brot, ein Schluck Wasser. Fiete erzählt, dass sie hier unten leben, weil oben keiner nach ihnen fragt. Und dass es in letzter Zeit weniger geworden sind.
+Du setzt dich mit ihnen ans Feuer. Sie haben nicht viel, aber sie teilen. Ein Stück hartes Brot, ein Schluck Wasser. Fiete erzählt, dass sie hier unten leben, weil oben keiner nach ihnen fragt. Und dass sie in letzter Zeit weniger geworden sind.
 
 „Erst war&#39;s Ole“, sagt sie leise. „Dann Mia. Dann die Zwillinge. Sie gehen nachts hoch, um was zu essen zu finden, und kommen nicht wieder. Wir wissen, wer&#39;s ist. Ein Kerl am Hafen, in einem Lagerhaus mit einem roten Anker über der Tür. Der fängt Kinder ein. Und dann kommt ein anderer und holt sie ab. Ganz in Grau. Der spricht nie.“
 
